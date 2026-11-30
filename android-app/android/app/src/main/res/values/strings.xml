@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">টাকার খাতা</string>
+    <string name="title_activity_main">টাকার খাতা</string>
+    <string name="package_name">com.sompodnama.takarkhata</string>
+    <string name="custom_url_scheme">com.sompodnama.takarkhata</string>
+</resources>

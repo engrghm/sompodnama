@@ -4,6 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>টাকার খাতা</title>
+<meta name="theme-color" content="#1a3329">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="টাকার খাতা">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="./icons/icon-192.png">
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="টাকার খাতা: দৈনিক আয়-ব্যয়, পাওনা-দেনা আর ক্রিপ্টো, জমি, ফ্ল্যাট, এফডিআর, সঞ্চয়পত্রসহ সব বিনিয়োগের ব্যক্তিগত খাতা, লাইভ দাম, অ্যালার্ম, ছবি, কর-ভ্যাট আর ব্যাকআপসহ।">
 <style>
@@ -976,6 +983,7 @@ svg { shape-rendering: geometricPrecision; }
 
 <main class="wrap">
   <div class="notes">
+    <div class="note" id="pwa-banner" hidden><p><b>টাকার খাতা মোবাইল অ্যাপ।</b> অফলাইনে ও ফুল-স্ক্রিনে ব্যবহার করতে ফোনে ইনস্টল করুন।</p><div class="backup-row"><button type="button" class="btn sm" id="pwa-install-btn">অ্যাপ ইনস্টল</button><button type="button" class="btn ghost sm" id="pwa-dismiss-btn">পরে</button></div></div>
     <div class="note" id="demo-banner" hidden><p id="demo-banner-t"><b>উদাহরণের হিসাব দেখানো হচ্ছে।</b> প্রথম লেনদেন বা সম্পদ যোগ করলেই আপনার নিজের খাতা সংরক্ষণ শুরু হবে।</p></div>
     <div class="note" id="signin-banner" hidden><p><b>সংরক্ষণ বন্ধ।</b> হিসাব জমা রাখতে claude.ai-তে সাইন ইন করে পেজটা খুলুন।</p></div>
     <div class="note" id="slow-banner" hidden><p>খাতা এখনও লোড হয়নি। সংযোগ দেখুন, পেজ নিজেই আবার চেষ্টা করছে।</p></div>
@@ -5059,6 +5067,30 @@ svg { shape-rendering: geometricPrecision; }
       // 8. Boot Initial Auth & Data State
       applyActiveUser(readSession());
       if(readFbCfg()) ensureFirebase().catch(()=>{});
+
+      // 9. PWA Offline Worker & Android Install Prompt
+      let deferredInstall = null;
+      if("serviceWorker" in navigator && !window.Capacitor && location.protocol.startsWith("http")){
+        navigator.serviceWorker.register("./sw.js").catch(()=>{});
+      }
+      window.addEventListener("beforeinstallprompt", (e)=>{
+        e.preventDefault();
+        deferredInstall = e;
+        if($("pwa-banner") && !matchMedia("(display-mode: standalone)").matches) $("pwa-banner").hidden = false;
+      });
+      window.addEventListener("appinstalled", ()=>{
+        deferredInstall = null;
+        if($("pwa-banner")) $("pwa-banner").hidden = true;
+        toast("টাকার খাতা অ্যাপ ইনস্টল সম্পন্ন হয়েছে");
+      });
+      if($("pwa-install-btn")) $("pwa-install-btn").addEventListener("click", async ()=>{
+        if(!deferredInstall) return;
+        deferredInstall.prompt();
+        try{ await deferredInstall.userChoice; }catch(_){}
+        deferredInstall = null;
+        $("pwa-banner").hidden = true;
+      });
+      if($("pwa-dismiss-btn")) $("pwa-dismiss-btn").addEventListener("click", ()=>{ $("pwa-banner").hidden = true; });
     }
 
     initAiAssistant();

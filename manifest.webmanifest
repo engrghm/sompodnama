@@ -1,0 +1,41 @@
+{
+  "id": "./index.html",
+  "name": "টাকার খাতা — আয়, ব্যয়, পাওনা আর সম্পদ",
+  "short_name": "টাকার খাতা",
+  "description": "দৈনিক আয়-ব্যয়, পাওনা-দেনা আর ক্রিপ্টো, জমি, ফ্ল্যাট, এফডিআর, সঞ্চয়পত্রসহ সব বিনিয়োগের ব্যক্তিগত খাতা।",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#f7f4ec",
+  "theme_color": "#1a3329",
+  "lang": "bn",
+  "dir": "ltr",
+  "categories": ["finance", "productivity"],
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "./icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

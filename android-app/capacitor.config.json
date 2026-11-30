@@ -1,0 +1,10 @@
+{
+  "appId": "com.sompodnama.takarkhata",
+  "appName": "টাকার খাতা",
+  "webDir": "www",
+  "android": {
+    "backgroundColor": "#f7f4ec",
+    "allowMixedContent": false,
+    "captureInput": true
+  }
+}

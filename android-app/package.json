@@ -1,0 +1,17 @@
+{
+  "name": "takar-khata-android",
+  "version": "1.0.0",
+  "private": true,
+  "description": "টাকার খাতা — অ্যান্ড্রয়েড মোবাইল অ্যাপ (Capacitor)",
+  "scripts": {
+    "sync": "node sync-web.mjs && npx cap sync android",
+    "open": "npx cap open android"
+  },
+  "dependencies": {
+    "@capacitor/android": "^6.2.0",
+    "@capacitor/core": "^6.2.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^6.2.0"
+  }
+}
