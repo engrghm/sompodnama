@@ -41,7 +41,7 @@ jobs:
           distribution: temurin
           java-version: 17
 
-      - uses: android-actions/setup-android@v3
+      # The ubuntu runner already ships the Android SDK; no setup step needed.
 
       - name: Install Capacitor
         working-directory: android-app
