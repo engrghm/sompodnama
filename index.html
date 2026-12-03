@@ -1620,7 +1620,18 @@ svg { shape-rendering: geometricPrecision; }
   let ledger = null;        // the viewer's saved ledger, or null when empty / not loaded
   let docRef = null;        // db document ref, null when saving is unavailable
   let canSave = false;
-  let isLocalMode = false;
+  let isLocalMode = false, navFromPop = false;
+  // back / forward between tabs (website and phone app only: isLocalMode)
+  window.addEventListener("popstate", (e)=>{
+    if(!isLocalMode) return;
+    const st = e.state || {};
+    navFromPop = true;
+    try{
+      if(document.body.classList.contains("sheet-open") && !st.tkSheet) setSheet(false);
+      const v = st.tkView || "home";
+      if(v !== view) setView(v);
+    }finally{ navFromPop = false; }
+  });
   let cashTouchedKey = ()=> "tk-local-cash-touched";
   let accountScope = ()=> "";
   const scopedKey = (legacyKey, prefName)=> accountScope() ? ("tk-" + accountScope() + prefName) : legacyKey;
@@ -2525,7 +2536,7 @@ svg { shape-rendering: geometricPrecision; }
     try{ const d = localStorage.getItem(scopedKey("ck-range", "range")); if(["7","30","90","365","1095","1825","all"].includes(d)) perfDays = d; }catch(e){}
   }
   loadRangePref();
-  const series = {}, seriesBad = {}, seriesLoading = new Set();
+  const series = {}, seriesBad = {}, seriesLoading = new Set(), seriesRetryAt = {};
   let perfErr = null, perfPts = [], perfIdx = -1;
   const PERF_MAX_COINS = 12;
   function syncRange(){ document.querySelectorAll(".range button").forEach(b=>b.setAttribute("aria-pressed", String(b.dataset.days===perfDays))); }
@@ -2534,6 +2545,9 @@ svg { shape-rendering: geometricPrecision; }
   async function loadSeries(id, days){
     const key = id+"|"+days;
     if(series[key] || seriesBad[key] || seriesLoading.has(key) || !mcp) return;
+    // after a failed load, wait a minute before asking again: renderPerf calls this on every render,
+    // and an immediate retry turned one failure into a request loop that got the price API to block us
+    if(seriesRetryAt[key] && Date.now() < seriesRetryAt[key]) return;
     seriesLoading.add(key);
     try{
       const r = await mcp.callTool(CG,"get-coin-market-chart",{id, days},{cache:{staleTime:600000,gcTime:3600000}});
@@ -2543,7 +2557,7 @@ svg { shape-rendering: geometricPrecision; }
       perfErr = null;
     }catch(e){
       const c = e && e.code;
-      if(c==="tool_error") seriesBad[key] = true; else perfErr = e;
+      if(c==="tool_error") seriesBad[key] = true; else { perfErr = e; seriesRetryAt[key] = Date.now() + 60000; }
     }finally{ seriesLoading.delete(key); renderPerf(); }
   }
   function priceAt(sr, t){
@@ -2554,10 +2568,12 @@ svg { shape-rendering: geometricPrecision; }
     return v;
   }
   const DAY = 864e5;
-  function rangeWindow(L){
+  function rangeWindow(L, assets){
     const now = Date.now();
     if(perfDays==="all"){
-      const first = L.tx.reduce((m,t)=> t.date<m ? t.date : m, "9999-12-31");
+      let first = L.tx.reduce((m,t)=> t.date<m ? t.date : m, "9999-12-31");
+      // on the home chart, "all time" starts at the oldest coin trade or asset, whichever came first
+      (assets || []).forEach(a=>{ const d = /^\d{4}-\d{2}-\d{2}$/.test(String(a.date)) ? a.date : ((a.entries||[]).map(e=>e.date).sort()[0] || ""); if(d && d < first) first = d; });
       const t0 = first==="9999-12-31" ? now-365*DAY : new Date(first+"T00:00:00").getTime();
       const span = Math.max(DAY, now-t0);
       const param = span<=7*DAY ? "7" : span<=30*DAY ? "30" : span<=90*DAY ? "90" : span<=365*DAY ? "365" : "max";
@@ -2571,7 +2587,13 @@ svg { shape-rendering: geometricPrecision; }
   function clearChart(){ $("chart-svg").replaceChildren(); $("chart-y").replaceChildren(); $("chart-x").replaceChildren(); perfPts = []; hideCross(); $("chart-end").hidden = true; $("perf-now-row").hidden = true; }
   function renderPerf(){
     const L = current(); const sum = $("perf-sum"); const note = $("chart-note");
-    $("perf-h").textContent = (!venueSel && assetList().length) ? "ক্রিপ্টোর মূল্যের গতিপথ" : "মূল্যের গতিপথ";
+    // on the home page the chart covers every platform; the coin tab follows the chosen platform
+    const pVenue = view==="home" ? null : (venueSel || null);
+    // home: the whole portfolio (coins plus other assets), matching the worth figure above it; coin tab: coins only
+    const homeAssets = view==="home" ? assetList() : [];
+    const assetsOn = homeAssets.length > 0;
+    const cryptoOn = !assetsOn || !isDemo() || !myAssets().length;
+    $("perf-h").textContent = assetsOn ? "মোট পোর্টফোলিও মূল্য" : (!pVenue && assetList().length) ? "ক্রিপ্টোর মূল্যের গতিপথ" : "মূল্যের গতিপথ";
     note.textContent = "";
     if(!liveUsable(L)){ clearChart(); sum.textContent = ""; chartMsg(el("span",{text: dispCur()+"-এ চার্ট দেখাতে রেট লাগবে। মুদ্রা অংশে USDT আর "+dispCur()+"-এর টাকার রেট দিন।"})); return; }
     if(!mcp){ clearChart(); sum.textContent = ""; chartMsg(el("span",{text:"চার্টের জন্য CoinGecko সংযোগ চালু হচ্ছে…"})); return; }
@@ -2582,18 +2604,18 @@ svg { shape-rendering: geometricPrecision; }
       chartMsg(el("div",null, el("p",{text: perfErr.code==="server_not_connected" ? "CoinGecko যুক্ত নেই। claude.ai → Settings → Connectors থেকে যুক্ত করুন।" : "চার্টের জন্য CoinGecko ব্যবহারের অনুমতি দরকার।"}), perfErr.code==="server_not_connected" ? null : btn));
       return;
     }
-    const all = compute(L, venueSel || null);
-    const coinsInView = [...new Set(all.sorted.map(t=>t.coin))];
-    if(!coinsInView.length){ clearChart(); sum.textContent = ""; chartMsg(el("span",{text:"লেনদেন যোগ করলে এখানে আপনার পোর্টফোলিওর মূল্য কীভাবে বদলেছে তার চার্ট দেখাবে।"})); return; }
+    const all = compute(L, pVenue);
+    const coinsInView = cryptoOn ? [...new Set(all.sorted.map(t=>t.coin))] : [];
+    if(!coinsInView.length && !assetsOn){ clearChart(); sum.textContent = ""; chartMsg(el("span",{text:"লেনদেন যোগ করলে এখানে আপনার পোর্টফোলিওর মূল্য কীভাবে বদলেছে তার চার্ট দেখাবে।"})); return; }
     const valueNow = {}; all.rows.forEach(r=>valueNow[r.coin] = r.value);
     const ranked = coinsInView.map(c=>({c, id:idFor(c)})).filter(x=>x.id).sort((a,b)=>(valueNow[b.c]||0)-(valueNow[a.c]||0));
     const used = ranked.slice(0, PERF_MAX_COINS);
     const left = coinsInView.length - used.length;
-    const win = rangeWindow(L); const P = win.param;
+    const win = rangeWindow(L, homeAssets); const P = win.param;
     used.forEach(x=>loadSeries(x.id, P));
     const loaded = used.filter(x=>series[x.id+"|"+P]);
     const pending = used.some(x=>seriesLoading.has(x.id+"|"+P));
-    if(!loaded.length){
+    if(!loaded.length && !(assetsOn && !pending)){
       clearChart(); sum.textContent = "";
       if(pending) chartMsg(el("span",{class:"skel"}));
       else chartMsg(el("span",{text: perfErr ? "CoinGecko থেকে পুরনো দাম আনা যায়নি। কিছুক্ষণ পরে আবার খুলুন।" : "এই কয়েনগুলোর পুরনো দাম পাওয়া যায়নি।"}));
@@ -2601,13 +2623,21 @@ svg { shape-rendering: geometricPrecision; }
     }
     chartMsg(null);
     const n = 120, step = (win.t1-win.t0)/(n-1);
-    const byDate = {}; const pts = [];
+    const byDate = {}, assetDay = {}; const pts = [];
     for(let i=0;i<n;i++){
       const t = win.t0 + i*step; const d = localDate(t);
-      const R = byDate[d] || (byDate[d] = compute({...L, tx: L.tx.filter(x=>x.date<=d)}, venueSel || null));
-      let v = 0;
-      R.rows.forEach(r=>{ const id = idFor(r.coin); const sr = id && series[id+"|"+P]; const p = sr ? priceAt(sr, t) : null; v += r.qty * (p!=null ? p*usdFactor(L) : r.price); });
-      pts.push({t, v, c:R.cost});
+      const R = byDate[d] || (byDate[d] = compute({...L, tx: L.tx.filter(x=>x.date<=d)}, pVenue));
+      let v = 0, c = 0;
+      if(cryptoOn){
+        // the last point is today: use the live price, so the line ends exactly at the figure shown above
+        R.rows.forEach(r=>{ const id = idFor(r.coin); const sr = i<n-1 && id && series[id+"|"+P]; const p = sr ? priceAt(sr, t) : null; v += r.qty * (p!=null ? p*usdFactor(L) : r.price); });
+        c += R.cost;
+      }
+      if(assetsOn){
+        const av = assetDay[d] || (assetDay[d] = assetsValueOn(homeAssets, d));
+        v += av.v; c += av.c;
+      }
+      pts.push({t, v, c});
     }
     perfPts = pts;
     const max = Math.max(1, ...pts.map(p=>Math.max(p.v, p.c))) * 1.08;
@@ -2639,11 +2669,26 @@ svg { shape-rendering: geometricPrecision; }
     $("perf-span").textContent = label; $("perf-now-row").hidden = false;
     sum.textContent = "শুরুতে মূল্য ছিল "+money(first.v)+(noFlow ? "" : "; এর মধ্যে নতুন বিনিয়োগ "+signed(flow)+", তাই পুরো পরিবর্তনটা লাভ নয়")+"।";
     const notes = ["নতুন কেনা বা বিক্রিও মূল্যের সাথে যোগ হয়; দাগকাটা রেখাটা আপনার খরচ।"];
+    if(assetsOn) notes.push("জমি, ফ্ল্যাট, সঞ্চয়পত্রের মতো সম্পদ ধরা হয়েছে আপনার লেখা মূল্য আর মুনাফার হিসাবে; কয়েনের মতো এদের রোজকার বাজারদর নেই।");
     if(left>0) notes.push(bn(left)+"টি কয়েনের পুরনো দাম পাওয়া যায়নি, সেগুলো এখনকার দামে ধরা হয়েছে।");
     if(pending) notes.push("কিছু কয়েনের দাম এখনও আসছে।");
     note.textContent = notes.join(" ");
     if(perfIdx >= n) perfIdx = -1;
     if(perfIdx >= 0) showCross(perfIdx);
+  }
+  // The other assets' value and cost on day d, in the display currency, the way the home page totals them today:
+  // an asset counts from its start date, at its latest written value (or what was put in), and drops out once sold.
+  function assetsValueOn(list, d){
+    const D = dispCur(); let v = 0, c = 0;
+    list.forEach(a=>{
+      const start = /^\d{4}-\d{2}-\d{2}$/.test(String(a.date)) ? a.date : ((a.entries||[]).map(e=>e.date).sort()[0] || "");
+      if(!start || start > d) return;
+      const st = assetStats(a, d); if(st.sold) return;
+      const cur = okCur(a.cur) || "BDT";
+      const vv = conv(st.value, cur, D), cc = conv(st.invested + st.expense, cur, D);
+      if(vv!=null) v += vv; if(cc!=null) c += cc;
+    });
+    return {v, c};
   }
   function hideCross(){ $("chart-cross").hidden = true; $("chart-dot").hidden = true; $("chart-tip").hidden = true; }
   function showCross(i){
@@ -2732,15 +2777,17 @@ svg { shape-rendering: geometricPrecision; }
   function assetsDemo(){ return !myAssets().length && isDemo() && !(ledger && Array.isArray(ledger.assets) && ledger.assets.length===0 && ledger.assetsTouched); }
   function assetList(){ const m = myAssets(); return m.length ? m : (assetsDemo() ? DEMO.assets : []); }
 
-  function assetStats(a){
-    const es = [...(a.entries||[])].sort((x,y)=> x.date<y.date ? -1 : x.date>y.date ? 1 : 0);
+  // asOf (optional, YYYY-MM-DD): the asset as it stood on that day — entries after it are ignored and
+  // FDR / সঞ্চয়পত্র / DPS interest is accrued up to it. Without it, today.
+  function assetStats(a, asOf){
+    const es = [...(a.entries||[])].filter(e=> !asOf || String(e.date) <= asOf).sort((x,y)=> x.date<y.date ? -1 : x.date>y.date ? 1 : 0);
     let invested = 0, income = 0, expense = 0, sale = 0, value = null, valueAt = "", sold = false;
     es.forEach(e=>{ const v = +e.amount||0;
       if(e.type==="invest") invested += v; else if(e.type==="income") income += v; else if(e.type==="expense") expense += v;
       else if(e.type==="value"){ value = v; valueAt = e.date; } else if(e.type==="sell"){ sale += v; sold = true; } });
     const saleAt = sold ? (es.filter(e=>e.type==="sell").map(e=>e.date).sort().pop() || "") : "";
-    const ic = INST[a.kind] ? instCalc(a, sold ? saleAt : null) : null;
-    if(ic){ if(a.kind==="dps") invested = ic.paidIn; income += ic.received; value = ic.valueNow; valueAt = todayStr(); }
+    const ic = INST[a.kind] ? instCalc(a, sold ? saleAt : (asOf || null)) : null;
+    if(ic){ if(a.kind==="dps") invested = ic.paidIn; income += ic.received; value = ic.valueNow; valueAt = asOf || todayStr(); }
     const cur = sold ? 0 : (value!=null ? value : invested);
     const gain = (sold ? sale : cur) + income - invested - expense;
     return {invested, income, expense, sale, value: cur, valueSet: value!=null, valueAt, sold, saleAt, saleProfit: sold ? sale - invested - expense : 0, gain, roi: invested>0 ? gain/invested*100 : 0, ic};
@@ -3648,6 +3695,16 @@ svg { shape-rendering: geometricPrecision; }
     document.querySelectorAll(".dock-btn").forEach(x=>{ if(x.dataset.view===v) x.setAttribute("aria-current","page"); else x.removeAttribute("aria-current"); });
     ["home","cash","holdings","assets","tx","plan","settings"].forEach(k=>{ $("view-"+k).hidden = v!==k; });
     $("view-alerts").hidden = v!=="settings"; // alarms live on the settings page, under the settings cards
+    // website and phone app: each tab is a history step, so the phone's back button returns to the last tab
+    // (on the home tab back leaves the app as usual). Not inside claude.ai, whose frame owns its history.
+    if(isLocalMode && !navFromPop){ try{ const st = history.state; if(!(st && st.tkView===v && !st.tkSheet)) history.pushState({tkView: v}, ""); }catch(_){} }
+    // one value chart, shown on the home page under the worth statement and on the coin tab under the platforms
+    const perfEl = $("perf");
+    if(perfEl && (v==="home" || v==="holdings")){
+      const anchor = v==="home" ? document.querySelector("#view-home .statement") : document.querySelector("#view-holdings .venues");
+      if(anchor && perfEl.previousElementSibling!==anchor) anchor.after(perfEl);
+      renderPerf();
+    }
     const pv = $("view-"+v);
     if(pv){ pv.classList.remove("view-enter"); void pv.offsetWidth; pv.classList.add("view-enter"); }
     if(v==="settings" && $("view-alerts")){ $("view-alerts").classList.remove("view-enter"); void $("view-alerts").offsetWidth; $("view-alerts").classList.add("view-enter"); }
@@ -3659,6 +3716,8 @@ svg { shape-rendering: geometricPrecision; }
     $("dock-add").setAttribute("aria-label", v==="assets" ? "নতুন সম্পদ যোগ করুন" : v==="cash" ? "নতুন আয় বা ব্যয় লিখুন" : "নতুন লেনদেন যোগ করুন");
     $("dock-add").hidden = v==="assets" && !$("as-form").hidden;
   }
+  // the app opens on the home page, so the value chart starts there, under the worth statement
+  { const st = document.querySelector("#view-home .statement"), pf = $("perf"); if(st && pf && view==="home") st.after(pf); }
   document.querySelectorAll(".tabs button, .dock-btn").forEach(b=>b.addEventListener("click",()=>{
     setView(b.dataset.view);
     if(b.classList.contains("dock-btn")){ const p = $("view-"+b.dataset.view); const y = p.getBoundingClientRect().top + window.scrollY - 80; window.scrollTo({top: Math.max(0,y), behavior: "smooth"}); }
@@ -3668,6 +3727,14 @@ svg { shape-rendering: geometricPrecision; }
   const isPhone = () => !!(mq && mq.matches);
   function setSheet(open){
     const sh = $("tx-sheet");
+    const wasOpen = document.body.classList.contains("sheet-open");
+    // phone back button: an open sheet is one history step, so back closes it instead of leaving the app
+    if(isLocalMode && isPhone() && !navFromPop){
+      try{
+        if(open && !wasOpen) history.pushState({tkView: view, tkSheet: true}, "");
+        else if(!open && wasOpen && history.state && history.state.tkSheet) history.back();
+      }catch(_){}
+    }
     document.body.classList.toggle("sheet-open", open && isPhone());
     $("scrim").hidden = !(open && isPhone());
     $("dock-add").setAttribute("aria-expanded", String(open && isPhone()));
@@ -4342,6 +4409,7 @@ svg { shape-rendering: geometricPrecision; }
 
     function bootLocalBrowserMode(){
       isLocalMode = true; canSave = true;
+      try{ history.replaceState({tkView: view}, ""); }catch(_){}
       const USERS_KEY = "tk-auth-users-v1", SESSION_KEY = "tk-auth-session-v1", FB_CFG_KEY = "tk-firebase-cfg-v1";
       const CG_CACHE_KEY = "tk-cg-cache-v1", FX_CACHE_KEY = "tk-fx-cache-v1";
       let authUser = null, fbCtx = null, alertsUnsub = null, fbLedgerUnsub = null;
@@ -4417,6 +4485,47 @@ svg { shape-rendering: geometricPrecision; }
       const readCgCache = ()=>{ try{ return JSON.parse(localStorage.getItem(CG_CACHE_KEY) || "{}"); }catch(_){ return {}; } };
       const writeCgCache = (c)=>{ try{ localStorage.setItem(CG_CACHE_KEY, JSON.stringify(c)); }catch(_){} };
       const cgTimers = new Set();
+      let cgBlockedUntil = 0;
+      const STABLE_IDS = new Set(["tether", "usd-coin", "dai", "first-digital-usd", "true-usd"]);
+      // Prices from Binance's public ticker (USDT pairs). Market cap and rank are not in it: the last ones CoinGecko
+      // gave are kept from the cache. A coin with no USDT pair on Binance is left out and keeps its last price.
+      async function binanceMarkets(idList, cache){
+        const known = {};
+        Object.values(cache).forEach(h=>{ const cs = h && h.payload && h.payload.coins; if(Array.isArray(cs)) cs.forEach(c=>{ if(c && c.id) known[c.id] = c; }); });
+        const symFor = (id)=>{ const k = known[id]; if(k && k.symbol) return String(k.symbol).toUpperCase(); const e = Object.entries(KNOWN).find(([, v])=>v===id); return e ? e[0] : null; };
+        const out = await Promise.all(idList.map(async (id)=>{
+          const pretty = id.split("-").map(w=>w.charAt(0).toUpperCase()+w.slice(1)).join(" ");
+          const base = known[id] ? { ...known[id], name: (!known[id].name || known[id].name===id) ? pretty : known[id].name } : { id, name: pretty };
+          if(STABLE_IDS.has(id)) return { ...base, id, symbol: base.symbol || symFor(id) || id, currentPrice: 1, priceChangePercentage24h: 0 };
+          const sym = symFor(id); if(!sym) return null;
+          try{
+            const r = await fetch("https://api.binance.com/api/v3/ticker/24hr?symbol="+encodeURIComponent(sym+"USDT"));
+            if(!r.ok) return null;
+            const t = await r.json(); const p = Number(t.lastPrice);
+            if(!(p>0)) return null;
+            return { ...base, id, symbol: base.symbol || sym.toLowerCase(), currentPrice: p, priceChangePercentage24h: Number(t.priceChangePercent) };
+          }catch(_){ return null; }
+        }));
+        const coins = out.filter(Boolean);
+        if(!coins.length) throw { code: "upstream_error", message: "no price source answered" };
+        return { coins, source: "binance" };
+      }
+      // Price history from Binance candles (closing prices), in the same shape the chart reads from CoinGecko.
+      async function binanceChart(id, days, cache){
+        const now = Date.now();
+        if(STABLE_IDS.has(id)){ const d = days==="max" ? 1825 : (+days || 30); return { startTs: now - d*864e5, endTs: now, prices: [1, 1] }; }
+        let sym = null;
+        Object.values(cache).forEach(h=>{ const cs = h && h.payload && h.payload.coins; if(Array.isArray(cs)) cs.forEach(c=>{ if(c && c.id===id && c.symbol) sym = String(c.symbol).toUpperCase(); }); });
+        if(!sym){ const e = Object.entries(KNOWN).find(([, v])=>v===id); sym = e ? e[0] : null; }
+        if(!sym) throw { code: "tool_error", message: "no Binance pair for "+id };
+        const plan = days==="1" ? ["15m", 96] : days==="7" ? ["1h", 168] : days==="30" ? ["4h", 180] : days==="90" ? ["12h", 180] : days==="365" || days==="ytd" ? ["1d", 365] : ["1w", 1000];
+        const r = await fetch("https://api.binance.com/api/v3/klines?symbol="+encodeURIComponent(sym+"USDT")+"&interval="+plan[0]+"&limit="+plan[1]);
+        if(r.status===400) throw { code: "tool_error", message: "no Binance pair for "+id };
+        if(!r.ok) throw { code: "upstream_error" };
+        const k = await r.json();
+        if(!Array.isArray(k) || k.length < 2) throw { code: "tool_error", message: "no history" };
+        return { startTs: k[0][0], endTs: k[k.length-1][6], prices: k.map(x=>Number(x[4])) };
+      }
       mcp = {
         callTool: async (_srv, tool, args, opts)=>{
           const cKey = tool + ":" + JSON.stringify(args || {});
@@ -4431,12 +4540,21 @@ svg { shape-rendering: geometricPrecision; }
           try{
             let payload = null;
             if(tool === "get-coin-markets"){
-              const ids = (args && args.ids || []).join(",");
+              const idList = (args && args.ids || []);
+              const ids = idList.join(",");
               if(!ids) return { payload: { coins: [] }, cache: { storedAt: Date.now() } };
-              const r = await fetch("https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids="+encodeURIComponent(ids)+"&order=market_cap_desc&per_page=100&page=1&sparkline=false");
-              if(!r.ok) throw { code: "http_"+r.status };
-              const arr = await r.json();
-              payload = { coins: (Array.isArray(arr)?arr:[]).map(c=>({ id:c.id, symbol:c.symbol, name:c.name, currentPrice:c.current_price, priceChangePercentage24h:c.price_change_percentage_24h, marketCap:c.market_cap, marketCapRank:c.market_cap_rank })) };
+              // CoinGecko's free API rate-limits by IP (a 429 arrives without a CORS header, so it shows as a network error).
+              // On any failure, back off from it for 5 minutes and take prices from Binance's public API meanwhile.
+              let fromCg = null;
+              if(Date.now() >= cgBlockedUntil){
+                try{
+                  const r = await fetch("https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids="+encodeURIComponent(ids)+"&order=market_cap_desc&per_page=100&page=1&sparkline=false");
+                  if(!r.ok) throw { code: "http_"+r.status };
+                  const arr = await r.json();
+                  fromCg = { coins: (Array.isArray(arr)?arr:[]).map(c=>({ id:c.id, symbol:c.symbol, name:c.name, currentPrice:c.current_price, priceChangePercentage24h:c.price_change_percentage_24h, marketCap:c.market_cap, marketCapRank:c.market_cap_rank })) };
+                }catch(e){ cgBlockedUntil = Date.now() + 5*60000; }
+              }
+              payload = fromCg || await binanceMarkets(idList, cache);
             } else if(tool === "search-coingecko"){
               const q = String(args && args.query || "").trim();
               const r = await fetch("https://api.coingecko.com/api/v3/search?query="+encodeURIComponent(q));
@@ -4449,11 +4567,17 @@ svg { shape-rendering: geometricPrecision; }
               }
             } else if(tool === "get-coin-market-chart"){
               const id = encodeURIComponent(args.id), days = encodeURIComponent(args.days || "30");
-              const r = await fetch("https://api.coingecko.com/api/v3/coins/"+id+"/market_chart?vs_currency=usd&days="+days);
-              if(!r.ok) throw { code: "http_"+r.status };
-              const d = await r.json();
-              const pts = Array.isArray(d.prices) ? d.prices : [];
-              payload = pts.length > 1 ? { startTs: pts[0][0], endTs: pts[pts.length-1][0], prices: pts.map(p=>p[1]) } : { prices: [] };
+              let fromCg = null;
+              if(Date.now() >= cgBlockedUntil){
+                try{
+                  const r = await fetch("https://api.coingecko.com/api/v3/coins/"+id+"/market_chart?vs_currency=usd&days="+days);
+                  if(!r.ok) throw { code: "http_"+r.status };
+                  const d = await r.json();
+                  const pts = Array.isArray(d.prices) ? d.prices : [];
+                  fromCg = pts.length > 1 ? { startTs: pts[0][0], endTs: pts[pts.length-1][0], prices: pts.map(p=>p[1]) } : { prices: [] };
+                }catch(e){ cgBlockedUntil = Date.now() + 5*60000; }
+              }
+              payload = fromCg || await binanceChart(args.id, String(args.days || "30"), cache);
             }
             const now = Date.now();
             cache[cKey] = { at: now, payload };
