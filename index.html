@@ -7659,7 +7659,8 @@ p.err:empty, p.help:empty, .ai-key-help:empty { display: none; }
       };
       const readFbCfg = ()=>{ try{ const c = JSON.parse(localStorage.getItem(FB_CFG_KEY)||"null"); return c && c.apiKey && c.projectId && c.authDomain ? c : null; }catch(_){ return null; } };
       // Google sign-in and cloud sync: an admin-pasted config wins, otherwise the built-in one.
-      // Email sign-up/login keep using readFbCfg(), so browser email accounts work as before.
+      // Email sign-up/login use it too (Firebase Email/Password), so a reset link can be emailed and
+      // the same account works on every phone. Old browser-only email accounts move over on their next login.
       const readGoogleCfg = ()=> readFbCfg() || (TK_FIREBASE_CFG.apiKey ? TK_FIREBASE_CFG : null);
       const normEmail = (e)=> String(e||"").trim().toLowerCase();
       const validEmail = (e)=> /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e);
@@ -8194,7 +8195,7 @@ p.err:empty, p.help:empty, .ai-key-help:empty { display: none; }
             toast("অ্যাডমিন হিসেবে লগইন সম্পন্ন হয়েছে");
             return;
           }
-          if(readFbCfg()){
+          if(readGoogleCfg()){
             const fb = await ensureFirebase();
             if(authMode==="signup"){
               const cred = await fb.authMod.createUserWithEmailAndPassword(fb.auth, email, pass);
@@ -8203,7 +8204,31 @@ p.err:empty, p.help:empty, .ai-key-help:empty { display: none; }
               setAuthOpen(false);
               toast("নতুন অ্যাকাউন্ট তৈরি হয়েছে, স্বাগতম " + name + "!");
             } else {
-              const cred = await fb.authMod.signInWithEmailAndPassword(fb.auth, email, pass);
+              let cred;
+              try{
+                cred = await fb.authMod.signInWithEmailAndPassword(fb.auth, email, pass);
+              }catch(e1){
+                const c1 = e1 && e1.code || "";
+                // An account made before cloud sign-in lives only in this browser: if the password matches,
+                // create the same email/password in Firebase and carry this browser's records across.
+                const users = readUsers(), rec = users.find(u=>u.email===email);
+                const oldOk = rec && (c1==="auth/invalid-credential" || c1==="auth/user-not-found" || c1==="auth/wrong-password")
+                  && (await hashSecret(rec.salt + ":" + pass)) === rec.passHash;
+                if(!oldOk) throw e1;
+                try{ cred = await fb.authMod.createUserWithEmailAndPassword(fb.auth, email, pass); }
+                catch(e2){ throw (e2 && e2.code==="auth/email-already-in-use") ? { code: "auth/invalid-credential" } : e2; }
+                if(rec.name) await fb.authMod.updateProfile(cred.user, { displayName: rec.name }).catch(()=>{});
+                const srcPfx = "tk-u-" + rec.uid + "-", dstPfx = "tk-u-fb_" + cred.user.uid + "-";
+                try{
+                  Object.keys(localStorage).forEach(k=>{
+                    if(!k.startsWith(srcPfx)) return;
+                    const dst = dstPfx + k.slice(srcPfx.length);
+                    if(localStorage.getItem(dst)===null) localStorage.setItem(dst, localStorage.getItem(k));
+                  });
+                }catch(_){}
+                writeUsers(users.filter(u=>u.email!==email));
+                toast("আপনার ইমেইল অ্যাকাউন্ট ক্লাউডে নেওয়া হলো, আগের হিসাবও সঙ্গে আছে");
+              }
               setAuthOpen(false);
               toast("স্বাগতম, " + (cred.user.displayName || email) + "!");
             }
@@ -8250,7 +8275,7 @@ p.err:empty, p.help:empty, .ai-key-help:empty { display: none; }
       });
 
       $("auth-forgot").addEventListener("click", ()=>{
-        const box = $("auth-reset-box"), cloud = !!readFbCfg();
+        const box = $("auth-reset-box"), cloud = !!readGoogleCfg();
         box.hidden = !box.hidden;
         if(!box.hidden){
           $("auth-reset-email").value = $("auth-email").value.trim();
@@ -8268,7 +8293,7 @@ p.err:empty, p.help:empty, .ai-key-help:empty { display: none; }
         const email = normEmail($("auth-reset-email").value);
         if(isAdminId(email)){ err.textContent = "অ্যাডমিন পাসওয়ার্ড রিসেট করতে অ্যাডমিন আইডিতে লগইন করে নিচের পরিবর্তন বক্স ব্যবহার করুন।"; return; }
         if(!validEmail(email)){ err.textContent = "সঠিক ইমেইল দিন।"; return; }
-        if(readFbCfg()){
+        if(readGoogleCfg()){
           try{
             const fb = await ensureFirebase();
             await fb.authMod.sendPasswordResetEmail(fb.auth, email);
