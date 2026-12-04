@@ -1,0 +1,39 @@
+{
+  "project_info": {
+    "project_number": "916752186418",
+    "project_id": "gen-lang-client-0193314204",
+    "storage_bucket": "gen-lang-client-0193314204.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:916752186418:android:df25cf7fc042a1a7f6502b",
+        "android_client_info": {
+          "package_name": "com.sompodnama.takarkhata"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "916752186418-5i7mualusaki5tr4mmsahir7rsudb8m3.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCPnrNUyjNcJySPxPhIv5MkRJJVB7Je1_8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "916752186418-5i7mualusaki5tr4mmsahir7rsudb8m3.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

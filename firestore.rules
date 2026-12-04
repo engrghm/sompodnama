@@ -1,0 +1,11 @@
+rules_version = '2';
+
+// টাকার খাতা: যে গুগল দিয়ে লগইন করেছে, সে শুধু নিজের users/fb_<uid>/... পড়তে-লিখতে পারবে।
+// Firebase console → Firestore Database → Rules-এ এই লেখাই বসানো আছে।
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /users/{userDoc}/{document=**} {
+      allow read, write: if request.auth != null && userDoc == 'fb_' + request.auth.uid;
+    }
+  }
+}

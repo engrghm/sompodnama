@@ -6805,7 +6805,20 @@ body.no-search .cash-period { grid-column: 1; }
       const writeUsers = (u)=>{ try{ localStorage.setItem(USERS_KEY, JSON.stringify(u)); }catch(_){} };
       const readSession = ()=>{ try{ const s = JSON.parse(localStorage.getItem(SESSION_KEY)||"null"); return s && s.uid && s.email ? { ...s, isAdmin: s.isAdmin===true && s.uid==="admin" } : null; }catch(_){ return null; } };
       const writeSession = (u)=>{ try{ if(u) localStorage.setItem(SESSION_KEY, JSON.stringify(u)); else localStorage.removeItem(SESSION_KEY); }catch(_){} };
+      // Built-in Firebase project (Gemini Project-9) used for "গুগল অ্যাকাউন্ট দিয়ে চালিয়ে যান".
+      // These values are meant to sit in website code; Firestore rules keep each user's data private.
+      const TK_FIREBASE_CFG = {
+        apiKey: "AIzaSyCPnrNUyjNcJySPxPhIv5MkRJJVB7Je1_8",
+        authDomain: "gen-lang-client-0193314204.firebaseapp.com",
+        projectId: "gen-lang-client-0193314204",
+        storageBucket: "gen-lang-client-0193314204.firebasestorage.app",
+        messagingSenderId: "916752186418",
+        appId: "1:916752186418:web:97850d8370cbab89f6502b"
+      };
       const readFbCfg = ()=>{ try{ const c = JSON.parse(localStorage.getItem(FB_CFG_KEY)||"null"); return c && c.apiKey && c.projectId && c.authDomain ? c : null; }catch(_){ return null; } };
+      // Google sign-in and cloud sync: an admin-pasted config wins, otherwise the built-in one.
+      // Email sign-up/login keep using readFbCfg(), so browser email accounts work as before.
+      const readGoogleCfg = ()=> readFbCfg() || (TK_FIREBASE_CFG.apiKey ? TK_FIREBASE_CFG : null);
       const normEmail = (e)=> String(e||"").trim().toLowerCase();
       const validEmail = (e)=> /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e);
       const randHex = (n=12)=>{ const b = new Uint8Array(n); if(window.crypto && crypto.getRandomValues) crypto.getRandomValues(b); else for(let i=0;i<n;i++) b[i]=Math.floor(Math.random()*256); return [...b].map(x=>x.toString(16).padStart(2,"0")).join(""); };
@@ -6994,7 +7007,7 @@ body.no-search .cash-period { grid-column: 1; }
       }
 
       async function ensureFirebase(){
-        const cfg = readFbCfg();
+        const cfg = readGoogleCfg();
         if(!cfg) return null;
         const key = JSON.stringify(cfg);
         if(fbCtx && fbCtx.key === key) return fbCtx;
@@ -7155,7 +7168,7 @@ body.no-search .cash-period { grid-column: 1; }
 
       $("auth-google-btn").addEventListener("click", async ()=>{
         $("auth-err").textContent = "";
-        const cfg = readFbCfg();
+        const cfg = readGoogleCfg();
         if(!cfg){
           $("auth-g-msg").hidden = false;
           return;
@@ -7163,16 +7176,29 @@ body.no-search .cash-period { grid-column: 1; }
         const btn = $("auth-google-btn"); btn.disabled = true;
         try{
           const fb = await ensureFirebase();
-          const prov = new fb.authMod.GoogleAuthProvider();
-          prov.setCustomParameters({ prompt: "select_account" });
-          const res = await fb.authMod.signInWithPopup(fb.auth, prov);
+          let res;
+          const C = window.Capacitor;
+          const nativeFA = C && typeof C.isNativePlatform==="function" && C.isNativePlatform() && C.Plugins && C.Plugins.FirebaseAuthentication;
+          if(nativeFA){
+            // Android app: native Google account picker, then sign in to Firebase with its ID token
+            const r = await nativeFA.signInWithGoogle({ skipNativeAuth: true });
+            const idToken = r && r.credential && r.credential.idToken;
+            if(!idToken) throw { code: "auth/no-id-token" };
+            res = await fb.authMod.signInWithCredential(fb.auth, fb.authMod.GoogleAuthProvider.credential(idToken));
+          } else {
+            const prov = new fb.authMod.GoogleAuthProvider();
+            prov.setCustomParameters({ prompt: "select_account" });
+            res = await fb.authMod.signInWithPopup(fb.auth, prov);
+          }
           if(res && res.user){
             setAuthOpen(false);
             toast("স্বাগতম, " + (res.user.displayName || res.user.email) + "!");
           }
         }catch(e){
           const code = e && e.code || "";
-          $("auth-err").textContent = code==="auth/popup-closed-by-user" ? "Google সাইন-ইন পপআপ বন্ধ করা হয়েছে।"
+          const msg = String(e && e.message || "");
+          $("auth-err").textContent = (code==="auth/popup-closed-by-user" || /cancel/i.test(msg)) ? "Google সাইন-ইন বাতিল করা হয়েছে।"
+            : code==="auth/no-id-token" ? "Google থেকে লগইনের টোকেন পাওয়া যায়নি, আবার চেষ্টা করুন।"
             : code==="auth/unauthorized-domain" ? "এই ডোমেইনটি Firebase Authentication → Settings → Authorized domains-এ যোগ করুন।"
             : code==="auth/operation-not-allowed" ? "Firebase Console-এ Authentication → Sign-in method থেকে Google চালু করুন।"
             : "Google লগইন করা যায়নি (" + (code || e.message || "ত্রুটি") + ")।";
@@ -7307,6 +7333,10 @@ body.no-search .cash-period { grid-column: 1; }
         if(fbCtx && fbCtx.auth && fbCtx.auth.currentUser){
           try{ await fbCtx.authMod.signOut(fbCtx.auth); }catch(_){}
         }
+        const C = window.Capacitor;
+        if(C && typeof C.isNativePlatform==="function" && C.isNativePlatform() && C.Plugins && C.Plugins.FirebaseAuthentication){
+          try{ await C.Plugins.FirebaseAuthentication.signOut(); }catch(_){}
+        }
         writeSession(null);
         applyActiveUser(null);
         setAuthOpen(false);
@@ -7368,7 +7398,7 @@ body.no-search .cash-period { grid-column: 1; }
 
       // 8. Boot Initial Auth & Data State
       applyActiveUser(readSession());
-      if(readFbCfg()) ensureFirebase().catch(()=>{});
+      if(readGoogleCfg()) ensureFirebase().catch(()=>{});
 
       // 9. PWA Offline Worker & Android Install Prompt
       let deferredInstall = null;
