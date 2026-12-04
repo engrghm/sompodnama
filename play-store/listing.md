@@ -129,3 +129,4 @@ Takar Khata is not a bank or financial institution. It does not hold money, move
 | Contact email | CONTACT_EMAIL |
 | Website | https://engrghm.github.io/sompodnama/ |
 | Privacy policy | https://engrghm.github.io/sompodnama/privacy.html |
+| Terms (Play-এ আলাদা ঘর নেই, বর্ণনায় বা ওয়েবসাইটে লিংক দিন) | https://engrghm.github.io/sompodnama/terms.html |

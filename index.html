@@ -1594,6 +1594,23 @@ p.err:empty, p.help:empty, .ai-key-help:empty { display: none; }
   #ai-btn > span, #auth-btn-lbl, #pdf-btn > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   #ai-btn, #auth-btn { padding: 0 10px; }
 }
+.auth-terms { margin: 0; font-size: var(--text-xs); color: var(--color-muted); text-align: center; line-height: 1.5; }
+.auth-terms a { color: var(--color-accent); }
+.foot a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+@media (max-width: 64rem) { .foot { padding-bottom: calc(var(--space-2xl) + 80px); } .foot p { padding-right: 64px; } }
+.row-kebab .ic { width: 20px; height: 20px; }
+.row-menu { position: fixed; z-index: 1000; min-width: 180px; padding: 6px; display: grid; gap: 2px; background: var(--surface, var(--color-paper)); border: 1px solid var(--color-rule); border-radius: 14px; box-shadow: 0 18px 40px -14px oklch(20% 0.04 262 / 0.45); animation: rowMenuIn .14s var(--ease-out, ease-out); }
+.row-menu-it { display: flex; align-items: center; gap: 10px; min-height: 42px; padding: 0 12px; border: 0; border-radius: 10px; background: none; color: var(--color-ink); font: inherit; font-size: var(--text-sm); text-align: start; cursor: pointer; }
+.row-menu-it .ic { width: 18px; height: 18px; color: var(--color-muted); }
+.row-menu-it:hover, .row-menu-it:focus-visible { background: var(--color-tint, var(--color-accent-soft)); outline: none; }
+.row-menu-it.danger, .row-menu-it.danger .ic { color: var(--color-loss); }
+@keyframes rowMenuIn { from { opacity: 0; transform: translateY(-4px) scale(.98); } }
+@media (prefers-reduced-motion: reduce) { .row-menu { animation: none; } }
+.cash-form { max-width: none; }
+.newcat-box { display: grid; gap: var(--space-2xs); padding: var(--space-sm); border: 1px dashed color-mix(in oklab, var(--color-accent) 45%, var(--color-rule)); border-radius: var(--radius-inner); background: var(--color-accent-soft); grid-column: 1 / -1; }
+.newcat-box b { font-size: var(--text-sm); }
+.newcat-box input { width: 100%; }
+.newcat-box .err:empty { display: none; }
 </style>
 </head>
 <body>
@@ -1613,7 +1630,7 @@ p.err:empty, p.help:empty, .ai-key-help:empty { display: none; }
   <symbol id="i-swap" viewBox="0 0 24 24"><path d="M4 8h14"/><path d="m14 4 4 4-4 4"/><path d="M20 16H6"/><path d="m10 12-4 4 4 4"/></symbol>
   <symbol id="i-gift" viewBox="0 0 24 24"><path d="M4 11h16v9H4z"/><path d="M3 7h18v4H3z"/><path d="M12 7v13"/><path d="M12 7c-1.5-3-5-3.5-5-1.25S9.5 7 12 7Z"/><path d="M12 7c1.5-3 5-3.5 5-1.25S14.5 7 12 7Z"/></symbol>
   <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
-  <symbol id="i-pencil" viewBox="0 0 24 24"><path d="M21.17 6.81a1 1 0 0 0-3.99-3.99L3.84 16.17a2 2 0 0 0-.5.83l-1.32 4.35a.5.5 0 0 0 .62.62l4.35-1.32a2 2 0 0 0 .83-.5z"/><path d="m15 5 4 4"/></symbol>
+  <symbol id="i-dots" viewBox="0 0 24 24"><circle cx="12" cy="5" r="1.7" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.7" fill="currentColor" stroke="none"/><circle cx="12" cy="19" r="1.7" fill="currentColor" stroke="none"/></symbol><symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/></symbol><symbol id="i-pencil" viewBox="0 0 24 24"><path d="M21.17 6.81a1 1 0 0 0-3.99-3.99L3.84 16.17a2 2 0 0 0-.5.83l-1.32 4.35a.5.5 0 0 0 .62.62l4.35-1.32a2 2 0 0 0 .83-.5z"/><path d="m15 5 4 4"/></symbol>
   <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></symbol>
   <symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></symbol>
   <symbol id="i-upload" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5"/><path d="M12 3v12"/></symbol>
@@ -2119,7 +2136,7 @@ p.err:empty, p.help:empty, .ai-key-help:empty { display: none; }
     </aside>
   </div>
 </main>
-<footer class="foot"><p id="foot-note">আপনার খাতা আপনার ব্রাউজারে ব্যক্তিগতভাবে জমা থাকে, অন্য কেউ দেখতে পারে না। লাইভ দাম ও মার্কেট ক্যাপ কয়েনগেকো থেকে আসে। এটি কোনো এক্সচেঞ্জের সাথে যুক্ত নয়, কোনো ট্রেড করে না, এবং বিনিয়োগ পরামর্শ নয়। কালপুরুষ ফন্ট: অভ্র ফন্ট ডেভেলপমেন্ট প্রজেক্ট, উন্মুক্ত লাইসেন্স।</p></footer>
+<footer class="foot"><p id="foot-note">আপনার হিসাব শুধু আপনার অ্যাকাউন্টে থাকে, অন্য কেউ দেখতে পারে না। লাইভ দাম কয়েনগেকো ও বাইন্যান্স থেকে আসে। টাকার খাতা কোনো এক্সচেঞ্জ নয়, কোনো ট্রেড করে না, আর এটা বিনিয়োগ পরামর্শও নয়। <a href="https://engrghm.github.io/sompodnama/privacy.html" target="_blank" rel="noopener">প্রাইভেসি পলিসি</a> · <a href="https://engrghm.github.io/sompodnama/terms.html" target="_blank" rel="noopener">শর্তাবলি</a> · কালপুরুষ ফন্ট: অভ্র ফন্ট ডেভেলপমেন্ট প্রজেক্ট, উন্মুক্ত লাইসেন্স।</p></footer>
 <nav class="dock" aria-label="প্রধান মেনু">
   <button type="button" class="dock-btn" data-view="home" aria-current="page"><svg class="ic" aria-hidden="true"><use href="#i-home"/></svg><span>হোম</span></button>
   <button type="button" class="dock-btn" data-view="cash"><svg class="ic" aria-hidden="true"><use href="#i-wallet"/></svg><span>আয়-ব্যয়</span></button>
@@ -2191,7 +2208,7 @@ p.err:empty, p.help:empty, .ai-key-help:empty { display: none; }
       <li><svg class="ic" aria-hidden="true"><use href="#i-wallet"/></svg><span>দৈনিক আয়-ব্যয়, পাওনা-দেনা, বাজেট, সঞ্চয় আর ওয়ালেট</span></li>
       <li><svg class="ic" aria-hidden="true"><use href="#i-building"/></svg><span>ক্রিপ্টো, জমি, ফ্ল্যাট, এফডিআর, সঞ্চয়পত্রসহ সব সম্পদ</span></li>
     </ul>
-    <p class="gate-foot">টাকার খাতা · আয়, ব্যয়, পাওনা আর সম্পদ, এক জায়গায় · <a href="https://engrghm.github.io/sompodnama/privacy.html" target="_blank" rel="noopener">প্রাইভেসি পলিসি</a></p>
+    <p class="gate-foot">টাকার খাতা · আয়, ব্যয়, পাওনা আর সম্পদ, এক জায়গায় · <a href="https://engrghm.github.io/sompodnama/privacy.html" target="_blank" rel="noopener">প্রাইভেসি পলিসি</a> · <a href="https://engrghm.github.io/sompodnama/terms.html" target="_blank" rel="noopener">শর্তাবলি</a></p>
   </div>
 </div>
 <div class="auth-scrim" id="auth-scrim" hidden></div>
@@ -2246,6 +2263,7 @@ p.err:empty, p.help:empty, .ai-key-help:empty { display: none; }
       </div>
       <p class="err" id="auth-err" role="alert"></p>
       <button type="submit" class="btn" id="auth-submit" style="width:100%">লগইন করুন</button>
+      <p class="auth-terms">চালিয়ে গেলে আপনি টাকার খাতার <a href="https://engrghm.github.io/sompodnama/terms.html" target="_blank" rel="noopener">শর্তাবলি</a> ও <a href="https://engrghm.github.io/sompodnama/privacy.html" target="_blank" rel="noopener">প্রাইভেসি পলিসি</a> মেনে নিচ্ছেন।</p>
     </form>
     <div class="auth-reset-box" id="auth-reset-box" hidden>
       <b style="font-size:var(--text-sm)">পাসওয়ার্ড রিসেট</b>
@@ -2277,7 +2295,7 @@ p.err:empty, p.help:empty, .ai-key-help:empty { display: none; }
       <button type="button" class="btn ghost sm" id="auth-logout-btn">সাইন আউট করুন</button>
       <button type="button" class="btn ghost sm" id="auth-done-btn">খাতায় ফিরুন</button>
     </div>
-    <p class="muted" style="margin:0;font-size:var(--text-xs)"><a href="https://engrghm.github.io/sompodnama/privacy.html" target="_blank" rel="noopener">প্রাইভেসি পলিসি</a> · <a href="https://engrghm.github.io/sompodnama/delete-account.html" target="_blank" rel="noopener">ডেটা মোছার নিয়ম</a></p>
+    <p class="muted" style="margin:0;font-size:var(--text-xs)"><a href="https://engrghm.github.io/sompodnama/terms.html" target="_blank" rel="noopener">শর্তাবলি</a> · <a href="https://engrghm.github.io/sompodnama/privacy.html" target="_blank" rel="noopener">প্রাইভেসি পলিসি</a> · <a href="https://engrghm.github.io/sompodnama/delete-account.html" target="_blank" rel="noopener">ডেটা মোছার নিয়ম</a></p>
     <details class="auth-del" id="auth-del">
       <summary>অ্যাকাউন্ট মুছে ফেলুন</summary>
       <div class="auth-del-in">
@@ -2755,7 +2773,7 @@ p.err:empty, p.help:empty, .ai-key-help:empty { display: none; }
           el("button",{class:"btn ghost sm",type:"button",onclick:()=>{alConfirm=null;renderAlerts();}},"না"));
       } else {
         if(done) actions.append(el("button",{class:"btn ghost sm",type:"button",onclick:async()=>{ try{ await alertsRef.doc(a.id).update({status:"active",triggeredAt:null,triggeredPrice:null}); }catch(e){ toast("চালু করা যায়নি"); } }},"আবার চালু"));
-        actions.append(iconBtn("trash","অ্যালার্ম মুছুন",()=>{alConfirm=a.id;renderAlerts();}));
+        actions.append(delMenu("অ্যালার্ম মুছুন",()=>{alConfirm=a.id;renderAlerts();}));
       }
       const ico = el("span",{class:"al-ico k-"+(a.kind||"date"),"aria-hidden":"true"}); ico.append(svgIcon(a.kind==="above" ? "sell" : a.kind==="below" ? "buy" : "cal"));
       return el("div",{class:"al-item"+(done?" done":"")}, ico,
@@ -2831,6 +2849,59 @@ p.err:empty, p.help:empty, .ai-key-help:empty { display: none; }
   }
   function money(n){ return moneyCur(n, dispCur()); }
   function svgIcon(name){ const NS = "http://www.w3.org/2000/svg"; const sv = document.createElementNS(NS,"svg"); sv.setAttribute("class","ic"); sv.setAttribute("aria-hidden","true"); const u = document.createElementNS(NS,"use"); u.setAttribute("href","#i-"+name); sv.append(u); return sv; }
+  // ===== ⋮ row menu: one button per row that opens edit / photo / delete =====
+  var rowMenu = null;
+  function closeRowMenu(){ if(!rowMenu) return; rowMenu.menu.remove(); rowMenu.btn.setAttribute("aria-expanded","false"); rowMenu = null; }
+  function rowMenuBtn(label, items){
+    const b = el("button",{class:"btn ghost icon row-kebab",type:"button","aria-label":"আরও কাজ: "+label,title:"আরও কাজ","aria-haspopup":"menu","aria-expanded":"false"});
+    b.append(svgIcon("dots"));
+    b.addEventListener("click", (ev)=>{
+      ev.stopPropagation();
+      const wasOpen = rowMenu && rowMenu.btn===b; closeRowMenu(); if(wasOpen) return;
+      const m = el("div",{class:"row-menu",role:"menu","aria-label":label});
+      items.filter(Boolean).forEach(it=>{
+        const x = el("button",{type:"button",role:"menuitem",class:"row-menu-it"+(it.danger ? " danger" : "")});
+        x.append(svgIcon(it.icon), el("span",{text:it.text}));
+        x.addEventListener("click", (e2)=>{ e2.stopPropagation(); closeRowMenu(); it.fn(); });
+        m.append(x);
+      });
+      document.body.append(m);
+      const r = b.getBoundingClientRect(), mw = m.offsetWidth, mh = m.offsetHeight;
+      let top = r.bottom + 6; if(top + mh > innerHeight - 96) top = Math.max(8, r.top - mh - 6);
+      m.style.top = top+"px"; m.style.left = Math.max(8, Math.min(innerWidth - mw - 8, r.right - mw))+"px";
+      b.setAttribute("aria-expanded","true"); rowMenu = {btn:b, menu:m};
+      const first = m.querySelector("button"); if(first) first.focus({preventScroll:true});
+    });
+    return b;
+  }
+  document.addEventListener("click", (e)=>{ if(rowMenu && !rowMenu.menu.contains(e.target)) closeRowMenu(); });
+  document.addEventListener("keydown", (e)=>{
+    if(!rowMenu) return;
+    if(e.key==="Escape"){ const b = rowMenu.btn; closeRowMenu(); b.focus(); return; }
+    if(e.key==="ArrowDown" || e.key==="ArrowUp"){
+      const its = [...rowMenu.menu.querySelectorAll("button")]; const i = its.indexOf(document.activeElement);
+      const n = e.key==="ArrowDown" ? (i+1) % its.length : (i-1+its.length) % its.length; its[n].focus(); e.preventDefault();
+    }
+  });
+  addEventListener("scroll", closeRowMenu, {passive:true, capture:true}); addEventListener("resize", closeRowMenu);
+  function mi(icon, text, fn){ return {icon, text, fn, danger: icon==="trash"}; }
+  function delMenu(label, fn){ return rowMenuBtn(label, [mi("trash","মুছুন",fn)]); }
+  function addCashPhotos(e, title){
+    if(!assetStore){ toast("এখানে ছবি রাখা যায় না"); return; }
+    const inp = el("input",{type:"file",accept:"image/*"}); inp.multiple = true; inp.hidden = true; document.body.append(inp);
+    inp.addEventListener("change", async ()=>{
+      const files = [...inp.files]; inp.remove(); if(!files.length) return;
+      toast("ছবি রাখা হচ্ছে…");
+      const r = await uploadAll(files, (i,n)=>toast("ছবি রাখা হচ্ছে "+bn(i)+"/"+bn(n)+"…"));
+      if(r.failed) toast(bn(r.failed)+"টি ছবি রাখা যায়নি: "+upErrText(r.err));
+      if(!r.ids.length) return;
+      try{
+        await cashWrite(e.date.slice(0,7), (doc)=>{ const x = doc.entries.find(y=>y && y.id===e.id); if(x) x.photos = [...(x.photos||[]), ...r.ids.map(id=>({id, at:Date.now()}))]; });
+        if(!r.failed) toast("“"+title+"”-এ "+bn(r.ids.length)+"টি ছবি যোগ হয়েছে");
+      }catch(err){ r.ids.forEach(id=>assetStore.delete(id).catch(()=>{})); toast("ছবি যোগ করা যায়নি, আবার চেষ্টা করুন"); }
+    }, {once:true});
+    inp.click();
+  }
   function iconBtn(name, label, fn){ const b = el("button",{class:"btn ghost icon",type:"button","aria-label":label,title:label}); b.append(svgIcon(name)); b.addEventListener("click", fn); return b; }
   let shownTotal = null, animRaf = 0, animCur = 0, shownKey = "";
   function showTotal(v, key){
@@ -3231,8 +3302,7 @@ p.err:empty, p.help:empty, .ai-key-help:empty { display: none; }
           el("button",{class:"btn danger sm",type:"button",onclick:()=>deleteTx(t.id)},"হ্যাঁ"),
           el("button",{class:"btn ghost sm",type:"button",onclick:()=>{confirmId=null;render();}},"না")));
       } else act = el("td",null, el("div",{class:"tx-actions"},
-          iconBtn("pencil","লেনদেন সম্পাদনা করুন",()=>startEdit(t)),
-          iconBtn("trash","লেনদেন মুছুন",()=>{confirmId=t.id;render();})));
+          rowMenuBtn("লেনদেন", [mi("pencil","এডিট করুন",()=>startEdit(t)), mi("trash","মুছুন",()=>{confirmId=t.id;render();})])));
       const dateTd = el("td",{class:"date"}, fmtDate(t.date) || bn(t.date));
       const where = xfer ? vname(t.venue)+" থেকে "+vname(t.toVenue) : (t.venue||"");
       if(where || t.note) dateTd.append(el("span",{class:"note-line",text:[where,t.note].filter(Boolean).join(", ")}));
@@ -4022,7 +4092,7 @@ p.err:empty, p.help:empty, .ai-key-help:empty { display: none; }
         } else if(st.sold){
           acts.append(el("button",{class:"btn ghost sm",type:"button",onclick:()=>{ asUnsell=a.id; renderAssets(); }}, undoWord),
             el("button",{class:"btn ghost sm",type:"button","aria-expanded":String(open),onclick:()=>{ asOpen = open ? null : a.id; renderAssets(); }}, open ? "বন্ধ করুন" : "হিসাব"),
-            iconBtn("camera","ছবি যোগ করুন",()=>{ asPhotoAdd = asPhotoAdd===a.id ? null : a.id; asSell = null; renderAssets(); }), iconBtn("trash","সম্পদ মুছুন",()=>{ asConfirm=a.id; renderAssets(); }));
+            rowMenuBtn(a.name||"সম্পদ", [mi("image","ছবি যোগ করুন",()=>{ asPhotoAdd = asPhotoAdd===a.id ? null : a.id; asSell = null; renderAssets(); }), mi("trash","মুছুন",()=>{ asConfirm=a.id; renderAssets(); })]));
         } else {
           acts.append(el("button",{class:"btn sm",type:"button","aria-expanded":String(asSell===a.id),onclick:()=>{ asSell = asSell===a.id ? null : a.id; asOpen = null; renderAssets(); if(asSell) setTimeout(()=>{ const i = $("as-sale-amt-"+a.id); if(i) i.focus(); }, 30); }},
             inst ? "টাকা তুলেছি" : (SELL_BTN[a.kind] || "বিক্রি করুন")));
@@ -4032,7 +4102,7 @@ p.err:empty, p.help:empty, .ai-key-help:empty { display: none; }
               : el("button",{class:"btn ghost sm",type:"button",onclick:async ()=>{ try{ await alertsRef.add({kind:"date", at:ic.end, note:"মেয়াদপূর্তি: "+a.name+", পাবেন "+bdtM(ic.maturityTotal), status:"active", createdAt:Date.now(), assetId:a.id}); }catch(e){ toast("রিমাইন্ডার রাখা যায়নি, আবার চেষ্টা করুন"); } }},"মেয়াদপূর্তিতে মনে করান"));
           }
           acts.append(el("button",{class:"btn ghost sm",type:"button","aria-expanded":String(open),onclick:()=>{ asOpen = open ? null : a.id; asSell = null; renderAssets(); }}, open ? "বন্ধ করুন" : (inst ? "হিসাব" : "হিসাব ও আপডেট")),
-            iconBtn("camera","ছবি যোগ করুন",()=>{ asPhotoAdd = asPhotoAdd===a.id ? null : a.id; asSell = null; renderAssets(); }), iconBtn("pencil","সম্পদ সম্পাদনা করুন",()=>openAssetForm(a)), iconBtn("trash","সম্পদ মুছুন",()=>{ asConfirm=a.id; renderAssets(); }));
+            rowMenuBtn(a.name||"সম্পদ", [mi("image","ছবি যোগ করুন",()=>{ asPhotoAdd = asPhotoAdd===a.id ? null : a.id; asSell = null; renderAssets(); }), mi("pencil","এডিট করুন",()=>openAssetForm(a)), mi("trash","মুছুন",()=>{ asConfirm=a.id; renderAssets(); })]));
         }
       }
       let figs, extra = null;
@@ -4205,7 +4275,7 @@ p.err:empty, p.help:empty, .ai-key-help:empty { display: none; }
         [...(a.entries||[])].sort((x,y)=> x.date<y.date ? 1 : x.date>y.date ? -1 : 0).forEach(en=>{
           const right = (en.sale || en.type==="sell") ? null : entConfirm===en.id
             ? el("span",{class:"confirm"}, "মুছবেন? ", el("button",{class:"btn danger sm",type:"button",onclick:()=>{ entConfirm=null; saveAssets(l=>{ const x=l.find(y=>y.id===a.id); if(x) x.entries = (x.entries||[]).filter(z=>z.id!==en.id); }); }},"হ্যাঁ"), el("button",{class:"btn ghost sm",type:"button",onclick:()=>{ entConfirm=null; renderAssets(); }},"না"))
-            : iconBtn("trash","এই হিসাবটা মুছুন",()=>{ entConfirm=en.id; renderAssets(); });
+            : delMenu("এই হিসাবটা মুছুন",()=>{ entConfirm=en.id; renderAssets(); });
           const lbl = en.mature ? "টাকা তুলেছি" : (inst && INST_ENTRY[en.type]) ? INST_ENTRY[en.type] : (ENTRY[en.type]||en.type);
           hist.append(el("li",null, el("span",null, lbl, el("small",{text:[fmtDate(en.date)||bn(en.date), en.note].filter(Boolean).join(", ")})),
             el("span",{class:"tx-actions"}, el("span",{class:"num",text:moneyIn(+en.amount||0, cur)}), right)));
@@ -4737,8 +4807,10 @@ p.err:empty, p.help:empty, .ai-key-help:empty { display: none; }
   function fillCatsFor(isIn, sel){
     if(!sel) return;
     const type = isIn ? "in" : "out", keep = sel.value, cats = allCats(type);
-    sel.replaceChildren(...cats.map(([k,n])=>el("option",{value:k, text:n})));
+    sel.replaceChildren(...catOptions(type));
     if(cats.some(([k])=>k===keep)) sel.value = keep;
+    if(sel.id==="c-cat") wireNewCat(sel, ()=>$("c-in").checked ? "in" : "out", (id)=>{ fillCashCats(); sel.value = id; });
+    else if(sel.id==="qc-cat") wireNewCat(sel, ()=>$("qc-in").checked ? "in" : "out", (id)=>{ fillCashCats(); sel.value = id; });
   }
   function fillCashCats(){
     fillCatsFor($("c-in").checked, $("c-cat"));
@@ -4853,7 +4925,11 @@ p.err:empty, p.help:empty, .ai-key-help:empty { display: none; }
             act = el("span",{class:"backup-row"},
               el("button",{class:"btn danger sm",type:"button",text:"ট্র্যাশে দিন",onclick:()=>deleteCash(e)}),
               el("button",{class:"btn ghost sm",type:"button",text:"না",onclick:()=>{ cashConfirm = null; renderCash(); }}));
-          } else act = el("span",{class:"row-acts"}, iconBtn("pencil", "এডিট: "+title, ()=>startCashEdit(e)), iconBtn("trash", "মুছুন: "+title, ()=>{ cashConfirm = e.id; renderCash(); }));
+          } else act = rowMenuBtn(title, [
+            {icon:"pencil", text:"এডিট করুন", fn:()=>startCashEdit(e)},
+            assetStore ? {icon:"image", text:"ছবি যোগ করুন", fn:()=>addCashPhotos(e, title)} : null,
+            (e.photos||[]).some(ph=>ph && ph.id) ? {icon:"eye", text:"ছবি দেখুন", fn:()=>openPhotoView(e.photos, null, title, null)} : null,
+            {icon:"trash", text:"মুছুন", danger:true, fn:()=>{ cashConfirm = e.id; renderCash(); }}]);
           const chip = rcChip(e.photos, title, (ph)=>cashWrite(e.date.slice(0,7), (doc)=>{ const x = doc.entries.find(y=>y && y.id===e.id); if(x) x.photos = (x.photos||[]).filter(q=>q && q.id!==ph.id); }));
           return el("li",{class:"cash-row"+(cashEditing && cashEditing.id===e.id ? " editing" : "")}, el("span",{class:"cash-t"}, el("b",{text:title}), meta ? el("small",{text:meta}) : null), chip, amt, act);
         })));
@@ -4996,7 +5072,7 @@ p.err:empty, p.help:empty, .ai-key-help:empty { display: none; }
       if(debtConfirm===l.id) act = el("span",{class:"backup-row"},
         el("button",{class:"btn danger sm",type:"button",text:"মুছে দিন",onclick:()=>deleteDebtLine(p, l)}),
         el("button",{class:"btn ghost sm",type:"button",text:"না",onclick:()=>{ debtConfirm = null; renderDebts(); }}));
-      else act = el("span",{class:"lg-acts"}, iconBtn("pencil","এই লেখাটা এডিট করুন",()=>{ debtEdit = l.id; debtConfirm = null; renderDebts(); }), iconBtn("trash", "এই লেখাটা মুছুন", ()=>{ debtConfirm = l.id; debtEdit = null; renderDebts(); }));
+      else act = el("span",{class:"lg-acts"}, rowMenuBtn("লেখা", [mi("pencil","এডিট করুন",()=>{ debtEdit = l.id; debtConfirm = null; renderDebts(); }), mi("trash","মুছুন", ()=>{ debtConfirm = l.id; debtEdit = null; renderDebts(); })]));
       return el("tr",null,
         el("td",{class:"lg-d"}, el("span",{text: note || (l.dir==="gave" ? "আমি দিলাম" : "আমি পেলাম")}), el("small",{text:fmtDate(l.date)}),
           rcChip(l.photos, note || p.name, (ph)=>debtsWrite((doc)=>{ const x = doc.people.find(y=>y && y.id===p.id); const ln = x && Array.isArray(x.lines) ? x.lines.find(y=>y && y.id===l.id) : null; if(ln) ln.photos = (ln.photos||[]).filter(q=>q && q.id!==ph.id); }))),
@@ -5320,6 +5396,43 @@ p.err:empty, p.help:empty, .ai-key-help:empty { display: none; }
   // ===== small builders for the new panes =====
   const xfld = (label, input, wide)=>{ const f = el("div",{class:"fld"+(wide ? " al-note" : "")}); const id = input.id || xid("f"); input.id = id; f.append(el("label",{for:id, text:label}), input); return f; };
   const xinput = (attrs)=> el("input", {autocomplete:"off", ...attrs});
+  // ===== "+ new category" inside every category picker =====
+  function catOptions(type){ return [...allCats(type).map(([k,n])=>el("option",{value:k, text:n})), el("option",{value:"__newcat", text:"+ নতুন খাত যোগ করুন…"})]; }
+  function wireNewCat(sel, getType, onAdded){
+    if(!sel || sel.dataset.newcat) return; sel.dataset.newcat = "1";
+    let prev = sel.value!=="__newcat" ? sel.value : "";
+    sel.addEventListener("focus", ()=>{ if(sel.value!=="__newcat") prev = sel.value; });
+    sel.addEventListener("change", (ev)=>{
+      if(sel.value!=="__newcat"){ prev = sel.value; return; }
+      ev.stopImmediatePropagation();
+      const back = [...sel.options].find(o=>o.value===prev) ? prev : (sel.options[0] ? sel.options[0].value : "");
+      sel.value = back; openNewCat(sel, getType(), onAdded);
+    }, true);
+  }
+  function openNewCat(sel, type, onAdded){
+    const host = sel.closest(".fld") || sel;
+    const old = host.parentNode && host.parentNode.querySelector(".newcat-box"); if(old) old.remove();
+    const inp = el("input",{type:"text", maxlength:"40", autocomplete:"off", placeholder: type==="in" ? "যেমন: টিউশনি, ফ্রিল্যান্সিং" : "যেমন: মোবাইল রিচার্জ, পোষা প্রাণী", "aria-label":"নতুন খাতের নাম"});
+    const err = el("p",{class:"err", role:"alert"});
+    const add = el("button",{type:"button", class:"btn sm", text:"খাত যোগ করুন"}), cancel = el("button",{type:"button", class:"btn ghost sm", text:"বাতিল"});
+    const box = el("div",{class:"newcat-box", role:"group", "aria-label":"নতুন খাত"}, el("b",{text: type==="in" ? "নতুন আয়ের খাত" : "নতুন ব্যয়ের খাত"}), el("div",{class:"fld"}, inp), el("div",{class:"backup-row"}, add, cancel), err);
+    host.after(box); inp.focus();
+    const close = ()=>{ box.remove(); sel.focus({preventScroll:true}); };
+    cancel.addEventListener("click", close);
+    const go = async ()=>{
+      const n = inp.value.trim().slice(0,40);
+      if(!n){ err.textContent = "খাতের নাম লিখুন।"; inp.focus(); return; }
+      const have = allCats(type).find(([,x])=>x.trim()===n);
+      if(have){ box.remove(); onAdded(have[0], type); toast("এই নামে খাত আগেই আছে, সেটাই বেছে দেওয়া হলো"); return; }
+      const id = xid("k"+type); add.disabled = true; err.textContent = "";
+      const ok = await xWrite(doc=>{ doc.cats = doc.cats || {in:[], out:[]}; doc.cats[type] = doc.cats[type] || []; doc.cats[type].push({id, name:n}); }, "নতুন খাত “"+n+"” যোগ হয়েছে");
+      add.disabled = false;
+      if(ok===false){ err.textContent = "খাত যোগ করা যায়নি, আবার চেষ্টা করুন।"; return; }
+      box.remove(); onAdded(id, type);
+    };
+    add.addEventListener("click", go);
+    inp.addEventListener("keydown", (e)=>{ if(e.key==="Enter"){ e.preventDefault(); go(); } else if(e.key==="Escape"){ e.preventDefault(); close(); } });
+  }
   const xselect = (opts, value)=>{ const s = el("select"); opts.forEach(([v,t])=>s.append(el("option",{value:v, text:t}))); if(value!=null) s.value = value; return s; };
   function xcolors(name, value){
     const box = el("div",{class:"colors",role:"radiogroup","aria-label":"রং"});
@@ -5358,7 +5471,9 @@ p.err:empty, p.help:empty, .ai-key-help:empty { display: none; }
         el("div",{class:"x-acts"}, xbtn("মুছুন", ()=>xWrite(doc=>{ doc.budgets = doc.budgets.filter(x=>x.id!==b.id); }, "বাজেট মুছে ফেলা হয়েছে"), "danger sm")));
     });
     // add form
-    const cat = xselect(allCats("out")), kind = xselect([["amount","নির্দিষ্ট টাকা"],["percent","আয়ের শতাংশ (%)"]]), val = xinput({inputmode:"decimal", placeholder:"৫,০০০"}), rec = xselect([["1","প্রতি মাসে"],["0","শুধু "+monthLabel(cashMonth)]]), col = xcolors("bcol", "c1"), err = el("p",{class:"err",role:"alert"});
+    const cat = el("select"), kind = xselect([["amount","নির্দিষ্ট টাকা"],["percent","আয়ের শতাংশ (%)"]]), val = xinput({inputmode:"decimal", placeholder:"৫,০০০"}), rec = xselect([["1","প্রতি মাসে"],["0","শুধু "+monthLabel(cashMonth)]]), col = xcolors("bcol", "c1"), err = el("p",{class:"err",role:"alert"});
+    cat.replaceChildren(...catOptions("out")); cat.dataset.catscope = "budget";
+    wireNewCat(cat, ()=>"out", (id)=>{ const t = document.querySelector('select[data-catscope="budget"]') || cat; t.replaceChildren(...catOptions("out")); t.value = id; });
     kind.addEventListener("change",()=>{ val.placeholder = kind.value==="percent" ? "২০" : "৫,০০০"; });
     const form = el("form",{class:"x-form",novalidate:"",onsubmit:(ev)=>{ ev.preventDefault(); const v = parseNum(val.value);
       if(!(v>0) || (kind.value==="percent" && v>1000)){ err.textContent = kind.value==="percent" ? "শতাংশ লিখুন, যেমন ২০।" : "সীমার টাকা লিখুন।"; val.focus(); return; }
@@ -5393,7 +5508,7 @@ p.err:empty, p.help:empty, .ai-key-help:empty { display: none; }
             if(dir.value==="out" && v > have){ err.textContent = "খাতে এত টাকা জমা নেই।"; amt.focus(); return; }
             xWrite(doc=>{ const x = doc.savings.find(y=>y.id===p.id); if(x){ x.moves = Array.isArray(x.moves) ? x.moves : []; x.moves.push({id:xid("m"), dir:dir.value, amount:cr2(v), date:date.value||todayStr(), note:note.value.trim()}); } }, dir.value==="out" ? "টাকা তোলা হলো" : "জমা হলো"); }},
           el("div",{class:"x-grid"}, xfld("কী করলেন", dir), xfld("টাকা", amt), xfld("তারিখ", date), xfld("বিবরণ", note)), err, el("div",null, el("button",{class:"btn",type:"submit"},"লিখুন"))),
-          (p.moves||[]).length ? el("ul",{class:"as-hist"}, ...(p.moves||[]).slice().sort((a,b)=>b.date.localeCompare(a.date)).map(x=>el("li",null, el("span",null, (x.dir==="out" ? "তুললাম" : "জমা") + (x.note ? ": "+x.note : ""), el("small",{text:fmtDate(x.date)})), el("span",{class:"debt-amt "+(x.dir==="out" ? "down" : "up"), text:(x.dir==="out" ? "−" : "+")+moneyCur(x.amount, CASH_CUR)}), iconBtn("trash","এই লেখাটা মুছুন",()=>xWrite(doc=>{ const y = doc.savings.find(z=>z.id===p.id); if(y) y.moves = (y.moves||[]).filter(z=>z.id!==x.id); }))))) : el("p",{class:"x-sub",text:"এখনও কোনো জমা নেই।"}));
+          (p.moves||[]).length ? el("ul",{class:"as-hist"}, ...(p.moves||[]).slice().sort((a,b)=>b.date.localeCompare(a.date)).map(x=>el("li",null, el("span",null, (x.dir==="out" ? "তুললাম" : "জমা") + (x.note ? ": "+x.note : ""), el("small",{text:fmtDate(x.date)})), el("span",{class:"debt-amt "+(x.dir==="out" ? "down" : "up"), text:(x.dir==="out" ? "−" : "+")+moneyCur(x.amount, CASH_CUR)}), delMenu("এই লেখাটা মুছুন",()=>xWrite(doc=>{ const y = doc.savings.find(z=>z.id===p.id); if(y) y.moves = (y.moves||[]).filter(z=>z.id!==x.id); }))))) : el("p",{class:"x-sub",text:"এখনও কোনো জমা নেই।"}));
       }
       return card;
     });
@@ -5430,9 +5545,10 @@ p.err:empty, p.help:empty, .ai-key-help:empty { display: none; }
         el("div",{class:"x-acts"},
           xbtn(open ? "বন্ধ করুন" : "হিস্ট্রি দেখুন", ()=>{ xState.wal = open ? null : w.id; renderWallets(); }),
           xbtn(xState.walAdj===w.id ? "ব্যালান্স ফর্ম বন্ধ" : "ব্যালান্স যোগ/কমান", ()=>{ xState.walAdj = xState.walAdj===w.id ? null : w.id; xState.walEdit = null; renderWallets(); }),
-          xbtn("এডিট", ()=>{ xState.walEdit = xState.walEdit===w.id ? null : w.id; xState.walAdj = null; renderWallets(); }),
-          w.id!==def ? xbtn("ডিফল্ট করুন", ()=>xWrite(doc=>{ doc.walDefault = w.id; }, w.name+" এখন ডিফল্ট ওয়ালেট; নতুন হিসাবে নিজে থেকে বাছাই থাকবে")) : xbtn("ডিফল্ট বাদ দিন", ()=>xWrite(doc=>{ delete doc.walDefault; }, "ডিফল্ট ওয়ালেট বাদ দেওয়া হয়েছে")),
-          xbtn("ওয়ালেট মুছুন", ()=>{ if(xState.walDel!==w.id){ xState.walDel = w.id; renderWallets(); return; } xState.walDel = null; xWrite(doc=>{ doc.wallets = doc.wallets.filter(x=>x.id!==w.id); doc.transfers = doc.transfers.filter(t=>t.from!==w.id && t.to!==w.id); if(doc.walDefault===w.id) delete doc.walDefault; }, "ওয়ালেট মুছে ফেলা হয়েছে"); }, "danger sm"), xState.walDel===w.id ? el("span",{class:"x-sub",text:"আবার চাপলে মুছে যাবে; লেখা হিসাবগুলো থাকবে"}) : null));
+          rowMenuBtn(w.name, [mi("pencil","এডিট করুন", ()=>{ xState.walEdit = xState.walEdit===w.id ? null : w.id; xState.walAdj = null; renderWallets(); }),
+          w.id!==def ? mi("wallet","ডিফল্ট করুন", ()=>xWrite(doc=>{ doc.walDefault = w.id; }, w.name+" এখন ডিফল্ট ওয়ালেট; নতুন হিসাবে নিজে থেকে বাছাই থাকবে")) : mi("wallet","ডিফল্ট বাদ দিন", ()=>xWrite(doc=>{ delete doc.walDefault; }, "ডিফল্ট ওয়ালেট বাদ দেওয়া হয়েছে")),
+          mi("trash","ওয়ালেট মুছুন", ()=>{ xState.walDel = w.id; renderWallets(); })]),
+          xState.walDel===w.id ? xbtn("হ্যাঁ, ওয়ালেট মুছুন", ()=>{ if(xState.walDel!==w.id){ xState.walDel = w.id; renderWallets(); return; } xState.walDel = null; xWrite(doc=>{ doc.wallets = doc.wallets.filter(x=>x.id!==w.id); doc.transfers = doc.transfers.filter(t=>t.from!==w.id && t.to!==w.id); if(doc.walDefault===w.id) delete doc.walDefault; }, "ওয়ালেট মুছে ফেলা হয়েছে"); }, "danger sm") : null, xState.walDel===w.id ? xbtn("না", ()=>{ xState.walDel = null; renderWallets(); }) : null, xState.walDel===w.id ? el("span",{class:"x-sub",text:"মুছলেও লেখা হিসাবগুলো থাকবে"}) : null));
       if(xState.walAdj===w.id){
         const dir = xselect([["add","ব্যালান্স যোগ (+)"],["sub","ব্যালান্স কমান (−)"]]), amt = xinput({inputmode:"decimal", placeholder:"৫০০"}), date = xinput({type:"date", value:todayStr()}), note = xinput({placeholder:"যেমন: হাতে থাকা টাকা মিলিয়ে নিলাম", maxlength:"80"}), err3 = el("p",{class:"err",role:"alert"});
         card.append(el("form",{class:"x-form w-sub",novalidate:"",onsubmit:(ev)=>{ ev.preventDefault(); const v = parseNum(amt.value); if(!(v>0)){ err3.textContent = "টাকার পরিমাণ লিখুন।"; amt.focus(); return; }
@@ -5459,7 +5575,7 @@ p.err:empty, p.help:empty, .ai-key-help:empty { display: none; }
           const other = W.find(x=>x.id===(t.from===w.id ? t.to : t.from)); rows.push({d:t.date, t:(t.from===w.id ? "পাঠালাম: " : "এলো: ")+(other ? other.name : "")+(t.note ? " · "+t.note : ""), v: t.from===w.id ? -t.amount : +t.amount, tid:t.id}); });
         rows.sort((a,b)=>b.d.localeCompare(a.d));
         const inSum = cr2(rows.filter(r=>r.v>0).reduce((s,r)=>s+r.v,0)), outSum = cr2(rows.filter(r=>r.v<0).reduce((s,r)=>s-r.v,0));
-        card.append(rows.length ? el("div",{class:"w-hist"}, el("p",{class:"x-sub", text:"এসেছে "+moneyCur(inSum, CASH_CUR)+" · গেছে "+moneyCur(outSum, CASH_CUR)+" · "+bn(rows.length)+"টি লেনদেন"}), el("ul",{class:"as-hist"}, ...rows.slice(0,80).map(r=>el("li",null, el("span",null, r.t, el("small",{text:fmtDate(r.d)})), el("span",{class:"debt-amt "+(r.v>=0 ? "up" : "down"), text:(r.v>=0 ? "+" : "−")+moneyCur(Math.abs(r.v), CASH_CUR)}), r.tid ? iconBtn("trash","এই লেনদেন মুছুন",()=>xWrite(doc=>{ doc.transfers = doc.transfers.filter(x=>x.id!==r.tid); })) : el("span"))))) : el("p",{class:"x-sub",text:"এই ওয়ালেটে এখনও কোনো লেনদেন নেই। আয় বা ব্যয় লেখার সময় ওয়ালেট বেছে নিন।"}));
+        card.append(rows.length ? el("div",{class:"w-hist"}, el("p",{class:"x-sub", text:"এসেছে "+moneyCur(inSum, CASH_CUR)+" · গেছে "+moneyCur(outSum, CASH_CUR)+" · "+bn(rows.length)+"টি লেনদেন"}), el("ul",{class:"as-hist"}, ...rows.slice(0,80).map(r=>el("li",null, el("span",null, r.t, el("small",{text:fmtDate(r.d)})), el("span",{class:"debt-amt "+(r.v>=0 ? "up" : "down"), text:(r.v>=0 ? "+" : "−")+moneyCur(Math.abs(r.v), CASH_CUR)}), r.tid ? delMenu("এই লেনদেন মুছুন",()=>xWrite(doc=>{ doc.transfers = doc.transfers.filter(x=>x.id!==r.tid); })) : el("span"))))) : el("p",{class:"x-sub",text:"এই ওয়ালেটে এখনও কোনো লেনদেন নেই। আয় বা ব্যয় লেখার সময় ওয়ালেট বেছে নিন।"}));
       }
       return card;
     });
@@ -6404,7 +6520,7 @@ p.err:empty, p.help:empty, .ai-key-help:empty { display: none; }
       let act = null;
       if(can){
         if(plState.confirm===m.id) act = el("span",{class:"backup-row"}, el("small",{text: m.to && (m.to.type==="coin" || m.to.type==="newasset") ? "শুধু এই হিসাবটা মুছবে, কেনা কয়েন বা সম্পদ নয়। " : ""}), xbtn("হ্যাঁ, মুছুন", ()=>{ plState.confirm = null; plUndo(m); }, "btn danger sm"), xbtn("না", ()=>{ plState.confirm = null; renderPL(); }));
-        else act = iconBtn("trash", "মুছুন: "+what, ()=>{ plState.confirm = m.id; renderPL(); });
+        else act = delMenu("মুছুন: "+what, ()=>{ plState.confirm = m.id; renderPL(); });
       }
       return el("li",{class:"pl-row"}, el("span",{class:"pl-ic move"}, svgIcon(m.kind==="offset" ? "percent" : m.kind==="cash" ? "wallet" : "refresh")),
         el("span",{class:"pl-t"}, el("b",{text:what}), el("small",{text:[fmtDate(m.date), m.kind!=="offset" && m.from ? "থেকে: "+src : "", m.note].filter(Boolean).join(" · ")})),
@@ -6482,7 +6598,7 @@ p.err:empty, p.help:empty, .ai-key-help:empty { display: none; }
       mgr = el("div",{class:"x-card"}, el("b",{text:"লেবেল"}),
         labelsAll.length ? el("ul",{class:"as-hist"}, ...labelsAll.map(l=>{ const used = live.filter(n=>(n.labels||[]).includes(l)).length;
           if(xState.labEdit===l){ const ri = xinput({value:l, maxlength:"30", "aria-label":"নতুন নাম"}); return el("li",null, ri, el("span",{class:"backup-row"}, xbtn("সংরক্ষণ", ()=>{ const v = ri.value.trim().slice(0,30); xState.labEdit = null; if(!v || v===l){ renderNotes(); return; } if(xState.noteLab===l) xState.noteLab = v; xWrite(doc=>{ doc.noteLabels = [...new Set((doc.noteLabels||[]).map(x=>x===l ? v : x))]; doc.notes.forEach(n=>{ if(Array.isArray(n.labels)) n.labels = [...new Set(n.labels.map(x=>x===l ? v : x))]; }); }, "লেবেলের নাম বদলেছে"); }, "sm"), xbtn("বাতিল", ()=>{ xState.labEdit = null; renderNotes(); })), el("span")); }
-          return el("li",null, el("span",null, l, el("small",{text: used ? bn(used)+"টি নোটে" : "কোনো নোটে নেই"})), el("span",{class:"backup-row"}, xbtn("নাম বদলান", ()=>{ xState.labEdit = l; renderNotes(); }), xbtn("মুছুন", ()=>{ if(xState.noteLab===l) xState.noteLab = ""; xWrite(doc=>{ doc.noteLabels = (doc.noteLabels||[]).filter(x=>x!==l); doc.notes.forEach(n=>{ if(Array.isArray(n.labels)) n.labels = n.labels.filter(x=>x!==l); }); }, "লেবেল মুছে ফেলা হয়েছে; নোটগুলো থাকবে"); }, "danger sm")), el("span")); })) : el("p",{class:"x-sub", text:"এখনও কোনো লেবেল নেই।"}),
+          return el("li",null, el("span",null, l, el("small",{text: used ? bn(used)+"টি নোটে" : "কোনো নোটে নেই"})), el("span",{class:"backup-row"}, rowMenuBtn(l, [mi("pencil","নাম বদলান", ()=>{ xState.labEdit = l; renderNotes(); }), mi("trash","মুছুন", ()=>{ if(xState.noteLab===l) xState.noteLab = ""; xWrite(doc=>{ doc.noteLabels = (doc.noteLabels||[]).filter(x=>x!==l); doc.notes.forEach(n=>{ if(Array.isArray(n.labels)) n.labels = n.labels.filter(x=>x!==l); }); }, "লেবেল মুছে ফেলা হয়েছে; নোটগুলো থাকবে"); })])), el("span")); })) : el("p",{class:"x-sub", text:"এখনও কোনো লেবেল নেই।"}),
         el("form",{class:"backup-row",novalidate:"",onsubmit:(ev)=>{ ev.preventDefault(); const v = nl.value.trim().slice(0,30); if(!v){ e2.textContent = "লেবেলের নাম লিখুন।"; return; } if(labelsAll.includes(v)){ e2.textContent = "এই লেবেল আগেই আছে।"; return; } noteDraftNow(); xWrite(doc=>{ doc.noteLabels = [...(doc.noteLabels||[]), v].slice(0,40); }, "লেবেল যোগ হয়েছে"); }}, nl, el("button",{class:"btn sm",type:"submit"},"যোগ করুন")), e2);
     }
     if(xState.noteBin){
@@ -6536,9 +6652,9 @@ p.err:empty, p.help:empty, .ai-key-help:empty { display: none; }
           : (n.body ? el("p",{class:"note-body", text:n.body}) : null),
         (n.labels||[]).length ? el("div",{class:"note-labs"}, ...n.labels.map(l=>el("span",{class:"pill", text:l}))) : null,
         el("div",{class:"x-acts"},
-          xbtn("এডিট", ()=>{ xState.note = n.id; xState.ndraft = null; renderNotes(); $("cash-notes").scrollIntoView({behavior:"smooth"}); }),
-          xbtn(n.pin ? "পিন সরান" : "পিন করুন", ()=>xWrite(doc=>{ const x = doc.notes.find(y=>y.id===n.id); if(x){ if(x.pin) delete x.pin; else x.pin = true; } })),
-          xbtn("মুছুন", ()=>{ if(xState.note===n.id) xState.note = null; xWrite(doc=>{ const x = doc.notes.find(y=>y.id===n.id); if(x) x.del = Date.now(); }, "নোট রিসাইকেল বিনে গেছে, "+bn(NOTE_BIN_DAYS)+" দিনের মধ্যে ফেরত আনা যাবে"); }, "danger sm"))); };
+          rowMenuBtn(n.title||"নোট", [mi("pencil","এডিট করুন", ()=>{ xState.note = n.id; xState.ndraft = null; renderNotes(); $("cash-notes").scrollIntoView({behavior:"smooth"}); }),
+          mi("pin", n.pin ? "পিন সরান" : "পিন করুন", ()=>xWrite(doc=>{ const x = doc.notes.find(y=>y.id===n.id); if(x){ if(x.pin) delete x.pin; else x.pin = true; } })),
+          mi("trash","মুছুন", ()=>{ if(xState.note===n.id) xState.note = null; xWrite(doc=>{ const x = doc.notes.find(y=>y.id===n.id); if(x) x.del = Date.now(); }, "নোট রিসাইকেল বিনে গেছে, "+bn(NOTE_BIN_DAYS)+" দিনের মধ্যে ফেরত আনা যাবে"); })]))); };
     return [bar, mgr, form, labChips,
       shown.length ? el("div",{class:"x-list note-list"+(grid ? " grid" : "")}, ...shown.map(card)) : el("p",{class:"x-empty", text: live.length ? "এই খোঁজে কোনো নোট নেই।" : "কোনো নোট নেই। ওপরে লিখে রাখুন।"})];
   }
@@ -6546,7 +6662,7 @@ p.err:empty, p.help:empty, .ai-key-help:empty { display: none; }
     const box = $("cash-notes"); if(!box) return;
     const X = xData();
     const tabs = xtabs([["notes","নোট ("+bn(X.notes.filter(n=>!n.del).length)+")"],["tasks","টাস্ক ("+bn(X.tasks.filter(t=>!t.done).length)+" চলমান)"]], xState.nt || "notes", (k)=>{ xState.nt = k; renderNotes(); });
-    if((xState.nt || "notes")==="notes"){ box.replaceChildren(tabs, ...notesPane(X)); return; }
+    if((xState.nt || "notes")==="notes"){ box.replaceChildren(tabs, ...notesPane(X).filter(Boolean)); return; }
     const tab = xState.taskTab, open = X.tasks.filter(t=>!t.done), done = X.tasks.filter(t=>t.done), shown = (tab==="done" ? done : open).slice().sort((a,b)=> (a.due||"9").localeCompare(b.due||"9") || (b.ts||0)-(a.ts||0));
     const text = xinput({placeholder:"বিদ্যুৎ বিল দিতে হবে", maxlength:"160"}), due = xinput({type:"datetime-local"}), err = el("p",{class:"err",role:"alert"}), now = Date.now();
     box.replaceChildren(tabs,
@@ -6556,7 +6672,7 @@ p.err:empty, p.help:empty, .ai-key-help:empty { display: none; }
       xtabs([["open","চলমান ("+bn(open.length)+")"],["done","সম্পন্ন ("+bn(done.length)+")"]], tab, (k)=>{ xState.taskTab = k; renderNotes(); }),
       shown.length ? el("div",{class:"x-card"}, ...shown.map(t=>{ const cb = el("input",{type:"checkbox","aria-label":"সম্পন্ন: "+t.text}); cb.checked = !!t.done; cb.addEventListener("change",()=>xWrite(doc=>{ const x = doc.tasks.find(y=>y.id===t.id); if(x){ x.done = cb.checked; if(cb.checked) x.doneAt = Date.now(); } }, cb.checked ? "টাস্ক সম্পন্ন" : null));
         const overdue = !t.done && t.due && Date.parse(t.due) < now;
-        return el("div",{class:"task-row"+(t.done ? " done" : "")+(overdue ? " due" : "")}, cb, el("span",null, el("span",{class:"task-t", text:t.text}), t.due ? el("small",{class:"x-sub", style:"display:block", text:(overdue ? "সময় পার হয়েছে: " : "মনে করাবে: ")+fmtDate(t.due.slice(0,10))+" "+bnTimeStr(t.due.slice(11,16))}) : null), iconBtn("trash","টাস্ক মুছুন",()=>xWrite(doc=>{ doc.tasks = doc.tasks.filter(x=>x.id!==t.id); }))); })) : el("p",{class:"x-empty", text: tab==="done" ? "কোনো সম্পন্ন টাস্ক নেই।" : "কোনো চলমান টাস্ক নেই।"}));
+        return el("div",{class:"task-row"+(t.done ? " done" : "")+(overdue ? " due" : "")}, cb, el("span",null, el("span",{class:"task-t", text:t.text}), t.due ? el("small",{class:"x-sub", style:"display:block", text:(overdue ? "সময় পার হয়েছে: " : "মনে করাবে: ")+fmtDate(t.due.slice(0,10))+" "+bnTimeStr(t.due.slice(11,16))}) : null), delMenu("টাস্ক মুছুন",()=>xWrite(doc=>{ doc.tasks = doc.tasks.filter(x=>x.id!==t.id); }))); })) : el("p",{class:"x-empty", text: tab==="done" ? "কোনো সম্পন্ন টাস্ক নেই।" : "কোনো চলমান টাস্ক নেই।"}));
   }
 
   // ===== খাত, খাতা ও আরও: categories, books, repeat, quick entries, trash =====
@@ -6581,7 +6697,7 @@ p.err:empty, p.help:empty, .ai-key-help:empty { display: none; }
             return el("li",{class: hid.has(k) ? "cat-hid" : null}, el("span",null, n, el("small",{text:meta})),
               el("span",{class:"cat-acts"}, up, dn,
                 kind==="app" ? xbtn(hid.has(k) ? "দেখান" : "লুকান", ()=>xWrite(doc=>{ const s2 = new Set(doc.hidden); if(s2.has(k)) s2.delete(k); else s2.add(k); doc.hidden = [...s2]; }))
-                  : el("span",{class:"cat-acts"}, xbtn("নাম বদলান", ()=>{ xState.catEdit = k; renderMore(); }), xbtn("মুছুন", ()=>xWrite(doc=>{ const x = (doc.cats[type]||[]).find(y=>y.id===k); if(x) x.del = true; }, "খাত মুছে ফেলা হয়েছে; আগের হিসাবে নামটা থাকবে"), "danger sm")))); })) : el("p",{class:"x-sub", text:"এই নামে কোনো খাত নেই।"}),
+                  : el("span",{class:"cat-acts"}, rowMenuBtn(n, [mi("pencil","নাম বদলান", ()=>{ xState.catEdit = k; renderMore(); }), mi("trash","মুছুন", ()=>xWrite(doc=>{ const x = (doc.cats[type]||[]).find(y=>y.id===k); if(x) x.del = true; }, "খাত মুছে ফেলা হয়েছে; আগের হিসাবে নামটা থাকবে"))])))); })) : el("p",{class:"x-sub", text:"এই নামে কোনো খাত নেই।"}),
           X.catOrder && X.catOrder[type] && X.catOrder[type].length ? el("div",null, xbtn("আগের ক্রমে ফেরান", ()=>xWrite(doc=>{ if(doc.catOrder) delete doc.catOrder[type]; }, "ক্রম আগের মতো হয়েছে"))) : null);
       };
       const cq = xinput({type:"search", placeholder:"খাতের নাম দিয়ে খুঁজুন", value: xState.catQ||""});
@@ -6606,8 +6722,8 @@ p.err:empty, p.help:empty, .ai-key-help:empty { display: none; }
       box.replaceChildren(tabs,
         el("p",{class:"help", text:"প্রতিটা খাতার আয়-ব্যয় আর পাওনা-দেনা আলাদা থাকে। খাত, বাজেট, সঞ্চয়, ওয়ালেট আর নোট সব খাতায় এক।"}),
         el("div",{class:"x-list"}, ...X.books.map(b=>el("div",{class:"x-card"}, el("div",{class:"x-card-h"}, el("b",{text:b.name}), b.id===CASH_BOOK ? el("span",{class:"pill on",text:"খোলা আছে"}) : null),
-          el("div",{class:"x-acts"}, b.id!==CASH_BOOK ? xbtn("এই খাতা খুলুন", ()=>switchBook(b.id), "sm") : null, xbtn("নাম বদলান", ()=>{ xState.bookEdit = b.id; renderMore(); }),
-            b.id!=="b1" ? xbtn(xState.bookDel===b.id ? "আবার চাপলে তালিকা থেকে সরবে" : "তালিকা থেকে সরান", ()=>{ if(xState.bookDel!==b.id){ xState.bookDel = b.id; renderMore(); return; } xState.bookDel = null; if(CASH_BOOK===b.id) switchBook("b1"); xWrite(doc=>{ doc.books = doc.books.filter(x=>x.id!==b.id); }, "খাতা তালিকা থেকে সরানো হয়েছে; লেখা হিসাব মোছেনি"); }, "danger sm") : null)))),
+          el("div",{class:"x-acts"}, b.id!==CASH_BOOK ? xbtn("এই খাতা খুলুন", ()=>switchBook(b.id), "sm") : null, rowMenuBtn(b.name, [mi("pencil","নাম বদলান", ()=>{ xState.bookEdit = b.id; renderMore(); }), b.id!=="b1" ? mi("trash","তালিকা থেকে সরান", ()=>{ xState.bookDel = b.id; renderMore(); }) : null]),
+            b.id!=="b1" && xState.bookDel===b.id ? xbtn("হ্যাঁ, তালিকা থেকে সরান", ()=>{ if(xState.bookDel!==b.id){ xState.bookDel = b.id; renderMore(); return; } xState.bookDel = null; if(CASH_BOOK===b.id) switchBook("b1"); xWrite(doc=>{ doc.books = doc.books.filter(x=>x.id!==b.id); }, "খাতা তালিকা থেকে সরানো হয়েছে; লেখা হিসাব মোছেনি"); }, "danger sm") : null)))),
         editing ? el("form",{class:"x-form",novalidate:"",onsubmit:(ev)=>{ ev.preventDefault(); const v = ren.value.trim(); if(!v) return; const id = editing.id; xState.bookEdit = null; xWrite(doc=>{ const bb = doc.books.find(x=>x.id===id); if(bb) bb.name = v.slice(0,40); }, "নাম বদলানো হয়েছে"); }}, el("h3",{text:"খাতার নাম বদলান"}), xfld("নতুন নাম", ren), el("div",{class:"x-acts"}, el("button",{class:"btn",type:"submit"},"সংরক্ষণ"), xbtn("বাতিল", ()=>{ xState.bookEdit = null; renderMore(); }))) : null,
         el("form",{class:"x-form",novalidate:"",onsubmit:(ev)=>{ ev.preventDefault(); const n = name.value.trim(); if(!n){ err.textContent = "খাতার নাম লিখুন।"; name.focus(); return; }
             const id = xid("bk"); xWrite(doc=>{ doc.books.push({id, name:n.slice(0,40)}); }, "নতুন খাতা যোগ হয়েছে").then(ok=>{ if(ok!==false) switchBook(id); }); }},
@@ -6616,8 +6732,10 @@ p.err:empty, p.help:empty, .ai-key-help:empty { display: none; }
     }
     if(sec==="repeats" || sec==="quick"){
       const isRep = sec==="repeats";
-      const type = xselect([["out","ব্যয়"],["in","আয়"]]), cat = xselect(allCats("out")), amt = xinput({inputmode:"decimal", placeholder:"১,২০০"}), note = xinput({placeholder:"বাসা ভাড়া, মোবাইল বিল", maxlength:"80"}), err = el("p",{class:"err",role:"alert"});
-      type.addEventListener("change",()=>{ cat.replaceChildren(...allCats(type.value).map(([k,n])=>el("option",{value:k,text:n}))); });
+      const type = xselect([["out","ব্যয়"],["in","আয়"]]), cat = el("select"), amt = xinput({inputmode:"decimal", placeholder:"১,২০০"}), note = xinput({placeholder:"বাসা ভাড়া, মোবাইল বিল", maxlength:"80"}), err = el("p",{class:"err",role:"alert"});
+      cat.replaceChildren(...catOptions("out")); cat.dataset.catscope = "rep"; type.dataset.catscope = "rep-type";
+      type.addEventListener("change",()=>{ cat.replaceChildren(...catOptions(type.value)); });
+      wireNewCat(cat, ()=>type.value, (id, t)=>{ const c2 = document.querySelector('select[data-catscope="rep"]') || cat, t2 = document.querySelector('select[data-catscope="rep-type"]') || type; t2.value = t; c2.replaceChildren(...catOptions(t)); c2.value = id; });
       const freq = xselect([["monthly","প্রতি মাসে"],["weekly","প্রতি সপ্তাহে"],["daily","প্রতিদিন"],["yearly","প্রতি বছর"]]), start = xinput({type:"date", value:todayStr()});
       const wsel = xData().wallets.length ? xselect([["","ওয়ালেট ছাড়া"], ...xData().wallets.map(w=>[w.id, w.name])]) : null;
       const items = isRep ? X.repeats : X.quick;
@@ -6625,7 +6743,7 @@ p.err:empty, p.help:empty, .ai-key-help:empty { display: none; }
       box.replaceChildren(tabs,
         el("p",{class:"help", text: isRep ? "যে আয় বা খরচ নিয়মিত হয় (ভাড়া, বেতন, বিল), একবার লিখে রাখুন। দিন এলে অ্যাপ খোলার সময় নিজে থেকে খাতায় যোগ হবে।" : "প্রায়ই যা লেখেন, তার একটা বোতাম বানান। দৈনিক হিসাবের ফর্মের ওপরে বোতামে এক চাপে আজকের তারিখে যোগ হবে।"}),
         items.length ? el("div",{class:"x-card"}, el("ul",{class:"as-hist"}, ...items.map(it=>el("li",null, el("span",null, (it.note || catName(it.cat)), el("small",{text: catName(it.cat) + (isRep ? " · "+fl[it.freq]+" · পরের বার "+fmtDate(it.next) : "")})), el("span",{class:"debt-amt "+(it.type==="in" ? "up" : "down"), text:(it.type==="in" ? "+" : "−")+moneyCur(+it.amount, CASH_CUR)}),
-          iconBtn("trash", "মুছুন", ()=>xWrite(doc=>{ if(isRep) doc.repeats = doc.repeats.filter(x=>x.id!==it.id); else doc.quick = doc.quick.filter(x=>x.id!==it.id); }, "মুছে ফেলা হয়েছে")))))) : el("p",{class:"x-empty", text: isRep ? "কোনো রিপিট হিসাব নেই।" : "কোনো কুইক এন্ট্রি নেই।"}),
+          delMenu("মুছুন", ()=>xWrite(doc=>{ if(isRep) doc.repeats = doc.repeats.filter(x=>x.id!==it.id); else doc.quick = doc.quick.filter(x=>x.id!==it.id); }, "মুছে ফেলা হয়েছে")))))) : el("p",{class:"x-empty", text: isRep ? "কোনো রিপিট হিসাব নেই।" : "কোনো কুইক এন্ট্রি নেই।"}),
         el("form",{class:"x-form",novalidate:"",onsubmit:(ev)=>{ ev.preventDefault(); const v = parseNum(amt.value); if(!(v>0)){ err.textContent = "টাকার পরিমাণ লিখুন।"; amt.focus(); return; }
             const it = {id:xid(isRep ? "r" : "q"), type:type.value, cat:cat.value, amount:cr2(v), note:note.value.trim().slice(0,80), ...(wsel && wsel.value ? {wallet:wsel.value} : {})};
             if(isRep){ if(!/^\d{4}-\d{2}-\d{2}$/.test(start.value)){ err.textContent = "প্রথম তারিখ বেছে নিন।"; return; } it.freq = freq.value; it.next = start.value; it.time = nowHM(); cashxRanRepeats = false; }
