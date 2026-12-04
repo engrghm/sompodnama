@@ -128,7 +128,7 @@ Takar Khata is not a bank or financial institution. It does not hold money, move
 | Phone screenshots (২–৮টা) | `play-store/screenshots/` ফোল্ডারের ৬টা ছবি |
 | Category | Finance |
 | Tags | Budgeting, Personal finance |
-| Contact email | CONTACT_EMAIL |
+| Contact email | engr.ghm@gmail.com |
 | Website | https://engrghm.github.io/sompodnama/ |
 | Privacy policy | https://engrghm.github.io/sompodnama/privacy.html |
 | Terms (Play-এ আলাদা ঘর নেই, বর্ণনায় বা ওয়েবসাইটে লিংক দিন) | https://engrghm.github.io/sompodnama/terms.html |
