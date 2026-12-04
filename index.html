@@ -2253,6 +2253,22 @@ p.err:empty, p.help:empty, .ai-key-help:empty { display: none; }
     <div class="auth-g-msg" id="auth-g-msg" hidden>
       <p style="margin:0"><strong>গুগল সাইন-ইন এখনও চালু হয়নি।</strong> অ্যাডমিন প্যানেল থেকে ক্লাউড সিঙ্ক চালু না হওয়া পর্যন্ত নিচে সরাসরি ইমেইল দিয়ে লগইন বা নতুন অ্যাকাউন্ট খুলুন।</p>
     </div>
+    <button type="button" class="auth-google" id="auth-phone-btn" hidden>
+      <svg class="auth-g-ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 1h10a2 2 0 0 1 2 2v18a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2zm0 3v14h10V4H7zm5 15.2a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4z"/></svg>
+      <span>মোবাইল নম্বর দিয়ে চালিয়ে যান</span>
+    </button>
+    <div class="auth-reset-box" id="auth-phone-box" hidden>
+      <b style="font-size:var(--text-sm)">মোবাইল নম্বর দিয়ে লগইন</b>
+      <span class="muted" id="auth-phone-desc">আপনার নম্বর দিন, SMS-এ ৬ অঙ্কের একটা কোড যাবে।</span>
+      <div class="auth-fld"><label for="auth-phone">মোবাইল নম্বর</label><input type="tel" id="auth-phone" inputmode="tel" autocomplete="tel" placeholder="01XXXXXXXXX"></div>
+      <div class="auth-fld" id="auth-otp-wrap" hidden><label for="auth-otp">SMS-এ আসা কোড</label><input type="text" id="auth-otp" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="৬ অঙ্কের কোড"></div>
+      <p class="err" id="auth-phone-err" role="alert"></p>
+      <div class="backup-row">
+        <button type="button" class="btn sm" id="auth-phone-go">কোড পাঠান</button>
+        <button type="button" class="btn ghost sm" id="auth-phone-cancel">বাতিল</button>
+      </div>
+      <div id="auth-recaptcha"></div>
+    </div>
     <div class="auth-div"><span>অথবা সরাসরি ইমেইল দিয়ে</span></div>
     <div class="auth-tabs" role="tablist" aria-label="লগইন বা নতুন অ্যাকাউন্ট">
       <button type="button" class="auth-tab on" id="auth-tab-login" role="tab" aria-selected="true">লগইন</button>
@@ -7657,6 +7673,10 @@ p.err:empty, p.help:empty, .ai-key-help:empty { display: none; }
         messagingSenderId: "916752186418",
         appId: "1:916752186418:web:97850d8370cbab89f6502b"
       };
+      // Sign-in with a mobile number (SMS code). Firebase sends SMS only on the Blaze (pay-as-you-go) plan,
+      // so the button stays hidden until this is true. Add ?phone=1 to the address to try it before that.
+      const TK_PHONE_LOGIN = false;
+      const phoneLoginOn = ()=> TK_PHONE_LOGIN || /[?&]phone=1\b/.test(location.search);
       const readFbCfg = ()=>{ try{ const c = JSON.parse(localStorage.getItem(FB_CFG_KEY)||"null"); return c && c.apiKey && c.projectId && c.authDomain ? c : null; }catch(_){ return null; } };
       // Google sign-in and cloud sync: an admin-pasted config wins, otherwise the built-in one.
       // Email sign-up/login use it too (Firebase Email/Password), so a reset link can be emailed and
@@ -7870,8 +7890,9 @@ p.err:empty, p.help:empty, .ai-key-help:empty { display: none; }
         fbCtx = { key, app, auth, db, authMod, fs: fsMod };
         authMod.onAuthStateChanged(auth, (u)=>{
           if(u){
-            const prov = u.providerData && u.providerData.some(p=>p.providerId==="google.com") ? "google" : "fb-email";
-            const usr = { uid: "fb_" + u.uid, rawUid: u.uid, name: u.displayName || (u.email ? u.email.split("@")[0] : "ব্যবহারকারী"), email: u.email || "", photoURL: u.photoURL || "", provider: prov, mode: "firebase" };
+            const pd = u.providerData || [];
+            const prov = pd.some(p=>p.providerId==="google.com") ? "google" : (pd.some(p=>p.providerId==="phone") && !u.email) ? "phone" : "fb-email";
+            const usr = { uid: "fb_" + u.uid, rawUid: u.uid, name: u.displayName || (u.email ? u.email.split("@")[0] : (u.phoneNumber || "ব্যবহারকারী")), email: u.email || "", phone: u.phoneNumber || "", photoURL: u.photoURL || "", provider: prov, mode: "firebase" };
             applyActiveUser(usr);
           } else if(authUser && authUser.mode === "firebase"){
             applyActiveUser(readSession());
@@ -7898,7 +7919,7 @@ p.err:empty, p.help:empty, .ai-key-help:empty { display: none; }
           if(entFor!==rid) return;
           if(!snap.exists()){
             if(tried) return; tried = true;
-            const email = String(authUser.email||"").toLowerCase();
+            const email = String(authUser.email||"").toLowerCase() || String(authUser.phone||"");
             try{
               const b = fs.writeBatch(db);
               b.set(ref, {trialStart: fs.serverTimestamp()});
@@ -8040,8 +8061,8 @@ p.err:empty, p.help:empty, .ai-key-help:empty { display: none; }
         if(authUser){
           setAvatarEl($("auth-prof-av"), authUser);
           $("auth-prof-name").textContent = authUser.name || "ব্যবহারকারী";
-          $("auth-prof-email").textContent = authUser.email || "";
-          $("auth-prof-badge").textContent = authUser.isAdmin ? "অ্যাডমিন অ্যাকাউন্ট" : authUser.provider==="google" ? "গুগল অ্যাকাউন্ট (ক্লাউড সিঙ্ক)" : authUser.mode==="firebase" ? "ইমেইল অ্যাকাউন্ট (ক্লাউড সিঙ্ক)" : "ইমেইল অ্যাকাউন্ট (ব্রাউজার স্টোরেজ)";
+          $("auth-prof-email").textContent = authUser.email || authUser.phone || "";
+          $("auth-prof-badge").textContent = authUser.isAdmin ? "অ্যাডমিন অ্যাকাউন্ট" : authUser.provider==="google" ? "গুগল অ্যাকাউন্ট (ক্লাউড সিঙ্ক)" : authUser.provider==="phone" ? "মোবাইল অ্যাকাউন্ট (ক্লাউড সিঙ্ক)" : authUser.mode==="firebase" ? "ইমেইল অ্যাকাউন্ট (ক্লাউড সিঙ্ক)" : "ইমেইল অ্যাকাউন্ট (ব্রাউজার স্টোরেজ)";
           $("auth-prof-note").textContent = authUser.isAdmin
             ? "অ্যাডমিন হিসেবে আপনি নিচ থেকে গুগল লগইন/ক্লাউড সিঙ্ক সেটআপ এবং নিজস্ব হিসাব ও সেটিংস পরিচালনা করতে পারবেন।"
             : authUser.mode==="firebase"
@@ -8050,6 +8071,7 @@ p.err:empty, p.help:empty, .ai-key-help:empty { display: none; }
         }
         const hasFb = !!readGoogleCfg();
         $("auth-google-btn").hidden = !hasFb;
+        if($("auth-phone-btn")) $("auth-phone-btn").hidden = !(hasFb && phoneLoginOn());
         if($("auth-google-btn").nextElementSibling) $("auth-g-msg").hidden = true;
         document.querySelector("#auth-logged-out .auth-div").hidden = !hasFb;
         const isAdm = !!(authUser && authUser.isAdmin);
@@ -8123,6 +8145,99 @@ p.err:empty, p.help:empty, .ai-key-help:empty { display: none; }
         const inp = $("auth-pass"), show = inp.type === "password";
         inp.type = show ? "text" : "password";
         $("auth-pass-toggle").setAttribute("aria-label", show ? "পাসওয়ার্ড লুকান" : "পাসওয়ার্ড দেখুন");
+      });
+
+      // ---- mobile number sign-in: Android app uses the native SMS flow, the website uses invisible reCAPTCHA ----
+      let phoneStep = null; // { verificationId } or { confirm } once the code is sent
+      let phoneRecaptcha = null;
+      const bnDigits = (t)=> String(t||"").replace(/[০-৯]/g, d=> String(d.charCodeAt(0)-0x09E6));
+      function normPhone(raw){
+        let d = bnDigits(raw).replace(/[^\d+]/g, "");
+        if(d.startsWith("+")) return /^\+\d{8,15}$/.test(d) ? d : "";
+        if(d.startsWith("880")) d = d.slice(3);
+        if(d.startsWith("0")) d = d.slice(1);
+        return /^1[3-9]\d{8}$/.test(d) ? "+880" + d : "";
+      }
+      function resetPhoneBox(){
+        phoneStep = null;
+        $("auth-otp-wrap").hidden = true; $("auth-otp").value = "";
+        $("auth-phone").disabled = false;
+        $("auth-phone-err").textContent = "";
+        $("auth-phone-go").textContent = "কোড পাঠান";
+        $("auth-phone-desc").textContent = "আপনার নম্বর দিন, SMS-এ ৬ অঙ্কের একটা কোড যাবে।";
+      }
+      function phoneErrText(e){
+        const code = e && e.code || "", msg = String(e && e.message || "");
+        return code==="auth/invalid-verification-code" ? "কোড মেলেনি, SMS দেখে আবার লিখুন।"
+          : code==="auth/code-expired" || code==="auth/session-expired" ? "কোডের মেয়াদ শেষ, আবার কোড পাঠান।"
+          : code==="auth/too-many-requests" || /too many|blocked/i.test(msg) ? "অনেকবার চেষ্টা হয়েছে, কিছুক্ষণ পরে আবার চেষ্টা করুন।"
+          : code==="auth/invalid-phone-number" ? "নম্বরটা ঠিক নেই, আবার দেখুন।"
+          : code==="auth/billing-not-enabled" || /billing/i.test(msg) ? "এই মুহূর্তে SMS পাঠানো চালু নেই। গুগল বা ইমেইল দিয়ে লগইন করুন।"
+          : code==="auth/quota-exceeded" ? "আজকের SMS-এর সীমা শেষ, পরে চেষ্টা করুন।"
+          : "লগইন করা যায়নি (" + (code || msg || "ত্রুটি") + ")।";
+      }
+      $("auth-phone-btn").addEventListener("click", ()=>{
+        const box = $("auth-phone-box"); box.hidden = !box.hidden;
+        if(!box.hidden){ resetPhoneBox(); $("auth-phone").focus(); }
+      });
+      $("auth-phone-cancel").addEventListener("click", ()=>{ resetPhoneBox(); $("auth-phone-box").hidden = true; });
+      async function phoneSignedIn(res){
+        if(res && res.user){
+          resetPhoneBox(); $("auth-phone-box").hidden = true; $("auth-phone").value = "";
+          setAuthOpen(false);
+          toast("স্বাগতম, " + (res.user.displayName || res.user.phoneNumber || "") + "!");
+        }
+      }
+      $("auth-phone-go").addEventListener("click", async ()=>{
+        const err = $("auth-phone-err"); err.textContent = "";
+        const btn = $("auth-phone-go"); btn.disabled = true;
+        try{
+          const fb = await ensureFirebase();
+          if(!fb) throw { code: "no-config" };
+          if(!phoneStep){
+            const num = normPhone($("auth-phone").value);
+            if(!num){ err.textContent = "সঠিক মোবাইল নম্বর দিন, যেমন 01712345678।"; return; }
+            const C = window.Capacitor;
+            const nativeFA = C && typeof C.isNativePlatform==="function" && C.isNativePlatform() && C.Plugins && C.Plugins.FirebaseAuthentication;
+            if(nativeFA){
+              const step = await new Promise(async (resolve, reject)=>{
+                const subs = [];
+                const done = (fn, v)=>{ subs.forEach(h=>{ try{ h.remove(); }catch(_){} }); fn(v); };
+                subs.push(await nativeFA.addListener("phoneCodeSent", (ev)=> done(resolve, { verificationId: ev.verificationId })));
+                subs.push(await nativeFA.addListener("phoneVerificationFailed", (ev)=> done(reject, { message: ev && ev.message || "failed" })));
+                subs.push(await nativeFA.addListener("phoneVerificationCompleted", async (ev)=>{
+                  // Android read the SMS by itself: sign in straight away
+                  try{
+                    if(ev && ev.verificationId && ev.verificationCode){
+                      const cred = fb.authMod.PhoneAuthProvider.credential(ev.verificationId, ev.verificationCode);
+                      done(resolve, { auto: await fb.authMod.signInWithCredential(fb.auth, cred) });
+                    }
+                  }catch(e){ done(reject, e); }
+                }));
+                nativeFA.signInWithPhoneNumber({ phoneNumber: num, skipNativeAuth: true }).catch(e=> done(reject, e));
+              });
+              if(step.auto){ await phoneSignedIn(step.auto); return; }
+              phoneStep = step;
+            } else {
+              if(!phoneRecaptcha) phoneRecaptcha = new fb.authMod.RecaptchaVerifier(fb.auth, "auth-recaptcha", { size: "invisible" });
+              fb.auth.languageCode = "bn";
+              phoneStep = { confirm: await fb.authMod.signInWithPhoneNumber(fb.auth, num, phoneRecaptcha) };
+            }
+            $("auth-phone").disabled = true;
+            $("auth-otp-wrap").hidden = false; $("auth-otp").focus();
+            $("auth-phone-go").textContent = "লগইন করুন";
+            $("auth-phone-desc").textContent = num + " নম্বরে কোড পাঠানো হয়েছে। নম্বর বদলাতে বাতিল চাপুন।";
+            return;
+          }
+          const code = bnDigits($("auth-otp").value).replace(/\D/g, "");
+          if(code.length !== 6){ err.textContent = "SMS-এ আসা ৬ অঙ্কের কোডটা লিখুন।"; return; }
+          const res = phoneStep.confirm ? await phoneStep.confirm.confirm(code)
+            : await fb.authMod.signInWithCredential(fb.auth, fb.authMod.PhoneAuthProvider.credential(phoneStep.verificationId, code));
+          await phoneSignedIn(res);
+        }catch(e){
+          err.textContent = phoneErrText(e);
+          if(!phoneStep && phoneRecaptcha){ try{ phoneRecaptcha.clear(); }catch(_){} phoneRecaptcha = null; $("auth-recaptcha").innerHTML = ""; }
+        }finally{ btn.disabled = false; }
       });
 
       $("auth-google-btn").addEventListener("click", async ()=>{

@@ -3,7 +3,7 @@ rules_version = '2';
 // টাকার খাতা: Firebase console → Firestore Database → Rules-এ এই পুরো লেখা বসিয়ে Publish করুন।
 // - users/fb_<uid>/...  : প্রত্যেকে শুধু নিজের হিসাব পড়তে-লিখতে পারবে।
 // - ent/<uid>           : ট্রায়াল আর প্যাকেজ। ব্যবহারকারী শুধু একবার ট্রায়াল শুরু করতে পারে; প্যাকেজ চালু করতে পারে শুধু অ্যাডমিন।
-// - trialUsed/<email>   : একই ইমেইলে দ্বিতীয়বার ট্রায়াল ঠেকায় (অ্যাকাউন্ট মুছে নতুন খুললেও)।
+// - trialUsed/<email>   : একই ইমেইলে (বা মোবাইল নম্বরে) দ্বিতীয়বার ট্রায়াল ঠেকায় (অ্যাকাউন্ট মুছে নতুন খুললেও)।
 // - payReqs/<id>        : ওয়েবসাইটে বিকাশ বা নগদে টাকা পাঠিয়ে দেওয়া প্যাকেজের অনুরোধ।
 // - playBuys/<token>    : অ্যান্ড্রয়েড অ্যাপে Google Play দিয়ে কেনা প্যাকেজ, যাচাইয়ের অপেক্ষায়।
 // - config/admins       : { uids: ["<আপনার Firebase UID>"] } — console থেকে নিজে বানাবেন।
@@ -16,7 +16,10 @@ service cloud.firestore {
         && exists(/databases/$(database)/documents/config/admins)
         && request.auth.uid in get(/databases/$(database)/documents/config/admins).data.uids;
     }
-    function myEmail() { return request.auth.token.email.lower(); }
+    // trial is kept once per email, or per mobile number for accounts that signed in with a phone
+    function hasEmail() { return 'email' in request.auth.token && request.auth.token.email is string; }
+    function hasPhone() { return 'phone_number' in request.auth.token && request.auth.token.phone_number is string; }
+    function myEmail() { return hasEmail() ? request.auth.token.email.lower() : request.auth.token.phone_number; }
     function planOk(p) { return p in ['life', 'y10', 'y1', 'm3']; }
 
     match /users/{userDoc}/{document=**} {
@@ -35,7 +38,7 @@ service cloud.firestore {
         signedIn() && request.auth.uid == uid
         && request.resource.data.keys().hasOnly(['trialStart'])
         && request.resource.data.trialStart == request.time
-        && request.auth.token.email != null
+        && (hasEmail() || hasPhone())
         && !exists(/databases/$(database)/documents/trialUsed/$(myEmail()))
         && existsAfter(/databases/$(database)/documents/trialUsed/$(myEmail()))
       );
