@@ -1483,6 +1483,28 @@ body.no-search .cash-period { grid-column: 1; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
 }
+
+/* ---- sign-in gate: the first page in website and Android mode ---- */
+.gate[hidden] { display: none; }
+body.gated > :not(#gate):not(.sprite):not(#toast):not(script) { display: none !important; }
+body.gated { overflow-y: auto; }
+.gate { min-height: 100dvh; display: grid; place-items: center; padding: var(--space-xl) var(--space-md);
+  background: radial-gradient(120% 70% at 50% -10%, color-mix(in oklab, var(--color-accent) 22%, transparent), transparent 60%),
+              radial-gradient(90% 60% at 100% 110%, color-mix(in oklab, var(--color-accent-2, var(--color-accent)) 14%, transparent), transparent 60%); }
+.gate-col { width: min(420px, 100%); display: grid; gap: var(--space-lg); justify-items: center; }
+.gate-brand { display: grid; justify-items: center; gap: var(--space-2xs); text-align: center; }
+.gate-mark { width: 72px !important; height: 72px !important; border-radius: 22px !important; padding: 10px !important; margin-bottom: var(--space-xs); box-shadow: 0 14px 34px -14px color-mix(in oklab, var(--color-accent) 70%, transparent); }
+.gate-name { margin: 0; font-size: clamp(1.7rem, 6vw, 2.1rem); line-height: 1.15; letter-spacing: -0.01em; }
+.gate-sub { margin: 0; color: var(--color-muted); }
+.gate-slot { width: 100%; }
+.gate .auth-modal { position: static; transform: none; width: 100%; max-height: none; overflow: visible; animation: none; z-index: auto; }
+.gate .auth-head #auth-close { display: none; }
+.gate .auth-head h2 { font-size: var(--text-lg, 1.15rem); }
+.gate-points { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-xs); width: 100%; font-size: var(--text-sm); color: var(--color-muted); }
+.gate-points li { display: flex; gap: var(--space-xs); align-items: flex-start; }
+.gate-points .ic { flex: none; width: 18px; height: 18px; margin-top: 2px; color: var(--color-accent); }
+.gate-foot { margin: 0; font-size: var(--text-xs); color: var(--color-muted); text-align: center; }
+.auth-google[hidden], .auth-div[hidden] { display: none !important; }
 </style>
 </head>
 <body>
@@ -2057,6 +2079,22 @@ body.no-search .cash-period { grid-column: 1; }
     <button class="btn sm" type="submit" id="ai-send">পাঠান</button>
   </form>
 </aside>
+<div class="gate" id="gate" hidden>
+  <div class="gate-col">
+    <div class="gate-brand">
+      <span class="coin-mark gate-mark" aria-hidden="true"><svg class="logo-mark" viewBox="0 0 32 32" focusable="false"><path class="lm-shadow" d="M4 23.6c4-1.7 8-1.4 12 .9 4-2.3 8-2.6 12-.9"/><path class="lm-page" d="M4.5 9.2c3.8-1.6 7.6-1.3 11.5.9v14.2c-3.9-2.2-7.7-2.5-11.5-.9z"/><path class="lm-page" d="M27.5 9.2c-3.8-1.6-7.6-1.3-11.5.9v14.2c3.9-2.2 7.7-2.5 11.5-.9z"/><path class="lm-line" d="M7.2 13.3c2.1-.6 4.2-.4 6.3.5M7.2 16.6c2.1-.6 4.2-.4 6.3.5M7.2 19.9c2.1-.6 4.2-.4 6.3.5"/><path class="lm-spine" d="M16 10.1v14.2"/><text class="lm-taka" x="21.9" y="21.2" text-anchor="middle">৳</text></svg></span>
+      <h1 class="gate-name">টাকার খাতা</h1>
+      <p class="gate-sub">নিজের খাতায় ঢুকতে আগে লগইন করুন</p>
+    </div>
+    <div class="gate-slot" id="gate-slot"></div>
+    <ul class="gate-points">
+      <li><svg class="ic" aria-hidden="true"><use href="#i-user"/></svg><span>প্রত্যেকের হিসাব নিজের অ্যাকাউন্টে আলাদা। একজনের লেনদেন অন্য কেউ দেখতে পায় না।</span></li>
+      <li><svg class="ic" aria-hidden="true"><use href="#i-wallet"/></svg><span>দৈনিক আয়-ব্যয়, পাওনা-দেনা, বাজেট, সঞ্চয় আর ওয়ালেট</span></li>
+      <li><svg class="ic" aria-hidden="true"><use href="#i-building"/></svg><span>ক্রিপ্টো, জমি, ফ্ল্যাট, এফডিআর, সঞ্চয়পত্রসহ সব সম্পদ</span></li>
+    </ul>
+    <p class="gate-foot">টাকার খাতা · আয়, ব্যয়, পাওনা আর সম্পদ, এক জায়গায়</p>
+  </div>
+</div>
 <div class="auth-scrim" id="auth-scrim" hidden></div>
 <section class="auth-modal" id="auth-modal" role="dialog" aria-modal="true" aria-labelledby="auth-title" hidden>
   <div class="auth-head">
@@ -4479,7 +4517,7 @@ body.no-search .cash-period { grid-column: 1; }
     return cashCarry > 0 ? cashCarry : 0;
   }
   function cashWarn(msg){ $("cash-warn").textContent = msg || ""; $("cash-warn").hidden = !msg; }
-  function watchCash(){
+  function watchCash(){ cashMonthsCache = null;
     if(cashUnsub){ cashUnsub(); cashUnsub = null; }
     cashDoc = null; cashConfirm = null; cashCarry = 0; cashCarrySrc = "";
     if(!cashCol){ cashLoading = false; renderCash(); return; }
@@ -4960,7 +4998,7 @@ body.no-search .cash-period { grid-column: 1; }
     applyBg(p.bg || "");
   }
   // ---- the extra document: watch it, and write through the same queue as the months ----
-  function watchCashX(){
+  function watchCashX(){ cashMonthsCache = null; cashxRanRepeats = false;
     if(cashxUnsub){ cashxUnsub(); cashxUnsub = null; }
     if(!cashCol){ cashxLoaded = true; xAfterLoad(); return; }
     cashxUnsub = cashCol.doc(CASHX_ID).onSnapshot((snap)=>{ cashxLoaded = true; cashx = snap.exists ? snap.data() : null; xAfterLoad(); }, ()=>{ cashxLoaded = true; xAfterLoad(); });
@@ -5411,11 +5449,11 @@ body.no-search .cash-period { grid-column: 1; }
       theme:"emerald", header:"band", logo:true, charts:true, zebra:true, pageNo:true, stamp:true, toc:true, watermark:"", digits:"bn", decimals:"auto",
       file:"", mine:[], logoImg:"", signImg:"", curSym:"", curPos:"before", entryOrder:"time"};
   }
-  function pdfPrefs(){ let p = {}; try{ p = JSON.parse(localStorage.getItem(PDF_KEY)||"{}") || {}; }catch(_){}
+  function pdfPrefs(){ let p = {}; try{ p = JSON.parse(localStorage.getItem(scopedKey(PDF_KEY,"pdf-v1"))||"{}") || {}; }catch(_){}
     const d = pdfDefaults(), o = Object.assign({}, d, p); o.on = Object.assign({}, d.on, p.on||{});
     const known = PDF_SECTIONS.map(s=>s[0]); o.order = [...(Array.isArray(p.order) ? p.order.filter(k=>known.includes(k)) : []), ...known.filter(k=>!(p.order||[]).includes(k))];
     if(!Array.isArray(o.mine)) o.mine = []; return o; }
-  function pdfStore(o){ try{ localStorage.setItem(PDF_KEY, JSON.stringify(o)); }catch(_){} }
+  function pdfStore(o){ try{ localStorage.setItem(scopedKey(PDF_KEY,"pdf-v1"), JSON.stringify(o)); }catch(_){} }
 
   // ---- the period and the data it covers ----
   function pdfRange(o){
@@ -6224,8 +6262,8 @@ body.no-search .cash-period { grid-column: 1; }
 
   // ===== নোটিফিকেশন: a bell that gathers what needs a look — tasks, budgets, পাওনা-দেনা, repeats, savings, alarms =====
   const BELL_KEY = "tk-bell-v1";
-  const bellRead = ()=>{ try{ return JSON.parse(localStorage.getItem(BELL_KEY)||"{}") || {}; }catch(_){ return {}; } };
-  const bellSave = (r)=>{ try{ localStorage.setItem(BELL_KEY, JSON.stringify(r)); }catch(_){} };
+  const bellRead = ()=>{ try{ return JSON.parse(localStorage.getItem(scopedKey(BELL_KEY,"bell-v1"))||"{}") || {}; }catch(_){ return {}; } };
+  const bellSave = (r)=>{ try{ localStorage.setItem(scopedKey(BELL_KEY,"bell-v1"), JSON.stringify(r)); }catch(_){} };
   function bellGo(view, mode, extra){ return ()=>{ setView(view); if(mode) setCashMode(mode); if(extra) extra(); const p = $("view-"+view); if(p) window.scrollTo({top: Math.max(0, p.getBoundingClientRect().top + window.scrollY - 80), behavior:"smooth"}); }; }
   function bellItems(){
     const out = [], now = Date.now(), t = todayStr(), m = t.slice(0,7);
@@ -7019,7 +7057,10 @@ body.no-search .cash-period { grid-column: 1; }
         const appName = "takar-khata-" + (await hashSecret(key)).slice(0, 8);
         const existing = appMod.getApps().find(a=>a.name===appName);
         const app = existing || appMod.initializeApp(cfg, appName);
-        const auth = authMod.getAuth(app);
+        const isNative = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
+        let auth;
+        try{ auth = isNative ? authMod.initializeAuth(app, {persistence: authMod.indexedDBLocalPersistence}) : authMod.getAuth(app); }
+        catch(_){ auth = authMod.getAuth(app); }
         const db = fsMod.getFirestore(app);
         fbCtx = { key, app, auth, db, authMod, fs: fsMod };
         authMod.onAuthStateChanged(auth, (u)=>{
@@ -7073,6 +7114,7 @@ body.no-search .cash-period { grid-column: 1; }
         liveKey = ""; syncLive();
         render();
         syncAuthUi();
+        gateSync();
       }
 
       // 6. Auth Modal & Topbar UI Controller
@@ -7112,6 +7154,10 @@ body.no-search .cash-period { grid-column: 1; }
             ? "আপনার খাতা গুগল/ফায়ারবেস ক্লাউড এবং এই ব্রাউজার দুই জায়গাতেই সংরক্ষিত হচ্ছে।"
             : "আপনার লেনদেন, আয়-ব্যয়, পাওনা-দেনা ও সম্পদ শুধু এই ইমেইল অ্যাকাউন্টের অধীনে ব্রাউজারে আলাদাভাবে সংরক্ষিত হচ্ছে।";
         }
+        const hasFb = !!readGoogleCfg();
+        $("auth-google-btn").hidden = !hasFb;
+        if($("auth-google-btn").nextElementSibling) $("auth-g-msg").hidden = true;
+        document.querySelector("#auth-logged-out .auth-div").hidden = !hasFb;
         const isAdm = !!(authUser && authUser.isAdmin);
         if($("auth-admin-panel")) $("auth-admin-panel").hidden = !isAdm;
         const cfg = readFbCfg();
@@ -7136,8 +7182,27 @@ body.no-search .cash-period { grid-column: 1; }
         $("auth-submit").textContent = isUp ? "নতুন অ্যাকাউন্ট খুলুন" : "লগইন করুন";
         $("auth-err").textContent = "";
       }
+      function gateSync(){
+        const g = !authUser, modal = $("auth-modal"), slot = $("gate-slot");
+        document.body.classList.toggle("gated", g);
+        $("gate").hidden = !g;
+        if(g){
+          if(modal.parentNode !== slot) slot.append(modal);
+          modal.hidden = false; $("auth-scrim").hidden = true;
+          modal.removeAttribute("aria-modal");
+          $("auth-title").textContent = authMode==="signup" ? "নতুন অ্যাকাউন্ট খুলুন" : "লগইন করুন";
+          $("auth-sub").textContent = "আপনার হিসাব শুধু আপনার অ্যাকাউন্টেই থাকবে";
+          window.scrollTo(0, 0);
+        } else if(modal.parentNode === slot){
+          $("gate").before(modal);
+          modal.hidden = true; modal.setAttribute("aria-modal", "true");
+          $("auth-title").textContent = "অ্যাকাউন্ট";
+          $("auth-sub").textContent = "ইমেইল বা গুগল অ্যাকাউন্ট দিয়ে নিজের খাতা আলাদা ও নিরাপদ রাখুন";
+        }
+      }
       function setAuthOpen(open){
-        $("auth-scrim").hidden = !open;
+        if(!authUser){ gateSync(); if(!open) return; }
+        $("auth-scrim").hidden = !open || !authUser;
         $("auth-modal").hidden = !open;
         if(open){
           $("auth-err").textContent = "";
@@ -7201,6 +7266,8 @@ body.no-search .cash-period { grid-column: 1; }
             : code==="auth/no-id-token" ? "Google থেকে লগইনের টোকেন পাওয়া যায়নি, আবার চেষ্টা করুন।"
             : code==="auth/unauthorized-domain" ? "এই ডোমেইনটি Firebase Authentication → Settings → Authorized domains-এ যোগ করুন।"
             : code==="auth/operation-not-allowed" ? "Firebase Console-এ Authentication → Sign-in method থেকে Google চালু করুন।"
+            : code==="auth/popup-blocked" ? "ব্রাউজার গুগলের পপআপ আটকে দিয়েছে। ঠিকানার ঘরের পাশে পপআপের অনুমতি দিয়ে আবার চাপুন।"
+            : code==="tk/no-native-google" ? "এই অ্যাপ সংস্করণে গুগল লগইন এখনও যুক্ত হয়নি। আপাতত ইমেইল দিয়ে লগইন করুন।"
             : "Google লগইন করা যায়নি (" + (code || e.message || "ত্রুটি") + ")।";
         }finally{ btn.disabled = false; }
       });
