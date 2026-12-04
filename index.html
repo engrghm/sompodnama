@@ -856,6 +856,10 @@ body.ai-open .ai-drawer { transform: none; visibility: visible; transition: tran
 .ai-head-r { display: flex; align-items: center; gap: var(--space-xs); flex: none; }
 .ai-key-box { display: grid; gap: var(--space-xs); padding: var(--space-sm) var(--space-lg); background: var(--color-paper-2); border-bottom: var(--rule-hair) solid var(--color-rule); font-size: var(--text-xs); color: var(--color-ink-2); }
 .ai-key-box[hidden] { display: none; }
+.ai-key-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.ai-key-list li { display: flex; align-items: center; justify-content: space-between; gap: var(--space-xs); padding: 2px 0; border-bottom: 1px solid var(--color-row, var(--color-rule)); }
+.ai-key-list:empty { display: none; }
+.ai-key-help { margin: 0; }
 .ai-key-row { display: flex; gap: var(--space-xs); align-items: center; }
 .ai-key-row input { flex: 1; min-width: 0; min-height: 36px; border: 1px solid var(--color-muted); border-radius: var(--radius-inner); background: var(--surface); padding: 0 var(--space-sm); font-size: var(--text-sm); }
 .ai-chips { display: flex; flex-wrap: wrap; gap: var(--space-2xs); padding: var(--space-sm) var(--space-lg); border-bottom: var(--rule-hair) solid var(--color-row); }
@@ -1557,6 +1561,39 @@ body.gated { overflow-y: auto; }
 .pl-years { min-width: 0; }
 .pl-years td.r, .pl-years th.r { text-align: right; }
 @media (max-width: 40rem) { .pl-row { grid-template-columns: auto 1fr auto; } .pl-row > :nth-child(4) { grid-column: 2 / -1; } }
+
+/* ===== Tight, balanced layout: no empty rows, denser lists on phones ===== */
+.demo-tag { display: inline-flex; align-items: center; margin-left: 8px; padding: 1px 9px; border-radius: 999px; font-size: 11px; line-height: 1.6; font-weight: 600; white-space: nowrap; vertical-align: middle; background: var(--color-accent-soft); color: var(--color-accent-deep); }
+.demo-tag[hidden] { display: none; }
+.worth { position: relative; }
+.demo-tag.on-dark { position: absolute; top: 0; right: 0; margin: 0; background: rgba(255,255,255,.16); color: #fff; box-shadow: inset 0 0 0 1px rgba(255,255,255,.22); }
+.panel-h > h2 + .demo-tag { margin-right: auto; }
+/* a group with nothing visible inside must not leave a gap */
+.notes:not(:has(> :not([hidden]))) { display: none; }
+p.err:empty, p.help:empty, .ai-key-help:empty { display: none; }
+@media (max-width: 40rem) {
+  .wrap { gap: var(--space-md); padding-block: var(--space-sm) var(--space-lg); }
+  .statement, .view-stack .statement { gap: var(--space-md); }
+  .view-stack { gap: var(--space-md); }
+  .panel-h { gap: var(--space-xs); }
+  /* restacked tables: three short columns instead of two tall ones */
+  .stack tr { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px 10px; padding: 10px 0; }
+  .stack td { font-size: var(--text-sm); line-height: 1.35; gap: 1px; }
+  .stack td::before { font-size: 11px; line-height: 1.3; }
+  .stack.split-t tr { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tally.cash-tally .s { line-height: 1.3; }
+}
+@media (min-width: 64.01rem) {
+  /* the side column follows the page instead of leaving an empty strip under it */
+  .grid > aside.col { position: sticky; top: calc(84px + env(safe-area-inset-top, 0px)); }
+  /* the daily entry form uses the full panel width: two fields per row */
+  .cash-form { max-width: none; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--space-md); }
+  .cash-form > .seg, .cash-form > .err, .cash-form > .backup-row, .cash-form > #c-wallet-fld { grid-column: 1 / -1; }
+}
+@media (max-width: 420px) {
+  #ai-btn > span, #auth-btn-lbl, #pdf-btn > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  #ai-btn, #auth-btn { padding: 0 10px; }
+}
 </style>
 </head>
 <body>
@@ -1595,7 +1632,7 @@ body.gated { overflow-y: auto; }
 <header class="topbar">
   <div class="bar-in">
     <div class="brand"><span class="coin-mark" aria-hidden="true"><svg class="logo-mark" viewBox="0 0 32 32" focusable="false"><path class="lm-shadow" d="M4 23.6c4-1.7 8-1.4 12 .9 4-2.3 8-2.6 12-.9"/><path class="lm-page" d="M4.5 9.2c3.8-1.6 7.6-1.3 11.5.9v14.2c-3.9-2.2-7.7-2.5-11.5-.9z"/><path class="lm-page" d="M27.5 9.2c-3.8-1.6-7.6-1.3-11.5.9v14.2c3.9-2.2 7.7-2.5 11.5-.9z"/><path class="lm-line" d="M7.2 13.3c2.1-.6 4.2-.4 6.3.5M7.2 16.6c2.1-.6 4.2-.4 6.3.5M7.2 19.9c2.1-.6 4.2-.4 6.3.5"/><path class="lm-spine" d="M16 10.1v14.2"/><text class="lm-taka" x="21.9" y="21.2" text-anchor="middle">৳</text></svg></span><span class="brand-t"><span class="wordmark">টাকার খাতা</span><small class="tagline">আয়, ব্যয়, পাওনা আর সম্পদ, এক জায়গায়</small></span></div>
-    <div class="bar-r"><button class="btn ghost sm bell-btn" type="button" id="bell-btn" aria-label="নোটিফিকেশন" title="নোটিফিকেশন" aria-haspopup="dialog" aria-expanded="false" aria-controls="bell-pop"><svg class="ic" aria-hidden="true"><use href="#i-bell"/></svg><span class="bell-n" id="bell-n" hidden>০</span></button><button class="btn ghost sm" type="button" id="pdf-btn" data-pdf="" aria-label="PDF রিপোর্ট বানান" title="PDF রিপোর্ট বানান"><svg class="ic" aria-hidden="true"><use href="#i-file"/></svg><span>PDF</span></button><button class="btn ghost sm" type="button" id="ai-btn" aria-pressed="false" aria-controls="ai-drawer"><svg class="ic" aria-hidden="true"><use href="#i-spark"/></svg><span>এআই সহকারী</span></button><button class="btn ghost sm" type="button" id="auth-btn" aria-haspopup="dialog" aria-controls="auth-modal"><span class="auth-av" id="auth-btn-av" hidden></span><svg class="ic" id="auth-btn-ic" aria-hidden="true"><use href="#i-user"/></svg><span id="auth-btn-lbl">লগইন</span><span class="count" id="auth-btn-cnt" hidden></span></button><button class="btn ghost icon" type="button" id="set-btn" aria-label="সেটিংস ও অ্যালার্ম" title="সেটিংস ও অ্যালার্ম" aria-pressed="false" hidden><svg class="ic" aria-hidden="true"><use href="#i-gear"/></svg><span class="count" id="alert-count" hidden></span></button>
+    <div class="bar-r"><button class="btn ghost sm bell-btn" type="button" id="bell-btn" aria-label="নোটিফিকেশন" title="নোটিফিকেশন" aria-haspopup="dialog" aria-expanded="false" aria-controls="bell-pop"><svg class="ic" aria-hidden="true"><use href="#i-bell"/></svg><span class="bell-n" id="bell-n" hidden>০</span></button><button class="btn ghost sm" type="button" id="pdf-btn" data-pdf="" aria-label="PDF রিপোর্ট বানান" title="PDF রিপোর্ট বানান"><svg class="ic" aria-hidden="true"><use href="#i-file"/></svg><span>PDF</span></button><button class="btn ghost sm" type="button" id="ai-btn" aria-label="এআই সহকারী" title="এআই সহকারী" aria-pressed="false" aria-controls="ai-drawer"><svg class="ic" aria-hidden="true"><use href="#i-spark"/></svg><span>এআই সহকারী</span></button><button class="btn ghost sm" type="button" id="auth-btn" aria-haspopup="dialog" aria-controls="auth-modal"><span class="auth-av" id="auth-btn-av" hidden></span><svg class="ic" id="auth-btn-ic" aria-hidden="true"><use href="#i-user"/></svg><span id="auth-btn-lbl">লগইন</span><span class="count" id="auth-btn-cnt" hidden></span></button><button class="btn ghost icon" type="button" id="set-btn" aria-label="সেটিংস ও অ্যালার্ম" title="সেটিংস ও অ্যালার্ম" aria-pressed="false" hidden><svg class="ic" aria-hidden="true"><use href="#i-gear"/></svg><span class="count" id="alert-count" hidden></span></button>
     <div class="who" id="who" role="status" hidden><span class="dot wait" id="sync-dot" aria-hidden="true"></span><span id="who-name">সংযোগ হচ্ছে…</span></div></div>
   </div>
 </header>
@@ -1603,7 +1640,6 @@ body.gated { overflow-y: auto; }
 <main class="wrap">
   <div class="notes">
     <div class="note" id="pwa-banner" hidden><p><b>টাকার খাতা মোবাইল অ্যাপ।</b> অফলাইনে ও ফুল-স্ক্রিনে ব্যবহার করতে ফোনে ইনস্টল করুন।</p><div class="backup-row"><button type="button" class="btn sm" id="pwa-install-btn">অ্যাপ ইনস্টল</button><button type="button" class="btn ghost sm" id="pwa-dismiss-btn">পরে</button></div></div>
-    <div class="note" id="demo-banner" hidden><p id="demo-banner-t"><b>উদাহরণের হিসাব দেখানো হচ্ছে।</b> প্রথম লেনদেন বা সম্পদ যোগ করলেই আপনার নিজের খাতা সংরক্ষণ শুরু হবে।</p></div>
     <div class="note" id="signin-banner" hidden><p><b>সংরক্ষণ বন্ধ।</b> হিসাব জমা রাখতে claude.ai-তে সাইন ইন করে পেজটা খুলুন।</p></div>
     <div class="note" id="slow-banner" hidden><p>খাতা এখনও লোড হয়নি। সংযোগ দেখুন, পেজ নিজেই আবার চেষ্টা করছে।</p></div>
   </div>
@@ -1627,6 +1663,7 @@ body.gated { overflow-y: auto; }
       <div class="view-stack" id="view-home">
       <section class="statement glass" aria-label="পোর্টফোলিওর সারসংক্ষেপ">
         <div class="worth">
+          <span class="demo-tag on-dark" id="s-demo-tag" hidden>উদাহরণ</span>
           <h1 class="lbl" id="s-label">মোট পোর্টফোলিও মূল্য</h1>
           <p class="big" id="s-value">৳০</p>
           <p class="sub" id="s-value-sub"></p>
@@ -1670,7 +1707,7 @@ body.gated { overflow-y: auto; }
       </section>
       </div>
       <section class="glass panel" id="view-cash" hidden aria-labelledby="cash-h">
-        <div class="panel-h"><h2 id="cash-h">দৈনিক আয়-ব্যয়</h2>
+        <div class="panel-h"><h2 id="cash-h">দৈনিক আয়-ব্যয়</h2><span class="demo-tag" id="cash-demo-tag" hidden>উদাহরণ</span>
           <div class="fld cash-book"><label class="visually-hidden" for="cash-book">কোন খাতা</label><select id="cash-book"></select></div>
           <div class="month-sw" id="cash-msw" role="group" aria-label="মাস বাছাই"><button class="btn ghost icon" type="button" id="cash-prev" aria-label="আগের মাস"><svg class="ic" aria-hidden="true"><use href="#i-left"/></svg></button><b id="cash-month" aria-live="polite"></b><button class="btn ghost icon" type="button" id="cash-next" aria-label="পরের মাস"><svg class="ic" aria-hidden="true"><use href="#i-right"/></svg></button></div>
         </div>
@@ -1685,7 +1722,6 @@ body.gated { overflow-y: auto; }
           <button type="button" role="tab" data-cmode="more" aria-selected="false">খাত, খাতা ও আরও</button>
         </div>
         <div hidden><input type="radio" name="cmode" id="cm-daily" value="daily" checked><input type="radio" name="cmode" id="cm-debts" value="debts"></div>
-        <div class="note" id="cash-demo" hidden><p id="cash-demo-t"><b>এগুলো উদাহরণ।</b> প্রথম হিসাব লিখলেই আপনার নিজের খাতা ব্রাউজারে সংরক্ষণ শুরু হবে।</p></div>
         <p class="help warn" id="cash-warn" role="alert" hidden></p>
         <div class="cash-pane" id="cash-daily">
         <dl class="tally cash-tally">
@@ -1825,9 +1861,8 @@ body.gated { overflow-y: auto; }
       </div>
 
       <section class="glass panel" id="view-assets" hidden>
-        <div class="panel-h"><h2>অন্যান্য সম্পদ</h2><button class="btn ghost sm pl-go" type="button">লাভ-ক্ষতির খাতা</button><button class="btn sm" type="button" id="as-new"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg>নতুন সম্পদ</button></div>
+        <div class="panel-h"><h2>অন্যান্য সম্পদ</h2><span class="demo-tag" id="as-demo-tag" hidden>উদাহরণ</span><button class="btn ghost sm pl-go" type="button">লাভ-ক্ষতির খাতা</button><button class="btn sm" type="button" id="as-new"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg>নতুন সম্পদ</button></div>
         <p class="help">জমি, ফ্ল্যাট, ব্যবসা, স্বর্ণ, শেয়ার, সঞ্চয়পত্রসহ যেকোনো বিনিয়োগ এখানে রাখুন। এগুলোর বাজারদর অ্যাপ নিজে জানে না, তাই বর্তমান মূল্য আপনি মাঝে মাঝে আপডেট করবেন। ভাড়া বা মুনাফা পেলে আয় হিসেবে যোগ করুন।</p>
-        <div class="note" id="as-demo" hidden><p><b>এগুলো উদাহরণ।</b> প্রথম সম্পদ যোগ করলেই উদাহরণ সরে যাবে।</p></div>
         <dl class="tally as-tally" id="as-tally"></dl>
         <div class="as-up" id="as-upcoming" hidden></div>
         <p class="help" id="as-taxsum" hidden></p>
@@ -1880,7 +1915,7 @@ body.gated { overflow-y: auto; }
       </section>
 
       <section class="glass panel" id="view-pl" hidden aria-labelledby="pl-h">
-        <div class="panel-h"><h2 id="pl-h">লাভ-ক্ষতির খাতা</h2><button class="btn ghost sm" id="pl-csv" type="button"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg>সিএসভি ফাইল</button></div>
+        <div class="panel-h"><h2 id="pl-h">লাভ-ক্ষতির খাতা</h2><span class="demo-tag" id="pl-demo-tag" hidden>উদাহরণ</span><button class="btn ghost sm" id="pl-csv" type="button"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg>সিএসভি ফাইল</button></div>
         <p class="help">কয়েন বা সম্পদ বিক্রি, রিওয়ার্ড, ভাড়া আর মুনাফা থেকে যা লাভ বা ক্ষতি হয়েছে, তার পুরো হিস্ট্রি। লাভের টাকা আবার বিনিয়োগ করলে বা হাতে তুললে এখানে লিখে রাখুন, আর ক্ষতি লাভের সাথে সমন্বয় করুন।</p>
         <div id="pl-body"></div>
       </section>
@@ -2118,10 +2153,12 @@ body.gated { overflow-y: auto; }
   <div class="ai-key-box" id="ai-key-box" hidden>
     <span>গুগল এআই স্টুডিও (<a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener" style="color:var(--color-accent-deep);text-decoration:underline">aistudio.google.com/apikey</a>) থেকে নেওয়া জেমিনি এপিআই কী দিন। কী শুধু আপনার ব্রাউজারে সেভ থাকবে।</span>
     <div class="ai-key-row">
-      <input type="password" id="ai-key-in" placeholder="যেমন: এপিআই কী" autocomplete="off">
-      <button class="btn sm" type="button" id="ai-key-save">সংরক্ষণ</button>
-      <button class="btn ghost sm" type="button" id="ai-key-clear">মুছুন</button>
+      <input type="password" id="ai-key-in" placeholder="নতুন এপিআই কী" autocomplete="off">
+      <button class="btn sm" type="button" id="ai-key-save">যোগ করুন</button>
     </div>
+    <ul class="ai-key-list" id="ai-key-list"></ul>
+    <p class="ai-key-help" id="ai-key-help">একাধিক কী রাখতে পারেন। একটার দৈনিক সীমা শেষ হলে বা কাজ না করলে পরেরটা দিয়ে নিজে থেকে চেষ্টা হবে।</p>
+    <button class="btn ghost sm" type="button" id="ai-key-clear" hidden>সব কী মুছুন</button>
   </div>
   <div class="ai-chips" id="ai-chips">
     <button type="button" class="ai-chip" data-q="আমার মোট সম্পদ ও লাভ-ক্ষতির সারসংক্ষেপ দাও">মোট সম্পদ ও লাভ-ক্ষতি</button>
@@ -2444,7 +2481,7 @@ body.gated { overflow-y: auto; }
     rebuildLive();
     liveAt = (result.cache && result.cache.storedAt) || Date.now();
     const note = liveUsable(current()) ? "" : " ("+dispCur()+"-এর রেট পেলে লাইভ দাম বসবে)";
-    setLive("ok","লাইভ · আপডেট "+hhmm(liveAt)+note); liveMsg("");
+    setLive("ok","লাইভ · আপডেট "+hhmm(liveAt)+" · প্রতি মিনিটে"+note); liveMsg("");
     checkAlerts();
     render();
   }
@@ -2530,15 +2567,21 @@ body.gated { overflow-y: auto; }
       },{cache:{staleTime:30000,gcTime:600000}, refetchInterval:60000}));
     }
   }
-  $("refresh-btn").addEventListener("click", async ()=>{
-    const btn = $("refresh-btn"); if(btn.getAttribute("aria-busy")==="true") return;
-    if(!mcp){ toast("লাইভ দামের জন্য claude.ai-তে সাইন ইন করে CoinGecko যুক্ত রাখুন"); return; }
+  // prices refresh by themselves every minute while the app is open (watchTool); this also runs on the button,
+  // and right away when the app or tab comes back to the front after more than a minute
+  let liveBusy = false;
+  async function refreshLiveNow(silent){
+    const btn = $("refresh-btn"); if(liveBusy || btn.getAttribute("aria-busy")==="true") return;
+    if(!mcp){ if(!silent) toast("লাইভ দামের জন্য claude.ai-তে সাইন ইন করে CoinGecko যুক্ত রাখুন"); return; }
     const ids = watchedIds(); if(!ids.length) return;
-    btn.setAttribute("aria-busy","true"); btn.lastChild.textContent = "রিফ্রেশ হচ্ছে…"; setLive("wait","দাম রিফ্রেশ হচ্ছে…");
+    liveBusy = true;
+    if(!silent){ btn.setAttribute("aria-busy","true"); btn.lastChild.textContent = "রিফ্রেশ হচ্ছে…"; setLive("wait","দাম রিফ্রেশ হচ্ছে…"); }
     try{ for(let i=0;i<ids.length;i+=20){ applyMarkets(await mcp.callTool(CG,"get-coin-markets",{ids:ids.slice(i,i+20)},{cache:{refresh:true,staleTime:30000,gcTime:600000}})); } }
-    catch(e){ liveError(e); }
-    finally{ btn.removeAttribute("aria-busy"); btn.lastChild.textContent = "দাম রিফ্রেশ"; }
-  });
+    catch(e){ if(!silent) liveError(e); }
+    finally{ liveBusy = false; if(!silent){ btn.removeAttribute("aria-busy"); btn.lastChild.textContent = "দাম রিফ্রেশ"; } }
+  }
+  $("refresh-btn").addEventListener("click", ()=>refreshLiveNow(false));
+  document.addEventListener("visibilitychange", ()=>{ if(!document.hidden && liveAt && Date.now() - liveAt > 60000) refreshLiveNow(true); });
   $("live-allow").addEventListener("click", async ()=>{
     if(!mcp) return;
     const ids = liveKey ? liveKey.split(",") : watchedIds();
@@ -3013,7 +3056,7 @@ body.gated { overflow-y: auto; }
   function render(){
     renderVenues();
     const L = current(); const R = compute(L, venueSel || null); const demo = isDemo();
-    $("demo-banner").hidden = !demo || loading;
+    $("s-demo-tag").hidden = !demo || loading;
     $("f-cur").value = dispCur();
     if(!tcurTouched && !editingId){ $("f-tcur").value = defaultTxCur(); updateTotal(); }
 
@@ -3915,7 +3958,7 @@ body.gated { overflow-y: auto; }
     const sig = JSON.stringify([list, demo, asOpen, asSell, asUnsell, asConfirm, entConfirm, asPhotoAdd, !!assetStore, alertsOn, alerts.filter(x=>x.assetId).map(x=>x.assetId+":"+x.status), todayStr(),
       list.map(a=>okCur(a.cur)||"BDT").filter(c=>c!=="BDT").map(c=>bdtPer(c)), [taxRate("sell","income"), taxRate("sell","vat"), taxRate("sell","other")]]);
     if(sig===asSig) return; asSig = sig;
-    $("as-demo").hidden = !demo;
+    $("as-demo-tag").hidden = !demo;
     const tally = $("as-tally"); tally.replaceChildren();
     let actVal = 0, actInv = 0, inc = 0, soldProfit = 0, activeN = 0, missing = 0;
     const figsOf = (a)=>{
@@ -4722,7 +4765,7 @@ body.gated { overflow-y: auto; }
   function renderCash(){
     $("cash-month").textContent = monthLabel(cashMonth);
     $("cash-next").disabled = cashMonth >= todayStr().slice(0,7);
-    $("cash-demo").hidden = !cashDemo();
+    $("cash-demo-tag").hidden = !cashDemo();
     const per = cashPeriod || "month";
     if(cashMode==="daily") $("cash-msw").hidden = per!=="month";
     if(cashMode==="budget" && !(document.activeElement && document.activeElement.closest && document.activeElement.closest("#cash-budget"))) renderBudget();
@@ -4751,7 +4794,7 @@ body.gated { overflow-y: auto; }
     if($("cash-in-sub")) $("cash-in-sub").textContent = carry > 0 ? ("এই মাসে "+moneyCur(T.in, CASH_CUR)+" + আগের অবশিষ্ট "+moneyCur(carry, CASH_CUR)) : (per==="today" ? "আজ" : per==="all" ? "শুরু থেকে এখন পর্যন্ত" : per==="year" ? bn(cashRange.year)+" সালে" : per==="range" ? cashRangeLabel() : "");
     $("cash-out").textContent = moneyCur(T.out, CASH_CUR);
     const n = $("cash-net"); n.textContent = (net>0 ? "+" : "") + moneyCur(net, CASH_CUR); n.className = "v " + (net>0 ? "up" : net<0 ? "down" : "");
-    $("cash-net-sub").textContent = totalIn>0 ? "মোট আয়ের "+nf(0).format(Math.min(999, T.out/totalIn*100))+"% খরচ হয়েছে" : (T.out>0 ? "এই সময়ে কোনো আয় লেখা নেই" : "");
+    $("cash-net-sub").textContent = totalIn>0 ? "আয়ের "+nf(0).format(Math.min(999, T.out/totalIn*100))+"% খরচ" : (T.out>0 ? "এই সময়ে কোনো আয় লেখা নেই" : "");
     // the monthly spending bar (settings → মাসিক খরচের বার)
     const pb = $("cash-pct");
     if(pb){ const show = !!uiPrefs().pctbar && per==="month"; pb.hidden = !show;
@@ -4979,7 +5022,7 @@ body.gated { overflow-y: auto; }
     $("dt-net-sub").textContent = people.length ? "মোট "+bn(people.length)+" জন" : "";
     $("d-names").replaceChildren(...people.map(p=>el("option",{value:p.name})));
     if(cashMode!=="debts") return;
-    $("cash-demo").hidden = !cashDemo();
+    $("cash-demo-tag").hidden = !cashDemo();
     const box = $("debt-list");
     if(!cashDemo() && !debtsLoaded){ box.replaceChildren(el("div",{class:"cash-day"}, el("span",{class:"skel",style:"width:40%"}), el("span",{class:"skel"}))); return; }
     if(!people.length){ box.replaceChildren(el("p",{class:"cash-empty", text:"এখনও কারও সাথে পাওনা-দেনা লেখা হয়নি। কাউকে টাকা ধার দিলে বা কারও কাছ থেকে নিলে উপরের ঘরে লিখে রাখুন।"})); return; }
@@ -6315,7 +6358,7 @@ body.gated { overflow-y: auto; }
         if(add.length) plSave(n=>{ n.pl.moves.push(...add); }, bn(add.length)+"টি ক্ষতি সমন্বয় হয়েছে");
       }));
     }
-    const note = demo ? el("p",{class:"note"}, el("b",{text:"উদাহরণের হিসাব দেখানো হচ্ছে। "}), "নিজের কয়েন বিক্রি বা সম্পদ বিক্রি লিখলে এখানে আপনার নিজের লাভ-ক্ষতি দেখাবে।") : null;
+    $("pl-demo-tag").hidden = !demo; const note = null;
     const form = can ? plForm(C) : null;
     // filters
     const years = [...new Set(C.ev.map(e=>plYear(e.date)).filter(Boolean))].sort((a,b)=>b-a);
@@ -6771,11 +6814,23 @@ body.gated { overflow-y: auto; }
       const aiHistory = [];
       let aiBusy = false;
 
-      const getKey = ()=>{ try{ return (localStorage.getItem(keyStore())||"").trim(); }catch(_){ return ""; } };
+      // several Gemini keys, kept as a JSON list (an older single key is read as a list of one)
+      const getKeys = ()=>{ try{ const raw = (localStorage.getItem(keyStore())||"").trim(); if(!raw) return []; if(raw[0]==="["){ const a = JSON.parse(raw); return Array.isArray(a) ? a.map(x=>String(x||"").trim()).filter(Boolean) : []; } return [raw]; }catch(_){ return []; } };
+      const setKeys = (a)=>{ try{ const u = [...new Set(a.map(x=>String(x||"").trim()).filter(Boolean))]; if(u.length) localStorage.setItem(keyStore(), JSON.stringify(u)); else localStorage.removeItem(keyStore()); }catch(_){} };
+      const getKey = ()=> getKeys()[0] || "";
+      let keyAt = 0; // index of the key that answered last
+      const maskKey = (k)=> k.length > 10 ? k.slice(0,4)+"…"+k.slice(-4) : "••••";
       const syncKeyUi = ()=>{
-        const k = getKey();
-        keyIn.value = k;
-        modeTxt.textContent = k ? "গুগল এআই স্টুডিও · জেমিনি যুক্ত" : "লোকাল স্মার্ট বিশ্লেষণ চালু (কী ছাড়া)";
+        const ks = getKeys();
+        keyIn.value = "";
+        if(keyAt >= ks.length) keyAt = 0;
+        $("ai-key-list").replaceChildren(...ks.map((k,i)=>{
+          const del = el("button",{type:"button",class:"btn ghost sm",text:"মুছুন","aria-label":"কী "+bn(i+1)+" মুছুন"});
+          del.addEventListener("click",()=>{ setKeys(getKeys().filter((_,j)=>j!==i)); syncKeyUi(); toast("কী মুছে ফেলা হয়েছে"); });
+          return el("li",null, el("span",null, el("b",{text:"কী "+bn(i+1)+": "}), maskKey(k), i===keyAt && ks.length>1 ? el("small",{text:" · এখন চালু"}) : null), del);
+        }));
+        $("ai-key-clear").hidden = ks.length < 2;
+        modeTxt.textContent = ks.length ? "গুগল এআই স্টুডিও · জেমিনি যুক্ত"+(ks.length>1 ? " ("+bn(ks.length)+"টি কী)" : "") : "লোকাল স্মার্ট বিশ্লেষণ চালু (কী ছাড়া)";
       };
       const openAi = (open)=>{
         if(!open && typeof stopVoice === "function") stopVoice();
@@ -6792,13 +6847,15 @@ body.gated { overflow-y: auto; }
       $("ai-key-toggle").addEventListener("click",()=>{ keyBox.hidden = !keyBox.hidden; if(!keyBox.hidden) keyIn.focus(); });
       $("ai-key-save").addEventListener("click",()=>{
         const v = keyIn.value.trim();
-        if(!v){ toast("আগে গুগল এআই স্টুডিও-র এপিআই কী লিখুন"); return; }
-        try{ localStorage.setItem(keyStore(), v); }catch(_){}
-        syncKeyUi(); keyBox.hidden = true; toast("জেমিনি এপিআই কী ব্রাউজারে সেভ হয়েছে");
+        if(!v){ toast("আগে গুগল এআই স্টুডিও-র এপিআই কী লিখুন"); keyIn.focus(); return; }
+        const ks = getKeys();
+        if(ks.includes(v)){ toast("এই কী আগেই যোগ করা আছে"); keyIn.value = ""; return; }
+        setKeys([...ks, v]);
+        syncKeyUi(); toast("জেমিনি এপিআই কী যোগ হয়েছে (মোট "+bn(ks.length+1)+"টি)");
       });
       $("ai-key-clear").addEventListener("click",()=>{
-        try{ localStorage.removeItem(keyStore()); }catch(_){}
-        syncKeyUi(); toast("এপিআই কী মুছে ফেলা হয়েছে");
+        setKeys([]); keyAt = 0;
+        syncKeyUi(); toast("সব এপিআই কী মুছে ফেলা হয়েছে");
       });
       syncKeyUi();
 
@@ -6885,12 +6942,17 @@ body.gated { overflow-y: auto; }
         return "### টাকার খাতা সারসংক্ষেপ ("+D+")\n- **মোট পোর্টফোলিও মূল্য:** "+money(total)+"\n- **মোট বিনিয়োগ:** "+money(totalInv)+"\n- **মোট লাভ/ক্ষতি:** "+signed(totalGain)+"\n- **ক্রিপ্টো:** "+money(cIn)+" · **অন্যান্য সম্পদ:** "+money(aVal)+"\n- **এই মাসের নেট আয়-ব্যয়:** "+moneyCur(ctx.monthlyCash.net,"BDT")+" · **পাওনা − দেনা:** "+moneyCur(ctx.debts.receivableTotal - ctx.debts.payableTotal,"BDT");
       }
       async function askGemini(prompt){
-        const key = getKey();
-        if(!key) return localAiReply(prompt);
+        const keys = getKeys();
+        if(!keys.length) return localAiReply(prompt);
         const ctx = JSON.stringify(buildAiContext());
         const contents = aiHistory.slice(-10).map(m=>({role:m.role==="user"?"user":"model", parts:[{text:m.text}]}));
         contents.push({role:"user", parts:[{text: prompt}]});
-        const res = await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key="+encodeURIComponent(key), {
+        // try the key that worked last, then the others; move on when a key is out of quota, invalid or the service is busy
+        let res = null, lastErr = null;
+        for(let n=0; n<keys.length; n++){
+          const idx = (keyAt + n) % keys.length, key = keys[idx];
+          try{
+          res = await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key="+encodeURIComponent(key), {
           method: "POST",
           headers: {"Content-Type": "application/json"},
           body: JSON.stringify({
@@ -6898,10 +6960,15 @@ body.gated { overflow-y: auto; }
             contents
           })
         });
-        if(!res.ok){
+          }catch(e){ lastErr = e; res = null; continue; }
+          if(res.ok){ if(keyAt !== idx){ keyAt = idx; syncKeyUi(); } break; }
           const errObj = await res.json().catch(()=>({}));
-          throw new Error(errObj?.error?.message || ("HTTP "+res.status));
+          lastErr = new Error((keys.length>1 ? "কী "+bn(idx+1)+": " : "")+(errObj?.error?.message || ("HTTP "+res.status)));
+          const st = res.status;
+          if(!(st===429 || st===403 || st===401 || st===400 || st>=500)) throw lastErr;
+          res = null;
         }
+        if(!res) throw lastErr || new Error("Gemini did not answer");
         const data = await res.json();
         const txt = data?.candidates?.[0]?.content?.parts?.map(p=>p.text||"").join("") || "";
         return txt.trim() || localAiReply(prompt);
@@ -7218,6 +7285,7 @@ body.gated { overflow-y: auto; }
         watchTool: (_srv, tool, args, cb, opts)=>{
           const ms = (opts && opts.refetchInterval) || 60000;
           const t = setInterval(async ()=>{
+            if(document.hidden) return; // the visibility handler catches up when the app comes back
             try{ const res = await mcp.callTool(_srv, tool, args, {cache:{staleTime: ms-1000, gcTime:600000}}); cb({type:"data", result:res}); }
             catch(e){ cb({type:"error", error:e}); }
           }, ms);
