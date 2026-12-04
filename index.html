@@ -1505,6 +1505,52 @@ body.gated { overflow-y: auto; }
 .gate-points .ic { flex: none; width: 18px; height: 18px; margin-top: 2px; color: var(--color-accent); }
 .gate-foot { margin: 0; font-size: var(--text-xs); color: var(--color-muted); text-align: center; }
 .auth-google[hidden], .auth-div[hidden] { display: none !important; }
+
+/* ---- receipts on entries ---- */
+.rc-lbl { font-size: var(--text-sm); color: var(--color-muted); }
+.rc-slot { display: grid; gap: var(--space-2xs); }
+.rc-slot .ph-strip:empty { display: none; }
+.rc-chip { display: inline-flex; align-items: center; gap: 4px; padding: 2px; margin-inline-start: var(--space-2xs); border: var(--rule-hair, 1px) solid var(--color-rule); border-radius: 8px; background: var(--surface); color: var(--color-muted); font-size: var(--text-xs); cursor: zoom-in; vertical-align: middle; }
+.rc-chip img { width: 30px; height: 30px; object-fit: cover; border-radius: 6px; display: block; }
+.rc-chip .ic { width: 18px; height: 18px; margin: 6px; }
+.rc-chip span { padding-inline-end: 4px; }
+.cash-row .rc-chip { margin-inline: var(--space-2xs); }
+.lg-d .rc-chip, td.date .rc-chip { display: flex; width: max-content; margin: 4px 0 0; }
+
+/* ---- লাভ-ক্ষতির খাতা ---- */
+.link-btn { background: none; border: 0; padding: 0; color: var(--color-accent); font: inherit; font-size: var(--text-xs); cursor: pointer; text-decoration: underline; text-underline-offset: 2px; }
+.pl-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: var(--space-xs); margin: var(--space-sm) 0; }
+.pl-tile { display: grid; gap: 2px; padding: var(--space-sm); border: var(--rule-hair, 1px) solid var(--color-rule); border-radius: var(--radius-inner, 12px); background: var(--surface); }
+.pl-tile .lbl { font-size: var(--text-xs); color: var(--color-muted); }
+.pl-tile b { font-size: var(--text-lg, 1.1rem); font-variant-numeric: tabular-nums; }
+.pl-tile small { font-size: var(--text-xs); color: var(--color-muted); }
+@media (max-width: 520px){ .pl-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } .pl-tile { padding: var(--space-xs) var(--space-sm); } .pl-tile b { font-size: var(--text-md, 1rem); } .pl-tile.accent { grid-column: 1 / -1; } }
+.pl-tile.up b, .pl-v.up, td.up { color: var(--color-gain, var(--color-accent)); }
+.pl-tile.down b, .pl-v.down, td.down { color: var(--color-loss, var(--color-accent-2)); }
+.pl-tile.accent { border-color: color-mix(in oklab, var(--color-accent) 50%, var(--color-rule)); background: color-mix(in oklab, var(--color-accent) 8%, var(--surface)); }
+.pl-acts { margin-bottom: var(--space-sm); flex-wrap: wrap; }
+.pl-form { display: grid; gap: var(--space-xs); padding: var(--space-md); margin-bottom: var(--space-md); border: var(--rule-hair, 1px) solid color-mix(in oklab, var(--color-accent) 45%, var(--color-rule)); border-radius: var(--radius-card, 16px); background: color-mix(in oklab, var(--color-accent) 5%, var(--surface)); }
+.pl-form h3 { margin: 0; font-size: var(--text-base, 1rem); }
+.pl-filters { align-items: end; }
+.pl-fy { display: flex; align-items: center; gap: 6px; font-size: var(--text-sm); padding-bottom: 8px; }
+.pl-h3 { margin: var(--space-md) 0 var(--space-2xs); font-size: var(--text-base, 1rem); }
+.pl-list { list-style: none; margin: 0; padding: 0; display: grid; }
+.pl-row { display: grid; grid-template-columns: auto 1fr auto auto; gap: var(--space-sm); align-items: start; padding: var(--space-sm) 0; border-bottom: var(--rule-hair, 1px) solid var(--color-rule); }
+.pl-ic { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; background: color-mix(in oklab, var(--color-accent) 12%, transparent); color: var(--color-accent); }
+.pl-ic.asset { background: color-mix(in oklab, var(--color-accent-2, var(--color-accent)) 14%, transparent); color: var(--color-accent-2, var(--color-accent)); }
+.pl-ic.move { background: color-mix(in oklab, var(--color-muted) 14%, transparent); color: var(--color-muted); }
+.pl-ic .ic { width: 18px; height: 18px; }
+.pl-t { display: grid; gap: 2px; min-width: 0; }
+.pl-t small { font-size: var(--text-xs); color: var(--color-muted); }
+.pl-v { font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.pl-chips { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 2px; }
+.pl-chip { font-size: var(--text-xs); padding: 1px 8px; border-radius: 999px; background: color-mix(in oklab, var(--color-muted) 14%, transparent); }
+.pl-chip.ok { background: color-mix(in oklab, var(--color-accent) 16%, transparent); color: var(--color-accent); }
+.pl-chip.warn { background: color-mix(in oklab, var(--color-accent-2, var(--color-accent)) 16%, transparent); color: var(--color-accent-2, var(--color-accent)); }
+.pl-row-acts { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+.pl-years { min-width: 0; }
+.pl-years td.r, .pl-years th.r { text-align: right; }
+@media (max-width: 40rem) { .pl-row { grid-template-columns: auto 1fr auto; } .pl-row > :nth-child(4) { grid-column: 2 / -1; } }
 </style>
 </head>
 <body>
@@ -1588,7 +1634,7 @@ body.gated { overflow-y: auto; }
         <dl class="tally">
           <div><dt>মোট বিনিয়োগ</dt><dd class="v" id="s-cost">০</dd><dd class="s" id="s-cost-sub">হাতে থাকা কয়েনের খরচ</dd></div>
           <div><dt>মোট লাভ/ক্ষতি</dt><dd class="v" id="s-unreal">০</dd><dd class="s" id="s-unreal-pct"></dd></div>
-          <div><dt>বাস্তবায়িত লাভ/ক্ষতি</dt><dd class="v" id="s-real">০</dd><dd class="s" id="s-real-sub">বিক্রি থেকে</dd></div>
+          <div><dt>বাস্তবায়িত লাভ/ক্ষতি</dt><dd class="v" id="s-real">০</dd><dd class="s" id="s-real-sub">বিক্রি থেকে</dd><dd class="s"><button class="link-btn" type="button" id="s-real-go">হিস্ট্রি ও পুনঃবিনিয়োগ →</button></dd></div>
         </dl>
         <div class="split" id="split" hidden>
           <h2 class="split-h" id="split-h">খাতভিত্তিক হিসাব</h2>
@@ -1657,6 +1703,7 @@ body.gated { overflow-y: auto; }
           </div>
           <div class="fld" id="c-wallet-fld" hidden><label for="c-wallet">ওয়ালেট (ঐচ্ছিক)</label><select id="c-wallet"></select></div>
           <div class="fld"><label for="c-note">বিবরণ (ঐচ্ছিক)</label><input id="c-note" placeholder="কাঁচাবাজার, অফিসের যাতায়াত, এই মাসের বেতন" autocomplete="off" maxlength="120"></div>
+          <div class="fld rc-fld"><span class="rc-lbl">রসিদ বা ছবি (ঐচ্ছিক)</span><div class="rc-slot" id="c-rc"></div></div>
           <p class="err" id="c-err" role="alert"></p>
           <div class="backup-row"><button class="btn" type="submit" id="c-submit">খাতায় লিখুন</button><button class="btn ghost" type="button" id="c-cancel" hidden>বাতিল</button><button class="btn ghost" type="button" id="c-save-quick" title="এই লেখাটা কুইক এন্ট্রি হিসেবে রাখুন">কুইক এন্ট্রি বানান</button></div>
         </form>
@@ -1704,6 +1751,7 @@ body.gated { overflow-y: auto; }
               <div class="fld"><label for="d-phone">ফোন নম্বর (ঐচ্ছিক)</label><input id="d-phone" inputmode="tel" placeholder="০১৭১১-০০০০০০" autocomplete="off" maxlength="20"></div>
             </div>
             <div class="fld"><label for="d-note">বিবরণ (ঐচ্ছিক)</label><input id="d-note" placeholder="দোকানের জন্য ধার, প্রথম কিস্তি ফেরত" autocomplete="off" maxlength="120"></div>
+            <div class="fld rc-fld"><span class="rc-lbl">রসিদ বা ছবি (ঐচ্ছিক)</span><div class="rc-slot" id="d-rc"></div></div>
             <p class="err" id="d-err" role="alert"></p>
             <div><button class="btn" type="submit" id="d-submit">খাতায় লিখুন</button></div>
           </form>
@@ -1771,7 +1819,7 @@ body.gated { overflow-y: auto; }
       </div>
 
       <section class="glass panel" id="view-assets" hidden>
-        <div class="panel-h"><h2>অন্যান্য সম্পদ</h2><button class="btn sm" type="button" id="as-new"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg>নতুন সম্পদ</button></div>
+        <div class="panel-h"><h2>অন্যান্য সম্পদ</h2><button class="btn ghost sm pl-go" type="button">লাভ-ক্ষতির খাতা</button><button class="btn sm" type="button" id="as-new"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg>নতুন সম্পদ</button></div>
         <p class="help">জমি, ফ্ল্যাট, ব্যবসা, স্বর্ণ, শেয়ার, সঞ্চয়পত্রসহ যেকোনো বিনিয়োগ এখানে রাখুন। এগুলোর বাজারদর অ্যাপ নিজে জানে না, তাই বর্তমান মূল্য আপনি মাঝে মাঝে আপডেট করবেন। ভাড়া বা মুনাফা পেলে আয় হিসেবে যোগ করুন।</p>
         <div class="note" id="as-demo" hidden><p><b>এগুলো উদাহরণ।</b> প্রথম সম্পদ যোগ করলেই উদাহরণ সরে যাবে।</p></div>
         <dl class="tally as-tally" id="as-tally"></dl>
@@ -1814,7 +1862,7 @@ body.gated { overflow-y: auto; }
       </section>
 
       <section class="glass panel" id="view-tx" hidden>
-        <div class="panel-h"><h2>সব লেনদেন</h2><button class="btn ghost sm" id="export-btn" type="button"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg>সিএসভি ফাইল নামান</button></div>
+        <div class="panel-h"><h2>সব লেনদেন</h2><button class="btn ghost sm pl-go" type="button">লাভ-ক্ষতির খাতা</button><button class="btn ghost sm" id="export-btn" type="button"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg>সিএসভি ফাইল নামান</button></div>
         <div class="filters">
           <div class="fld"><label for="tx-type-f">ধরন</label><select id="tx-type-f"><option value="">সব ধরন</option><option value="buy">কেনা</option><option value="sell">বিক্রি</option><option value="transfer">ট্রান্সফার</option><option value="income">আয়</option></select></div>
           <div class="fld"><label for="tx-coin-f">কয়েন</label><input id="tx-coin-f" placeholder="যেমন: বিটিসি" autocomplete="off"></div>
@@ -1823,6 +1871,12 @@ body.gated { overflow-y: auto; }
           <thead><tr><th>তারিখ</th><th>ধরন</th><th>কয়েন</th><th>পরিমাণ</th><th>দাম</th><th>ফি</th><th>মোট</th><th><span class="visually-hidden">কাজ</span></th></tr></thead>
           <tbody id="tx-body"></tbody>
         </table></div>
+      </section>
+
+      <section class="glass panel" id="view-pl" hidden aria-labelledby="pl-h">
+        <div class="panel-h"><h2 id="pl-h">লাভ-ক্ষতির খাতা</h2><button class="btn ghost sm" id="pl-csv" type="button"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg>সিএসভি ফাইল</button></div>
+        <p class="help">কয়েন বা সম্পদ বিক্রি, রিওয়ার্ড, ভাড়া আর মুনাফা থেকে যা লাভ বা ক্ষতি হয়েছে, তার পুরো হিস্ট্রি। লাভের টাকা আবার বিনিয়োগ করলে বা হাতে তুললে এখানে লিখে রাখুন, আর ক্ষতি লাভের সাথে সমন্বয় করুন।</p>
+        <div id="pl-body"></div>
       </section>
 
       <section class="glass panel" id="view-plan" hidden>
@@ -1940,6 +1994,7 @@ body.gated { overflow-y: auto; }
           <div class="row2">
             <div class="fld"><label for="qc-date">তারিখ</label><input id="qc-date" type="date"></div>
             <div class="fld"><label for="qc-note">বিবরণ (ঐচ্ছিক)</label><input id="qc-note" placeholder="বাজার, নাস্তা, বেতন…" autocomplete="off" maxlength="120"></div>
+            <div class="fld rc-fld"><span class="rc-lbl">রসিদ বা ছবি (ঐচ্ছিক)</span><div class="rc-slot" id="qc-rc"></div></div>
           </div>
           <p class="err" id="qc-err" role="alert"></p>
           <button class="btn" id="qc-submit" type="submit" style="width:100%">ব্যয় যোগ করুন</button>
@@ -1975,6 +2030,7 @@ body.gated { overflow-y: auto; }
             <div class="fld pick" id="fw-to" hidden><label for="f-to">কোথায় পাঠালেন</label><input id="f-to" placeholder="যেমন: ট্রাস্ট ওয়ালেট" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="f-to-list"><div class="pick-list" id="f-to-list" role="listbox" hidden></div></div>
           </div>
           <div class="fld"><label for="f-note">নোট (ঐচ্ছিক)</label><input id="f-note" placeholder="কেন কিনলাম বা বিক্রি করলাম"></div>
+          <div class="fld rc-fld"><span class="rc-lbl">রসিদ বা ছবি (ঐচ্ছিক)</span><div class="rc-slot" id="f-rc"></div></div>
           <div class="calc" aria-live="polite"><span id="f-total-l">মোট খরচ</span><span class="calc-v"><span class="num" id="f-total">$০</span><small id="f-total-sub"></small></span></div>
           <p class="err" id="f-err" role="alert"></p>
           <button class="btn" id="f-submit" type="submit">লেনদেন যোগ করুন</button>
@@ -2760,7 +2816,7 @@ body.gated { overflow-y: auto; }
     const cvU = (v, c)=>{ const r = conv(v, c, D); if(r==null){ missing.add(c); return v; } return r; };
     const cvL = (v, c)=>{ const r = conv(v, c, D); if(r==null){ missing.add(c); return v; } return r; };
     const all = [...L.tx].sort((a,b)=> (a.date<b.date?-1:a.date>b.date?1:(a.ts||0)-(b.ts||0)));
-    const pos = {}; const lastP = {};
+    const pos = {}; const lastP = {}; const events = [];
     const P = (coin, v)=>{ const k = coin+"\u0001"+vkey(v); return pos[k] || (pos[k] = {coin, vk:vkey(v), venue:vname(v), qty:0, cost:0, realized:0, income:0, oversold:false}); };
     const out = (p, q)=>{ const moved = Math.min(q, p.qty); if(q > p.qty + 1e-12) p.oversold = true; const avg = p.qty>0 ? p.cost/p.qty : 0; p.qty -= moved; p.cost -= avg*moved; if(p.qty < 1e-12){ p.qty = 0; p.cost = 0; } return {moved, avg}; };
     for(const t of all){
@@ -2769,8 +2825,10 @@ body.gated { overflow-y: auto; }
       const price = t.type==="transfer" ? 0 : (isSell ? cvL(t.price||0, tc) : cvU(t.price||0, tc));
       if((t.type==="buy"||t.type==="sell"||t.type==="income") && t.price>0) lastP[t.coin] = cvL(t.price, tc);
       if(t.type==="buy"){ const p = P(t.coin,t.venue); p.qty += t.qty; p.cost += t.qty*price + fee; }
-      else if(t.type==="income"){ const p = P(t.coin,t.venue); p.qty += t.qty; p.cost += t.qty*price; p.income += t.qty*price; }
-      else if(t.type==="sell"){ const p = P(t.coin,t.venue); const {moved, avg} = out(p, t.qty); p.realized += moved*price - fee - avg*moved; }
+      else if(t.type==="income"){ const p = P(t.coin,t.venue); p.qty += t.qty; p.cost += t.qty*price; p.income += t.qty*price;
+        if(t.qty*price>0) events.push({id:"ci:"+t.id, src:"coin", type:"income", date:t.date, title:t.coin+" রিওয়ার্ড বা আয়", sub:vname(t.venue), qty:t.qty, proceeds:t.qty*price, cost:0, pl:t.qty*price}); }
+      else if(t.type==="sell"){ const p = P(t.coin,t.venue); const {moved, avg} = out(p, t.qty); const pl = moved*price - fee - avg*moved; p.realized += pl;
+        events.push({id:"tx:"+t.id, src:"coin", type:"sell", date:t.date, title:t.coin+" বিক্রি", sub:vname(t.venue)+" · "+qtyFmt(moved)+" "+t.coin, qty:moved, proceeds:moved*price - fee, cost:avg*moved, pl}); }
       else if(t.type==="transfer"){
         const a = P(t.coin,t.venue), b = P(t.coin,t.toVenue);
         const {moved, avg} = out(a, t.qty);
@@ -2796,7 +2854,7 @@ body.gated { overflow-y: auto; }
     const cost = rows.reduce((s,r)=>s+r.cost,0);
     rows.forEach(r=> r.share = total>0 ? r.value/total*100 : 0);
     const sorted = vsel==null ? all : all.filter(t=>vkey(t.venue)===vsel || (t.type==="transfer" && vkey(t.toVenue)===vsel));
-    return {rows,total,cost,unreal:total-cost,realized,income,sorted,missing:[...missing]};
+    return {rows,total,cost,unreal:total-cost,realized,income,sorted,missing:[...missing],events};
   }
   function holding(L, coin, venue, skipId){
     const R = compute(skipId ? {...L, tx: L.tx.filter(t=>t.id!==skipId)} : L, vkey(venue));
@@ -2945,7 +3003,7 @@ body.gated { overflow-y: auto; }
 
     renderStatement(venueSel ? compute(L, null) : R); renderHome(L);
 
-    renderHoldings(R, demo); renderTx(R, demo); renderPlan(R, L, demo); renderDonut(R); renderAlerts(); renderPerf(); renderAssets(); renderDrive();
+    renderHoldings(R, demo); renderTx(R, demo); renderPlan(R, L, demo); if(view==="pl") renderPL(); renderDonut(R); renderAlerts(); renderPerf(); renderAssets(); renderDrive();
     syncLive(); maybeAutoDrive(); checkGoals();
   }
 
@@ -3119,6 +3177,8 @@ body.gated { overflow-y: auto; }
       const dateTd = el("td",{class:"date"}, fmtDate(t.date) || bn(t.date));
       const where = xfer ? vname(t.venue)+" থেকে "+vname(t.toVenue) : (t.venue||"");
       if(where || t.note) dateTd.append(el("span",{class:"note-line",text:[where,t.note].filter(Boolean).join(", ")}));
+      const txChip = rcChip(t.photos, t.coin+" "+(TYPE_LABEL[t.type]||""), isDemo() ? null : (ph)=>{ const n2 = base(); n2.tx = n2.tx.map(x=> x.id===t.id ? {...x, photos:(x.photos||[]).filter(q=>q && q.id!==ph.id)} : x); save(n2); });
+      if(txChip) dateTd.append(txChip);
       tb.append(el("tr",null, dateTd,
         el("td",null, el("span",{class:"pill "+(TYPE_PILL[t.type]||"buy"),text:TYPE_LABEL[t.type]||t.type})),
         el("td",{class:"sym"}, t.coin),
@@ -3666,16 +3726,24 @@ body.gated { overflow-y: auto; }
   // ---- photos: compressed on the phone, stored as artifact assets, ids kept in the ledger ----
   let assetStore = null, asPhotoAdd = null, asSig = "";
   const STAGE = {buy:"কেনার সময়", open:"শুরুর সময়", sell:"বিক্রির সময়", withdraw:"টাকা তোলার সময়", repaid:"ফেরত পাওয়ার সময়", later:"পরে তোলা", after:"পরে তোলা", entry:"হিসাবের সাথে"};
+  // every photo is shrunk to at most 200 KB before it is saved (browser, cloud or artifact), stepping size and quality down until it fits
+  const PHOTO_MAX = 200*1024;
   async function compressImage(file){
-    if(file.type==="image/gif") return file;
+    if(file.size <= PHOTO_MAX && /^image\/(png|jpeg|webp|gif)$/.test(file.type)) return file;
     const url = URL.createObjectURL(file);
     try{
       const img = await new Promise((res, rej)=>{ const i = new Image(); i.onload = ()=>res(i); i.onerror = ()=>rej({code:"unsupported_type"}); i.src = url; });
-      const max = 1600, k = Math.min(1, max/Math.max(img.naturalWidth, img.naturalHeight)); const w = Math.max(1, Math.round(img.naturalWidth*k)), h = Math.max(1, Math.round(img.naturalHeight*k));
-      const c = document.createElement("canvas"); c.width = w; c.height = h; c.getContext("2d").drawImage(img, 0, 0, w, h);
-      const blob = await new Promise(res=> c.toBlob(res, "image/jpeg", 0.82));
-      if(blob && (blob.size < file.size || !/^image\/(png|jpeg|webp)$/.test(file.type))) return blob;
-      return file;
+      let best = null;
+      for(const [max, q] of [[1600,0.8],[1400,0.72],[1280,0.66],[1100,0.6],[960,0.55],[800,0.5],[640,0.45],[480,0.4]]){
+        const k = Math.min(1, max/Math.max(img.naturalWidth, img.naturalHeight)); const w = Math.max(1, Math.round(img.naturalWidth*k)), h = Math.max(1, Math.round(img.naturalHeight*k));
+        const c = document.createElement("canvas"); c.width = w; c.height = h; const g = c.getContext("2d");
+        g.fillStyle = "#fff"; g.fillRect(0, 0, w, h); g.drawImage(img, 0, 0, w, h);
+        const blob = await new Promise(res=> c.toBlob(res, "image/jpeg", q));
+        if(!blob) continue;
+        best = blob;
+        if(blob.size <= PHOTO_MAX) break;
+      }
+      return best || file;
     } finally { URL.revokeObjectURL(url); }
   }
   async function uploadAll(files, onStep){
@@ -3720,6 +3788,7 @@ body.gated { overflow-y: auto; }
     assetStore.getUrl(phId).then(u=>{ if(u){ localPhotoUrls.set(phId, u); imgEl.src = u; } else if(onErr) onErr(); }).catch(()=>{ if(onErr) onErr(); });
   }
   function resetAsPick(){
+    rcResetAll();
     const noteTxt = isLocalMode ? "ছবি তুলুন বা ফোন থেকে বেছে নিন। ব্রাউজারে নিরাপদে সংরক্ষিত থাকবে।" : "ছবি তুলুন বা ফোন থেকে বেছে নিন। একসাথে কয়েকটা দেওয়া যায়।";
     const offTxt = "ছবি রাখতে claude.ai-তে নিজের অ্যাকাউন্টে অ্যাপটা খুলুন।";
     if(assetStore){
@@ -3732,6 +3801,7 @@ body.gated { overflow-y: auto; }
   }
   let lb = {list:[], i:0, assetId:null, opener:null, confirm:false};
   function openLb(a, i, opener){ lb = {list:(a.photos||[]).filter(ph=>ph && ph.id), i, assetId:a.id, opener, confirm:false, ro: assetsDemo() || !assetStore}; if(!lb.list.length) return; paintLb(); $("lightbox").hidden = false; $("lb-close").focus(); }
+  function openPhotoView(list, opener, label, onDelete){ lb = {list:(list||[]).filter(ph=>ph && ph.id), i:0, assetId:null, opener, confirm:false, ro: !onDelete || !assetStore, onDelete, label}; if(!lb.list.length) return; paintLb(); $("lightbox").hidden = false; $("lb-close").focus(); }
   function closeLb(){ $("lightbox").hidden = true; $("lb-pic").replaceChildren();
     if(lb.opener && document.contains(lb.opener)){ lb.opener.focus(); return; }
     const art = [...document.querySelectorAll("article.asset")].find(x=>x.dataset.aid===lb.assetId);
@@ -3739,8 +3809,8 @@ body.gated { overflow-y: auto; }
   function paintLb(){
     const ph = lb.list[lb.i]; if(!ph){ closeLb(); return; }
     const cap = [STAGE[ph.stage]||"", ph.caption!==STAGE[ph.stage] ? ph.caption : "", ph.at ? bnDateObj(new Date(+ph.at),{short:true}) : ""].filter(Boolean).join(", ");
-    $("lb-cap").textContent = cap || "ছবি";
-    const im = el("img",{alt: cap || "সম্পদের ছবি"}); attachPhotoSrc(im, ph.id, ()=>{ $("lb-cap").textContent = (cap ? cap+", " : "")+"ছবিটা খোলা যাচ্ছে না"; }); $("lb-pic").replaceChildren(im);
+    $("lb-cap").textContent = [lb.label, cap].filter(Boolean).join(", ") || "ছবি";
+    const im = el("img",{alt: cap || lb.label || "সম্পদের ছবি"}); attachPhotoSrc(im, ph.id, ()=>{ $("lb-cap").textContent = (cap ? cap+", " : "")+"ছবিটা খোলা যাচ্ছে না"; }); $("lb-pic").replaceChildren(im);
     $("lb-count").textContent = bn(lb.i+1)+"/"+bn(lb.list.length);
     $("lb-prev").hidden = $("lb-next").hidden = lb.list.length < 2;
     const act = $("lb-actions"); act.replaceChildren();
@@ -3750,7 +3820,7 @@ body.gated { overflow-y: auto; }
   }
   function lbDelete(){
     const ph = lb.list[lb.i]; if(!ph) return; const aid = lb.assetId;
-    saveAssets(l=>{ const x = l.find(y=>y.id===aid); if(x) x.photos = (x.photos||[]).filter(q=>q.id!==ph.id); });
+    if(lb.onDelete) lb.onDelete(ph); else saveAssets(l=>{ const x = l.find(y=>y.id===aid); if(x) x.photos = (x.photos||[]).filter(q=>q.id!==ph.id); });
     if(assetStore) assetStore.delete(ph.id).catch(()=>{});
     lb.list.splice(lb.i, 1); lb.confirm = false;
     if(!lb.list.length){ closeLb(); return; }
@@ -3764,6 +3834,42 @@ body.gated { overflow-y: auto; }
     if(e.key==="Escape"){ e.preventDefault(); closeLb(); } else if(e.key==="ArrowLeft" && lb.list.length>1) $("lb-prev").click(); else if(e.key==="ArrowRight" && lb.list.length>1) $("lb-next").click();
     else if(e.key==="Tab"){ const f = [...$("lightbox").querySelectorAll("button")].filter(x=>!x.hidden && x.offsetParent!==null); if(!f.length) return; const i = f.indexOf(document.activeElement);
       if(e.shiftKey && i<=0){ e.preventDefault(); f[f.length-1].focus(); } else if(!e.shiftKey && (i<0 || i===f.length-1)){ e.preventDefault(); f[0].focus(); } } });
+  // ---- receipts: photos (camera or gallery) kept with a cash entry, a পাওনা-দেনা line or a coin transaction ----
+  const rcFields = {};
+  function rcField(pfx){
+    const slot = $(pfx+"-rc"); if(!slot) return null;
+    const f = rcFields[pfx] = {old:[], drop:[], pick:null, oldBox:null};
+    if(!assetStore){ slot.replaceChildren(el("p",{class:"help",text: isLocalMode ? "এই ব্রাউজারে ছবি রাখা যাচ্ছে না।" : "রসিদের ছবি রাখতে claude.ai-তে নিজের অ্যাকাউন্টে অ্যাপটা খুলুন।"})); return f; }
+    f.pick = photoPicker(pfx+"-rcp");
+    f.oldBox = el("div",{class:"ph-strip rc-old"});
+    slot.replaceChildren(f.oldBox, f.pick.node);
+    return f;
+  }
+  function rcResetAll(){ ["c","qc","d","f"].forEach(rcField); }
+  function rcPaintOld(f){
+    if(!f || !f.oldBox) return;
+    f.oldBox.replaceChildren(...f.old.map((ph,i)=>{
+      const im = el("img",{alt:"আগের রসিদ "+bn(i+1)}); attachPhotoSrc(im, ph.id);
+      const x = el("button",{type:"button",class:"ph-x","aria-label":"এই রসিদ বাদ দিন"}); x.append(svgIcon("x"));
+      x.addEventListener("click",()=>{ f.drop.push(ph); f.old.splice(i,1); rcPaintOld(f); });
+      return el("span",{class:"ph-thumb"}, im, x);
+    }));
+  }
+  function rcLoadOld(pfx, photos){ const f = rcField(pfx); if(!f || !f.oldBox) return; f.old = (photos||[]).filter(ph=>ph && ph.id).slice(); rcPaintOld(f); }
+  async function rcCollect(pfx, btn){
+    const f = rcFields[pfx]; if(!f) return null;
+    const add = (f.pick && f.pick.files.length) ? await uploadPick(f.pick, "receipt", "", btn) : [];
+    return {list:[...f.old, ...add].map(ph=>({id:ph.id, at:ph.at||Date.now()})), drop:f.drop.slice()};
+  }
+  function rcCommit(res){ if(res && assetStore) res.drop.forEach(ph=>assetStore.delete(ph.id).catch(()=>{})); }
+  function rcChip(photos, label, onDelete){
+    const list = (photos||[]).filter(ph=>ph && ph.id); if(!list.length) return null;
+    const b = el("button",{type:"button",class:"rc-chip",title:"রসিদ দেখুন","aria-label":label+": "+bn(list.length)+"টি রসিদের ছবি দেখুন"});
+    const im = el("img",{alt:""}); attachPhotoSrc(im, list[0].id, ()=>{ im.replaceWith(svgIcon("image")); });
+    b.append(im); if(list.length>1) b.append(el("span",{text:bn(list.length)}));
+    b.addEventListener("click",(ev)=>{ ev.stopPropagation(); openPhotoView(list, b, label, onDelete); });
+    return b;
+  }
   // ---- tax and VAT rates the owner sets ----
   const demoTax = {buy:{}, sell:{}};
   function taxRate(phase, k){ const t = (ledger && ledger.taxRates && ledger.taxRates[phase]) || (!canSave ? demoTax[phase] : null); const v = t && +t[k]; return v>0 ? v : 0; }
@@ -4171,7 +4277,7 @@ body.gated { overflow-y: auto; }
   $("qm-asset").addEventListener("change",()=>setQuickMode("asset"));
   resetQaForm(); setQuickMode("coin");
 
-  function clearForm(){ ["f-qty","f-price","f-fee","f-note"].forEach(id=>$(id).value=""); tcurTouched = false; $("f-tcur").value = defaultTxCur(); }
+  function clearForm(){ rcField("f"); ["f-qty","f-price","f-fee","f-note"].forEach(id=>$(id).value=""); tcurTouched = false; $("f-tcur").value = defaultTxCur(); }
   function startEdit(t){
     editingId = t.id;
     setQuickMode("coin");
@@ -4180,13 +4286,14 @@ body.gated { overflow-y: auto; }
     $("f-price").value = t.price ? bn(String(t.price)) : ""; $("f-fee").value = t.fee ? bn(String(t.fee)) : "";
     $("f-venue").value = t.venue || ""; $("f-to").value = t.toVenue || ""; $("f-note").value = t.note || "";
     $("f-tcur").value = txCur(t, current()); tcurTouched = true;
+    rcLoadOld("f", t.photos);
     $("form-h").textContent = "লেনদেন সম্পাদনা"; $("f-cancel").hidden = false; $("f-err").textContent = "";
     syncTypeFields();
     if(isPhone()) setSheet(true); else { $("tx-form").scrollIntoView({behavior:"smooth", block:"start"}); $("f-qty").focus({preventScroll:true}); }
   }
   function endEdit(){ editingId = null; $("f-cancel").hidden = true; setQuickMode("coin"); clearForm(); syncTypeFields(); }
   $("f-cancel").addEventListener("click", endEdit);
-  $("tx-form").addEventListener("submit",(e)=>{
+  $("tx-form").addEventListener("submit",async (e)=>{
     e.preventDefault();
     const err = $("f-err"); err.textContent = "";
     const type = curType();
@@ -4209,6 +4316,7 @@ body.gated { overflow-y: auto; }
       if(vkey(venue)===vkey(toVenue)){ err.textContent="যেখান থেকে আর যেখানে পাঠালেন, দুটো আলাদা হতে হবে।"; $("f-to").focus(); return; }
       if(fee >= qty){ err.textContent="নেটওয়ার্ক ফি পাঠানো পরিমাণের চেয়ে কম হতে হবে।"; $("f-fee").focus(); return; }
     }
+    const rc = await rcCollect("f", $("f-submit") || e.submitter);
     const n = base();
     if(type==="sell" || type==="transfer"){
       const have = holding(n, coin, venue, editingId);
@@ -4222,6 +4330,7 @@ body.gated { overflow-y: auto; }
     n.txCur = tcur;
     if(!okCur(n.legacyCur)) n.legacyCur = legacyCur(n);
     if(type==="transfer") tx.toVenue = toVenue;
+    if(rc && rc.list.length) tx.photos = rc.list; rcCommit(rc);
     if(editingId){
       const old = n.tx.find(x=>x.id===editingId);
       n.tx = n.tx.map(x=> x.id===editingId ? {...tx, id:editingId, ts: old ? old.ts : Date.now()} : x);
@@ -4305,12 +4414,14 @@ body.gated { overflow-y: auto; }
         venue: String(t.venue||"").slice(0,40), note: String(t.note||"").slice(0,120), ts: Number(t.ts)||0};
       if(okCur(t.cur)) c.cur = t.cur;
       if(t.type==="transfer") c.toVenue = String(t.toVenue||"").slice(0,40);
+      if(Array.isArray(t.photos)) c.photos = t.photos.filter(ph=>ph && typeof ph.id==="string").slice(0,20).map(ph=>({id:ph.id.slice(0,80), at:Number(ph.at)||0}));
       if(c.coin) txs.push(c);
     }
     const obj = (o)=> o && typeof o==="object" && !Array.isArray(o) ? o : {};
+    const plMv = (L.pl && Array.isArray(L.pl.moves)) ? L.pl.moves.filter(m=>m && ["reinvest","cash","offset"].includes(m.kind) && Number(m.amount)>0).slice(0,2000).map(m=>({id:String(m.id||"").slice(0,40), kind:m.kind, amount:Number(m.amount), cur: okCur(m.cur) || "BDT", date:String(m.date||"").slice(0,10), from:String(m.from||"").slice(0,120), to: m.to && typeof m.to==="object" ? {type:String(m.to.type||"").slice(0,20), id:String(m.to.id||"").slice(0,60), name:String(m.to.name||"").slice(0,80)} : null, note:String(m.note||"").slice(0,120), ts:Number(m.ts)||0})) : [];
     const rates = {}; if(L.rates && typeof L.rates==="object") CUR_CODES.forEach(c=>{ const v = Number(L.rates[c]); if(v>0) rates[c] = v; });
     const taxRates = {}; ["buy","sell"].forEach(ph=>{ const t = L.taxRates && L.taxRates[ph]; if(t && typeof t==="object"){ taxRates[ph] = {}; ["income","vat","other"].forEach(k=>{ const v = Number(t[k]); if(v>=0 && v<=100) taxRates[ph][k] = v; }); } });
-    return {v:1, currency: okCur(L.currency) || (L.currency==="USD" ? "USD" : "BDT"), legacyCur: okCur(L.legacyCur) || legacyCur(L), txCur: okCur(L.txCur) || "USDT", rates, taxRates, ...(cleanDrive(L.drive) ? {drive: cleanDrive(L.drive)} : {}), tx: txs, prices: obj(L.prices), targets: obj(L.targets), profitTargets: obj(L.profitTargets), goalFired: obj(L.goalFired), ids: obj(L.ids),
+    return {v:1, currency: okCur(L.currency) || (L.currency==="USD" ? "USD" : "BDT"), legacyCur: okCur(L.legacyCur) || legacyCur(L), txCur: okCur(L.txCur) || "USDT", rates, taxRates, ...(plMv.length ? {pl:{moves:plMv}} : {}), ...(cleanDrive(L.drive) ? {drive: cleanDrive(L.drive)} : {}), tx: txs, prices: obj(L.prices), targets: obj(L.targets), profitTargets: obj(L.profitTargets), goalFired: obj(L.goalFired), ids: obj(L.ids),
       venues: Array.isArray(L.venues) ? L.venues.filter(v=>typeof v==="string").map(v=>v.slice(0,40)).slice(0,200) : [],
       fx: Number(L.fx)>0 ? Number(L.fx) : 0,
       assets: Array.isArray(L.assets) ? L.assets.slice(0,500).filter(a=>a && typeof a.name==="string").map(a=>({
@@ -4361,7 +4472,8 @@ body.gated { overflow-y: auto; }
     view = v;
     document.querySelectorAll(".tabs button").forEach(x=>x.setAttribute("aria-selected", String(x.dataset.view===v)));
     document.querySelectorAll(".dock-btn").forEach(x=>{ if(x.dataset.view===v) x.setAttribute("aria-current","page"); else x.removeAttribute("aria-current"); });
-    ["home","cash","holdings","assets","tx","plan","settings"].forEach(k=>{ $("view-"+k).hidden = v!==k; });
+    ["home","cash","holdings","assets","tx","pl","plan","settings"].forEach(k=>{ $("view-"+k).hidden = v!==k; });
+    if(v==="pl") renderPL();
     $("view-alerts").hidden = v!=="settings"; // alarms live on the settings page, under the settings cards
     // website and phone app: each tab is a history step, so the phone's back button returns to the last tab
     // (on the home tab back leaves the app as usual). Not inside claude.ai, whose frame owns its history.
@@ -4430,7 +4542,7 @@ body.gated { overflow-y: auto; }
   // A month stays well under the 256 KiB document cap, and years of use stay far below the database's document cap.
   const CASH_CATS = {
     out: [["bazar","বাজার"],["food","খাবার ও নাস্তা"],["travel","যাতায়াত"],["rent","বাসা ভাড়া"],["bills","বিল (বিদ্যুৎ, গ্যাস, নেট, ফোন)"],["health","চিকিৎসা"],["edu","পড়াশোনা"],["family","পরিবার"],["shopping","কেনাকাটা"],["loanpay","ঋণ বা কিস্তি পরিশোধ"],["gift_out","দান ও উপহার"],["other_out","অন্যান্য খরচ"]],
-    in:  [["salary","বেতন"],["business","ব্যবসা"],["rent_in","ভাড়া থেকে আয়"],["side","বাড়তি কাজ"],["gift_in","উপহার বা সহায়তা"],["other_in","অন্যান্য আয়"]]
+    in:  [["salary","বেতন"],["business","ব্যবসা"],["rent_in","ভাড়া থেকে আয়"],["side","বাড়তি কাজ"],["gift_in","উপহার বা সহায়তা"],["invest_in","বিনিয়োগের লাভ"],["other_in","অন্যান্য আয়"]]
   };
   const CASH_CAT_NAME = Object.fromEntries([...CASH_CATS.out, ...CASH_CATS.in]);
   // the open খাতা (book) is remembered per device; "b1" is the first, always-present book
@@ -4683,7 +4795,8 @@ body.gated { overflow-y: auto; }
               el("button",{class:"btn danger sm",type:"button",text:"ট্র্যাশে দিন",onclick:()=>deleteCash(e)}),
               el("button",{class:"btn ghost sm",type:"button",text:"না",onclick:()=>{ cashConfirm = null; renderCash(); }}));
           } else act = el("span",{class:"row-acts"}, iconBtn("pencil", "এডিট: "+title, ()=>startCashEdit(e)), iconBtn("trash", "মুছুন: "+title, ()=>{ cashConfirm = e.id; renderCash(); }));
-          return el("li",{class:"cash-row"+(cashEditing && cashEditing.id===e.id ? " editing" : "")}, el("span",{class:"cash-t"}, el("b",{text:title}), meta ? el("small",{text:meta}) : null), amt, act);
+          const chip = rcChip(e.photos, title, (ph)=>cashWrite(e.date.slice(0,7), (doc)=>{ const x = doc.entries.find(y=>y && y.id===e.id); if(x) x.photos = (x.photos||[]).filter(q=>q && q.id!==ph.id); }));
+          return el("li",{class:"cash-row"+(cashEditing && cashEditing.id===e.id ? " editing" : "")}, el("span",{class:"cash-t"}, el("b",{text:title}), meta ? el("small",{text:meta}) : null), chip, amt, act);
         })));
     });
     if(per==="all" && days.length > shownDays.length) dayEls.push(el("p",{class:"help",text:"সবচেয়ে নতুন "+bn(shownDays.length)+" দিন দেখানো হচ্ছে। আগের হিসাব দেখতে মাস বেছে নিন বা খুঁজুন।"}));
@@ -4695,7 +4808,7 @@ body.gated { overflow-y: auto; }
     if(cashDemo()){ const i = DEMO_CASH.findIndex(x=>x.id===e.id); if(i>=0){ DEMO_CASH.splice(i,1); renderCash(); return; } }
     cashWrite(e.date.slice(0,7), (doc)=>{ const x = doc.entries.find(y=>y && y.id===e.id); if(x) x.del = Date.now(); }).then(ok=>{ if(ok!==false) toast("ট্র্যাশে সরানো হয়েছে, "+bn(TRASH_DAYS)+" দিনের মধ্যে ফেরত আনা যাবে"); });
   }
-  function handleCashSubmit(pfx, hasTime, ev){
+  async function handleCashSubmit(pfx, hasTime, ev){
     ev.preventDefault();
     const err = $(pfx+"-err"); err.textContent = "";
     const amount = parseNum($(pfx+"-amt").value), date = $(pfx+"-date").value, time = hasTime ? $(pfx+"-time").value : nowHM();
@@ -4704,9 +4817,10 @@ body.gated { overflow-y: auto; }
     if(!/^\d{4}-\d{2}-\d{2}$/.test(date)){ err.textContent = "তারিখ বেছে নিন।"; $(pfx+"-date").focus(); return; }
     const type = $(pfx+"-in").checked ? "in" : "out";
     const e = {id:"c"+Date.now().toString(36)+Math.random().toString(36).slice(2,6), type, amount:cr2(amount), cur:CASH_CUR, cat:$(pfx+"-cat").value, note:$(pfx+"-note").value.trim().slice(0,120), date, time:/^\d{2}:\d{2}$/.test(time) ? time : "", ts:Date.now()};
+    const rc = await rcCollect(pfx, $(pfx+"-submit")); if(rc && rc.list.length) e.photos = rc.list; rcCommit(rc);
     const wSel = pfx==="c" ? $("c-wallet") : null; if(wSel && wSel.value) e.wallet = wSel.value;
     const m = date.slice(0,7);
-    const done = ()=>{ resetCashFields(pfx, true); $(pfx+"-amt").focus({preventScroll:true}); };
+    const done = ()=>{ resetCashFields(pfx, true); rcField(pfx); $(pfx+"-amt").focus({preventScroll:true}); };
     // editing an existing entry: keep its id; if its date moved to another month, write the new month first
     if(pfx==="c" && cashEditing && !(cashDemo() && !isLocalMode)){
       const old = cashEditing, oldM = old.date.slice(0,7);
@@ -4825,7 +4939,8 @@ body.gated { overflow-y: auto; }
         el("button",{class:"btn ghost sm",type:"button",text:"না",onclick:()=>{ debtConfirm = null; renderDebts(); }}));
       else act = el("span",{class:"lg-acts"}, iconBtn("pencil","এই লেখাটা এডিট করুন",()=>{ debtEdit = l.id; debtConfirm = null; renderDebts(); }), iconBtn("trash", "এই লেখাটা মুছুন", ()=>{ debtConfirm = l.id; debtEdit = null; renderDebts(); }));
       return el("tr",null,
-        el("td",{class:"lg-d"}, el("span",{text: note || (l.dir==="gave" ? "আমি দিলাম" : "আমি পেলাম")}), el("small",{text:fmtDate(l.date)})),
+        el("td",{class:"lg-d"}, el("span",{text: note || (l.dir==="gave" ? "আমি দিলাম" : "আমি পেলাম")}), el("small",{text:fmtDate(l.date)}),
+          rcChip(l.photos, note || p.name, (ph)=>debtsWrite((doc)=>{ const x = doc.people.find(y=>y && y.id===p.id); const ln = x && Array.isArray(x.lines) ? x.lines.find(y=>y && y.id===l.id) : null; if(ln) ln.photos = (ln.photos||[]).filter(q=>q && q.id!==ph.id); }))),
         el("td",{class:"num down"+(l.dir==="gave" ? "" : " nil"), text: l.dir==="gave" ? moneyCur(a, CASH_CUR) : ""}),
         el("td",{class:"num up"+(l.dir==="got" ? "" : " nil"), text: l.dir==="got" ? moneyCur(a, CASH_CUR) : ""}),
         el("td",{class:"num lg-run "+(run>0 ? "up" : run<0 ? "down" : ""), text: run===0 ? "০" : (run>0 ? "পাবো " : "দিবো ")+moneyCur(Math.abs(run), CASH_CUR)}),
@@ -4895,7 +5010,7 @@ body.gated { overflow-y: auto; }
   $("cm-daily").addEventListener("change",()=>setCashMode("daily")); $("cm-debts").addEventListener("change",()=>setCashMode("debts"));
   $("d-gave").addEventListener("change", syncDebtDir); $("d-got").addEventListener("change", syncDebtDir);
   $("d-q").addEventListener("input", ()=>renderDebts());
-  $("debt-form").addEventListener("submit",(ev)=>{
+  $("debt-form").addEventListener("submit",async (ev)=>{
     ev.preventDefault();
     const err = $("d-err"); err.textContent = "";
     const name = $("d-name").value.trim().replace(/\s+/g," ").slice(0,60), amount = parseNum($("d-amt").value), date = $("d-date").value;
@@ -4904,6 +5019,7 @@ body.gated { overflow-y: auto; }
     if(!(amount>0) || amount>=1e12){ err.textContent = "টাকার পরিমাণ লিখুন, শূন্যের বেশি।"; $("d-amt").focus(); return; }
     if(!/^\d{4}-\d{2}-\d{2}$/.test(date)){ err.textContent = "তারিখ বেছে নিন।"; $("d-date").focus(); return; }
     const line = {id:"l"+Date.now().toString(36)+Math.random().toString(36).slice(2,6), dir, amount:cr2(amount), date, note, ts:Date.now()};
+    const rc = await rcCollect("d", $("d-submit")); if(rc && rc.list.length) line.photos = rc.list;
     let pid = null;
     const mut = (doc)=>{
       let p = doc.people.find(y=>y && normName(y.name)===normName(name));
@@ -4912,7 +5028,7 @@ body.gated { overflow-y: auto; }
       if(!Array.isArray(p.lines)) p.lines = [];
       p.lines.push(line); pid = p.id;
     };
-    const after = ()=>{ if(pid) debtOpen.add(pid); $("d-amt").value = ""; $("d-note").value = ""; $("d-name").value = ""; $("d-phone").value = ""; $("d-q").value = ""; $("d-gave").checked = true; syncDebtDir(); renderDebts(); $("d-name").focus({preventScroll:true}); };
+    const after = ()=>{ rcField("d"); if(pid) debtOpen.add(pid); $("d-amt").value = ""; $("d-note").value = ""; $("d-name").value = ""; $("d-phone").value = ""; $("d-q").value = ""; $("d-gave").checked = true; syncDebtDir(); renderDebts(); $("d-name").focus({preventScroll:true}); };
     if(cashDemo()){
       if(isLocalMode){
         try{ localStorage.setItem(cashTouchedKey(), "1"); }catch(_){}
@@ -5065,10 +5181,11 @@ body.gated { overflow-y: auto; }
     $("c-in").checked = e.type==="in"; $("c-out").checked = e.type!=="in"; fillCashCats();
     $("c-cat").value = e.cat; $("c-amt").value = String(e.amount); $("c-date").value = e.date; $("c-time").value = e.time || ""; $("c-note").value = e.note || "";
     if($("c-wallet")) $("c-wallet").value = e.wallet || "";
+    rcLoadOld("c", e.photos);
     $("c-submit").textContent = "আপডেট করুন"; $("c-cancel").hidden = false;
     renderCash(); focusCashForm();
   }
-  function endCashEdit(){ cashEditing = null; $("c-submit").textContent = "খাতায় লিখুন"; $("c-cancel").hidden = true; }
+  function endCashEdit(){ if(cashEditing) rcField("c"); cashEditing = null; $("c-submit").textContent = "খাতায় লিখুন"; $("c-cancel").hidden = true; }
   // ---- quick entries: one tap adds a saved entry for now ----
   function renderQuickStrip(){
     const s = $("quick-strip"); if(!s) return;
@@ -6003,6 +6120,254 @@ body.gated { overflow-y: auto; }
     catch(_){ toast("ফাইল নামানো গেল না"); }
   }
 
+  // ===== লাভ-ক্ষতির খাতা: realized profit and loss, reinvest / cash-out transfers, loss set-off =====
+  // Events come from the data (coin sells and rewards via compute(), asset sales, rent/profit entries and
+  // FDR/সঞ্চয়পত্র interest). What the person did with the money is kept in ledger.pl.moves:
+  //   reinvest: profit put back into a coin, an asset, a new asset or a savings pot
+  //   cash:     profit taken out, written to আয়-ব্যয় as income
+  //   offset:   a loss set off against profit (what is left of the loss is carried forward)
+  const plState = {yr:"", kind:"", res:"", fy:false, form:null, confirm:null, showAll:false};
+  const PL_TO = {coin:"কয়েন কেনা", asset:"চালু সম্পদে", newasset:"নতুন সম্পদ", saving:"সঞ্চয় লক্ষ্যে"};
+  function plMoves(){ return (ledger && ledger.pl && Array.isArray(ledger.pl.moves)) ? ledger.pl.moves : []; }
+  function plCan(){ return canSave && !!(showing() || myAssets().length); }
+  function holdLabel(from, to){
+    if(!/^\d{4}-\d{2}-\d{2}$/.test(String(from||"")) || !/^\d{4}-\d{2}-\d{2}$/.test(String(to||""))) return "";
+    const d = Math.round((new Date(to+"T00:00:00") - new Date(from+"T00:00:00"))/864e5); if(!(d>=0)) return "";
+    if(d < 60) return bn(d)+" দিন রাখা";
+    const m = Math.floor(d/30.44), y = Math.floor(m/12), mm = m%12;
+    return (y ? bn(y)+" বছর " : "") + (mm ? bn(mm)+" মাস " : "") + "রাখা";
+  }
+  function plEvents(){
+    const D = dispCur(), ev = [];
+    if(showing() || !myAssets().length){ const R = compute(current(), null); (R.events||[]).forEach(e=>ev.push({...e, demo: !showing()})); }
+    const assetsAreDemo = !myAssets().length;
+    assetList().forEach(a=>{
+      const st = assetStats(a), cur = okCur(a.cur) || "BDT", kn = KIND[a.kind] || "সম্পদ";
+      const cv = (v)=> conv(v, cur, D);
+      (a.entries||[]).forEach(e=>{ if(e.type==="income" && +e.amount>0){ const v = cv(+e.amount); if(v!=null) ev.push({id:"ai:"+a.id+":"+e.id, src:"asset", type:"income", date:e.date, title:a.name+" থেকে আয়", sub:kn+(e.note ? " · "+e.note : ""), proceeds:v, cost:0, pl:v, demo:assetsAreDemo}); } });
+      if(st.ic && st.ic.received>0){ const v = cv(st.ic.received); if(v!=null) ev.push({id:"ii:"+a.id, src:"asset", type:"income", date: st.sold ? st.saleAt : todayStr(), title:a.name+"-এর মুনাফা", sub:kn+(st.sold ? "" : " · এ পর্যন্ত পাওয়া"), proceeds:v, cost:0, pl:v, demo:assetsAreDemo}); }
+      if(st.sold){ const pr = cv(st.sale), co = cv(st.invested + st.expense); if(pr!=null && co!=null){ const hl = holdLabel(a.date, st.saleAt); ev.push({id:"as:"+a.id, src:"asset", type:"sell", date:st.saleAt, title:a.name+" বিক্রি", sub:kn+(hl ? " · "+hl : ""), proceeds:pr, cost:co, pl:pr-co, demo:assetsAreDemo}); } }
+    });
+    return ev.sort((x,y)=> x.date<y.date ? 1 : x.date>y.date ? -1 : 0);
+  }
+  function plCalc(){
+    const D = dispCur(), ev = plEvents(), mv = plMoves();
+    const amt = (m)=>{ const r = conv(+m.amount||0, okCur(m.cur) || "BDT", D); return r==null ? (+m.amount||0) : r; };
+    const used = {}, off = {};
+    let profit = 0, loss = 0, reinv = 0, cash = 0, offset = 0;
+    ev.forEach(e=>{ if(e.pl>0) profit += e.pl; else loss += -e.pl; });
+    mv.forEach(m=>{ const v = amt(m);
+      if(m.kind==="offset"){ offset += v; if(m.from) off[m.from] = (off[m.from]||0) + v; }
+      else { if(m.kind==="cash") cash += v; else reinv += v; if(m.from) used[m.from] = (used[m.from]||0) + v; } });
+    // money taken "from the pool" (and every offset) is charged to the oldest profits first, so each profit shows what is really left of it
+    let pool = offset; mv.forEach(m=>{ if(m.kind!=="offset" && !m.from) pool += amt(m); });
+    ev.forEach(e=>{ if(e.pl>0){ e.used = used[e.id]||0; } else if(e.pl<0){ e.off = off[e.id]||0; e.left = Math.max(0, -e.pl - e.off); } });
+    ev.filter(e=>e.pl>0).sort((a,b)=> a.date<b.date ? -1 : a.date>b.date ? 1 : 0).forEach(e=>{ const take = Math.min(Math.max(0, pool), Math.max(0, e.pl - e.used)); e.used += take; pool -= take; e.left = Math.max(0, e.pl - e.used); });
+    return {D, ev, mv, amt, profit, loss, reinv, cash, offset, avail: profit - offset - reinv - cash, carry: Math.max(0, loss - offset), net: profit - loss};
+  }
+  function plYear(d){ const y = +String(d).slice(0,4), m = +String(d).slice(5,7); if(!y) return ""; return plState.fy ? (m>=7 ? y : y-1) : y; }
+  function plYearLabel(y){ return plState.fy ? bn(y)+"-"+bn(String((y+1)%100).padStart(2,"0")) : bn(y); }
+  function plSave(mut, msg){ const n = base(); n.pl = n.pl && typeof n.pl==="object" ? n.pl : {}; n.pl.moves = Array.isArray(n.pl.moves) ? n.pl.moves : []; mut(n); save(n); if(msg) toast(msg); }
+
+  function plForm(C){
+    const f = plState.form; if(!f) return null;
+    const D = C.D, box = el("div",{class:"pl-form"});
+    const close = ()=>{ plState.form = null; renderPL(); };
+    const err = el("p",{class:"err",role:"alert"});
+    const amount = xinput({inputmode:"decimal", placeholder:"০"}), date = xinput({type:"date", value:todayStr()}), note = xinput({maxlength:"120", placeholder:"ঐচ্ছিক"});
+    if(f.kind==="offset"){
+      const losses = C.ev.filter(e=>e.pl<0 && e.left>0.005 && !e.demo);
+      if(!losses.length){ box.append(el("p",{class:"help",text:"সমন্বয় করার মতো কোনো ক্ষতি বাকি নেই।"}), xbtn("বন্ধ করুন", close)); return box; }
+      const sel = xselect(losses.map(e=>[e.id, fmtDate(e.date)+" · "+e.title+" · ক্ষতি "+money(e.left)]), f.src && losses.some(e=>e.id===f.src) ? f.src : losses[0].id);
+      const fill = ()=>{ const e = losses.find(x=>x.id===sel.value); amount.value = bn(String(cr2(Math.max(0, Math.min(e ? e.left : 0, C.avail))))); };
+      sel.addEventListener("change", fill); fill();
+      box.append(el("h3",{text:"ক্ষতি সমন্বয়"}), el("p",{class:"help",text:"ক্ষতির টাকাটা জমা লাভ থেকে বাদ যাবে। যতটুকু সমন্বয় হবে না, তা পরের লাভের সাথে সমন্বয়ের জন্য বহন করা থাকবে। হাতে সমন্বয়যোগ্য লাভ: "+money(Math.max(0, C.avail))}),
+        el("div",{class:"row2"}, xfld("কোন ক্ষতি", sel), xfld("কত টাকা ("+D+")", amount)), el("div",{class:"row2"}, xfld("তারিখ", date), xfld("নোট", note)), err,
+        el("div",{class:"backup-row"}, xbtn("সমন্বয় করুন", ()=>{
+          const v = parseNum(amount.value), e = losses.find(x=>x.id===sel.value);
+          if(!(v>0)){ err.textContent = "টাকার পরিমাণ লিখুন।"; amount.focus(); return; }
+          if(e && v > e.left + 0.005){ err.textContent = "এই ক্ষতির বাকি "+money(e.left)+", এর বেশি সমন্বয় হয় না।"; amount.focus(); return; }
+          if(v > C.avail + 0.005){ err.textContent = "জমা লাভ "+money(Math.max(0, C.avail))+", এর বেশি সমন্বয় করা যায় না।"; amount.focus(); return; }
+          plSave(n=>{ n.pl.moves.push({id:xid("pm"), kind:"offset", amount:cr2(v), cur:D, date:date.value||todayStr(), from:sel.value, to:null, note:note.value.trim().slice(0,120), ts:Date.now()}); }, "ক্ষতি সমন্বয় হয়েছে");
+          plState.form = null;
+        }, "btn sm"), xbtn("বাতিল", close)));
+      return box;
+    }
+    // reinvest or cash out: money comes from the profit pool or from one profitable event
+    const gains = C.ev.filter(e=>e.pl>0 && e.left>0.005 && !e.demo);
+    const from = xselect([["", "জমা লাভ থেকে (মোট বাকি "+money(Math.max(0, C.avail))+")"], ...gains.map(e=>[e.id, fmtDate(e.date)+" · "+e.title+" · বাকি "+money(e.left)])], f.src && gains.some(e=>e.id===f.src) ? f.src : "");
+    const room = ()=>{ const e = gains.find(x=>x.id===from.value); return Math.max(0, e ? Math.min(e.left, C.avail) : C.avail); };
+    const fill = ()=>{ amount.value = bn(String(cr2(room()))); };
+    from.addEventListener("change", fill); fill();
+    const rows = [el("div",{class:"row2"}, xfld("কোথা থেকে", from), xfld("কত টাকা ("+D+")", amount))];
+    let to = null, assetSel = null, potSel = null, walSel = null;
+    if(f.kind==="reinvest"){
+      const active = myAssets().filter(a=>!assetStats(a).sold);
+      const X = xData(), pots = (X.savings||[]).filter(p=>p && !p.del);
+      const opts = [["coin","কয়েন কিনেছি"], ...(active.length ? [["asset","চালু সম্পদে আরও বিনিয়োগ"]] : []), ["newasset","নতুন সম্পদ কিনেছি"], ...(pots.length ? [["saving","সঞ্চয় লক্ষ্যে জমা"]] : [])];
+      to = xselect(opts, f.to || "coin");
+      assetSel = active.length ? xselect(active.map(a=>[a.id, a.name+" ("+(KIND[a.kind]||"সম্পদ")+")"])) : null;
+      potSel = pots.length ? xselect(pots.map(p=>[p.id, p.name])) : null;
+      const extra = el("div");
+      const syncTo = ()=>{ extra.replaceChildren(to.value==="asset" && assetSel ? xfld("কোন সম্পদে", assetSel) : to.value==="saving" && potSel ? xfld("কোন সঞ্চয় লক্ষ্যে", potSel) : el("p",{class:"help",text: to.value==="coin" ? "সংরক্ষণের পর কয়েন কেনার ফর্ম খুলবে, সেখানে কোন কয়েন কত দামে কিনলেন লিখে দিন।" : to.value==="newasset" ? "সংরক্ষণের পর নতুন সম্পদের ফর্ম খুলবে।" : ""})); };
+      to.addEventListener("change", syncTo); syncTo();
+      rows.push(el("div",{class:"row2"}, xfld("কোথায় বিনিয়োগ করলেন", to), xfld("তারিখ", date)), extra, xfld("নোট", note, true));
+    } else {
+      const X = xData(), wal = (X.wallets||[]).filter(w=>w && !w.del);
+      walSel = wal.length ? xselect([["", "ওয়ালেট ছাড়া"], ...wal.map(w=>[w.id, w.name])], X.walDefault || "") : null;
+      rows.push(el("div",{class:"row2"}, xfld("তারিখ", date), walSel ? xfld("কোন ওয়ালেটে এল", walSel) : xfld("নোট", note)), ...(walSel ? [xfld("নোট", note, true)] : []),
+        el("p",{class:"help",text:"আয়-ব্যয়ের খাতায় \"বিনিয়োগের লাভ\" খাতে আয় হিসেবে লেখা হবে।"}));
+    }
+    box.append(el("h3",{text: f.kind==="cash" ? "লাভের টাকা হাতে তুলুন" : "লাভ আবার বিনিয়োগ"}), ...rows, err,
+      el("div",{class:"backup-row"}, xbtn(f.kind==="cash" ? "আয়-ব্যয়ে লিখুন" : "সংরক্ষণ করুন", ()=>{
+        const v = parseNum(amount.value), d = date.value || todayStr();
+        if(!(v>0)){ err.textContent = "টাকার পরিমাণ লিখুন।"; amount.focus(); return; }
+        if(v > room() + 0.005){ err.textContent = "এখান থেকে সর্বোচ্চ "+money(room())+" নেওয়া যায়।"; amount.focus(); return; }
+        if(!/^\d{4}-\d{2}-\d{2}$/.test(d)){ err.textContent = "তারিখ বেছে নিন।"; return; }
+        const id = xid("pm"), nt = note.value.trim().slice(0,120);
+        const mv = {id, kind:f.kind, amount:cr2(v), cur:D, date:d, from:from.value, to:null, note:nt, ts:Date.now()};
+        const bdt = conv(v, D, "BDT"); const vB = cr2(bdt==null ? v : bdt);
+        if(f.kind==="cash"){
+          const e = {id:"c"+Date.now().toString(36)+Math.random().toString(36).slice(2,6), type:"in", amount:vB, cur:CASH_CUR, cat:"invest_in", note: nt || "বিনিয়োগের লাভ তোলা", date:d, time:nowHM(), ts:Date.now(), src:"pl:"+id};
+          if(walSel && walSel.value) e.wallet = walSel.value;
+          mv.to = {type:"cash", id:e.id, name:d.slice(0,7)};
+          if(isLocalMode){ try{ localStorage.setItem(cashTouchedKey(), "1"); }catch(_){} }
+          plSave(n=>{ n.pl.moves.push(mv); });
+          cashWrite(d.slice(0,7), (doc)=>{ doc.entries.push(e); }).then(ok=>{ if(ok!==false) toast("আয়-ব্যয়ের খাতায় আয় হিসেবে লেখা হয়েছে"); });
+          plState.form = null; return;
+        }
+        const tt = to.value;
+        if(tt==="asset" && assetSel){
+          const a = myAssets().find(x=>x.id===assetSel.value); if(!a){ err.textContent = "সম্পদটা পাওয়া যায়নি।"; return; }
+          const ac = okCur(a.cur) || "BDT", inA = conv(v, D, ac); const eid = "e"+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+          mv.to = {type:"asset", id:a.id, name:a.name, eid};
+          plSave(n=>{ n.pl.moves.push(mv); const x = (n.assets||[]).find(y=>y.id===a.id); if(x){ x.entries = Array.isArray(x.entries) ? x.entries : []; x.entries.push({id:eid, type:"invest", amount:cr2(inA==null ? v : inA), date:d, note: nt || "লাভ থেকে পুনঃবিনিয়োগ"}); n.assetsTouched = true; } }, a.name+"-এ বিনিয়োগ যোগ হয়েছে");
+          plState.form = null; return;
+        }
+        if(tt==="saving" && potSel){
+          const X = xData(), pot = (X.savings||[]).find(p=>p.id===potSel.value); const mid = xid("m");
+          mv.to = {type:"saving", id:potSel.value, name: pot ? pot.name : "", eid:mid};
+          plSave(n=>{ n.pl.moves.push(mv); });
+          xWrite(doc=>{ const x = doc.savings.find(y=>y.id===potSel.value); if(x){ x.moves = Array.isArray(x.moves) ? x.moves : []; x.moves.push({id:mid, dir:"in", amount:vB, date:d, note: nt || "লাভ থেকে"}); } }, "সঞ্চয় লক্ষ্যে জমা হয়েছে");
+          plState.form = null; return;
+        }
+        mv.to = {type:tt, id:"", name:""};
+        plSave(n=>{ n.pl.moves.push(mv); });
+        plState.form = null;
+        if(tt==="coin"){
+          setView("tx"); setQuickMode("coin"); $("t-buy").checked = true; syncTypeFields();
+          $("f-note").value = nt || "লাভ থেকে পুনঃবিনিয়োগ"; if(okCur(D)){ $("f-tcur").value = D; tcurTouched = true; } $("f-date").value = d;
+          if(isPhone()) setSheet(true); else $("tx-form").scrollIntoView({behavior:"smooth", block:"start"});
+          setTimeout(()=>$("f-coin").focus({preventScroll:true}), 300);
+          toast("হিসাব রাখা হলো। এখন কোন কয়েন কত দামে কিনলেন লিখুন (মোট "+money(v)+")");
+        } else {
+          openAssetForm(null); $("as-note").value = nt || "লাভ থেকে পুনঃবিনিয়োগ"; if(D==="BDT") $("as-cost").value = bn(String(cr2(v)));
+          toast("হিসাব রাখা হলো। এখন নতুন সম্পদের তথ্য দিন");
+        }
+      }, "btn sm"), xbtn("বাতিল", close)));
+    return box;
+  }
+  function plUndo(m){
+    plSave(n=>{
+      n.pl.moves = n.pl.moves.filter(x=>x.id!==m.id);
+      if(m.to && m.to.type==="asset" && m.to.eid){ const x = (n.assets||[]).find(y=>y.id===m.to.id); if(x && Array.isArray(x.entries)) x.entries = x.entries.filter(e=>e.id!==m.to.eid); }
+    }, "মুছে ফেলা হয়েছে");
+    if(m.to && m.to.type==="cash" && m.to.id){ const mm = String(m.date||"").slice(0,7); if(mm) cashWrite(mm, (doc)=>{ const x = doc.entries.find(y=>y && y.id===m.to.id); if(x) x.del = Date.now(); }); }
+    if(m.to && m.to.type==="saving" && m.to.eid) xWrite(doc=>{ const x = doc.savings.find(y=>y.id===m.to.id); if(x && Array.isArray(x.moves)) x.moves = x.moves.filter(y=>y.id!==m.to.eid); });
+  }
+  function renderPL(){
+    const body = $("pl-body"); if(!body) return;
+    const C = plCalc(), can = plCan(), demo = C.ev.length && C.ev.every(e=>e.demo);
+    const tile = (lbl, v, sub, cls)=> el("div",{class:"pl-tile"+(cls ? " "+cls : "")}, el("span",{class:"lbl",text:lbl}), el("b",{text:v}), sub ? el("small",{text:sub}) : null);
+    const sg = (v)=> (v>0 ? "+" : v<0 ? "−" : "")+money(Math.abs(v));
+    const tiles = el("div",{class:"pl-tiles"},
+      tile("মোট লাভ", money(C.profit), bn(C.ev.filter(e=>e.pl>0).length)+"টি লেখা থেকে", "up"),
+      tile("মোট ক্ষতি", money(C.loss), bn(C.ev.filter(e=>e.pl<0).length)+"টি লেখা থেকে", C.loss>0 ? "down" : ""),
+      tile("নিট লাভ/ক্ষতি", sg(C.net), "লাভ থেকে ক্ষতি বাদে", C.net>=0 ? "up" : "down"),
+      tile("আবার বিনিয়োগ করা", money(C.reinv), "কয়েন, সম্পদ বা সঞ্চয়ে"),
+      tile("হাতে তোলা", money(C.cash), "আয়-ব্যয়ের খাতায় গেছে"),
+      tile("ক্ষতি সমন্বয়", money(C.offset), C.carry>0 ? "বহন করা ক্ষতি "+money(C.carry) : "সব ক্ষতি সমন্বিত"),
+      tile("জমা লাভ বাকি", sg(C.avail), C.avail>0 ? "এখনও বিনিয়োগ বা তোলা হয়নি" : C.avail<0 ? "লাভের চেয়ে বেশি দেখানো হয়েছে" : "সব লাভের হিসাব মিলেছে", C.avail>0 ? "accent" : ""));
+    const acts = el("div",{class:"backup-row pl-acts"});
+    if(can){
+      acts.append(xbtn("লাভ আবার বিনিয়োগ", ()=>{ plState.form = {kind:"reinvest"}; renderPL(); }, "btn sm"),
+        xbtn("লাভ হাতে তুলুন", ()=>{ plState.form = {kind:"cash"}; renderPL(); }),
+        xbtn("ক্ষতি সমন্বয়", ()=>{ plState.form = {kind:"offset"}; renderPL(); }));
+      if(C.carry>0.005 && C.avail>0.005) acts.append(xbtn("সব ক্ষতি একবারে সমন্বয়", ()=>{
+        let left = C.avail; const D = C.D, add = [];
+        C.ev.filter(e=>e.pl<0 && e.left>0.005 && !e.demo).sort((a,b)=> a.date<b.date ? -1 : 1).forEach(e=>{ if(left<=0.005) return; const v = cr2(Math.min(e.left, left)); left -= v; add.push({id:xid("pm"), kind:"offset", amount:v, cur:D, date:todayStr(), from:e.id, to:null, note:"একবারে সমন্বয়", ts:Date.now()}); });
+        if(add.length) plSave(n=>{ n.pl.moves.push(...add); }, bn(add.length)+"টি ক্ষতি সমন্বয় হয়েছে");
+      }));
+    }
+    const note = demo ? el("p",{class:"note"}, el("b",{text:"উদাহরণের হিসাব দেখানো হচ্ছে। "}), "নিজের কয়েন বিক্রি বা সম্পদ বিক্রি লিখলে এখানে আপনার নিজের লাভ-ক্ষতি দেখাবে।") : null;
+    const form = can ? plForm(C) : null;
+    // filters
+    const years = [...new Set(C.ev.map(e=>plYear(e.date)).filter(Boolean))].sort((a,b)=>b-a);
+    if(plState.yr && !years.includes(+plState.yr)) plState.yr = "";
+    const ySel = xselect([["", "সব সময়"], ...years.map(y=>[String(y), (plState.fy ? "করবর্ষ " : "")+plYearLabel(y)])], plState.yr); ySel.addEventListener("change",()=>{ plState.yr = ySel.value; renderPL(); });
+    const kSel = xselect([["", "কয়েন ও সম্পদ"], ["coin","শুধু কয়েন"], ["asset","শুধু সম্পদ"]], plState.kind); kSel.addEventListener("change",()=>{ plState.kind = kSel.value; renderPL(); });
+    const rSel = xselect([["", "লাভ ও ক্ষতি"], ["gain","শুধু লাভ"], ["loss","শুধু ক্ষতি"]], plState.res); rSel.addEventListener("change",()=>{ plState.res = rSel.value; renderPL(); });
+    const fyIn = el("input",{type:"checkbox"}); fyIn.checked = plState.fy; fyIn.addEventListener("change",()=>{ plState.fy = fyIn.checked; plState.yr = ""; renderPL(); });
+    const filters = el("div",{class:"filters pl-filters"}, xfld("সময়", ySel), xfld("কীসের", kSel), xfld("ফলাফল", rSel), el("label",{class:"chk pl-fy"}, fyIn, " করবর্ষ ধরে (জুলাই–জুন)"));
+    const kOk = (e)=> !plState.kind || e.src===plState.kind;
+    const list = C.ev.filter(e=> kOk(e) && (!plState.yr || String(plYear(e.date))===plState.yr) && (!plState.res || (plState.res==="gain" ? e.pl>0 : e.pl<0)));
+    const fp = list.reduce((s,e)=>s+(e.pl>0 ? e.pl : 0),0), fl = list.reduce((s,e)=>s+(e.pl<0 ? -e.pl : 0),0);
+    // year table
+    const byY = {}; C.ev.filter(kOk).forEach(e=>{ const y = plYear(e.date); if(!y) return; const r = byY[y] || (byY[y] = {g:0, l:0, n:0}); if(e.pl>0) r.g += e.pl; else r.l += -e.pl; r.n++; });
+    const yRows = Object.keys(byY).sort((a,b)=>b-a);
+    const yTable = yRows.length ? el("div",{class:"tbl-wrap"}, el("table",{class:"ledger pl-years"},
+      el("thead",null, el("tr",null, el("th",{text: plState.fy ? "করবর্ষ" : "বছর"}), el("th",{class:"r",text:"লাভ"}), el("th",{class:"r",text:"ক্ষতি"}), el("th",{class:"r",text:"নিট"}), el("th",{class:"r",text:"লেখা"}))),
+      el("tbody",null, ...yRows.map(y=>{ const r = byY[y], nn = r.g - r.l; return el("tr",null, el("td",{text:plYearLabel(+y)}), el("td",{class:"r up",text:money(r.g)}), el("td",{class:"r down",text: r.l ? money(r.l) : "—"}), el("td",{class:"r "+(nn>=0 ? "up" : "down"),text:sg(nn)}), el("td",{class:"r",text:bn(r.n)})); })))) : null;
+    // event list
+    const shown = plState.showAll ? list : list.slice(0, 60);
+    const ul = el("ul",{class:"pl-list"}, ...shown.map(e=>{
+      const chips = [];
+      if(e.pl>0){ if(e.used>0) chips.push(el("span",{class:"pl-chip",text:"ব্যবহার "+money(e.used)})); if(e.left>0.005) chips.push(el("span",{class:"pl-chip ok",text:"বাকি "+money(e.left)})); }
+      else if(e.pl<0){ if(e.off>0) chips.push(el("span",{class:"pl-chip",text:"সমন্বিত "+money(e.off)})); if(e.left>0.005) chips.push(el("span",{class:"pl-chip warn",text:"বহন করা "+money(e.left)})); }
+      const detail = e.type==="sell" ? "বিক্রি "+money(e.proceeds)+" · খরচ "+money(e.cost) : e.src==="coin" ? "পাওয়া কয়েনের দাম "+money(e.proceeds) : "আয় "+money(e.proceeds);
+      const rowActs = el("span",{class:"pl-row-acts"});
+      if(can && !e.demo){
+        if(e.pl>0 && e.left>0.005) rowActs.append(xbtn("আবার বিনিয়োগ", ()=>{ plState.form = {kind:"reinvest", src:e.id}; renderPL(); $("pl-body").scrollIntoView({behavior:"smooth"}); }), xbtn("হাতে তুলুন", ()=>{ plState.form = {kind:"cash", src:e.id}; renderPL(); $("pl-body").scrollIntoView({behavior:"smooth"}); }));
+        if(e.pl<0 && e.left>0.005) rowActs.append(xbtn("সমন্বয় করুন", ()=>{ plState.form = {kind:"offset", src:e.id}; renderPL(); $("pl-body").scrollIntoView({behavior:"smooth"}); }));
+      }
+      return el("li",{class:"pl-row"},
+        el("span",{class:"pl-ic "+(e.src==="coin" ? "coin" : "asset")}, svgIcon(e.src==="coin" ? "coins" : "building")),
+        el("span",{class:"pl-t"}, el("b",{text:e.title}), el("small",{text:[fmtDate(e.date), e.sub].filter(Boolean).join(" · ")}), el("small",{class:"muted",text:detail}), chips.length ? el("span",{class:"pl-chips"}, ...chips) : null, rowActs.childNodes.length ? rowActs : null),
+        el("span",{class:"pl-v "+(e.pl>=0 ? "up" : "down"),text:sg(e.pl)}));
+    }));
+    const more = list.length > shown.length ? xbtn("আরও "+bn(list.length - shown.length)+"টি দেখুন", ()=>{ plState.showAll = true; renderPL(); }) : null;
+    // moves (what was done with the money)
+    const evById = Object.fromEntries(C.ev.map(e=>[e.id, e]));
+    const mvSorted = C.mv.slice().sort((a,b)=> a.date<b.date ? 1 : a.date>b.date ? -1 : (b.ts||0)-(a.ts||0));
+    const mvList = mvSorted.length ? el("ul",{class:"pl-list pl-moves"}, ...mvSorted.map(m=>{
+      const src = m.from && evById[m.from] ? evById[m.from].title : (m.kind==="offset" ? "ক্ষতি" : "জমা লাভ");
+      const what = m.kind==="offset" ? "ক্ষতি সমন্বয়: "+src : m.kind==="cash" ? "হাতে তোলা → আয়-ব্যয়" : "পুনঃবিনিয়োগ → "+(PL_TO[m.to && m.to.type] || "বিনিয়োগ")+(m.to && m.to.name ? " ("+m.to.name+")" : "");
+      let act = null;
+      if(can){
+        if(plState.confirm===m.id) act = el("span",{class:"backup-row"}, el("small",{text: m.to && (m.to.type==="coin" || m.to.type==="newasset") ? "শুধু এই হিসাবটা মুছবে, কেনা কয়েন বা সম্পদ নয়। " : ""}), xbtn("হ্যাঁ, মুছুন", ()=>{ plState.confirm = null; plUndo(m); }, "btn danger sm"), xbtn("না", ()=>{ plState.confirm = null; renderPL(); }));
+        else act = iconBtn("trash", "মুছুন: "+what, ()=>{ plState.confirm = m.id; renderPL(); });
+      }
+      return el("li",{class:"pl-row"}, el("span",{class:"pl-ic move"}, svgIcon(m.kind==="offset" ? "percent" : m.kind==="cash" ? "wallet" : "refresh")),
+        el("span",{class:"pl-t"}, el("b",{text:what}), el("small",{text:[fmtDate(m.date), m.kind!=="offset" && m.from ? "থেকে: "+src : "", m.note].filter(Boolean).join(" · ")})),
+        el("span",{class:"pl-v",text:money(C.amt(m))}), act);
+    })) : el("p",{class:"help",text:"এখনও কোনো পুনঃবিনিয়োগ, তোলা বা সমন্বয় লেখা হয়নি।"});
+    body.replaceChildren(...[note, tiles, acts, form, filters,
+      el("h3",{class:"pl-h3",text:"হিস্ট্রি"}), el("p",{class:"help",text: list.length ? bn(list.length)+"টি লেখা · লাভ "+money(fp)+" · ক্ষতি "+money(fl) : "এই বাছাইয়ে কোনো লাভ-ক্ষতি নেই।"}), ul, more,
+      yTable ? el("h3",{class:"pl-h3",text: plState.fy ? "করবর্ষ অনুযায়ী" : "বছর অনুযায়ী"}) : null, yTable,
+      el("h3",{class:"pl-h3",text:"টাকা কোথায় গেল"}), mvList].filter(Boolean));
+  }
+  function plCsv(){
+    const C = plCalc(), q = (v)=> '"'+String(v==null ? "" : v).replace(/"/g,'""')+'"';
+    const lines = ["type,date,title,detail,proceeds,cost,profit_loss,used_or_offset,left,currency"];
+    C.ev.filter(e=>!e.demo).forEach(e=>lines.push([e.src+"-"+e.type, e.date, q(e.title), q(e.sub), cr2(e.proceeds), cr2(e.cost), cr2(e.pl), cr2(e.pl>0 ? e.used||0 : e.off||0), cr2(e.left||0), C.D].join(",")));
+    lines.push("", "move,date,kind,amount,currency,from,to,note");
+    C.mv.forEach(m=>lines.push(["move", m.date, m.kind, m.amount, m.cur||"BDT", q(m.from), q(m.to ? [m.to.type, m.to.name].filter(Boolean).join(" ") : ""), q(m.note)].join(",")));
+    saveFile("takar-khata-labh-khoti-"+todayStr()+".csv", "﻿"+lines.join("\n"), "text/csv");
+  }
+  $("pl-csv").addEventListener("click", plCsv);
+  $("s-real-go").addEventListener("click", ()=>{ setView("pl"); window.scrollTo({top:0, behavior:"smooth"}); });
+  document.querySelectorAll(".pl-go").forEach(b=>b.addEventListener("click", ()=>{ setView("pl"); window.scrollTo({top:0, behavior:"smooth"}); }));
+
   // ===== নোট ও টাস্ক =====
   // ===== নোট: plain or checklist notes, a colour, labels, pinned first, a recycle bin, import / export, grid or list =====
   const NOTE_BIN_DAYS = 30;
@@ -6666,10 +7031,33 @@ body.gated { overflow-y: auto; }
         });
         return dbProm;
       };
+      // Google (Firebase) accounts keep photos in their own cloud folder users/fb_<uid>/photos/<id>,
+      // so receipts show on every device; other accounts keep them in this browser's IndexedDB.
+      const cloudPhotos = ()=> (authUser && authUser.mode==="firebase" && fbCtx && fbCtx.db) ? fbCtx : null;
+      const blobToDataUrl = (b)=> new Promise((res, rej)=>{ const r = new FileReader(); r.onload = ()=>res(r.result); r.onerror = ()=>rej(r.error); r.readAsDataURL(b); });
+      async function fitForCloud(blob){
+        let url = await blobToDataUrl(blob);
+        if(url.length <= 850000 || blob.type==="image/gif") return url;
+        const img = await new Promise((res, rej)=>{ const i = new Image(); i.onload = ()=>res(i); i.onerror = rej; i.src = url; });
+        for(const [max, q] of [[1400,0.72],[1200,0.65],[1000,0.6],[800,0.55]]){
+          const k = Math.min(1, max/Math.max(img.naturalWidth, img.naturalHeight));
+          const c = document.createElement("canvas"); c.width = Math.max(1, Math.round(img.naturalWidth*k)); c.height = Math.max(1, Math.round(img.naturalHeight*k));
+          c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+          url = c.toDataURL("image/jpeg", q);
+          if(url.length <= 850000) return url;
+        }
+        throw {code:"too_large"};
+      }
       assetStore = {
         upload: async (blob, meta)=>{
-          const db = await openPhotoDb();
           const id = "ph_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2,8);
+          const fb = cloudPhotos();
+          if(fb){
+            const data = await fitForCloud(blob);
+            await fb.fs.setDoc(fb.fs.doc(fb.db, "users", authUser.uid, "photos", id), {data, at: Date.now()});
+            return { id };
+          }
+          const db = await openPhotoDb();
           await new Promise((res, rej)=>{
             const tx = db.transaction("photos", "readwrite");
             tx.objectStore("photos").put({id, blob, type: meta?.type || blob.type || "image/jpeg", at: Date.now()});
@@ -6678,6 +7066,10 @@ body.gated { overflow-y: auto; }
           return { id };
         },
         getUrl: async (id)=>{
+          const fb = cloudPhotos();
+          if(fb){
+            try{ const snap = await fb.fs.getDoc(fb.fs.doc(fb.db, "users", authUser.uid, "photos", id)); const d = snap.exists() ? snap.data() : null; if(d && typeof d.data==="string" && d.data.startsWith("data:image/")) return d.data; }catch(_){}
+          }
           const db = await openPhotoDb();
           return new Promise((res)=>{
             const tx = db.transaction("photos", "readonly");
@@ -6687,7 +7079,9 @@ body.gated { overflow-y: auto; }
           });
         },
         delete: async (id)=>{
-          if(localPhotoUrls.has(id)){ URL.revokeObjectURL(localPhotoUrls.get(id)); localPhotoUrls.delete(id); }
+          if(localPhotoUrls.has(id)){ const u = localPhotoUrls.get(id); if(u.startsWith("blob:")) URL.revokeObjectURL(u); localPhotoUrls.delete(id); }
+          const fb = cloudPhotos();
+          if(fb){ try{ await fb.fs.deleteDoc(fb.fs.doc(fb.db, "users", authUser.uid, "photos", id)); }catch(_){} }
           const db = await openPhotoDb();
           await new Promise((res)=>{
             const tx = db.transaction("photos", "readwrite");
