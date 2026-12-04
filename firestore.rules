@@ -3,7 +3,7 @@ rules_version = '2';
 // টাকার খাতা: Firebase console → Firestore Database → Rules-এ এই পুরো লেখা বসিয়ে Publish করুন।
 // - users/fb_<uid>/...  : প্রত্যেকে শুধু নিজের হিসাব পড়তে-লিখতে পারবে।
 // - ent/<uid>           : ট্রায়াল আর প্যাকেজ। ব্যবহারকারী শুধু একবার ট্রায়াল শুরু করতে পারে; প্যাকেজ চালু করতে পারে শুধু অ্যাডমিন।
-// - trialUsed/<email>   : একই ইমেইলে (বা মোবাইল নম্বরে) দ্বিতীয়বার ট্রায়াল ঠেকায় (অ্যাকাউন্ট মুছে নতুন খুললেও)।
+// - trialUsed/<email>   : একই ইমেইলে (বা মোবাইল নম্বরে) দ্বিতীয়বার ট্রায়াল ঠেকায় (অ্যাকাউন্ট মুছে নতুন খুললেও); uid রাখে, যাতে অ্যাডমিন ইমেইল দিয়ে প্যাকেজ চালু করতে পারেন।
 // - payReqs/<id>        : ওয়েবসাইটে বিকাশ বা নগদে টাকা পাঠিয়ে দেওয়া প্যাকেজের অনুরোধ।
 // - playBuys/<token>    : অ্যান্ড্রয়েড অ্যাপে Google Play দিয়ে কেনা প্যাকেজ, যাচাইয়ের অপেক্ষায়।
 // - config/admins       : { uids: ["<আপনার Firebase UID>"] } — console থেকে নিজে বানাবেন।
@@ -48,12 +48,14 @@ service cloud.firestore {
     match /trialUsed/{email} {
       allow read: if signedIn() && (myEmail() == email || isAdmin());
       allow create: if signedIn() && myEmail() == email
+        && request.resource.data.uid == request.auth.uid
         && existsAfter(/databases/$(database)/documents/ent/$(request.auth.uid));
       allow update, delete: if isAdmin();
     }
 
     match /payReqs/{id} {
-      allow create: if signedIn()
+      // the admin also writes an already-approved record when turning a plan on by email
+      allow create: if isAdmin() || signedIn()
         && request.resource.data.uid == request.auth.uid
         && request.resource.data.status == 'pending'
         && planOk(request.resource.data.plan)

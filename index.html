@@ -1628,6 +1628,8 @@ p.err:empty, p.help:empty, .ai-key-help:empty { display: none; }
 .plan-n { font-size: var(--text-sm); font-weight: 600; }
 .plan-p { font-size: 1.35rem; color: var(--color-accent); }
 .plan-card small { color: var(--color-muted); font-size: var(--text-xs); }
+.plan-card.cur { border-style: solid; }
+.plan-cur { position: absolute; top: 6px; right: 8px; padding: 1px 8px; border-radius: 999px; background: var(--color-accent); color: var(--surface); font-size: var(--text-xs); }
 .plan-num { font-variant-numeric: tabular-nums; letter-spacing: .02em; user-select: all; }
 .plan-buy { display: grid; gap: var(--space-xs); padding: var(--space-sm); border: 1px solid var(--color-rule); border-radius: var(--radius-inner); }
 .plan-steps { margin: 0; padding-left: 1.3em; font-size: var(--text-sm); display: grid; gap: 4px; }
@@ -2034,6 +2036,19 @@ p.err:empty, p.help:empty, .ai-key-help:empty { display: none; }
           </div>
         </div>
         </div>
+        <div class="set-card set-del" id="set-del">
+          <h3><svg class="ic" aria-hidden="true"><use href="#i-user"/></svg>অ্যাকাউন্ট</h3>
+          <p class="help">অ্যাকাউন্ট বন্ধ করলে এর সব হিসাব চিরতরে মুছে যায়। কোন তথ্য মোছে আর কোনটা থেকে যায়, দেখুন <a href="https://engrghm.github.io/sompodnama/delete-account.html" target="_blank" rel="noopener">ডেটা মোছার নিয়ম</a>।</p>
+          <details class="auth-del" id="auth-del">
+            <summary>অ্যাকাউন্ট মুছে ফেলুন</summary>
+            <div class="auth-del-in">
+              <p id="auth-del-desc">এই অ্যাকাউন্ট আর এর সব হিসাব (লেনদেন, আয়-ব্যয়, পাওনা-দেনা, সম্পদ, নোট, রসিদের ছবি, অ্যালার্ম) চিরতরে মুছে যাবে। আর ফেরত আনা যাবে না। দরকার হলে আগে ওপরের ব্যাকআপ অংশ থেকে ব্যাকআপ নামিয়ে রাখুন।</p>
+              <div class="auth-fld"><label for="auth-del-confirm">নিশ্চিত করতে লিখুন: <b>মুছুন</b></label><input id="auth-del-confirm" autocomplete="off" placeholder="মুছুন"></div>
+              <p class="err" id="auth-del-err" role="alert"></p>
+              <button type="button" class="btn danger sm" id="auth-del-go">সব মুছে অ্যাকাউন্ট বন্ধ করুন</button>
+            </div>
+          </details>
+        </div>
         </div>
       </section>
       <section class="glass panel" id="view-alerts" hidden>
@@ -2280,8 +2295,8 @@ p.err:empty, p.help:empty, .ai-key-help:empty { display: none; }
         <input type="text" id="auth-name" autocomplete="name" placeholder="যেমন: রহিম আহমেদ">
       </div>
       <div class="auth-fld">
-        <label for="auth-email">ইমেইল বা অ্যাডমিন আইডি</label>
-        <input type="text" id="auth-email" inputmode="email" autocomplete="username" placeholder="আপনার ইমেইল বা অ্যাডমিন আইডি" required>
+        <label for="auth-email">ইমেইল বা মোবাইল নম্বর</label>
+        <input type="text" id="auth-email" inputmode="email" autocomplete="username" placeholder="you@gmail.com বা 01XXXXXXXXX" required>
       </div>
       <div class="auth-fld">
         <label for="auth-pass">পাসওয়ার্ড <span class="muted">(কমপক্ষে ৬ অক্ষর)</span></label>
@@ -2309,7 +2324,7 @@ p.err:empty, p.help:empty, .ai-key-help:empty { display: none; }
     <div class="auth-reset-box" id="auth-reset-box" hidden>
       <b style="font-size:var(--text-sm)">পাসওয়ার্ড রিসেট</b>
       <span class="muted" id="auth-reset-desc">নিচে নিবন্ধিত ইমেইল ও নতুন পাসওয়ার্ড দিন।</span>
-      <div class="auth-fld"><label for="auth-reset-email">ইমেইল</label><input type="email" id="auth-reset-email" placeholder="আপনার নিবন্ধিত ইমেইল"></div>
+      <div class="auth-fld"><label for="auth-reset-email">ইমেইল বা মোবাইল নম্বর</label><input type="text" id="auth-reset-email" inputmode="email" placeholder="যেটা দিয়ে অ্যাকাউন্ট খুলেছেন"></div>
       <div class="auth-fld" id="auth-reset-pass-wrap"><label for="auth-reset-pass">নতুন পাসওয়ার্ড</label><input type="password" id="auth-reset-pass" minlength="6" placeholder="কমপক্ষে ৬ অক্ষর"></div>
       <p class="err" id="auth-reset-err" role="alert"></p>
       <div class="backup-row">
@@ -2341,15 +2356,6 @@ p.err:empty, p.help:empty, .ai-key-help:empty { display: none; }
       <button type="button" class="btn ghost sm" id="auth-done-btn">খাতায় ফিরুন</button>
     </div>
     <p class="muted" style="margin:0;font-size:var(--text-xs)"><a href="https://engrghm.github.io/sompodnama/terms.html" target="_blank" rel="noopener">শর্তাবলি</a> · <a href="https://engrghm.github.io/sompodnama/privacy.html" target="_blank" rel="noopener">প্রাইভেসি পলিসি</a> · <a href="https://engrghm.github.io/sompodnama/delete-account.html" target="_blank" rel="noopener">ডেটা মোছার নিয়ম</a></p>
-    <details class="auth-del" id="auth-del">
-      <summary>অ্যাকাউন্ট মুছে ফেলুন</summary>
-      <div class="auth-del-in">
-        <p id="auth-del-desc">এই অ্যাকাউন্ট আর এর সব হিসাব (লেনদেন, আয়-ব্যয়, পাওনা-দেনা, সম্পদ, নোট, রসিদের ছবি, অ্যালার্ম) চিরতরে মুছে যাবে। আর ফেরত আনা যাবে না। দরকার হলে আগে সেটিংস থেকে ব্যাকআপ নামিয়ে রাখুন।</p>
-        <div class="auth-fld"><label for="auth-del-confirm">নিশ্চিত করতে লিখুন: <b>মুছুন</b></label><input id="auth-del-confirm" autocomplete="off" placeholder="মুছুন"></div>
-        <p class="err" id="auth-del-err" role="alert"></p>
-        <button type="button" class="btn danger sm" id="auth-del-go">সব মুছে অ্যাকাউন্ট বন্ধ করুন</button>
-      </div>
-    </details>
     <div id="auth-admin-panel" class="auth-stack" hidden>
       <details class="auth-cloud" id="auth-cloud-det">
         <summary>গুগল লগইন ও ক্লাউড সিঙ্ক সেটআপ</summary>
@@ -2901,8 +2907,15 @@ p.err:empty, p.help:empty, .ai-key-help:empty { display: none; }
   const TRIAL_DAYS = 30;
   const PAY_VIA = {bkash:{name:"বিকাশ", number:"01713623276", trx:"যেমন: BK4X7Q9Z2M"}, nagad:{name:"নগদ", number:"01813623276", trx:"যেমন: 7HX3K9QD"}};
   var payVia = "bkash";
+  // Mobile-number accounts sign in to Firebase as p8801XXXXXXXXX@<this domain> with a password (no SMS); the domain is the project's own, so no mail ever goes out
+  const PHONE_DOMAIN = "phone.gen-lang-client-0193314204.firebaseapp.com";
+  function phoneToEmail(v){ const m = String(v||"").replace(/[\s\-().]/g,"").match(/^(?:\+?88)?(01[3-9]\d{8})$/); return m ? "p88"+m[1]+"@"+PHONE_DOMAIN : ""; }
+  const isPhoneEmail = (e)=>String(e||"").toLowerCase().endsWith("@"+PHONE_DOMAIN);
+  const showId = (e)=>{ const m = isPhoneEmail(e) && String(e).match(/^p88(01\d{9})@/i); return m ? m[1] : (e||""); };
+  const payName = (src)=>src==="play" ? "Google Play" : src==="manual" ? "অ্যাডমিন চালু করেছেন" : (PAY_VIA[src]||PAY_VIA.bkash).name;
   // email/password accounts stay fully open until plans go live (Firestore rules published, Play products ready)
   const PLANS_LIVE_FOR_EMAIL = false;
+  const PLAY_BILLING = false;    // true = the Android app sells through Google Play instead of the bKash/Nagad form (needed if the app goes on Google Play)
   const PLANS = [
     {id:"life", name:"ওয়ান টাইম (আজীবন)", price:1990, days:0, hint:"একবার দিলেই সারাজীবন"},
     {id:"y10", name:"১০ বছর", price:1490, days:3653, hint:"মাসে ১৩ টাকারও কম"},
@@ -2936,11 +2949,16 @@ p.err:empty, p.help:empty, .ai-key-help:empty { display: none; }
   function setPlan(p){ const admin = plan.admin; plan = {...p, admin: p.admin!=null ? p.admin : admin}; paintPlanUi(); if(!$("plan-modal").hidden) paintPlans(); }
   setInterval(()=>{ if(plan.ent) setPlan(planFromEnt(plan.ent)); }, 60000);
   function planStatusText(){
-    if(plan.kind==="trial") return "ফ্রি ট্রায়াল চলছে · আর "+bn(daysLeft(plan.trialEnd))+" দিন ("+planDate(plan.trialEnd)+" পর্যন্ত)";
-    if(plan.kind==="paid") return plan.life ? "আপনার প্যাকেজ: ওয়ান টাইম (আজীবন)" : "আপনার প্যাকেজ চালু · "+planDate(plan.until)+" পর্যন্ত";
-    if(plan.kind==="expired") return plan.until ? "প্যাকেজের মেয়াদ শেষ হয়েছে। এখন শুধু পুরোনো হিসাব দেখা আর ব্যাকআপ নেওয়া যাবে।" : plan.noTrial ? "এই ইমেইলে আগে ট্রায়াল নেওয়া হয়েছে। নতুন কিছু লিখতে একটা প্যাকেজ নিন।" : "ফ্রি ট্রায়াল শেষ হয়েছে। এখন শুধু পুরোনো হিসাব দেখা আর ব্যাকআপ নেওয়া যাবে।";
+    const P = planById(plan.plan);
+    if(plan.kind==="trial") return "আপনার প্যাকেজ: ১ মাসের ফ্রি ট্রায়াল · আর "+bn(daysLeft(plan.trialEnd))+" দিন ("+planDate(plan.trialEnd)+" পর্যন্ত)";
+    if(plan.kind==="paid") return plan.life ? "আপনার প্যাকেজ: ওয়ান টাইম (আজীবন)"+(P ? " · ৳"+bn(P.price.toLocaleString("en-IN")) : "")+" · মেয়াদ শেষ হয় না"
+      : "আপনার প্যাকেজ: "+(P ? P.name+" (৳"+bn(P.price.toLocaleString("en-IN"))+")" : "চালু")+" · "+planDate(plan.until)+" পর্যন্ত, আর "+bn(daysLeft(plan.until))+" দিন";
+    if(plan.kind==="expired") return plan.until ? "আপনার প্যাকেজ"+(P ? " ("+P.name+")" : "")+"-এর মেয়াদ "+planDate(plan.until)+" শেষ হয়েছে। এখন শুধু পুরোনো হিসাব দেখা আর ব্যাকআপ নেওয়া যাবে।" : plan.noTrial ? "এই ইমেইলে আগে ট্রায়াল নেওয়া হয়েছে। নতুন লেখা, এডিট আর অন্য সুবিধা চালু রাখতে একটা প্যাকেজ নিন।" : "ফ্রি ট্রায়াল শেষ হয়েছে। নতুন লেখা, এডিট আর অন্য সুবিধা চালু রাখতে একটা প্যাকেজ নিন।";
     if(plan.kind==="needGoogle") return "ট্রায়াল আর প্যাকেজ গুগল অ্যাকাউন্টে চলে। গুগল দিয়ে লগইন করলে ১ মাস সব সুবিধা ফ্রি।";
     if(plan.kind==="loading") return "প্যাকেজের তথ্য আনা হচ্ছে…";
+    if(plan.acct) return plan.why==="localAdmin" ? "লোকাল অ্যাডমিন আইডি · সব সুবিধা খোলা। পেমেন্টের অনুরোধ দেখতে আর প্যাকেজ চালু করতে অ্যাডমিন করা গুগল অ্যাকাউন্ট দিয়ে লগইন করুন।"
+      : plan.why==="offline" ? "আপনার প্যাকেজ: এখন সার্ভার থেকে প্যাকেজের তথ্য আনা যাচ্ছে না, আপাতত সব সুবিধা খোলা।"
+      : "আপনার প্যাকেজ: ফ্রি · এখন সব সুবিধা খোলা। ট্রায়াল আর প্যাকেজ গুগল অ্যাকাউন্টে চলে।";
     return "";
   }
   function paintPlanUi(){
@@ -2953,12 +2971,12 @@ p.err:empty, p.help:empty, .ai-key-help:empty { display: none; }
     }
     const row = $("auth-plan-btn");
     if(row){
-      row.hidden = plan.kind==="free" && !plan.admin;
-      $("auth-plan-tag").textContent = plan.kind==="trial" ? "ট্রায়াল · "+bn(daysLeft(plan.trialEnd))+" দিন" : plan.kind==="paid" ? (plan.life ? "আজীবন" : "চালু") : locked ? "লক" : plan.admin ? "অ্যাডমিন" : "";
+      row.hidden = plan.kind==="free" && !plan.admin && !plan.acct;
+      $("auth-plan-tag").textContent = plan.kind==="trial" ? "ট্রায়াল · "+bn(daysLeft(plan.trialEnd))+" দিন" : plan.kind==="paid" ? (plan.life ? "আজীবন" : ((planById(plan.plan)||{}).name || "চালু")) : plan.kind==="free" && plan.acct ? "ফ্রি" : locked ? "লক" : plan.admin ? "অ্যাডমিন" : "";
       $("auth-plan-tag").hidden = !$("auth-plan-tag").textContent;
     }
   }
-  function openPlans(){ $("plan-modal").hidden = false; $("plan-scrim").hidden = false; paintPlans(); setTimeout(()=>{ const c = $("plan-close"); if(c) c.focus(); }, 30); }
+  function openPlans(){ if(plan.kind==="paid" && !plan.life && planById(plan.plan)) planPick = plan.plan; $("plan-modal").hidden = false; $("plan-scrim").hidden = false; paintPlans(); setTimeout(()=>{ const c = $("plan-close"); if(c) c.focus(); }, 30); }
   function closePlans(){ $("plan-modal").hidden = true; $("plan-scrim").hidden = true; }
   const isNativeApp = ()=>!!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
   function paintPlans(){
@@ -2974,16 +2992,19 @@ p.err:empty, p.help:empty, .ai-key-help:empty { display: none; }
       kids.push(el("div",{class:"plan-buy"}, g, el("p",{class:"help", text:"ইমেইল খাতার হিসাব আগে সেটিংস থেকে ব্যাকআপ নিয়ে রাখুন, গুগল অ্যাকাউন্টে ঢুকে সেটা ফিরিয়ে আনতে পারবেন।"})));
     }
     const cards = el("div",{class:"plan-cards", role:"radiogroup", "aria-label":"প্যাকেজ বেছে নিন"}, ...PLANS.map(p=>{
-      const lab = el("label",{class:"plan-card"+(planPick===p.id ? " on" : "")});
+      const cur = plan.kind==="paid" && plan.plan===p.id;
+      const lab = el("label",{class:"plan-card"+(planPick===p.id ? " on" : "")+(cur ? " cur" : "")});
       const r = el("input",{type:"radio", name:"plan-pick", value:p.id}); r.checked = planPick===p.id;
       r.addEventListener("change", ()=>{ planPick = p.id; paintPlans(); });
       lab.append(r, el("span",{class:"plan-n", text:p.name}), el("b",{class:"plan-p", text:"৳"+bn(p.price.toLocaleString("en-IN"))}), el("small",{text:p.hint}));
+      if(cur) lab.append(el("span",{class:"plan-cur", text:"আপনার প্যাকেজ"}));
       return lab;
     }));
     kids.push(cards);
+    if(plan.kind==="free") kids.push(el("p",{class:"help", style:"margin:0", text:"এখন আপনার জন্য সব সুবিধা খোলা, কোনো পেমেন্ট লাগবে না।"}));
     const P = planById(planPick);
     if(plan.kind!=="needGoogle" && plan.kind!=="free" && !(plan.kind==="paid" && plan.life)){
-      if(isNativeApp()){
+      if(isNativeApp() && PLAY_BILLING){
         const err = el("p",{class:"err", role:"alert"});
         const buy = el("button",{type:"button", class:"btn", text:"Google Play দিয়ে কিনুন · ৳"+bn(P.price.toLocaleString("en-IN"))});
         buy.addEventListener("click", async ()=>{
@@ -3035,10 +3056,34 @@ p.err:empty, p.help:empty, .ai-key-help:empty { display: none; }
           if(!list || !list.length) return;
           const ST = {pending:"যাচাইয়ের অপেক্ষায়", approved:"চালু হয়েছে", rejected:"বাতিল হয়েছে"};
           mine.append(el("b",{text:"আপনার অনুরোধ"}), el("ul",{class:"as-hist"}, ...list.slice(0,6).map(r=>el("li",null,
-            el("span",null, (planById(r.plan)||{}).name || r.plan, el("small",{text:(r.src==="play" ? "Google Play" : ((PAY_VIA[r.src]||PAY_VIA.bkash).name+" · "+(r.trx||"")))+(r.at ? " · "+planDate(r.at) : "")})),
+            el("span",null, (planById(r.plan)||{}).name || r.plan, el("small",{text:(r.src==="play" || r.src==="manual" ? payName(r.src) : payName(r.src)+" · "+(r.trx||""))+(r.at ? " · "+planDate(r.at) : "")})),
             el("span",{class:"pill"+(r.status==="approved" ? " on" : ""), text:ST[r.status]||r.status})))));
         }).catch(()=>{});
       }
+    }
+    if(plan.admin && planHooks.adminGrant){
+      const gEmail = el("input",{type:"text", inputmode:"email", autocomplete:"off", placeholder:"user@gmail.com বা 01XXXXXXXXX", id:"plan-g-email"});
+      const gPlan = el("select",{id:"plan-g-plan"}, ...PLANS.map(Q=>el("option",{value:Q.id, text:Q.name+" · ৳"+bn(Q.price.toLocaleString("en-IN"))})));
+      gPlan.value = "y1";
+      const gNote = el("input",{type:"text", maxlength:"60", autocomplete:"off", placeholder:"যেমন: নগদে ক্যাশ পেয়েছি", id:"plan-g-note"});
+      const gErr = el("p",{class:"err", role:"alert"}), gBtn = el("button",{type:"submit", class:"btn sm", text:"প্যাকেজ চালু করুন"});
+      const gForm = el("form",{class:"plan-admin plan-grant", novalidate:""},
+        el("b",{text:"অ্যাডমিন: নিজে প্যাকেজ চালু করুন"}),
+        el("p",{class:"help", text:"ব্যবহারকারী অন্তত একবার গুগল দিয়ে লগইন করে থাকলে তার ইমেইল দিয়ে প্যাকেজ চালু করা যায়। আগের মেয়াদ থাকলে তার সাথে যোগ হবে।"}),
+        el("div",{class:"row2"}, el("div",{class:"fld"}, el("label",{for:"plan-g-email", text:"ইমেইল বা মোবাইল নম্বর"}), gEmail), el("div",{class:"fld"}, el("label",{for:"plan-g-plan", text:"প্যাকেজ"}), gPlan)),
+        el("div",{class:"fld"}, el("label",{for:"plan-g-note", text:"নোট (ইচ্ছা হলে)"}), gNote),
+        gErr, gBtn);
+      gForm.addEventListener("submit", async (ev)=>{
+        ev.preventDefault(); gErr.textContent = "";
+        const em = phoneToEmail(gEmail.value) || gEmail.value.trim().toLowerCase();
+        if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){ gErr.textContent = "ইমেইল বা মোবাইল নম্বর ঠিকমতো লিখুন।"; gEmail.focus(); return; }
+        const Q = planById(gPlan.value); if(!Q) return;
+        gBtn.disabled = true;
+        try{ const msg = await planHooks.adminGrant(em, Q, gNote.value.trim()); toast(msg); gEmail.value = ""; gNote.value = ""; }
+        catch(e){ gErr.textContent = e && e.code ? (/permission/.test(e.code) ? "অনুমতি নেই। Firebase-এ নতুন নিয়ম Publish করা আছে আর config/admins-এ আপনার UID আছে কিনা দেখুন।" : "চালু করা যায়নি, ইন্টারনেট দেখে আবার চেষ্টা করুন।") : ((e && e.message) || "চালু করা যায়নি।"); }
+        gBtn.disabled = false;
+      });
+      kids.push(gForm);
     }
     if(plan.admin && planHooks.adminList){
       const adm = el("div",{class:"plan-admin"}, el("b",{text:"অ্যাডমিন: অপেক্ষমাণ পেমেন্ট"}));
@@ -3051,7 +3096,7 @@ p.err:empty, p.help:empty, .ai-key-help:empty { display: none; }
           ok.addEventListener("click", async ()=>{ ok.disabled = no.disabled = true; try{ await planHooks.adminApprove(r); toast((r.name||r.email||"ব্যবহারকারী")+"-এর প্যাকেজ চালু হয়েছে"); }catch(e){ toast("চালু করা যায়নি"); } paintAdm(); });
           no.addEventListener("click", async ()=>{ ok.disabled = no.disabled = true; try{ await planHooks.adminReject(r); }catch(e){ toast("বাতিল করা যায়নি"); } paintAdm(); });
           const P2 = planById(r.plan) || {name:r.plan, price:0};
-          return el("li",{class:"plan-req"}, el("span",null, (r.name||"")+" · "+(r.email||""), el("small",{text:(r.src==="play" ? "Google Play · " : (PAY_VIA[r.src]||PAY_VIA.bkash).name+" "+(r.phone||"")+" · TrxID "+(r.trx||"")+" · ")+P2.name+" ৳"+bn(P2.price)+(r.at ? " · "+planDate(r.at) : "")})), el("span",{class:"backup-row"}, ok, no));
+          return el("li",{class:"plan-req"}, el("span",null, (r.name||"")+" · "+showId(r.email), el("small",{text:(r.src==="play" ? "Google Play · " : payName(r.src)+" "+(r.phone||"")+" · TrxID "+(r.trx||"")+" · ")+P2.name+" ৳"+bn(P2.price)+(r.at ? " · "+planDate(r.at) : "")})), el("span",{class:"backup-row"}, ok, no));
         })));
       }).catch(()=>{ adm.append(el("p",{class:"err", text:"অনুরোধ আনা যায়নি।"})); });
       paintAdm();
@@ -7694,12 +7739,12 @@ p.err:empty, p.help:empty, .ai-key-help:empty { display: none; }
         for(let i=0;i<str.length;i++){ h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); }
         return (h>>>0).toString(16).padStart(8,"0");
       }
-      function migrateGuestData(uid){
-        const dstPfx = "tk-u-" + uid + "-";
+      function migrateGuestData(uid, srcPfx){
+        const dstPfx = "tk-u-" + uid + "-", src = srcPfx || "tk-local-";
         try{
           Object.keys(localStorage).forEach(k=>{
-            if(!k.startsWith("tk-local-")) return;
-            const dst = dstPfx + k.slice(9);
+            if(!k.startsWith(src)) return;
+            const dst = dstPfx + k.slice(src.length);
             if(localStorage.getItem(dst)===null) localStorage.setItem(dst, localStorage.getItem(k));
           });
           [["ck-venue","venue"],["ck-range","range"],["tk-gemini-key","gemini-key"],["tk-voice-lang","voice-lang"]].forEach(([src, name])=>{
@@ -7707,6 +7752,22 @@ p.err:empty, p.help:empty, .ai-key-help:empty { display: none; }
             if(v!==null && localStorage.getItem(dst)===null) localStorage.setItem(dst, v);
           });
         }catch(_){}
+      }
+      // after copying browser data into a new cloud account, send it up so other devices see it
+      async function pushLocalToCloud(rawUid){
+        if(!fbCtx || !rawUid) return;
+        const fs = fbCtx.fs, db = fbCtx.db, uid = "fb_" + rawUid, pfx = "tk-u-" + uid + "-", jobs = [];
+        Object.keys(localStorage).forEach(k=>{
+          if(!k.startsWith(pfx)) return;
+          const name = k.slice(pfx.length); let v = null;
+          try{ v = JSON.parse(localStorage.getItem(k)); }catch(_){ return; }
+          if(!v || typeof v!=="object") return;
+          if(name==="ledger-v1") jobs.push(fs.setDoc(fs.doc(db, "users", uid, "app", "ledger"), v));
+          else if(name.startsWith("doc-")) jobs.push(fs.setDoc(fs.doc(db, "users", uid, "cashDocs", name.slice(4)), v));
+          else if(name==="alerts-v1" && Array.isArray(v)) v.forEach(a=>{ if(a && a.id){ const {id, ...rest} = a; jobs.push(fs.setDoc(fs.doc(db, "users", uid, "alerts", String(id)), rest)); } });
+        });
+        await Promise.allSettled(jobs);
+        if(authUser && authUser.rawUid===rawUid) applyActiveUser({...authUser});
       }
       const makeLocalDoc = (key)=>({
         get: async ()=>{
@@ -7891,8 +7952,8 @@ p.err:empty, p.help:empty, .ai-key-help:empty { display: none; }
         authMod.onAuthStateChanged(auth, (u)=>{
           if(u){
             const pd = u.providerData || [];
-            const prov = pd.some(p=>p.providerId==="google.com") ? "google" : (pd.some(p=>p.providerId==="phone") && !u.email) ? "phone" : "fb-email";
-            const usr = { uid: "fb_" + u.uid, rawUid: u.uid, name: u.displayName || (u.email ? u.email.split("@")[0] : (u.phoneNumber || "ব্যবহারকারী")), email: u.email || "", phone: u.phoneNumber || "", photoURL: u.photoURL || "", provider: prov, mode: "firebase" };
+            const prov = pd.some(p=>p.providerId==="google.com") ? "google" : (pd.some(p=>p.providerId==="phone") && !u.email) ? "phone" : isPhoneEmail(u.email) ? "fb-phone" : "fb-email";
+            const usr = { uid: "fb_" + u.uid, rawUid: u.uid, name: u.displayName || (isPhoneEmail(u.email) ? showId(u.email) : u.email ? u.email.split("@")[0] : (u.phoneNumber || "ব্যবহারকারী")), email: u.email || "", phone: u.phoneNumber || "", photoURL: u.photoURL || "", provider: prov, mode: "firebase" };
             applyActiveUser(usr);
           } else if(authUser && authUser.mode === "firebase"){
             applyActiveUser(readSession());
@@ -7908,8 +7969,8 @@ p.err:empty, p.help:empty, .ai-key-help:empty { display: none; }
         if(entUnsub){ try{ entUnsub(); }catch(_){} entUnsub = null; }
         entFor = "";
         if(!authUser){ setPlan({kind:"free", admin:false}); return; }
-        if(authUser.isAdmin){ setPlan({kind:"free", admin:false}); return; }
-        if(authUser.mode!=="firebase" || !fbCtx || !authUser.rawUid){ setPlan({kind: PLANS_LIVE_FOR_EMAIL ? "needGoogle" : "free", admin:false}); return; }
+        if(authUser.isAdmin){ setPlan({kind:"free", admin:false, acct:true, why:"localAdmin"}); return; }
+        if(authUser.mode!=="firebase" || authUser.provider!=="google" || !fbCtx || !authUser.rawUid){ setPlan({kind: PLANS_LIVE_FOR_EMAIL ? "needGoogle" : "free", admin:false, acct:true, why:"notGoogle"}); return; }
         const fs = fbCtx.fs, db = fbCtx.db, rid = authUser.rawUid, ref = fs.doc(db, "ent", rid), ck = "tk-ent-"+rid;
         entFor = rid;
         let cached = null; try{ cached = JSON.parse(localStorage.getItem(ck)||"null"); }catch(_){}
@@ -7923,13 +7984,13 @@ p.err:empty, p.help:empty, .ai-key-help:empty { display: none; }
             try{
               const b = fs.writeBatch(db);
               b.set(ref, {trialStart: fs.serverTimestamp()});
-              if(email) b.set(fs.doc(db, "trialUsed", email), {at: fs.serverTimestamp()});
+              if(email) b.set(fs.doc(db, "trialUsed", email), {at: fs.serverTimestamp(), uid: rid});
               await b.commit();
             }catch(e){
               // already had a trial with this email, or the rules are not published yet
               let used = false;
               try{ if(email) used = (await fs.getDoc(fs.doc(db, "trialUsed", email))).exists(); }catch(_){}
-              if(entFor===rid) setPlan(used ? planFromEnt({noTrial:true}) : (cached ? planFromEnt(cached) : {kind:"loading"}));
+              if(entFor===rid) setPlan(used ? planFromEnt({noTrial:true}) : (cached ? planFromEnt(cached) : {kind:"free", acct:true, why:"offline"}));
             }
             return;
           }
@@ -7937,7 +7998,7 @@ p.err:empty, p.help:empty, .ai-key-help:empty { display: none; }
           const e = {trialStart: tsMs(d.trialStart), until: tsMs(d.until), life: !!d.life, plan: d.plan||"", noTrial: !d.trialStart};
           try{ localStorage.setItem(ck, JSON.stringify(e)); }catch(_){}
           setPlan(planFromEnt(e));
-        }, ()=>{ if(entFor===rid) setPlan(cached ? planFromEnt(cached) : {kind:"loading"}); });
+        }, ()=>{ if(entFor===rid) setPlan(cached ? planFromEnt(cached) : {kind:"free", acct:true, why:"offline"}); });
         fs.getDoc(fs.doc(db, "config", "admins")).then(s=>{ if(entFor===rid) setPlan({...plan, admin: !!(s.exists() && (s.data().uids||[]).includes(rid))}); }).catch(()=>{});
       }
       planHooks.google = ()=>{ setAuthOpen(true); setTimeout(()=>{ const g = $("auth-google-btn"); if(g && !g.hidden) g.focus(); }, 60); };
@@ -7969,6 +8030,24 @@ p.err:empty, p.help:empty, .ai-key-help:empty { display: none; }
         b.set(ref, upd, {merge:true});
         b.update(fs.doc(db, r.col || "payReqs", r.id), {status: "approved", doneAt: fs.serverTimestamp()});
         await b.commit();
+      };
+      // admin turns a plan on by email (cash, bKash/Nagad outside the app, a gift); the email→uid link comes from trialUsed
+      planHooks.adminGrant = async (email, P, note)=>{
+        const fs = fbCtx.fs, db = fbCtx.db;
+        const tu = await fs.getDoc(fs.doc(db, "trialUsed", email));
+        const uid = tu.exists() ? tu.data().uid : "";
+        if(!uid) throw new Error("এই ইমেইলে কেউ এখনও গুগল দিয়ে লগইন করেনি। আগে তাকে একবার গুগল দিয়ে লগইন করতে বলুন।");
+        const ref = fs.doc(db, "ent", uid), cur = await fs.getDoc(ref), d = cur.exists() ? cur.data() : {};
+        const req = fs.doc(fs.collection(db, "payReqs"));
+        const upd = {plan: P.id, source: "manual", updatedAt: fs.serverTimestamp(), lastReq: req.id};
+        let until = 0;
+        if(P.days===0) upd.life = true;
+        else { until = Math.max(Date.now(), tsMs(d.until)) + P.days*864e5; upd.until = fs.Timestamp.fromMillis(until); }
+        const b = fs.writeBatch(db);
+        b.set(ref, upd, {merge:true});
+        b.set(req, {uid, name: "", email, plan: P.id, amount: P.price, phone: "", trx: note || "", status: "approved", src: "manual", at: fs.serverTimestamp(), doneAt: fs.serverTimestamp()});
+        await b.commit();
+        return showId(email)+"-এর জন্য "+P.name+" চালু হয়েছে"+(until ? ", মেয়াদ "+planDate(until)+" পর্যন্ত" : "");
       };
       // Android app: Google Play one-time products takar_life / takar_y10 / takar_y1 / takar_m3 (time passes are consumable so they can be bought again)
       planHooks.playBuy = async (P)=>{
@@ -8061,8 +8140,8 @@ p.err:empty, p.help:empty, .ai-key-help:empty { display: none; }
         if(authUser){
           setAvatarEl($("auth-prof-av"), authUser);
           $("auth-prof-name").textContent = authUser.name || "ব্যবহারকারী";
-          $("auth-prof-email").textContent = authUser.email || authUser.phone || "";
-          $("auth-prof-badge").textContent = authUser.isAdmin ? "অ্যাডমিন অ্যাকাউন্ট" : authUser.provider==="google" ? "গুগল অ্যাকাউন্ট (ক্লাউড সিঙ্ক)" : authUser.provider==="phone" ? "মোবাইল অ্যাকাউন্ট (ক্লাউড সিঙ্ক)" : authUser.mode==="firebase" ? "ইমেইল অ্যাকাউন্ট (ক্লাউড সিঙ্ক)" : "ইমেইল অ্যাকাউন্ট (ব্রাউজার স্টোরেজ)";
+          $("auth-prof-email").textContent = showId(authUser.email) || authUser.phone || "";
+          $("auth-prof-badge").textContent = authUser.isAdmin ? "অ্যাডমিন অ্যাকাউন্ট" : authUser.provider==="google" ? "গুগল অ্যাকাউন্ট (ক্লাউড সিঙ্ক)" : (authUser.provider==="fb-phone" || authUser.provider==="phone") ? "মোবাইল নম্বরের অ্যাকাউন্ট (ক্লাউড সিঙ্ক)" : authUser.mode==="firebase" ? "ইমেইল অ্যাকাউন্ট (ক্লাউড সিঙ্ক)" : isPhoneEmail(authUser.email) ? "মোবাইল নম্বরের অ্যাকাউন্ট (ব্রাউজার স্টোরেজ)" : "ইমেইল অ্যাকাউন্ট (ব্রাউজার স্টোরেজ)";
           $("auth-prof-note").textContent = authUser.isAdmin
             ? "অ্যাডমিন হিসেবে আপনি নিচ থেকে গুগল লগইন/ক্লাউড সিঙ্ক সেটআপ এবং নিজস্ব হিসাব ও সেটিংস পরিচালনা করতে পারবেন।"
             : authUser.mode==="firebase"
@@ -8284,12 +8363,12 @@ p.err:empty, p.help:empty, .ai-key-help:empty { display: none; }
       $("auth-form").addEventListener("submit", async (ev)=>{
         ev.preventDefault();
         const err = $("auth-err"); err.textContent = "";
-        const email = normEmail($("auth-email").value);
+        const email = phoneToEmail($("auth-email").value) || normEmail($("auth-email").value);
         const pass = $("auth-pass").value;
         const name = $("auth-name").value.trim().slice(0, 60);
         const pass2 = $("auth-pass2").value;
         const adminAttempt = isAdminId(email);
-        if(!adminAttempt && !validEmail(email)){ err.textContent = "সঠিক ইমেইল ঠিকানা বা অ্যাডমিন আইডি লিখুন।"; $("auth-email").focus(); return; }
+        if(!adminAttempt && !validEmail(email)){ err.textContent = /^[\d\s+\-]{6,}$/.test($("auth-email").value.trim()) ? "মোবাইল নম্বর ঠিকমতো লিখুন, যেমন 01712345678।" : "সঠিক ইমেইল বা মোবাইল নম্বর লিখুন।"; $("auth-email").focus(); return; }
         if(pass.length < 6){ err.textContent = "পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের দিন।"; $("auth-pass").focus(); return; }
         if(authMode==="signup"){
           if(adminAttempt){ err.textContent = "এই আইডিটি অ্যাডমিনের জন্য সংরক্ষিত। অন্য ইমেইল ব্যবহার করুন।"; $("auth-email").focus(); return; }
@@ -8310,44 +8389,45 @@ p.err:empty, p.help:empty, .ai-key-help:empty { display: none; }
             toast("অ্যাডমিন হিসেবে লগইন সম্পন্ন হয়েছে");
             return;
           }
-          if(readGoogleCfg()){
-            const fb = await ensureFirebase();
-            if(authMode==="signup"){
-              const cred = await fb.authMod.createUserWithEmailAndPassword(fb.auth, email, pass);
-              if(name) await fb.authMod.updateProfile(cred.user, { displayName: name });
-              if($("auth-migrate").checked) migrateGuestData("fb_" + cred.user.uid);
-              setAuthOpen(false);
-              toast("নতুন অ্যাকাউন্ট তৈরি হয়েছে, স্বাগতম " + name + "!");
-            } else {
-              let cred;
-              try{
-                cred = await fb.authMod.signInWithEmailAndPassword(fb.auth, email, pass);
-              }catch(e1){
-                const c1 = e1 && e1.code || "";
-                // An account made before cloud sign-in lives only in this browser: if the password matches,
-                // create the same email/password in Firebase and carry this browser's records across.
-                const users = readUsers(), rec = users.find(u=>u.email===email);
-                const oldOk = rec && (c1==="auth/invalid-credential" || c1==="auth/user-not-found" || c1==="auth/wrong-password")
-                  && (await hashSecret(rec.salt + ":" + pass)) === rec.passHash;
-                if(!oldOk) throw e1;
-                try{ cred = await fb.authMod.createUserWithEmailAndPassword(fb.auth, email, pass); }
-                catch(e2){ throw (e2 && e2.code==="auth/email-already-in-use") ? { code: "auth/invalid-credential" } : e2; }
-                if(rec.name) await fb.authMod.updateProfile(cred.user, { displayName: rec.name }).catch(()=>{});
-                const srcPfx = "tk-u-" + rec.uid + "-", dstPfx = "tk-u-fb_" + cred.user.uid + "-";
-                try{
-                  Object.keys(localStorage).forEach(k=>{
-                    if(!k.startsWith(srcPfx)) return;
-                    const dst = dstPfx + k.slice(srcPfx.length);
-                    if(localStorage.getItem(dst)===null) localStorage.setItem(dst, localStorage.getItem(k));
-                  });
-                }catch(_){}
-                writeUsers(users.filter(u=>u.email!==email));
-                toast("আপনার ইমেইল অ্যাকাউন্ট ক্লাউডে নেওয়া হলো, আগের হিসাবও সঙ্গে আছে");
+          // email and mobile-number accounts live in Firebase, so they work on every device and email accounts get reset links
+          const fb = readGoogleCfg() ? await ensureFirebase().catch(()=>null) : null;
+          if(fb){
+            const A = fb.authMod;
+            try{
+              if(authMode==="signup"){
+                if(readUsers().some(u=>u.email===email)) throw {code:"auth/email-already-in-use"};
+                const cred = await A.createUserWithEmailAndPassword(fb.auth, email, pass);
+                if(name) await A.updateProfile(cred.user, { displayName: name }).catch(()=>{});
+                if($("auth-migrate").checked){ migrateGuestData("fb_" + cred.user.uid); pushLocalToCloud(cred.user.uid); }
+                else if(authUser && authUser.rawUid===cred.user.uid) applyActiveUser({...authUser, name: name || authUser.name});
+                $("auth-pass").value = ""; $("auth-pass2").value = "";
+                setAuthOpen(false);
+                toast("নতুন অ্যাকাউন্ট তৈরি হয়েছে, স্বাগতম " + name + "!");
+              } else {
+                let cred, moved = false;
+                try{ cred = await A.signInWithEmailAndPassword(fb.auth, email, pass); }
+                catch(e1){
+                  // an older account kept only in this browser: move it to the cloud with the same email/number and password
+                  const c1 = e1 && e1.code || "";
+                  const rec = /invalid-credential|user-not-found|wrong-password|invalid-login/.test(c1) && readUsers().find(u=>u.email===email);
+                  if(!rec || (await hashSecret(rec.salt + ":" + pass)) !== rec.passHash) throw e1;
+                  try{ cred = await A.createUserWithEmailAndPassword(fb.auth, email, pass); }
+                  catch(e2){ throw (e2 && e2.code==="auth/email-already-in-use") ? { code: "auth/invalid-credential" } : e2; }
+                  await A.updateProfile(cred.user, { displayName: rec.name }).catch(()=>{});
+                  migrateGuestData("fb_" + cred.user.uid, "tk-u-" + rec.uid + "-");
+                  writeUsers(readUsers().filter(u=>u.email!==email));
+                  await pushLocalToCloud(cred.user.uid);
+                  moved = true;
+                }
+                $("auth-pass").value = "";
+                setAuthOpen(false);
+                toast(moved ? "আপনার অ্যাকাউন্ট ক্লাউডে নেওয়া হয়েছে, এখন যেকোনো ফোন থেকে লগইন করতে পারবেন" : "স্বাগতম, " + (cred.user.displayName || showId(email)) + "!");
               }
-              setAuthOpen(false);
-              toast("স্বাগতম, " + (cred.user.displayName || email) + "!");
+              return;
+            }catch(e){
+              // Email/Password sign-in not switched on in Firebase yet → keep using browser accounts below
+              if(!(e && e.code==="auth/operation-not-allowed")) throw e;
             }
-            return;
           }
           // Immediate Browser Email Auth (salted SHA-256)
           const users = readUsers();
@@ -8370,7 +8450,7 @@ p.err:empty, p.help:empty, .ai-key-help:empty { display: none; }
             toast("অ্যাকাউন্ট তৈরি হয়েছে · স্বাগতম " + name + "!");
           } else {
             const rec = users.find(u=>u.email===email);
-            if(!rec){ err.textContent = "এই ইমেইলে কোনো অ্যাকাউন্ট পাওয়া যায়নি। আগে 'নতুন অ্যাকাউন্ট' খুলুন।"; return; }
+            if(!rec){ err.textContent = (isPhoneEmail(email) ? "এই নম্বরে" : "এই ইমেইলে") + " কোনো অ্যাকাউন্ট পাওয়া যায়নি। আগে 'নতুন অ্যাকাউন্ট' খুলুন।"; return; }
             const check = await hashSecret(rec.salt + ":" + pass);
             if(check !== rec.passHash){ err.textContent = "পাসওয়ার্ড সঠিক নয়, আবার চেষ্টা করুন।"; $("auth-pass").focus(); return; }
             const session = { uid: rec.uid, name: rec.name, email: rec.email, provider: "email", mode: "local" };
@@ -8382,8 +8462,9 @@ p.err:empty, p.help:empty, .ai-key-help:empty { display: none; }
           }
         }catch(e){
           const code = e && e.code || "";
-          err.textContent = code==="auth/email-already-in-use" ? "এই ইমেইলে আগেই অ্যাকাউন্ট আছে — লগইন করুন।"
-            : (code==="auth/invalid-credential" || code==="auth/wrong-password" || code==="auth/user-not-found") ? "ইমেইল বা পাসওয়ার্ড সঠিক নয়।"
+          err.textContent = code==="auth/email-already-in-use" ? (isPhoneEmail(email) ? "এই নম্বরে" : "এই ইমেইলে") + " আগেই অ্যাকাউন্ট আছে — লগইন করুন।"
+            : (code==="auth/invalid-credential" || code==="auth/wrong-password" || code==="auth/user-not-found") ? (isPhoneEmail(email) ? "নম্বর" : "ইমেইল") + " বা পাসওয়ার্ড সঠিক নয়।"
+            : code==="auth/network-request-failed" ? "ইন্টারনেট সংযোগ নেই, সংযোগ দেখে আবার চেষ্টা করুন।"
             : code==="auth/too-many-requests" ? "অনেকবার ভুল চেষ্টা হয়েছে, কিছুক্ষণ পরে চেষ্টা করুন।"
             : "কাজটি সম্পন্ন হয়নি (" + (code || e.message || "ত্রুটি") + ")।";
         }finally{ btn.disabled = false; }
@@ -8397,7 +8478,7 @@ p.err:empty, p.help:empty, .ai-key-help:empty { display: none; }
           $("auth-reset-err").textContent = "";
           $("auth-reset-pass-wrap").hidden = cloud;
           $("auth-reset-desc").textContent = cloud
-            ? "নিবন্ধিত ইমেইল দিন — আপনার ইমেইলে পাসওয়ার্ড রিসেট লিংক পাঠানো হবে।"
+            ? "যে ইমেইল দিয়ে অ্যাকাউন্ট খুলেছেন সেটা দিন, ইমেইলে পাসওয়ার্ড রিসেট লিংক যাবে।"
             : "ব্রাউজার অ্যাকাউন্টের নিবন্ধিত ইমেইল ও নতুন পাসওয়ার্ড দিন।";
           $("auth-reset-go").textContent = cloud ? "রিসেট লিংক পাঠান" : "পাসওয়ার্ড বদলান";
         }
@@ -8405,10 +8486,12 @@ p.err:empty, p.help:empty, .ai-key-help:empty { display: none; }
       $("auth-reset-cancel").addEventListener("click", ()=>{ $("auth-reset-box").hidden = true; });
       $("auth-reset-go").addEventListener("click", async ()=>{
         const err = $("auth-reset-err"); err.textContent = "";
-        const email = normEmail($("auth-reset-email").value);
+        const email = phoneToEmail($("auth-reset-email").value) || normEmail($("auth-reset-email").value);
         if(isAdminId(email)){ err.textContent = "অ্যাডমিন পাসওয়ার্ড রিসেট করতে অ্যাডমিন আইডিতে লগইন করে নিচের পরিবর্তন বক্স ব্যবহার করুন।"; return; }
-        if(!validEmail(email)){ err.textContent = "সঠিক ইমেইল দিন।"; return; }
-        if(readGoogleCfg()){
+        if(!validEmail(email)){ err.textContent = "সঠিক ইমেইল বা মোবাইল নম্বর দিন।"; return; }
+        const localRec = readUsers().some(u=>u.email===email);
+        if(readGoogleCfg() && !localRec){
+          if(isPhoneEmail(email)){ err.textContent = "মোবাইল নম্বরের অ্যাকাউন্টে রিসেট লিংক পাঠানো যায় না। পাসওয়ার্ড মনে না পড়লে টাকার খাতার সাথে যোগাযোগ করুন।"; return; }
           try{
             const fb = await ensureFirebase();
             await fb.authMod.sendPasswordResetEmail(fb.auth, email);
@@ -8417,10 +8500,12 @@ p.err:empty, p.help:empty, .ai-key-help:empty { display: none; }
           }catch(e){ err.textContent = "রিসেট লিংক পাঠানো যায়নি: " + (e && e.code || "ত্রুটি"); }
           return;
         }
+        // an older account kept only in this browser: set the new password right here
+        if($("auth-reset-pass-wrap").hidden){ $("auth-reset-pass-wrap").hidden = false; $("auth-reset-desc").textContent = "এই অ্যাকাউন্টটা শুধু এই ব্রাউজারে আছে। নতুন পাসওয়ার্ড দিন।"; $("auth-reset-go").textContent = "পাসওয়ার্ড বদলান"; $("auth-reset-pass").focus(); return; }
         const np = $("auth-reset-pass").value;
         if(np.length < 6){ err.textContent = "নতুন পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের দিন।"; return; }
         const users = readUsers(), idx = users.findIndex(u=>u.email===email);
-        if(idx < 0){ err.textContent = "এই ইমেইলে কোনো ব্রাউজার অ্যাকাউন্ট নেই।"; return; }
+        if(idx < 0){ err.textContent = (isPhoneEmail(email) ? "এই নম্বরে" : "এই ইমেইলে") + " কোনো অ্যাকাউন্ট নেই।"; return; }
         const salt = randHex(16);
         users[idx].salt = salt;
         users[idx].passHash = await hashSecret(salt + ":" + np);
