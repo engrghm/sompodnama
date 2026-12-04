@@ -7656,7 +7656,7 @@ p.err:empty, p.help:empty, .ai-key-help:empty { display: none; }
 
       // 5. Account Auth + Isolated Document Adapters (Browser Email Auth & Optional Firebase Google/Cloud Sync)
       const ADMIN_KEY = "tk-admin-cred-v1", ADMIN_EMAIL = "admin@takarkhata.com";
-      const ADMIN_DEF = { uid: "admin", name: "অ্যাডমিন", email: ADMIN_EMAIL, salt: "tk-admin-salt-v1", passHash: "7ca7bf2b333e2ee62184437ce6972b8517696c1c118d537b4946597997353c9c" };
+      const ADMIN_DEF = { uid: "admin", name: "অ্যাডমিন", email: ADMIN_EMAIL, salt: "tk-admin-salt-v1", passHash: "475263f168170bb9cf15458d9cc93e0d1be8a932afefcecdefdc8909c77659d3" };
       const getAdminCred = ()=>{ try{ const s = JSON.parse(localStorage.getItem(ADMIN_KEY)||"null"); return s && s.salt && s.passHash ? { ...ADMIN_DEF, ...s } : ADMIN_DEF; }catch(_){ return ADMIN_DEF; } };
       const isAdminId = (v)=> v === "admin" || v === ADMIN_EMAIL;
       const readUsers = ()=>{ try{ const a = JSON.parse(localStorage.getItem(USERS_KEY)||"[]"); return Array.isArray(a) ? a : []; }catch(_){ return []; } };
