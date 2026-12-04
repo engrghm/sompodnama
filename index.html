@@ -840,6 +840,7 @@ body.privacy .v, body.privacy .big, body.privacy .cash-amt, body.privacy .debt-b
   .print-area .rp-sign { margin-top: 36pt; text-align: right; }
 }
 @media (max-width: 40rem) { .tally.cash-tally { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-xs); } .tally.cash-tally > div { padding: var(--space-sm); } .tally.cash-tally .v { font-size: var(--text-lg); } .tally.cash-tally .s { font-size: var(--text-xs); line-height: 1.35; } }
+@media (max-width: 26rem) { .tally.cash-tally .v { font-size: 1rem; letter-spacing: -0.01em; } .tally.cash-tally > div { padding: var(--space-xs) var(--space-sm); } }
 
 /* Gemini AI assistant drawer (Dose theme) */
 #ai-btn { gap: 6px; font-size: var(--text-sm); min-height: 34px; padding: 0 var(--space-sm); }
@@ -1524,6 +1525,11 @@ body.gated { overflow-y: auto; }
 .pl-tile .lbl { font-size: var(--text-xs); color: var(--color-muted); }
 .pl-tile b { font-size: var(--text-lg, 1.1rem); font-variant-numeric: tabular-nums; }
 .pl-tile small { font-size: var(--text-xs); color: var(--color-muted); }
+.auth-del { border: var(--rule-hair, 1px) solid var(--color-rule); border-radius: var(--radius-inner, 12px); padding: var(--space-xs) var(--space-sm); }
+.auth-del summary { cursor: pointer; font-size: var(--text-sm); color: var(--color-down, #b3261e); }
+.auth-del-in { display: grid; gap: var(--space-xs); margin-top: var(--space-xs); }
+.auth-del-in p { margin: 0; font-size: var(--text-xs); }
+.gate-foot a { color: inherit; text-decoration: underline; }
 @media (max-width: 520px){ .pl-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } .pl-tile { padding: var(--space-xs) var(--space-sm); } .pl-tile b { font-size: var(--text-md, 1rem); } .pl-tile.accent { grid-column: 1 / -1; } }
 .pl-tile.up b, .pl-v.up, td.up { color: var(--color-gain, var(--color-accent)); }
 .pl-tile.down b, .pl-v.down, td.down { color: var(--color-loss, var(--color-accent-2)); }
@@ -2148,7 +2154,7 @@ body.gated { overflow-y: auto; }
       <li><svg class="ic" aria-hidden="true"><use href="#i-wallet"/></svg><span>দৈনিক আয়-ব্যয়, পাওনা-দেনা, বাজেট, সঞ্চয় আর ওয়ালেট</span></li>
       <li><svg class="ic" aria-hidden="true"><use href="#i-building"/></svg><span>ক্রিপ্টো, জমি, ফ্ল্যাট, এফডিআর, সঞ্চয়পত্রসহ সব সম্পদ</span></li>
     </ul>
-    <p class="gate-foot">টাকার খাতা · আয়, ব্যয়, পাওনা আর সম্পদ, এক জায়গায়</p>
+    <p class="gate-foot">টাকার খাতা · আয়, ব্যয়, পাওনা আর সম্পদ, এক জায়গায় · <a href="https://engrghm.github.io/sompodnama/privacy.html" target="_blank" rel="noopener">প্রাইভেসি পলিসি</a></p>
   </div>
 </div>
 <div class="auth-scrim" id="auth-scrim" hidden></div>
@@ -2234,6 +2240,16 @@ body.gated { overflow-y: auto; }
       <button type="button" class="btn ghost sm" id="auth-logout-btn">সাইন আউট করুন</button>
       <button type="button" class="btn ghost sm" id="auth-done-btn">খাতায় ফিরুন</button>
     </div>
+    <p class="muted" style="margin:0;font-size:var(--text-xs)"><a href="https://engrghm.github.io/sompodnama/privacy.html" target="_blank" rel="noopener">প্রাইভেসি পলিসি</a> · <a href="https://engrghm.github.io/sompodnama/delete-account.html" target="_blank" rel="noopener">ডেটা মোছার নিয়ম</a></p>
+    <details class="auth-del" id="auth-del">
+      <summary>অ্যাকাউন্ট মুছে ফেলুন</summary>
+      <div class="auth-del-in">
+        <p id="auth-del-desc">এই অ্যাকাউন্ট আর এর সব হিসাব (লেনদেন, আয়-ব্যয়, পাওনা-দেনা, সম্পদ, নোট, রসিদের ছবি, অ্যালার্ম) চিরতরে মুছে যাবে। আর ফেরত আনা যাবে না। দরকার হলে আগে সেটিংস থেকে ব্যাকআপ নামিয়ে রাখুন।</p>
+        <div class="auth-fld"><label for="auth-del-confirm">নিশ্চিত করতে লিখুন: <b>মুছুন</b></label><input id="auth-del-confirm" autocomplete="off" placeholder="মুছুন"></div>
+        <p class="err" id="auth-del-err" role="alert"></p>
+        <button type="button" class="btn danger sm" id="auth-del-go">সব মুছে অ্যাকাউন্ট বন্ধ করুন</button>
+      </div>
+    </details>
     <div id="auth-admin-panel" class="auth-stack" hidden>
       <details class="auth-cloud" id="auth-cloud-det">
         <summary>গুগল লগইন ও ক্লাউড সিঙ্ক সেটআপ</summary>
@@ -7802,6 +7818,66 @@ body.gated { overflow-y: auto; }
         applyActiveUser(null);
         setAuthOpen(false);
         toast("সাইন আউট সম্পন্ন — গেস্ট খাতায় ফিরেছেন");
+      });
+
+      // ---- delete the signed-in account and everything it saved (Play Store rule: deletion inside the app) ----
+      $("auth-del-go").addEventListener("click", async ()=>{
+        const err = $("auth-del-err"); err.textContent = "";
+        if(!authUser){ return; }
+        if(authUser.isAdmin){ err.textContent = "অ্যাডমিন আইডি মোছা যায় না।"; return; }
+        if($("auth-del-confirm").value.trim() !== "মুছুন"){ err.textContent = "নিশ্চিত করতে ঘরে \"মুছুন\" লিখুন।"; $("auth-del-confirm").focus(); return; }
+        const btn = $("auth-del-go"); btn.disabled = true; const label = btn.textContent; btn.textContent = "মোছা হচ্ছে…";
+        const uid = authUser.uid;
+        try{
+          // photo ids this account refers to, so their copies in this browser go too
+          const phIds = new Set();
+          Object.keys(localStorage).forEach(k=>{ if(k.includes(uid)){ const v = localStorage.getItem(k) || ""; (v.match(/ph_[a-z0-9]+_[a-z0-9]+/g) || []).forEach(x=>phIds.add(x)); } });
+          if(authUser.mode === "firebase" && fbCtx && fbCtx.auth && fbCtx.auth.currentUser){
+            const fb = fbCtx, fs = fb.fs, user = fb.auth.currentUser;
+            if(fbLedgerUnsub){ try{ fbLedgerUnsub(); }catch(_){} fbLedgerUnsub = null; }
+            if(alertsUnsub){ try{ alertsUnsub(); }catch(_){} alertsUnsub = null; }
+            for(const col of ["app", "cashDocs", "alerts", "photos"]){
+              const snap = await fs.getDocs(fs.collection(fb.db, "users", uid, col));
+              for(const d of snap.docs){ await fs.deleteDoc(d.ref); }
+            }
+            try{ await fs.deleteDoc(fs.doc(fb.db, "users", uid)); }catch(_){}
+            const C = window.Capacitor;
+            const nativeFA = C && typeof C.isNativePlatform==="function" && C.isNativePlatform() && C.Plugins && C.Plugins.FirebaseAuthentication;
+            try{ await fb.authMod.deleteUser(user); }
+            catch(e){
+              if(!(e && e.code === "auth/requires-recent-login")) throw e;
+              // Firebase wants a fresh sign-in before it deletes the login itself
+              if(nativeFA){
+                const r = await nativeFA.signInWithGoogle({ skipNativeAuth: true });
+                const idToken = r && r.credential && r.credential.idToken; if(!idToken) throw { code: "auth/no-id-token" };
+                await fb.authMod.reauthenticateWithCredential(user, fb.authMod.GoogleAuthProvider.credential(idToken));
+              } else {
+                const prov = new fb.authMod.GoogleAuthProvider(); prov.setCustomParameters({ prompt: "select_account" });
+                await fb.authMod.reauthenticateWithPopup(user, prov);
+              }
+              await fb.authMod.deleteUser(user);
+            }
+            if(nativeFA){ try{ await nativeFA.signOut(); }catch(_){} }
+          } else {
+            writeUsers(readUsers().filter(u=>u.uid !== uid));
+          }
+          Object.keys(localStorage).filter(k=>k.includes(uid)).forEach(k=>{ try{ localStorage.removeItem(k); }catch(_){} });
+          if(phIds.size){
+            try{
+              const db = await new Promise((res, rej)=>{ const q = indexedDB.open("TakarKhataPhotosDB"); q.onsuccess = ()=>res(q.result); q.onerror = ()=>rej(q.error); });
+              if(db.objectStoreNames.contains("photos")){ const tx = db.transaction("photos", "readwrite"); phIds.forEach(id=>tx.objectStore("photos").delete(id)); await new Promise(r=>{ tx.oncomplete = r; tx.onerror = r; }); }
+            }catch(_){}
+          }
+          $("auth-del-confirm").value = ""; $("auth-del").open = false;
+          writeSession(null);
+          applyActiveUser(null);
+          setAuthOpen(false);
+          toast("অ্যাকাউন্ট আর এর সব হিসাব মুছে ফেলা হয়েছে");
+        }catch(e){
+          const code = e && e.code || "";
+          err.textContent = (code==="auth/popup-closed-by-user" || /cancel/i.test(String(e && e.message || ""))) ? "আবার সাইন ইন বাতিল হয়েছে। হিসাব মুছে গেছে, অ্যাকাউন্ট মুছতে আবার চাপুন।"
+            : "পুরোপুরি মোছা যায়নি (" + (code || (e && e.message) || "ত্রুটি") + ")। ইন্টারনেট দেখে আবার চেষ্টা করুন।";
+        }finally{ btn.disabled = false; btn.textContent = label; }
       });
 
       $("auth-fb-save").addEventListener("click", async ()=>{

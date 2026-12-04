@@ -1,10 +1,12 @@
 # Builds the টাকার খাতা Android app (Capacitor) and publishes the APK as a GitHub Release.
 # Runs on every push to main that touches the app, and by hand from the Actions tab.
+# Also builds the signed .aab bundle that goes to Google Play.
+# Pushes to the play-store branch build too, but only main publishes a release.
 name: Android APK
 
 on:
   push:
-    branches: [main]
+    branches: [main, play-store]
     paths:
       - "index.html"
       - "manifest.webmanifest"
@@ -32,14 +34,14 @@ jobs:
 
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
           cache: npm
           cache-dependency-path: android-app/package-lock.json
 
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: 17
+          java-version: 21
 
       # The ubuntu runner already ships the Android SDK; no setup step needed.
 
@@ -66,27 +68,38 @@ jobs:
             echo "::warning::No signing secrets set; this APK uses a debug key and will not update an earlier install."
           fi
 
-      - name: Build the APK
+      - name: Build the APK and the Play Store bundle
         working-directory: android-app/android
         run: |
           chmod +x gradlew
-          ./gradlew assembleRelease --no-daemon --stacktrace
+          ./gradlew assembleRelease bundleRelease --no-daemon --stacktrace
 
-      - name: Name the APK
-        run: cp android-app/android/app/build/outputs/apk/release/app-release.apk takar-khata-${{ env.APP_VERSION_NAME }}.apk
+      - name: Name the files
+        run: |
+          cp android-app/android/app/build/outputs/apk/release/app-release.apk takar-khata-${{ env.APP_VERSION_NAME }}.apk
+          cp android-app/android/app/build/outputs/bundle/release/app-release.aab takar-khata-${{ env.APP_VERSION_NAME }}.aab
 
       - uses: actions/upload-artifact@v4
         with:
           name: takar-khata-apk
           path: takar-khata-*.apk
 
+      # Upload this .aab to Google Play Console (Test and release -> Create new release).
+      - uses: actions/upload-artifact@v4
+        with:
+          name: takar-khata-play-bundle
+          path: takar-khata-*.aab
+
       - name: Publish a release with the APK
+        if: github.ref == 'refs/heads/main'
         uses: softprops/action-gh-release@v2
         with:
           tag_name: apk-${{ env.APP_VERSION_NAME }}
           name: টাকার খাতা অ্যান্ড্রয়েড অ্যাপ ${{ env.APP_VERSION_NAME }}
           make_latest: true
-          files: takar-khata-*.apk
+          files: |
+            takar-khata-*.apk
+            takar-khata-*.aab
           body: |
             টাকার খাতার অ্যান্ড্রয়েড অ্যাপ, `main`-এর ${{ github.sha }} থেকে বানানো।
 
