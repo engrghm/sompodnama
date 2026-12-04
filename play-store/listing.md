@@ -55,6 +55,7 @@ Play Console → **Grow users → Store presence → Main store listing**-এ �
 • একজনের হিসাব অন্য কেউ দেখতে পায় না
 • চার অঙ্কের পিন দিয়ে অ্যাপ লক
 • কোনো বিজ্ঞাপন নেই
+• প্রথম ১ মাস সব সুবিধা ফ্রি, তারপর ৩ মাস ৳৯০ থেকে প্যাকেজ
 • অ্যাপের ভেতর থেকেই অ্যাকাউন্ট আর সব হিসাব মুছে ফেলা যায়
 
 টাকার খাতা কোনো ব্যাংক বা আর্থিক প্রতিষ্ঠান নয়। এটা টাকা রাখে না, লেনদেন করে না, কয়েন কেনাবেচা করে না। শুধু আপনার নিজের হিসাব গুছিয়ে রাখে।
@@ -112,6 +113,7 @@ Your data stays yours
 • Nobody else can see your ledger
 • 4-digit PIN lock
 • No ads
+• First month free with every feature, then plans from ৳90 for 3 months
 • Delete your account and all data from inside the app
 
 Takar Khata is not a bank or financial institution. It does not hold money, move money or trade coins. It only keeps your own records.

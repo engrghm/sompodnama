@@ -1611,6 +1611,30 @@ p.err:empty, p.help:empty, .ai-key-help:empty { display: none; }
 .newcat-box b { font-size: var(--text-sm); }
 .newcat-box input { width: 100%; }
 .newcat-box .err:empty { display: none; }
+.plan-banner.lock { border-color: color-mix(in oklab, var(--color-loss) 40%, var(--color-rule)); background: color-mix(in oklab, var(--color-loss) 8%, var(--surface)); }
+.plan-scrim { z-index: calc(var(--z-modal) + 2); }
+.plan-modal { z-index: calc(var(--z-modal) + 3); width: min(520px, calc(100vw - 2 * var(--space-md))); display: grid; gap: var(--space-sm); }
+.plan-h { display: flex; align-items: center; justify-content: space-between; gap: var(--space-sm); }
+.plan-h h2 { margin: 0; font-size: var(--text-lg, 1.25rem); }
+.plan-st { margin: 0; padding: var(--space-xs) var(--space-sm); border-radius: var(--radius-inner); background: var(--color-accent-soft); font-size: var(--text-sm); }
+.plan-st.lock { background: color-mix(in oklab, var(--color-loss) 10%, var(--surface)); color: var(--color-loss); }
+.plan-st.ok { font-weight: 600; }
+.plan-feat { margin: 0; padding-left: 1.2em; font-size: var(--text-sm); color: var(--color-ink-2); display: grid; gap: 2px; }
+.plan-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-xs); }
+.plan-card { position: relative; display: grid; gap: 2px; padding: var(--space-sm); border: 1.5px solid var(--color-rule); border-radius: var(--radius-inner); cursor: pointer; background: var(--surface); }
+.plan-card input { position: absolute; opacity: 0; pointer-events: none; }
+.plan-card.on { border-color: var(--color-accent); background: var(--color-accent-soft); box-shadow: 0 0 0 3px color-mix(in oklab, var(--color-accent) 18%, transparent); }
+.plan-card:has(input:focus-visible) { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+.plan-n { font-size: var(--text-sm); font-weight: 600; }
+.plan-p { font-size: 1.35rem; color: var(--color-accent); }
+.plan-card small { color: var(--color-muted); font-size: var(--text-xs); }
+.plan-num { font-variant-numeric: tabular-nums; letter-spacing: .02em; user-select: all; }
+.plan-buy { display: grid; gap: var(--space-xs); padding: var(--space-sm); border: 1px solid var(--color-rule); border-radius: var(--radius-inner); }
+.plan-steps { margin: 0; padding-left: 1.3em; font-size: var(--text-sm); display: grid; gap: 4px; }
+.plan-buy .err:empty, .plan-modal .err:empty { display: none; }
+.plan-mine, .plan-admin { display: grid; gap: var(--space-2xs); }
+.plan-req { align-items: center; }
+@media (max-width: 380px) { .plan-cards { grid-template-columns: minmax(0, 1fr); } }
 </style>
 </head>
 <body>
@@ -1656,6 +1680,7 @@ p.err:empty, p.help:empty, .ai-key-help:empty { display: none; }
 
 <main class="wrap">
   <div class="notes">
+    <div class="note plan-banner" id="plan-banner" hidden><p id="plan-banner-t"></p><div class="backup-row"><button type="button" class="btn sm" id="plan-banner-btn">প্যাকেজ দেখুন</button></div></div>
     <div class="note" id="pwa-banner" hidden><p><b>টাকার খাতা মোবাইল অ্যাপ।</b> অফলাইনে ও ফুল-স্ক্রিনে ব্যবহার করতে ফোনে ইনস্টল করুন।</p><div class="backup-row"><button type="button" class="btn sm" id="pwa-install-btn">অ্যাপ ইনস্টল</button><button type="button" class="btn ghost sm" id="pwa-dismiss-btn">পরে</button></div></div>
     <div class="note" id="signin-banner" hidden><p><b>সংরক্ষণ বন্ধ।</b> হিসাব জমা রাখতে claude.ai-তে সাইন ইন করে পেজটা খুলুন।</p></div>
     <div class="note" id="slow-banner" hidden><p>খাতা এখনও লোড হয়নি। সংযোগ দেখুন, পেজ নিজেই আবার চেষ্টা করছে।</p></div>
@@ -2287,6 +2312,10 @@ p.err:empty, p.help:empty, .ai-key-help:empty { display: none; }
       </div>
     </div>
     <p class="muted" id="auth-prof-note" style="margin:0;font-size:var(--text-xs)">আপনার সব লেনদেন, আয়-ব্যয়, পাওনা-দেনা ও সম্পদ এই অ্যাকাউন্টের অধীনে আলাদাভাবে সংরক্ষিত হচ্ছে।</p>
+    <button type="button" class="btn ghost auth-set-btn" id="auth-plan-btn" hidden>
+      <span class="auth-set-l"><svg class="ic" aria-hidden="true"><use href="#i-spark"/></svg><span>প্যাকেজ ও পেমেন্ট</span></span>
+      <span class="count" id="auth-plan-tag" hidden></span>
+    </button>
     <button type="button" class="btn ghost auth-set-btn" id="auth-open-settings">
       <span class="auth-set-l"><svg class="ic" aria-hidden="true"><use href="#i-gear"/></svg><span>সেটিংস ও অ্যালার্ম</span></span>
       <span class="count" id="auth-al-count" hidden></span>
@@ -2332,6 +2361,8 @@ p.err:empty, p.help:empty, .ai-key-help:empty { display: none; }
     </div>
   </div>
 </section>
+<div class="auth-scrim plan-scrim" id="plan-scrim" hidden></div>
+<section class="auth-modal plan-modal" id="plan-modal" role="dialog" aria-modal="true" aria-labelledby="plan-title" hidden></section>
 <div class="toast" id="toast" hidden></div>
 <div class="pin-lock" id="pin-lock" role="dialog" aria-modal="true" aria-labelledby="pin-h" hidden>
   <div class="pin-box">
@@ -2738,6 +2769,7 @@ p.err:empty, p.help:empty, .ai-key-help:empty { display: none; }
       if(!(price>0)){ err.textContent="লক্ষ্য দাম শূন্যের বেশি একটা সংখ্যা হতে হবে।"; $("al-price").focus(); return; }
       Object.assign(doc,{cgId:pick.id, symbol:pick.symbol, name:pick.name, price});
     }
+    if(!guardWrite()) return;
     $("al-submit").disabled = true;
     try{ await alertsRef.add(doc); $("al-price").value=""; $("al-note").value=""; $("al-coin").value=""; alPick=null; updateAlNow(); }
     catch(e2){ err.textContent = e2 && e2.code==="quota_exceeded" ? "অনেক অ্যালার্ম জমে গেছে। পুরনোগুলো মুছে আবার চেষ্টা করুন।" : "অ্যালার্ম সংরক্ষণ হয়নি, আবার চেষ্টা করুন।"; }
@@ -2849,6 +2881,175 @@ p.err:empty, p.help:empty, .ai-key-help:empty { display: none; }
   }
   function money(n){ return moneyCur(n, dispCur()); }
   function svgIcon(name){ const NS = "http://www.w3.org/2000/svg"; const sv = document.createElementNS(NS,"svg"); sv.setAttribute("class","ic"); sv.setAttribute("aria-hidden","true"); const u = document.createElementNS(NS,"use"); u.setAttribute("href","#i-"+name); sv.append(u); return sv; }
+  // ===== Plans & free trial (website and Android app only; the claude.ai artifact stays free) =====
+  const TRIAL_DAYS = 30;
+  const PAY_VIA = {bkash:{name:"বিকাশ", number:"01713623276", trx:"যেমন: BK4X7Q9Z2M"}, nagad:{name:"নগদ", number:"01813623276", trx:"যেমন: 7HX3K9QD"}};
+  var payVia = "bkash";
+  // email/password accounts stay fully open until plans go live (Firestore rules published, Play products ready)
+  const PLANS_LIVE_FOR_EMAIL = false;
+  const PLANS = [
+    {id:"life", name:"ওয়ান টাইম (আজীবন)", price:1990, days:0, hint:"একবার দিলেই সারাজীবন"},
+    {id:"y10", name:"১০ বছর", price:1490, days:3653, hint:"মাসে ১৩ টাকারও কম"},
+    {id:"y1", name:"১ বছর", price:290, days:365, hint:"মাসে ২৫ টাকারও কম"},
+    {id:"m3", name:"৩ মাস", price:90, days:91, hint:"মাসে ৩০ টাকা"}
+  ];
+  const planById = (id)=>PLANS.find(p=>p.id===id);
+  var plan = {kind:"free"};      // free | loading | trial | paid | expired | needGoogle
+  var planHooks = {};            // filled by the website/app mode: google, requestPay, myRequests, adminList, adminApprove, adminReject, playBuy
+  var planPick = "y1";
+  function canWrite(){ return !(plan.kind==="expired" || plan.kind==="needGoogle"); }
+  // blocks writes while locked; opens the plans window only when the person just tapped something, never for background saves
+  function guardWrite(){
+    if(canWrite()) return true;
+    const ua = navigator.userActivation;
+    if(!ua || ua.isActive) openPlans();
+    return false;
+  }
+  if(/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__tkPlan = (p)=>setPlan(p.ent ? planFromEnt(p.ent) : p);
+  function planFromEnt(e){
+    const now = Date.now();
+    if(e.life) return {kind:"paid", life:true, plan:e.plan, ent:e};
+    if(e.until && e.until > now) return {kind:"paid", until:e.until, plan:e.plan, ent:e};
+    if(e.noTrial) return {kind:"expired", noTrial:true, until:e.until||0, plan:e.plan, ent:e};
+    const tEnd = (e.trialStart || now) + TRIAL_DAYS*864e5;
+    if(tEnd > now) return {kind:"trial", trialEnd:tEnd, ent:e};
+    return {kind:"expired", trialEnd:tEnd, until:e.until||0, plan:e.plan, ent:e};
+  }
+  const daysLeft = (ms)=>Math.max(0, Math.ceil((ms - Date.now())/864e5));
+  const planDate = (ms)=>fmtDate(new Date(ms - new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10));
+  function setPlan(p){ const admin = plan.admin; plan = {...p, admin: p.admin!=null ? p.admin : admin}; paintPlanUi(); if(!$("plan-modal").hidden) paintPlans(); }
+  setInterval(()=>{ if(plan.ent) setPlan(planFromEnt(plan.ent)); }, 60000);
+  function planStatusText(){
+    if(plan.kind==="trial") return "ফ্রি ট্রায়াল চলছে · আর "+bn(daysLeft(plan.trialEnd))+" দিন ("+planDate(plan.trialEnd)+" পর্যন্ত)";
+    if(plan.kind==="paid") return plan.life ? "আপনার প্যাকেজ: ওয়ান টাইম (আজীবন)" : "আপনার প্যাকেজ চালু · "+planDate(plan.until)+" পর্যন্ত";
+    if(plan.kind==="expired") return plan.until ? "প্যাকেজের মেয়াদ শেষ হয়েছে। এখন শুধু পুরোনো হিসাব দেখা আর ব্যাকআপ নেওয়া যাবে।" : plan.noTrial ? "এই ইমেইলে আগে ট্রায়াল নেওয়া হয়েছে। নতুন কিছু লিখতে একটা প্যাকেজ নিন।" : "ফ্রি ট্রায়াল শেষ হয়েছে। এখন শুধু পুরোনো হিসাব দেখা আর ব্যাকআপ নেওয়া যাবে।";
+    if(plan.kind==="needGoogle") return "ট্রায়াল আর প্যাকেজ গুগল অ্যাকাউন্টে চলে। গুগল দিয়ে লগইন করলে ১ মাস সব সুবিধা ফ্রি।";
+    if(plan.kind==="loading") return "প্যাকেজের তথ্য আনা হচ্ছে…";
+    return "";
+  }
+  function paintPlanUi(){
+    const b = $("plan-banner"), locked = !canWrite();
+    document.body.classList.toggle("read-only", locked);
+    if(b){
+      const warn = locked || (plan.kind==="trial" && daysLeft(plan.trialEnd) <= 7);
+      b.hidden = !warn;
+      if(warn){ $("plan-banner-t").textContent = planStatusText(); b.classList.toggle("lock", locked); }
+    }
+    const row = $("auth-plan-btn");
+    if(row){
+      row.hidden = plan.kind==="free" && !plan.admin;
+      $("auth-plan-tag").textContent = plan.kind==="trial" ? "ট্রায়াল · "+bn(daysLeft(plan.trialEnd))+" দিন" : plan.kind==="paid" ? (plan.life ? "আজীবন" : "চালু") : locked ? "লক" : plan.admin ? "অ্যাডমিন" : "";
+      $("auth-plan-tag").hidden = !$("auth-plan-tag").textContent;
+    }
+  }
+  function openPlans(){ $("plan-modal").hidden = false; $("plan-scrim").hidden = false; paintPlans(); setTimeout(()=>{ const c = $("plan-close"); if(c) c.focus(); }, 30); }
+  function closePlans(){ $("plan-modal").hidden = true; $("plan-scrim").hidden = true; }
+  const isNativeApp = ()=>!!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
+  function paintPlans(){
+    const box = $("plan-modal"); if(!box) return;
+    const st = planStatusText(), locked = !canWrite();
+    const head = el("div",{class:"plan-h"}, el("h2",{id:"plan-title", text:"প্যাকেজ"}), (()=>{ const x = el("button",{type:"button", class:"btn ghost icon", id:"plan-close", "aria-label":"বন্ধ করুন"}); x.append(svgIcon("x")); x.addEventListener("click", closePlans); return x; })());
+    const kids = [head];
+    if(st) kids.push(el("p",{class:"plan-st"+(locked ? " lock" : plan.kind==="paid" ? " ok" : ""), text:st}));
+    kids.push(el("ul",{class:"plan-feat"}, ...["আয়-ব্যয়, পাওনা-দেনা, বাজেট, সঞ্চয়, ওয়ালেট","কয়েন, জমি-ফ্ল্যাট, এফডিআর, লাভ-ক্ষতির খাতা","রসিদের ছবি, পিডিএফ রিপোর্ট, এআই সহকারী","একাধিক ফোনে ক্লাউড সিঙ্ক, কোনো বিজ্ঞাপন নেই"].map(t=>el("li",{text:t}))));
+    if(plan.kind==="needGoogle"){
+      const g = el("button",{type:"button", class:"btn", text:"গুগল দিয়ে লগইন করুন"});
+      g.addEventListener("click", ()=>{ closePlans(); if(planHooks.google) planHooks.google(); });
+      kids.push(el("div",{class:"plan-buy"}, g, el("p",{class:"help", text:"ইমেইল খাতার হিসাব আগে সেটিংস থেকে ব্যাকআপ নিয়ে রাখুন, গুগল অ্যাকাউন্টে ঢুকে সেটা ফিরিয়ে আনতে পারবেন।"})));
+    }
+    const cards = el("div",{class:"plan-cards", role:"radiogroup", "aria-label":"প্যাকেজ বেছে নিন"}, ...PLANS.map(p=>{
+      const lab = el("label",{class:"plan-card"+(planPick===p.id ? " on" : "")});
+      const r = el("input",{type:"radio", name:"plan-pick", value:p.id}); r.checked = planPick===p.id;
+      r.addEventListener("change", ()=>{ planPick = p.id; paintPlans(); });
+      lab.append(r, el("span",{class:"plan-n", text:p.name}), el("b",{class:"plan-p", text:"৳"+bn(p.price.toLocaleString("en-IN"))}), el("small",{text:p.hint}));
+      return lab;
+    }));
+    kids.push(cards);
+    const P = planById(planPick);
+    if(plan.kind!=="needGoogle" && plan.kind!=="free" && !(plan.kind==="paid" && plan.life)){
+      if(isNativeApp()){
+        const err = el("p",{class:"err", role:"alert"});
+        const buy = el("button",{type:"button", class:"btn", text:"Google Play দিয়ে কিনুন · ৳"+bn(P.price.toLocaleString("en-IN"))});
+        buy.addEventListener("click", async ()=>{
+          if(!planHooks.playBuy){ err.textContent = "Google Play-তে কেনা এখনও চালু হয়নি। কিছুদিন পর আবার দেখুন।"; return; }
+          buy.disabled = true; err.textContent = "";
+          try{ const msg = await planHooks.playBuy(P); if(msg) toast(msg); }catch(e){ err.textContent = (e && e.message) || "কেনা যায়নি, আবার চেষ্টা করুন।"; }
+          buy.disabled = false;
+        });
+        kids.push(el("div",{class:"plan-buy"}, buy, err, el("p",{class:"help", text:"টাকা Google Play-র মাধ্যমে নেওয়া হয়। কেনার পর কয়েক মিনিটের মধ্যে প্যাকেজ চালু হয়ে যাবে।"})));
+      } else {
+        const phone = el("input",{type:"tel", inputmode:"tel", maxlength:"20", autocomplete:"off", placeholder:"01XXXXXXXXX", id:"plan-phone"});
+        const trx = el("input",{type:"text", maxlength:"40", autocomplete:"off", placeholder:"যেমন: BK4X7Q9Z2M", id:"plan-trx", style:"text-transform:uppercase"});
+        const err = el("p",{class:"err", role:"alert"});
+        const send = el("button",{type:"submit", class:"btn", text:"অনুরোধ পাঠান"});
+        const V = PAY_VIA[payVia] || PAY_VIA.bkash;
+        trx.placeholder = V.trx;
+        const via = el("div",{class:"seg", role:"radiogroup", "aria-label":"কীভাবে টাকা পাঠাবেন"}, ...Object.keys(PAY_VIA).map(k=>{
+          const r = el("input",{type:"radio", name:"plan-via", value:k, id:"plan-via-"+k});
+          r.checked = k===payVia;
+          r.addEventListener("change", ()=>{ if(r.checked){ payVia = k; paintPlans(); const f = $("plan-via-"+k); if(f) f.focus(); } });
+          return el("label",{for:"plan-via-"+k}, r, el("span",{text:PAY_VIA[k].name}));
+        }));
+        const form = el("form",{class:"plan-buy", novalidate:""},
+          el("b",{text:"বিকাশ বা নগদে পেমেন্ট"}),
+          via,
+          el("ol",{class:"plan-steps"},
+            el("li",null, V.name+" অ্যাপ থেকে ", el("b",{class:"plan-num", text:V.number}), " নম্বরে ", el("b",{text:"৳"+bn(P.price.toLocaleString("en-IN"))}), " Send Money করুন।"),
+            el("li",{text:V.name+"-এর মেসেজে পাওয়া TrxID আর যে নম্বর থেকে পাঠিয়েছেন, নিচে লিখুন।"}),
+            el("li",{text:"যাচাই করে সাধারণত ২৪ ঘণ্টার মধ্যে প্যাকেজ চালু করে দেওয়া হবে।"})),
+          el("div",{class:"row2"}, el("div",{class:"fld"}, el("label",{for:"plan-phone", text:"যে নম্বর থেকে পাঠিয়েছেন"}), phone), el("div",{class:"fld"}, el("label",{for:"plan-trx", text:"TrxID"}), trx)),
+          err, send);
+        form.addEventListener("submit", async (ev)=>{
+          ev.preventDefault(); err.textContent = "";
+          const ph = phone.value.replace(/[^\d+]/g,""), tx = trx.value.trim().toUpperCase().replace(/\s+/g,"");
+          if(!/^(\+?88)?01\d{9}$/.test(ph)){ err.textContent = "যে "+V.name+" নম্বর থেকে পাঠিয়েছেন, সেটা ঠিকমতো লিখুন।"; phone.focus(); return; }
+          if(!/^[A-Z0-9]{6,20}$/.test(tx)){ err.textContent = V.name+"-এর মেসেজের TrxID ঠিকমতো লিখুন।"; trx.focus(); return; }
+          if(!planHooks.requestPay){ err.textContent = "এখন অনুরোধ পাঠানো যাচ্ছে না।"; return; }
+          send.disabled = true;
+          try{ await planHooks.requestPay(P, ph, tx, payVia); toast("অনুরোধ পাঠানো হয়েছে। যাচাই হলে প্যাকেজ চালু হয়ে যাবে।"); phone.value = ""; trx.value = ""; paintPlans(); }
+          catch(e){ err.textContent = "অনুরোধ পাঠানো যায়নি, আবার চেষ্টা করুন।"; }
+          send.disabled = false;
+        });
+        kids.push(form);
+      }
+      if(planHooks.myRequests){
+        const mine = el("div",{class:"plan-mine"});
+        kids.push(mine);
+        planHooks.myRequests().then(list=>{
+          if(!list || !list.length) return;
+          const ST = {pending:"যাচাইয়ের অপেক্ষায়", approved:"চালু হয়েছে", rejected:"বাতিল হয়েছে"};
+          mine.append(el("b",{text:"আপনার অনুরোধ"}), el("ul",{class:"as-hist"}, ...list.slice(0,6).map(r=>el("li",null,
+            el("span",null, (planById(r.plan)||{}).name || r.plan, el("small",{text:(r.src==="play" ? "Google Play" : ((PAY_VIA[r.src]||PAY_VIA.bkash).name+" · "+(r.trx||"")))+(r.at ? " · "+planDate(r.at) : "")})),
+            el("span",{class:"pill"+(r.status==="approved" ? " on" : ""), text:ST[r.status]||r.status})))));
+        }).catch(()=>{});
+      }
+    }
+    if(plan.admin && planHooks.adminList){
+      const adm = el("div",{class:"plan-admin"}, el("b",{text:"অ্যাডমিন: অপেক্ষমাণ পেমেন্ট"}));
+      kids.push(adm);
+      const paintAdm = ()=>planHooks.adminList().then(list=>{
+        adm.replaceChildren(el("b",{text:"অ্যাডমিন: অপেক্ষমাণ পেমেন্ট ("+bn(list.length)+")"}));
+        if(!list.length){ adm.append(el("p",{class:"help", text:"এখন কোনো অনুরোধ নেই।"})); return; }
+        adm.append(el("ul",{class:"as-hist"}, ...list.map(r=>{
+          const ok = el("button",{type:"button", class:"btn sm", text:"চালু করুন"}), no = el("button",{type:"button", class:"btn ghost sm", text:"বাতিল"});
+          ok.addEventListener("click", async ()=>{ ok.disabled = no.disabled = true; try{ await planHooks.adminApprove(r); toast((r.name||r.email||"ব্যবহারকারী")+"-এর প্যাকেজ চালু হয়েছে"); }catch(e){ toast("চালু করা যায়নি"); } paintAdm(); });
+          no.addEventListener("click", async ()=>{ ok.disabled = no.disabled = true; try{ await planHooks.adminReject(r); }catch(e){ toast("বাতিল করা যায়নি"); } paintAdm(); });
+          const P2 = planById(r.plan) || {name:r.plan, price:0};
+          return el("li",{class:"plan-req"}, el("span",null, (r.name||"")+" · "+(r.email||""), el("small",{text:(r.src==="play" ? "Google Play · " : (PAY_VIA[r.src]||PAY_VIA.bkash).name+" "+(r.phone||"")+" · TrxID "+(r.trx||"")+" · ")+P2.name+" ৳"+bn(P2.price)+(r.at ? " · "+planDate(r.at) : "")})), el("span",{class:"backup-row"}, ok, no));
+        })));
+      }).catch(()=>{ adm.append(el("p",{class:"err", text:"অনুরোধ আনা যায়নি।"})); });
+      paintAdm();
+    }
+    kids.push(el("p",{class:"help", style:"margin:0"}, "প্যাকেজ নিলে ", el("a",{href:"https://engrghm.github.io/sompodnama/terms.html", target:"_blank", rel:"noopener", text:"শর্তাবলি"}), " প্রযোজ্য। পুরোনো হিসাব দেখা, ব্যাকআপ নেওয়া আর অ্যাকাউন্ট মোছা সবসময় খোলা থাকে।"));
+    box.replaceChildren(...kids);
+  }
+  document.addEventListener("keydown", (e)=>{ if(e.key==="Escape" && $("plan-modal") && !$("plan-modal").hidden) closePlans(); });
+  document.addEventListener("click", (e)=>{
+    const t = e.target.closest && e.target.closest("#plan-banner-btn, #auth-plan-btn, #plan-scrim");
+    if(!t) return;
+    if(t.id==="plan-scrim") closePlans(); else openPlans();
+  });
+
   // ===== ⋮ row menu: one button per row that opens edit / photo / delete =====
   var rowMenu = null;
   function closeRowMenu(){ if(!rowMenu) return; rowMenu.menu.remove(); rowMenu.btn.setAttribute("aria-expanded","false"); rowMenu = null; }
@@ -3876,6 +4077,7 @@ p.err:empty, p.help:empty, .ai-key-help:empty { display: none; }
     } finally { URL.revokeObjectURL(url); }
   }
   async function uploadAll(files, onStep){
+    if(!guardWrite()) return {ids:[], failed:0, err:null};
     const ids = []; let failed = 0, err = null;
     for(let i=0;i<files.length;i++){
       if(onStep) onStep(i+1, files.length);
@@ -4099,7 +4301,7 @@ p.err:empty, p.help:empty, .ai-key-help:empty { display: none; }
           if(ic && !ic.matured && alertsOn && alertsRef){
             const has = alerts.some(x=>x.assetId===a.id && x.status==="active");
             acts.append(has ? el("small",{class:"muted",text:"মেয়াদপূর্তির রিমাইন্ডার দেওয়া আছে"})
-              : el("button",{class:"btn ghost sm",type:"button",onclick:async ()=>{ try{ await alertsRef.add({kind:"date", at:ic.end, note:"মেয়াদপূর্তি: "+a.name+", পাবেন "+bdtM(ic.maturityTotal), status:"active", createdAt:Date.now(), assetId:a.id}); }catch(e){ toast("রিমাইন্ডার রাখা যায়নি, আবার চেষ্টা করুন"); } }},"মেয়াদপূর্তিতে মনে করান"));
+              : el("button",{class:"btn ghost sm",type:"button",onclick:async ()=>{ if(!guardWrite()) return; try{ await alertsRef.add({kind:"date", at:ic.end, note:"মেয়াদপূর্তি: "+a.name+", পাবেন "+bdtM(ic.maturityTotal), status:"active", createdAt:Date.now(), assetId:a.id}); }catch(e){ toast("রিমাইন্ডার রাখা যায়নি, আবার চেষ্টা করুন"); } }},"মেয়াদপূর্তিতে মনে করান"));
           }
           acts.append(el("button",{class:"btn ghost sm",type:"button","aria-expanded":String(open),onclick:()=>{ asOpen = open ? null : a.id; asSell = null; renderAssets(); }}, open ? "বন্ধ করুন" : (inst ? "হিসাব" : "হিসাব ও আপডেট")),
             rowMenuBtn(a.name||"সম্পদ", [mi("image","ছবি যোগ করুন",()=>{ asPhotoAdd = asPhotoAdd===a.id ? null : a.id; asSell = null; renderAssets(); }), mi("pencil","এডিট করুন",()=>openAssetForm(a)), mi("trash","মুছুন",()=>{ asConfirm=a.id; renderAssets(); })]));
@@ -4289,6 +4491,7 @@ p.err:empty, p.help:empty, .ai-key-help:empty { display: none; }
   // ---------- saving ----------
   function base(){ return ledger ? JSON.parse(JSON.stringify(ledger)) : emptyLedger(); }
   async function save(next){
+    if(!guardWrite()){ render(); return; }
     ledger = next; render();
     if(!docRef || !canSave){ toast("সংরক্ষণ হয়নি, সাইন ইন করা নেই"); return; }
     pendingWrite = next;
@@ -4773,6 +4976,7 @@ p.err:empty, p.help:empty, .ai-key-help:empty { display: none; }
   }
   // every write goes through one queue, so two quick taps never overwrite each other
   function cashWrite(m, mut){
+    if(!guardWrite()) return Promise.resolve(false);
     const job = cashQ.then(async ()=>{
       const ref = cashCol.doc(cashDocId(m));
       let cur;
@@ -5017,6 +5221,7 @@ p.err:empty, p.help:empty, .ai-key-help:empty { display: none; }
       ()=>{ debtsLoaded = true; if(cashMode==="debts") cashWarn("পাওনা-দেনার হিসাব আনা যায়নি। পেজটা আবার খুলুন।"); renderDebts(); });
   }
   function debtsWrite(mut){
+    if(!guardWrite()) return Promise.resolve(false);
     const job = cashQ.then(async ()=>{
       const ref = cashCol.doc(DEBTS_ID);
       let cur; if(debtsLoaded) cur = debtsDoc; else { const s = await ref.get(); cur = s.exists ? s.data() : null; }
@@ -5261,6 +5466,7 @@ p.err:empty, p.help:empty, .ai-key-help:empty { display: none; }
     if(cashMode==="daily") renderCash(); else if(cashMode!=="debts") renderCashX();
   }
   function xWrite(mut, okMsg){
+    if(!guardWrite()) return Promise.resolve(false);
     if(!cashCol){ cashx = JSON.parse(JSON.stringify(xData())); mut(cashx); xAfterLoad(); toast("উদাহরণে বদলানো হলো (সংরক্ষিত নয়)"); return Promise.resolve(true); }
     if(isLocalMode){ try{ localStorage.setItem(cashTouchedKey(), "1"); }catch(_){} }
     const job = cashQ.then(async ()=>{
@@ -6161,6 +6367,7 @@ p.err:empty, p.help:empty, .ai-key-help:empty { display: none; }
   let pdfO = null, pdfTimer = 0, pdfBusy = 0, pdfLast = null;
   function pdfFileName(o){ const base = (o.file || o.title || "takar-khata-report").trim().replace(/[\\/:*?"<>|]+/g,"-").slice(0,80) || "report"; return (/\.pdf$/i.test(base) ? base : base+"-"+todayStr()+".pdf"); }
   function openPdf(preset, extra){
+    if(!guardWrite()) return;
     pdfO = pdfPrefs(); if(preset) pdfApplyPreset(preset); if(extra) Object.assign(pdfO, extra);
     const R = xData().report || {}; [["name","name"],["idLine","subtitle"],["phone","phone"],["email","email"],["address","address"],["signer","signer"],["designation","designation"]].forEach(([k,r])=>{ if(!pdfO[k] && R[r]) pdfO[k] = R[r]; });
     $("pdf-modal").hidden = false; $("pdf-scrim").hidden = false; document.body.classList.add("pdf-open");
@@ -7092,6 +7299,7 @@ p.err:empty, p.help:empty, .ai-key-help:empty { display: none; }
         return txt.trim() || localAiReply(prompt);
       }
       async function submitAi(text){
+        if(!guardWrite()) return;
         if(typeof stopVoice === "function") stopVoice();
         const q = String(text||"").trim();
         if(!q || aiBusy) return;
@@ -7671,6 +7879,94 @@ p.err:empty, p.help:empty, .ai-key-help:empty { display: none; }
         return fbCtx;
       }
 
+      // ----- plans: trial / paid status from Firestore ent/<uid>, bKash requests, admin approvals -----
+      let entUnsub = null, entFor = "";
+      const tsMs = (v)=> v && typeof v.toMillis==="function" ? v.toMillis() : (typeof v==="number" ? v : 0);
+      function loadPlan(){
+        if(entUnsub){ try{ entUnsub(); }catch(_){} entUnsub = null; }
+        entFor = "";
+        if(!authUser){ setPlan({kind:"free", admin:false}); return; }
+        if(authUser.isAdmin){ setPlan({kind:"free", admin:false}); return; }
+        if(authUser.mode!=="firebase" || !fbCtx || !authUser.rawUid){ setPlan({kind: PLANS_LIVE_FOR_EMAIL ? "needGoogle" : "free", admin:false}); return; }
+        const fs = fbCtx.fs, db = fbCtx.db, rid = authUser.rawUid, ref = fs.doc(db, "ent", rid), ck = "tk-ent-"+rid;
+        entFor = rid;
+        let cached = null; try{ cached = JSON.parse(localStorage.getItem(ck)||"null"); }catch(_){}
+        setPlan(cached ? planFromEnt(cached) : {kind:"loading"});
+        let tried = false;
+        entUnsub = fs.onSnapshot(ref, async (snap)=>{
+          if(entFor!==rid) return;
+          if(!snap.exists()){
+            if(tried) return; tried = true;
+            const email = String(authUser.email||"").toLowerCase();
+            try{
+              const b = fs.writeBatch(db);
+              b.set(ref, {trialStart: fs.serverTimestamp()});
+              if(email) b.set(fs.doc(db, "trialUsed", email), {at: fs.serverTimestamp()});
+              await b.commit();
+            }catch(e){
+              // already had a trial with this email, or the rules are not published yet
+              let used = false;
+              try{ if(email) used = (await fs.getDoc(fs.doc(db, "trialUsed", email))).exists(); }catch(_){}
+              if(entFor===rid) setPlan(used ? planFromEnt({noTrial:true}) : (cached ? planFromEnt(cached) : {kind:"loading"}));
+            }
+            return;
+          }
+          const d = snap.data({serverTimestamps:"estimate"});
+          const e = {trialStart: tsMs(d.trialStart), until: tsMs(d.until), life: !!d.life, plan: d.plan||"", noTrial: !d.trialStart};
+          try{ localStorage.setItem(ck, JSON.stringify(e)); }catch(_){}
+          setPlan(planFromEnt(e));
+        }, ()=>{ if(entFor===rid) setPlan(cached ? planFromEnt(cached) : {kind:"loading"}); });
+        fs.getDoc(fs.doc(db, "config", "admins")).then(s=>{ if(entFor===rid) setPlan({...plan, admin: !!(s.exists() && (s.data().uids||[]).includes(rid))}); }).catch(()=>{});
+      }
+      planHooks.google = ()=>{ setAuthOpen(true); setTimeout(()=>{ const g = $("auth-google-btn"); if(g && !g.hidden) g.focus(); }, 60); };
+      planHooks.requestPay = async (P, phone, trx, via)=>{
+        const fs = fbCtx.fs, db = fbCtx.db;
+        await fs.addDoc(fs.collection(db, "payReqs"), {uid: authUser.rawUid, name: authUser.name||"", email: authUser.email||"", plan: P.id, amount: P.price, phone, trx, status: "pending", src: via==="nagad" ? "nagad" : "bkash", at: fs.serverTimestamp()});
+      };
+      planHooks.myRequests = async ()=>{
+        if(!fbCtx || !authUser || !authUser.rawUid) return [];
+        const fs = fbCtx.fs, db = fbCtx.db;
+        const snap = await fs.getDocs(fs.query(fs.collection(db, "payReqs"), fs.where("uid", "==", authUser.rawUid)));
+        return snap.docs.map(d=>({id:d.id, ...d.data(), at: tsMs(d.data().at)})).sort((a,b)=>b.at-a.at);
+      };
+      planHooks.adminList = async ()=>{
+        const fs = fbCtx.fs, db = fbCtx.db;
+        const [a, b] = await Promise.all([
+          fs.getDocs(fs.query(fs.collection(db, "payReqs"), fs.where("status", "==", "pending"))),
+          fs.getDocs(fs.query(fs.collection(db, "playBuys"), fs.where("status", "==", "pending"))).catch(()=>({docs:[]}))]);
+        return [...a.docs.map(d=>({id:d.id, col:"payReqs", ...d.data()})), ...b.docs.map(d=>({id:d.id, col:"playBuys", src:"play", ...d.data()}))]
+          .map(r=>({...r, at: tsMs(r.at)})).sort((x,y)=>x.at-y.at);
+      };
+      planHooks.adminApprove = async (r)=>{
+        const fs = fbCtx.fs, db = fbCtx.db, P = planById(r.plan); if(!P) throw new Error("plan");
+        const ref = fs.doc(db, "ent", r.uid), cur = await fs.getDoc(ref), d = cur.exists() ? cur.data() : {};
+        const upd = {plan: P.id, source: r.src || "bkash", updatedAt: fs.serverTimestamp(), lastReq: r.id};
+        if(P.days===0) upd.life = true;
+        else { const from = Math.max(Date.now(), tsMs(d.until)); upd.until = fs.Timestamp.fromMillis(from + P.days*864e5); }
+        const b = fs.writeBatch(db);
+        b.set(ref, upd, {merge:true});
+        b.update(fs.doc(db, r.col || "payReqs", r.id), {status: "approved", doneAt: fs.serverTimestamp()});
+        await b.commit();
+      };
+      // Android app: Google Play one-time products takar_life / takar_y10 / takar_y1 / takar_m3 (time passes are consumable so they can be bought again)
+      planHooks.playBuy = async (P)=>{
+        const NP = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.NativePurchases;
+        if(!NP) throw new Error("এই সংস্করণে Google Play-তে কেনা নেই। প্লে স্টোর থেকে অ্যাপ আপডেট করুন।");
+        if(!fbCtx || !authUser || !authUser.rawUid) throw new Error("আগে গুগল দিয়ে লগইন করুন।");
+        const pid = "takar_" + P.id;
+        let t;
+        try{ t = await NP.purchaseProduct({productIdentifier: pid, productType: "inapp", quantity: 1, isConsumable: P.id!=="life"}); }
+        catch(e){ const m = String((e && (e.message || e.code)) || ""); throw new Error(/cancel/i.test(m) ? "কেনা বাতিল করা হয়েছে।" : "Google Play-তে কেনা যায়নি। একটু পরে আবার চেষ্টা করুন।"); }
+        const token = t && (t.purchaseToken || t.transactionId);
+        if(!token) throw new Error("কেনা সম্পূর্ণ হয়নি।");
+        const fs = fbCtx.fs, db = fbCtx.db;
+        await fs.setDoc(fs.doc(db, "playBuys", String(token).replace(/\//g, "_").slice(0, 1400)), {uid: authUser.rawUid, name: authUser.name||"", email: authUser.email||"", plan: P.id, amount: P.price, productId: pid, token: String(token), orderId: (t && t.orderId) || "", status: "pending", src: "play", at: fs.serverTimestamp()});
+        return "কেনা সম্পন্ন হয়েছে। যাচাই শেষে কয়েক মিনিটের মধ্যে প্যাকেজ চালু হবে।";
+      };
+      planHooks.adminReject = async (r)=>{
+        const fs = fbCtx.fs, db = fbCtx.db;
+        await fs.updateDoc(fs.doc(db, r.col || "payReqs", r.id), {status: "rejected", doneAt: fs.serverTimestamp()});
+      };
       function applyActiveUser(user){
         authUser = user || null;
         if(editingId) endEdit();
@@ -7711,6 +8007,7 @@ p.err:empty, p.help:empty, .ai-key-help:empty { display: none; }
         render();
         syncAuthUi();
         gateSync();
+        loadPlan();
       }
 
       // 6. Auth Modal & Topbar UI Controller

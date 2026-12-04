@@ -30,7 +30,7 @@
 | বিষয় | কী দেবেন |
 |---|---|
 | Privacy policy | `https://engrghm.github.io/sompodnama/privacy.html` |
-| App access | **All or some functionality is restricted** → নির্দেশনা: "On the start screen tap নতুন অ্যাকাউন্ট and create a free account with any email and a 6+ character password. No invitation or payment needed." কোনো আসল পাসওয়ার্ড দেবেন না। |
+| App access | **All or some functionality is restricted** → নির্দেশনা: "Tap গুগল দিয়ে চালিয়ে যান on the start screen and sign in with any Google account. A new Google account gets every feature free for 30 days, no payment needed. Email/password accounts can only view records." কোনো আসল পাসওয়ার্ড দেবেন না। |
 | Ads | **No, my app does not contain ads** |
 | Content rating | প্রশ্নমালা পূরণ করুন। ক্যাটাগরি **All other app types**। সহিংসতা, জুয়া, ইউজারদের মধ্যে চ্যাট: সব **No**। |
 | Target audience | **18 and over** |
@@ -50,6 +50,7 @@
 | Personal info → **Name** | Yes | Required | App functionality, Account management |
 | Personal info → **Email address** | Yes | Required | App functionality, Account management |
 | Financial info → **Other financial info** | Yes | Required | App functionality |
+| Financial info → **Purchase history** | Yes | Required | App functionality (কোন প্যাকেজ কবে কেনা) |
 | Photos and videos → **Photos** | Yes | Optional | App functionality (রসিদের ছবি) |
 
 - লোকেশন, কন্টাক্ট, অ্যাপ ব্যবহারের তথ্য (analytics), ডিভাইস আইডি: **কোনোটাই নয়**।
@@ -76,6 +77,29 @@ Play নিজের কী দিয়ে অ্যাপ আবার সা�
 ## ধাপ ৭: Production-এ ছাড়া
 - টেস্টাররা টানা ১৪ দিন অ্যাপ রাখার পর **Dashboard → Apply for production** চালু হবে। কয়েকটা প্রশ্নের উত্তর দিন: টেস্টাররা কী বলেছে, কী ঠিক করেছেন।
 - অনুমতি পেলে **Production → Create new release**। একই বা নতুন `.aab` দিন → **Countries**-এ বাংলাদেশ আর যেসব দেশ চান → Review।
+
+## ধাপ ৮: প্যাকেজ আর ফ্রি ট্রায়াল চালু করা
+অ্যাপে কোড তৈরি: গুগল অ্যাকাউন্টে প্রথম লগইনে ৩০ দিনের ট্রায়াল, তারপর প্যাকেজ না থাকলে শুধু দেখা যায়। নিচের কাজগুলো না করা পর্যন্ত কারও অ্যাপ লক হবে না, সবাই আগের মতো সব ব্যবহার করতে পারবে। ইমেইল ও পাসওয়ার্ডের অ্যাকাউন্ট সব কাজ শেষ হলেও খোলা থাকবে, যতক্ষণ না আপনি Claude-কে বলেন "ইমেইল অ্যাকাউন্টেও লক চালু করুন"।
+
+1. **Firestore নিয়ম:** Firebase Console → Firestore Database → **Rules**-এ রিপোর [firestore.rules](firestore.rules)-এর পুরো লেখা বসিয়ে **Publish**।
+2. **নিজেকে অ্যাডমিন করুন:** অ্যাপে গুগল দিয়ে লগইন করুন। Firebase Console → **Authentication → Users**-এ আপনার ইমেইলের পাশের **User UID** কপি করুন। Firestore Database → **Start collection** → নাম `config` → Document ID `admins` → field `uids`, ধরন **array**, তার ভেতরে আপনার UID (string)। এরপর অ্যাপের প্রোফাইল → **প্যাকেজ ও পেমেন্ট**-এ বিকাশ/নগদের অপেক্ষমাণ অনুরোধ দেখবেন, "চালু করুন" চাপলে সেই ব্যবহারকারীর প্যাকেজ চালু হবে।
+3. **বিকাশ ও নগদ নম্বর:** `index.html`-এ `PAY_VIA`-তে বসানো আছে (বিকাশ 01713623276, নগদ 01813623276)। বদলাতে চাইলে Claude-কে বলুন। ওয়েবসাইটে বিকাশ/নগদের ঘর দেখায়, অ্যান্ড্রয়েড অ্যাপে দেখায় না (গুগলের নিয়মে অ্যাপে শুধু Google Play দিয়ে নেওয়া যায়)।
+4. **Play Console-এ প্যাকেজ বানান:** আগে **Settings → Payments profile** খুলে মার্চেন্ট অ্যাকাউন্ট চালু করুন। তারপর **Monetize with Play → Products → In-app products → Create product**, এই চারটা (ID হুবহু এমন):
+
+   | Product ID | নাম | দাম |
+   |---|---|---|
+   | `takar_life` | ওয়ান টাইম (আজীবন) | ৳১,৯৯০ |
+   | `takar_y10` | ১০ বছর | ৳১,৪৯০ |
+   | `takar_y1` | ১ বছর | ৳২৯০ |
+   | `takar_m3` | ৩ মাস | ৳৯০ |
+
+   প্রতিটা **Activate** করুন। In-app product বানাতে Play-তে আগে অন্তত একটা `.aab` আপলোড থাকতে হয় (ধাপ ৫)।
+5. **কেনা নিজে থেকে যাচাই (না করলেও চলে):** না করলে Play-তে কেনার পর অনুরোধটা অ্যাডমিন তালিকায় আসবে, আপনি হাতে চালু করবেন। নিজে থেকে চালু করতে:
+   - Firebase-এ **Blaze** (ব্যবহার অনুযায়ী বিল) প্ল্যান চালু করুন। এই অ্যাপের মাপে সাধারণত বিনামূল্যের সীমার মধ্যেই থাকে।
+   - Google Cloud Console → এই Firebase প্রজেক্ট → **APIs** → **Google Play Android Developer API** চালু করুন।
+   - Play Console → **Users and permissions → Invite new users** → ইমেইল দিন `<প্রজেক্ট-আইডি>@appspot.gserviceaccount.com`, অনুমতি **View financial data** আর **Manage orders**।
+   - কম্পিউটারে `npm i -g firebase-tools`, তারপর এই ফোল্ডারে `firebase login` আর `firebase deploy --only functions`। কোড `functions/index.js`-এ আছে।
+6. **Data safety আর অ্যাপের তথ্য:** উপরের টেবিলে **Purchase history** যোগ হয়েছে। স্টোরের পাতায় "Contains in-app purchases" নিজে থেকে দেখাবে।
 
 ## পরে প্রতিবার আপডেট দিতে
 - `main`-এ পুশ করলেই নতুন `.aab` তৈরি হয়। ভার্সন নম্বর নিজে থেকে বাড়ে।
