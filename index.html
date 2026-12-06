@@ -1637,6 +1637,318 @@ p.err:empty, p.help:empty, .ai-key-help:empty { display: none; }
 .plan-mine, .plan-admin { display: grid; gap: var(--space-2xs); }
 .plan-req { align-items: center; }
 @media (max-width: 380px) { .plan-cards { grid-template-columns: minmax(0, 1fr); } }
+/* ===== রিডিজাইন ২০২৬-১২: সহজ শুরু, দ্রুত লেখা, পরিষ্কার চলাচল =====
+ * This layer comes last, so it wins over the older ones. It adds no new colours of its own:
+ * everything is built from the existing --space-*, --color-* and --text-* tokens. */
+
+/* ---- 1. readable colours (WCAG AA on white and on tinted rows) ---- */
+:root {
+  --color-gain: color-mix(in oklab, var(--color-accent) 80%, black);
+  --color-accent-2: oklch(51% 0.18 24); --color-accent-2-hi: oklch(45% 0.17 24);
+  --color-muted: oklch(48% 0.024 255);
+  --sheet-bg: oklch(100% 0 0);
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --color-gain: var(--color-accent); --sheet-bg: oklch(21% 0.028 262); } }
+:root[data-theme="dark"] { --color-gain: var(--color-accent); --sheet-bg: oklch(21% 0.028 262); }
+.pill.income, .pill.buy, .pill.on, .badge, .link-btn, .auth-terms a, .plan-p, .pick-list .add b, .pl-chip.ok, .pl-ic { color: var(--color-gain); }
+.seg input#c-in:checked + span, .seg input#t-buy:checked + span, .seg input#qc-in:checked + span, .seg input#t-inc:checked + span { color: var(--color-gain); }
+.seg input#qc-out:checked + span, .seg input#c-out:checked + span, .seg input#t-sell:checked + span { color: var(--color-accent-2-hi); }
+.plan-card small { color: var(--color-ink-2); }
+.auth-link { color: var(--color-gain); }
+.auth-del summary { color: var(--color-loss); }
+.demo-tag { color: var(--color-ink); }
+
+/* ---- 2. nothing smaller than 12px ---- */
+.demo-tag, .auth-badge, .cash-auto-tag { font-size: 12px; }
+.tally .s { font-size: clamp(12px, 0.84vw, 13px); }
+.split > .help { font-size: clamp(12px, 0.88vw, 12.5px); }
+.auth-av { font-size: 12px; }
+@media (max-width: 40rem) { .stack td::before { font-size: 12px; } }
+
+/* ---- 3. errors sit under their own field, and an empty one leaves no gap ---- */
+.err:empty { display: none; min-height: 0; }
+.fld > .err, .auth-fld > .err { margin: 0; min-height: 0; font-size: var(--text-sm); line-height: 1.4; }
+.fld input[aria-invalid="true"], .fld select[aria-invalid="true"], .auth-fld input[aria-invalid="true"],
+.fld input[aria-invalid="true"]:focus, .fld select[aria-invalid="true"]:focus, .auth-fld input[aria-invalid="true"]:focus { border-color: var(--color-loss); outline-color: var(--color-loss); box-shadow: 0 0 0 3px color-mix(in oklab, var(--color-loss) 18%, transparent); }
+
+/* a date always shows whole: the text narrows with its box instead of losing the year */
+.bn-date-wrap { container-type: inline-size; isolation: isolate; }   /* the picker icon has its own z-index: keep it inside the field */
+/* 6.4 = the widest date there is ("২৮ সেপ্টে, ২০২৮") in units of its own font size; 48px / 42px = what the box keeps for its edges and the calendar icon */
+.bn-date-disp { font-size: clamp(0.75rem, calc((100cqi - 48px) / 6.4), 1rem); }
+@media (max-width: 40rem) { .bn-date-disp { inset: 0 30px 0 10px; font-size: clamp(0.75rem, calc((100cqi - 42px) / 6.4), 1rem); } }
+/* two fields side by side fall into one column when their row is too narrow for both (small phones, larger text) */
+.row2 { grid-template-columns: repeat(auto-fill, minmax(min(100%, max(7.5rem, calc(50% - var(--space-sm) / 2 - 1px))), 1fr)); }
+/* an example inside a box that is too narrow for it ends in "…" instead of a cut letter */
+.fld input, .auth-fld input, .note-q input { text-overflow: ellipsis; }
+/* the currency name needs more room than the fee beside it */
+#tx-form .row2:has(#f-tcur) { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); }
+@media (max-width: 21.9rem) { #tx-form .row2:has(#f-tcur) { grid-template-columns: minmax(0, 1fr); } }
+
+/* ---- 4. long help lines wrap instead of running off the card ---- */
+@media (min-width: 64.01rem) { .split > .help, .note p { white-space: normal; } }
+
+/* ---- 5. tables turn into cards whenever their own box is narrow (side rail + side column) ---- */
+.tbl-wrap:has(> table.stack) { container-type: inline-size; }
+@container (max-width: 700px) {
+  .stack thead { display: none; }
+  .stack tr { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px 10px; padding: 10px 0; border-bottom: var(--rule-hair) solid var(--color-row); }
+  .stack tbody tr:last-child { border-bottom: 0; }
+  .stack td { display: flex; flex-direction: column; align-items: flex-start; gap: 1px; padding: 0; border: 0; text-align: left; white-space: normal; font-size: var(--text-sm); line-height: 1.35; }
+  .stack td:first-child { grid-column: 1 / -1; }
+  .stack td::before { content: attr(data-l); font-size: 12px; line-height: 1.3; color: var(--color-muted); }
+  .stack td.empty { grid-column: 1 / -1; align-items: center; }
+  #holdings-body td:nth-child(2)::before { content: "পরিমাণ"; } #holdings-body td:nth-child(3)::before { content: "গড় ক্রয়মূল্য"; } #holdings-body td:nth-child(4)::before { content: "বর্তমান দাম"; } #holdings-body td:nth-child(5)::before { content: "২৪ ঘণ্টা"; } #holdings-body td:nth-child(6)::before { content: "মার্কেট ক্যাপ"; } #holdings-body td:nth-child(7)::before { content: "মূল্য"; } #holdings-body td:nth-child(8)::before { content: "লাভ/ক্ষতি"; } #holdings-body td:nth-child(9)::before { content: "অংশ"; }
+  #tx-body td:nth-child(2)::before { content: "ধরন"; } #tx-body td:nth-child(3)::before { content: "কয়েন"; } #tx-body td:nth-child(4)::before { content: "পরিমাণ"; } #tx-body td:nth-child(5)::before { content: "দাম"; } #tx-body td:nth-child(6)::before { content: "ফি"; } #tx-body td:nth-child(7)::before { content: "মোট"; }
+  #tx-body td:nth-child(8) { grid-column: 1 / -1; align-items: flex-end; }
+  .bar-cell { margin-left: 0; margin-top: var(--space-2xs); }
+  .stack.split-t tr { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .split-t tbody tr { padding: var(--space-sm); margin-bottom: var(--space-xs); border-bottom: 0; border-radius: var(--radius-inner); background: var(--color-tint); }
+  .split-t td:last-child { grid-column: 1 / -1; padding-top: var(--space-xs); border-top: var(--rule-hair) solid var(--color-row); }
+}
+@media (min-width: 80rem) { :root { --container: 1560px; } }
+
+/* ---- 6. home: this month first ---- */
+.hm-month { display: grid; gap: var(--space-md); }
+.hm-month-t { display: grid; gap: 2px; min-width: 0; margin-right: auto; }
+.hm-month-t small { font-size: var(--text-xs); }
+.hm-month .panel-h { flex-wrap: nowrap; align-items: flex-start; }
+.hm-month .panel-h .demo-tag { margin: 4px 0 0; }
+.hm-stats { margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-xs); }
+.hm-stat { display: grid; gap: 2px; align-content: start; min-width: 0; padding: var(--space-sm) var(--space-md); border-radius: 18px; background: var(--color-tint); box-shadow: inset 0 0 0 1px var(--color-row); }
+.hm-stat dt { font-size: var(--text-sm); color: var(--color-muted); }
+.hm-stat dd { margin: 0; font-size: clamp(1.15rem, 2vw, 1.6rem); line-height: 1.2; font-variant-numeric: tabular-nums; letter-spacing: -0.01em; overflow-wrap: anywhere; }
+.hm-stat.is-in dd { color: var(--color-gain); }
+.hm-stat.is-out dd { color: var(--color-loss); }
+.hm-stat.is-net { background: color-mix(in oklab, var(--color-accent) 9%, var(--surface)); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--color-accent) 30%, transparent); }
+.hm-stat.is-net.neg { background: color-mix(in oklab, var(--color-loss) 8%, var(--surface)); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--color-loss) 30%, transparent); }
+.hm-stat.is-net.neg dd { color: var(--color-loss); }
+@media (max-width: 40rem) {
+  .hm-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hm-stat.is-net { grid-column: 1 / -1; order: -1; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: var(--space-sm); }
+  .hm-stat.is-net dd { font-size: 1.7rem; text-align: right; }
+  .hm-stat dd { font-size: 1.2rem; }
+}
+.hm-acts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-xs); }
+.hm-add { min-height: 52px; padding: 0 var(--space-sm); }
+.hm-recent { display: grid; gap: 2px; }
+.hm-recent:empty { display: none; }
+.hm-recent-h { font-size: var(--text-sm); color: var(--color-muted); }
+.hm-list { list-style: none; margin: 0; padding: 0; display: grid; }
+.hm-ent { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: var(--space-sm); min-height: 52px; padding: 6px 0; border-bottom: var(--rule-hair) solid var(--color-row); }
+.hm-ent:last-child { border-bottom: 0; }
+.hm-ent-t { display: grid; gap: 1px; min-width: 0; }
+.hm-ent-t b { font-weight: 400; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hm-ent-t small { font-size: var(--text-xs); color: var(--color-muted); }
+.hm-ent-amt { font-variant-numeric: tabular-nums; white-space: nowrap; letter-spacing: -0.01em; }
+.hm-empty { margin: 0; padding: var(--space-md); border-radius: 18px; border: 1px dashed color-mix(in oklab, var(--color-accent) 40%, var(--color-rule)); background: color-mix(in oklab, var(--color-accent) 5%, transparent); color: var(--color-ink-2); font-size: var(--text-sm); text-align: center; }
+.hm-debts { display: flex; flex-wrap: wrap; gap: var(--space-xs); }
+.hm-chip { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 var(--space-md); border: 0; border-radius: 999px; background: var(--color-tint); box-shadow: inset 0 0 0 1px var(--color-row); color: var(--color-ink-2); font: inherit; font-size: var(--text-sm); cursor: pointer; transition: background-color var(--dur-short) var(--ease-out); }
+.hm-chip:hover { background: var(--color-tint-2); }
+.hm-chip b { font-weight: 400; font-variant-numeric: tabular-nums; color: var(--color-ink); }
+.hm-chip.get b { color: var(--color-gain); } .hm-chip.give b { color: var(--color-loss); }
+body.privacy .hm-stat dd, body.privacy .hm-ent-amt, body.privacy .hm-chip b { filter: blur(7px); }
+
+/* the short start guide: shown to a new account, hidden for good with one tap */
+.hm-start { display: grid; gap: var(--space-sm); }
+.hm-start .panel-h { flex-wrap: nowrap; align-items: flex-start; }
+.hm-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-xs); }
+.hm-step { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: var(--space-sm); min-height: 60px; padding: var(--space-xs) var(--space-sm); border-radius: 16px; background: var(--color-tint); }
+.hm-step-n { width: 30px; height: 30px; border-radius: 999px; display: grid; place-items: center; background: var(--surface); box-shadow: inset 0 0 0 1.5px var(--color-rule); font-size: var(--text-sm); color: var(--color-ink-2); }
+.hm-step-n .ic { width: 16px; height: 16px; stroke-width: 3; }
+.hm-step-t { display: grid; gap: 1px; min-width: 0; }
+.hm-step-t b { font-weight: 400; }
+.hm-step-t small { font-size: var(--text-xs); color: var(--color-muted); }
+.hm-step.done { background: transparent; box-shadow: inset 0 0 0 1px var(--color-row); }
+.hm-step.done .hm-step-n { background: var(--color-gain); color: var(--color-accent-ink); box-shadow: none; }
+.hm-step.done .hm-step-t b { color: var(--color-muted); }
+
+/* investments: one quiet card until the person has a coin or an asset of their own */
+.hm-invest { display: grid; gap: var(--space-sm); }
+.hm-invest-t { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--space-sm); align-items: start; }
+.hm-invest-t > div { display: grid; gap: 4px; min-width: 0; }
+.hm-invest-ic { width: 44px; height: 44px; border-radius: 14px; display: grid; place-items: center; background: var(--color-accent-soft); color: var(--color-ink); }
+.hm-invest-ic .ic { width: 22px; height: 22px; }
+#view-home.no-invest > :is(.statement, .perf, .home-grid, #hm-top-sec) { display: none; }
+@media (min-width: 64.01rem) { body.hm-plain #tx-sheet { display: none; } }
+
+/* ---- 7. the cash page: one clear "write" row on phones, the long form folded away ---- */
+.demo-note { margin: 0; padding: var(--space-sm) var(--space-md); border-radius: var(--radius-inner); background: var(--color-accent-soft); color: var(--color-ink); font-size: var(--text-sm); }
+.cash-add-row { display: none; }
+@media (max-width: 64rem) {
+  .cash-add-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-xs); }
+  .cash-add-row .btn { min-height: 50px; padding: 0 var(--space-md); }
+  #cash-form:not(.open) { display: none; }
+}
+.cat-quick { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; padding: 2px; margin: 0 -2px; }
+.cat-quick::-webkit-scrollbar { display: none; }
+.cat-quick:empty { display: none; }
+.cat-quick .cat-chip { min-height: 40px; }
+.cash-form > .cat-quick, .cash-form > .fld-cat { grid-column: 1 / -1; }
+
+/* ---- 8. quick entry: a card on wide screens, a sheet that rides above the keyboard on phones ---- */
+.qc-foot { display: grid; }
+.qc-foot .btn { width: 100%; min-height: 50px; }
+.qc-amt-fld input { font-size: 1.35rem; height: 56px; min-height: 56px; font-variant-numeric: tabular-nums; }
+.qc-card .panel-h { flex-wrap: nowrap; }
+@media (min-width: 64.01rem) { #qc-close { display: none; } }
+@media (max-width: 64rem) {
+  #qc-card { position: fixed; left: 0; right: 0; bottom: var(--kb, 0px); z-index: var(--z-modal); max-height: calc(100dvh - var(--kb, 0px) - 12px); overflow-y: auto; overscroll-behavior: contain; margin: 0; border-radius: 28px 28px 0 0; padding: var(--space-md) max(var(--space-md), env(safe-area-inset-right, 0px)) 0 max(var(--space-md), env(safe-area-inset-left, 0px)); background: var(--sheet-bg); box-shadow: 0 0 0 1px var(--color-rule), var(--shadow-pop); -webkit-backdrop-filter: none; backdrop-filter: none; animation: none; transform: translateY(105%); visibility: hidden; transition: transform var(--dur-long) var(--ease-out), visibility 0s linear var(--dur-long); }
+  #qc-card[hidden] { display: grid !important; }
+  body.qc-open #qc-card { transform: none; visibility: visible; transition: transform var(--dur-long) var(--ease-out), visibility 0s; }
+  #qc-card .qc-foot { position: sticky; bottom: 0; z-index: 3; margin: 0 calc(-1 * var(--space-md)); padding: var(--space-sm) var(--space-md) calc(var(--space-sm) + env(safe-area-inset-bottom, 0px)); background: var(--sheet-bg); box-shadow: 0 -1px 0 var(--color-rule); }
+  body.qc-open .fab, body.more-open .fab { visibility: hidden; }
+  #qc-sum { display: none; }
+  /* the page already leaves room for the dock and the + button, so the footer needs no second gap */
+  .foot { padding-bottom: var(--space-md); } .foot p { padding-right: 0; }
+}
+@media (min-width: 40rem) and (max-width: 64rem) {
+  /* tablets: the same sheet as a card in the middle, like the "আরও" window */
+  #qc-card { left: 50%; right: auto; width: 520px; margin-left: -260px; bottom: calc(var(--kb, 0px) + var(--space-lg)); max-height: calc(100dvh - var(--kb, 0px) - 2 * var(--space-lg)); border-radius: 28px; transform: translateY(calc(100% + 64px)); }
+}
+
+/* ---- 9. the "আরও" sheet and its scrim ---- */
+.ov-scrim { position: fixed; inset: 0; z-index: calc(var(--z-modal) - 1); background: color-mix(in oklab, var(--color-shade) 55%, transparent); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); animation: tkFadeIn 200ms var(--ease-out) both; }
+.more-sheet { position: fixed; z-index: var(--z-modal); left: 0; right: 0; bottom: 0; max-height: min(92dvh, 720px); overflow-y: auto; overscroll-behavior: contain; display: grid; gap: var(--space-xs); padding: var(--space-md) max(var(--space-md), env(safe-area-inset-right, 0px)) calc(var(--space-md) + env(safe-area-inset-bottom, 0px)) max(var(--space-md), env(safe-area-inset-left, 0px)); border-radius: 28px 28px 0 0; background: var(--sheet-bg); box-shadow: 0 0 0 1px var(--color-rule), var(--shadow-pop); animation: tkSheetUp 320ms var(--ease-out) both; }
+@keyframes tkSheetUp { from { transform: translateY(48px); opacity: 0; } to { transform: none; opacity: 1; } }
+.more-sheet .panel-h { flex-wrap: nowrap; }
+.more-list { display: grid; gap: 2px; }
+.more-sec { margin: 6px 0 0; padding: 0 var(--space-xs); font-size: var(--text-xs); color: var(--color-muted); letter-spacing: 0.02em; }
+.more-it { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: var(--space-sm); min-height: 54px; padding: 5px var(--space-xs); border: 0; border-radius: 16px; background: none; color: var(--color-ink); font: inherit; text-align: start; cursor: pointer; transition: background-color var(--dur-micro) var(--ease-out); }
+.more-it > .ic { box-sizing: content-box; width: 22px; height: 22px; padding: 9px; border-radius: 13px; background: var(--color-tint-2); color: var(--color-ink-2); }
+.more-it > span { display: grid; gap: 1px; min-width: 0; }
+.more-it b { font-weight: 400; }
+.more-it small { font-size: var(--text-xs); color: var(--color-muted); }
+.more-it:hover, .more-it:focus-visible { background: var(--color-tint); }
+.more-it[aria-current="page"] { background: color-mix(in oklab, var(--color-accent) 11%, transparent); }
+.more-it[aria-current="page"] > .ic { background: var(--color-accent-soft); color: var(--color-ink); }
+@media (min-width: 40rem) { .more-sheet { left: 50%; right: auto; width: 520px; margin-left: -260px; bottom: var(--space-lg); border-radius: 28px; } }
+@media (max-width: 64rem) { .dock { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+
+/* ---- 10. the sign-in page: what the app is, then one clear way in ---- */
+.gate-sub { color: var(--color-ink-2); max-width: 34ch; }
+.gate-tags { list-style: none; margin: var(--space-xs) 0 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+.gate-tags li { padding: 3px 12px; border-radius: 999px; background: var(--surface); box-shadow: 0 0 0 1px var(--color-rule); font-size: var(--text-xs); color: var(--color-ink-2); }
+.auth-switch { margin: 0; text-align: center; font-size: var(--text-sm); color: var(--color-muted); }
+.auth-switch .auth-link { font-size: inherit; }
+@media (max-width: 40rem) {
+  .gate { place-items: start center; padding: var(--space-md) var(--space-md) var(--space-lg); }
+  .gate-col { gap: var(--space-md); }
+  .gate-mark { width: 52px !important; height: 52px !important; border-radius: 16px !important; padding: 7px !important; margin-bottom: 0; }
+  .gate-name { font-size: 1.6rem; }
+}
+
+/* ---- 11. messages: seen above the keyboard and the dock, with room for an "undo" ---- */
+.toast { left: var(--space-md); right: var(--space-md); width: fit-content; max-width: min(520px, calc(100vw - 2 * var(--space-md))); margin-inline: auto; transform: none; display: flex; align-items: center; gap: var(--space-sm); padding: var(--space-xs) var(--space-md); min-height: 44px; border-radius: 22px; line-height: 1.4; }
+.toast:not([hidden]) { animation: tkToastDrop 240ms var(--ease-out) both; }
+@keyframes tkToastDrop { from { opacity: 0; transform: translateY(-10px) scale(0.97); } to { opacity: 1; transform: none; } }
+.toast-act { flex: none; min-height: 36px; margin-right: calc(-1 * var(--space-xs)); padding: 0 var(--space-sm); border: 0; border-radius: 999px; background: oklch(100% 0 0 / 0.16); color: inherit; font: inherit; font-size: var(--text-sm); cursor: pointer; }
+.toast-act:hover { background: oklch(100% 0 0 / 0.26); }
+@media (max-width: 64rem) { .toast { top: calc(var(--vvt, 0px) + env(safe-area-inset-top, 0px) + 10px); bottom: auto; } }
+.pwa-note { padding-block: var(--space-xs); }
+body[data-view]:not([data-view="home"]) .pwa-note { display: none; }
+.net-note { border-left: 3px solid var(--color-loss); }
+
+/* ---- 12. side-scrolling rows show that there is more ---- */
+.cash-modes::-webkit-scrollbar, .cat-chips::-webkit-scrollbar, .quick-strip::-webkit-scrollbar { display: none; }
+.more-r { -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 48px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 48px), transparent); }
+.more-l { -webkit-mask-image: linear-gradient(270deg, #000 calc(100% - 48px), transparent); mask-image: linear-gradient(270deg, #000 calc(100% - 48px), transparent); }
+.more-l.more-r { -webkit-mask-image: linear-gradient(90deg, transparent, #000 48px, #000 calc(100% - 48px), transparent); mask-image: linear-gradient(90deg, transparent, #000 48px, #000 calc(100% - 48px), transparent); }
+
+/* ---- 13. touch targets: 44px to the finger on phones and touch screens ---- */
+/* with a mouse: text-only buttons still get a 24px box to aim at */
+.auth-link, .link-btn { position: relative; }
+.auth-link::before, .link-btn::before { content: ""; position: absolute; inset: -6px -4px; }
+.qa-more summary, .auth-cloud summary, .auth-del summary { padding-block: 4px; }
+/* ---- a theme picked in settings also tells the browser, so its own parts (the date picker's icon, drop-down lists,
+        scroll bars, plain links) follow the chosen theme and not the phone's ---- */
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
+:root[data-theme="light"] .ai-msg.m strong, :root[data-theme="light"] .qc-card h2 .ic { color: var(--color-accent-deep); }
+/* text links in help lines: the app's own link colour instead of the browser's blue */
+.help a:not([class]), .muted a:not([class]) { color: var(--color-gain); }
+
+/* ---- focus moved with the keyboard never ends up under the top bar, the bottom bar or a sheet's save bar ---- */
+html { scroll-padding-top: 84px; }
+@media (max-width: 64rem) { html { scroll-padding-bottom: 156px; } #qc-card { scroll-padding-bottom: 84px; scroll-padding-top: 8px; } }
+
+/* ---- chart colours as the page itself has them: bars drawn by script point at these, so they keep the page-wide
+        colour even inside the dark worth band, which renames two of the series colours for its own two bars ---- */
+:root { --rs-1: var(--series-1); --rs-2: var(--series-2); --rs-3: var(--series-3); --rs-4: var(--series-4); --rs-5: var(--series-5); --rs-6: var(--series-6); }
+
+/* ---- six-month chart: each month is a button that shows its numbers ---- */
+button.trend-col { padding: 0; border: 0; border-radius: var(--radius-inner); background: none; color: inherit; font: inherit; cursor: pointer; }
+button.trend-col[aria-pressed="true"] { background: var(--color-tint-2); }
+button.trend-col[aria-pressed="true"] small { color: var(--color-ink); }
+button.trend-col:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.trend-cap { display: flex; flex-wrap: wrap; gap: 2px var(--space-sm); align-items: baseline; margin: var(--space-xs) 0 0; font-size: var(--text-sm); font-variant-numeric: tabular-nums; }
+/* under a finger the six months touch each other, so each one is wide enough to hit */
+@media (max-width: 64rem), (pointer: coarse) { .trend { gap: 0; } }
+@media (max-width: 21.9rem) { .trend { margin-inline: -8px; } }
+
+/* ---- the account badge under a colour theme in dark mode: the brighter accent, so it reads ---- */
+@media (prefers-color-scheme: dark) { :root[data-accent]:not([data-theme="light"]) .auth-badge { color: var(--color-accent-hi); } }
+:root[data-theme="dark"][data-accent] .auth-badge { color: var(--color-accent-hi); }
+
+/* ---- a colour theme under the phone's own dark mode keeps its dark tint (an older rule gave it the light-mode tint) ---- */
+@media (prefers-color-scheme: dark) {
+  :root[data-accent="blue"]:not([data-theme]) { --color-accent-soft: oklch(36% 0.07 250); }
+  :root[data-accent="plum"]:not([data-theme]) { --color-accent-soft: oklch(36% 0.07 320); }
+  :root[data-accent="amber"]:not([data-theme]) { --color-accent-soft: oklch(38% 0.07 65); }
+}
+
+/* ---- the claude.ai preview shows who is signed in at the end of the top bar: that name gives way, never the buttons ---- */
+.bar-r:has(> .who:not([hidden])) { flex: 0 1 auto; min-width: 0; }
+.bar-r:has(> .who:not([hidden])) > .btn { flex: none; }
+.who { flex: 0 1 auto; min-width: 0; }
+.who img, .who .dot { flex: none; }
+.who span#who-name { min-width: 0; }
+@media (max-width: 64rem) { .bar-in:has(.who:not([hidden])) .tagline { display: none; } }
+@media (max-width: 560px) { .who span#who-name { position: absolute; width: 1px; height: 1px; max-width: 1px; overflow: hidden; clip-path: inset(50%); } }
+
+/* ---- small print: no number badge under 12px ---- */
+.cat-chip small { font-size: var(--text-xs); }
+.bell-n { min-width: 18px; height: 18px; line-height: 18px; font-size: var(--text-xs); }
+@media (max-width: 64rem), (pointer: coarse) {
+  .btn.sm { min-height: 40px; }
+  .btn.sm::before { inset: -2px 0; }
+  .btn.icon { width: 40px; min-height: 40px; }
+  .btn.icon::before { inset: -2px; }
+  .btn.icon .ic { width: 18px; height: 18px; }
+  .cash-row .btn.danger.sm { min-height: 40px; }
+  .seg span { min-height: 44px; }
+  .cash-modes button { min-height: 44px; }
+  .range button { min-height: 36px; }
+  .range button::before { inset: -4px 0; }
+  .cat-chip { position: relative; min-height: 40px; }
+  .cat-chip::before { content: ""; position: absolute; inset: -2px 0; }
+  .auth-tab { min-height: 44px; }
+  .auth-fld input, .auth-cloud textarea { min-height: 46px; font-size: 1rem; }
+  .auth-pass-wrap input { padding-right: 48px; }
+  .auth-eye { right: 1px; min-width: 44px; min-height: 44px; }
+  .auth-link::before, .link-btn::before { inset: -14px -6px; }
+  .price-in, .target-in, .rate-row input, .tax-grid input, .note-q input { min-height: 44px; }
+  .row-menu-it { min-height: 46px; }
+  .ai-chip { min-height: 44px; }
+  #ai-vlang, #ai-mic { min-width: 44px; min-height: 44px; }
+  .ai-foot textarea { min-height: 44px; }
+  .switch input { inset: -8px 0; height: auto; }
+  .colors { gap: 16px; padding: 8px; }
+  .colors input { inset: -8px; width: auto; height: auto; }
+  .qa-more summary, .auth-cloud summary, .auth-del summary { padding-block: 11px; }
+  .fld input, .fld select { font-size: 1rem; }
+  .month-sw .btn.icon { width: 40px; }
+  .bell-btn { padding: 0 11px; }
+  /* the top bar: every button a full 44px square to the finger */
+  .bar-r .btn, #bell-btn, #pdf-btn, #ai-btn, #auth-btn, #set-btn { min-width: 44px; min-height: 44px; justify-content: center; }
+  #auth-close, #more-close, #qc-close, #sheet-close, #ai-close, #pdf-close { min-width: 44px; min-height: 44px; }
+  .auth-chk, .w-check { min-height: 44px; align-items: center; }
+  .auth-chk input { margin-top: 0; }
+}
+@media (max-width: 420px) {
+  /* PDF moves into the "আরও" sheet on small phones, so the top bar keeps four clear buttons */
+  #pdf-btn { display: none; }
+  .bar-r { gap: 4px; }
+}
 </style>
 </head>
 <body>
@@ -1669,6 +1981,8 @@ p.err:empty, p.help:empty, .ai-key-help:empty { display: none; }
   <symbol id="i-wallet" viewBox="0 0 24 24"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><path d="M18 12a2 2 0 0 0 0 4h4v-4Z"/></symbol>
   <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/><path d="M5 3v4M3 5h4M19 17v4M17 19h4"/></symbol>
   <symbol id="i-mic" viewBox="0 0 24 24"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h10"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
   <symbol id="i-user" viewBox="0 0 24 24"><path d="M20 21a8 8 0 0 0-16 0"/><circle cx="12" cy="7" r="4"/></symbol>
   <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></symbol><symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></symbol>
 </svg>
@@ -1683,9 +1997,10 @@ p.err:empty, p.help:empty, .ai-key-help:empty { display: none; }
 <main class="wrap">
   <div class="notes">
     <div class="note plan-banner" id="plan-banner" hidden><p id="plan-banner-t"></p><div class="backup-row"><button type="button" class="btn sm" id="plan-banner-btn">প্যাকেজ দেখুন</button></div></div>
-    <div class="note" id="pwa-banner" hidden><p><b>টাকার খাতা মোবাইল অ্যাপ।</b> অফলাইনে ও ফুল-স্ক্রিনে ব্যবহার করতে ফোনে ইনস্টল করুন।</p><div class="backup-row"><button type="button" class="btn sm" id="pwa-install-btn">অ্যাপ ইনস্টল</button><button type="button" class="btn ghost sm" id="pwa-dismiss-btn">পরে</button></div></div>
+    <div class="note pwa-note" id="pwa-banner" hidden><p><b>টাকার খাতা অ্যাপ।</b> ফোনে ইনস্টল করলে অফলাইনেও চলে।</p><div class="backup-row"><button type="button" class="btn sm" id="pwa-install-btn">ইনস্টল করুন</button><button type="button" class="btn ghost sm" id="pwa-dismiss-btn">পরে</button></div></div>
     <div class="note" id="signin-banner" hidden><p><b>সংরক্ষণ বন্ধ।</b> হিসাব জমা রাখতে claude.ai-তে সাইন ইন করে পেজটা খুলুন।</p></div>
     <div class="note" id="slow-banner" hidden><p>খাতা এখনও লোড হয়নি। সংযোগ দেখুন, পেজ নিজেই আবার চেষ্টা করছে।</p></div>
+    <div class="note net-note" id="net-banner" role="status" hidden><p id="net-banner-t"></p></div>
   </div>
   <div class="alarm" id="alarm-banner" role="alert" hidden><div><b>অ্যালার্ম বেজেছে</b><ul id="alarm-list"></ul></div><button class="btn sm" type="button" id="alarm-ok">ঠিক আছে</button></div>
 
@@ -1700,11 +2015,39 @@ p.err:empty, p.help:empty, .ai-key-help:empty { display: none; }
     <button type="button" role="tab" id="tab-assets" aria-selected="false" data-view="assets"><svg class="ic" aria-hidden="true"><use href="#i-building"/></svg>অন্যান্য সম্পদ</button>
     <button type="button" role="tab" id="tab-tx" aria-selected="false" data-view="tx"><svg class="ic" aria-hidden="true"><use href="#i-list"/></svg>লেনদেন</button>
     <button type="button" role="tab" id="tab-plan" aria-selected="false" data-view="plan"><svg class="ic" aria-hidden="true"><use href="#i-target"/></svg>লক্ষ্য ও ব্যালান্স</button>
+    <button type="button" role="tab" id="tab-settings" aria-selected="false" data-view="settings"><svg class="ic" aria-hidden="true"><use href="#i-gear"/></svg>সেটিংস</button>
   </nav>
 
   <div class="grid" id="main-grid">
     <div class="col">
       <div class="view-stack" id="view-home">
+      <section class="glass panel hm-month" id="hm-month" aria-labelledby="hm-month-h">
+        <div class="panel-h">
+          <div class="hm-month-t"><h2 id="hm-month-h">এই মাসের হিসাব</h2><small class="muted" id="hm-month-sub"></small></div>
+          <span class="demo-tag" id="hm-demo-tag" hidden>উদাহরণ</span>
+          <button type="button" class="btn ghost sm" id="hm-month-more">সব দেখুন<svg class="ic" aria-hidden="true"><use href="#i-right"/></svg></button>
+        </div>
+        <dl class="hm-stats">
+          <div class="hm-stat is-in"><dt>আয়</dt><dd id="hm-in">৳০</dd></div>
+          <div class="hm-stat is-out"><dt>ব্যয়</dt><dd id="hm-out">৳০</dd></div>
+          <div class="hm-stat is-net"><dt>অবশিষ্ট</dt><dd id="hm-net">৳০</dd></div>
+        </dl>
+        <div class="pct-bar hm-spend" id="hm-spend" hidden><div class="pct-bar-t"><span>আয়ের কত খরচ হলো</span><b id="hm-spend-v"></b></div><span class="pct-track"><i id="hm-spend-fill"></i></span></div>
+        <div class="hm-acts">
+          <button type="button" class="btn hm-add" id="hm-add-out"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg>ব্যয় লিখুন</button>
+          <button type="button" class="btn ghost hm-add" id="hm-add-in"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg>আয় লিখুন</button>
+        </div>
+        <div class="hm-recent" id="hm-recent"></div>
+        <div class="hm-debts" id="hm-debts" hidden></div>
+      </section>
+      <section class="glass panel hm-start" id="hm-start" hidden aria-labelledby="hm-start-h">
+        <div class="panel-h"><div class="hm-month-t"><h2 id="hm-start-h">শুরু করুন</h2><small class="muted" id="hm-start-sub"></small></div><button type="button" class="btn ghost sm" id="hm-start-x">লুকান</button></div>
+        <ol class="hm-steps" id="hm-steps"></ol>
+      </section>
+      <section class="glass panel hm-invest" id="hm-invest" hidden aria-labelledby="hm-invest-h">
+        <div class="hm-invest-t"><span class="hm-invest-ic" aria-hidden="true"><svg class="ic"><use href="#i-building"/></svg></span><div><h2 id="hm-invest-h">বিনিয়োগ ও সম্পদ</h2><p class="help" id="hm-invest-p"></p></div></div>
+        <div class="backup-row"><button type="button" class="btn ghost sm" id="hm-invest-asset"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg>সম্পদ যোগ করুন</button><button type="button" class="btn ghost sm" id="hm-invest-coin"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg>কয়েন যোগ করুন</button><button type="button" class="btn ghost sm" id="hm-invest-demo" aria-expanded="false">উদাহরণ দেখুন</button></div>
+      </section>
       <section class="statement glass" aria-label="পোর্টফোলিওর সারসংক্ষেপ">
         <div class="worth">
           <span class="demo-tag on-dark" id="s-demo-tag" hidden>উদাহরণ</span>
@@ -1742,7 +2085,7 @@ p.err:empty, p.help:empty, .ai-key-help:empty { display: none; }
           <dl class="hm-info" id="hm-info"></dl>
         </section>
       </div>
-      <section class="glass panel" aria-labelledby="hm-top-h">
+      <section class="glass panel" id="hm-top-sec" aria-labelledby="hm-top-h">
         <div class="panel-h"><h2 id="hm-top-h">শীর্ষ হোল্ডিং</h2><span class="muted sm">মূল্য অনুযায়ী, কয়েন ও সম্পদ মিলিয়ে</span></div>
         <div class="tbl-wrap"><table class="stack hm-top">
           <thead><tr><th>নাম</th><th>ধরন</th><th>বর্তমান মূল্য</th><th>ওজন</th><th>লাভ/ক্ষতি</th></tr></thead>
@@ -1767,6 +2110,7 @@ p.err:empty, p.help:empty, .ai-key-help:empty { display: none; }
         </div>
         <div hidden><input type="radio" name="cmode" id="cm-daily" value="daily" checked><input type="radio" name="cmode" id="cm-debts" value="debts"></div>
         <p class="help warn" id="cash-warn" role="alert" hidden></p>
+        <p class="demo-note" id="cash-demo-note" hidden></p>
         <div class="cash-pane" id="cash-daily">
         <dl class="tally cash-tally">
           <div><dt>আয়</dt><dd class="v up" id="cash-in">০</dd><dd class="s" id="cash-in-sub"></dd></div>
@@ -1774,6 +2118,7 @@ p.err:empty, p.help:empty, .ai-key-help:empty { display: none; }
           <div><dt>অবশিষ্ট</dt><dd class="v" id="cash-net">০</dd><dd class="s" id="cash-net-sub"></dd></div>
         </dl>
         <div class="quick-strip" id="quick-strip" hidden aria-label="কুইক এন্ট্রি"></div>
+        <div class="cash-add-row" id="cash-add-row"><button type="button" class="btn" id="cash-add-btn"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg>নতুন আয় বা ব্যয়</button><button type="button" class="btn ghost" id="cash-form-toggle" aria-expanded="false" aria-controls="cash-form">বিস্তারিত ফর্ম</button></div>
         <form id="cash-form" class="as-form cash-form" novalidate aria-label="নতুন আয় বা ব্যয়">
           <div class="seg" role="radiogroup" aria-label="আয় না ব্যয়">
             <label><input type="radio" name="ctype" id="c-out" value="out" checked><span>ব্যয়</span></label>
@@ -1852,6 +2197,7 @@ p.err:empty, p.help:empty, .ai-key-help:empty { display: none; }
         <div class="cash-pane" id="cash-more" hidden></div>
       </section>
       <div class="view-stack" id="view-holdings" hidden>
+      <p class="demo-note coin-demo" hidden></p>
       <section class="venues" aria-labelledby="venue-h">
         <h2 class="lbl" id="venue-h">প্ল্যাটফর্ম</h2>
         <div class="venue-bar" id="venue-bar" role="group" aria-labelledby="venue-h"></div>
@@ -1948,6 +2294,7 @@ p.err:empty, p.help:empty, .ai-key-help:empty { display: none; }
 
       <section class="glass panel" id="view-tx" hidden>
         <div class="panel-h"><h2>সব লেনদেন</h2><button class="btn ghost sm pl-go" type="button">লাভ-ক্ষতির খাতা</button><button class="btn ghost sm" id="export-btn" type="button"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg>সিএসভি ফাইল নামান</button></div>
+        <p class="demo-note coin-demo" hidden></p>
         <div class="filters">
           <div class="fld"><label for="tx-type-f">ধরন</label><select id="tx-type-f"><option value="">সব ধরন</option><option value="buy">কেনা</option><option value="sell">বিক্রি</option><option value="transfer">ট্রান্সফার</option><option value="income">আয়</option></select></div>
           <div class="fld"><label for="tx-coin-f">কয়েন</label><input id="tx-coin-f" placeholder="যেমন: বিটিসি" autocomplete="off"></div>
@@ -1966,6 +2313,7 @@ p.err:empty, p.help:empty, .ai-key-help:empty { display: none; }
 
       <section class="glass panel" id="view-plan" hidden>
         <div class="panel-h"><h2>লক্ষ্য বণ্টন ও রিব্যালান্স</h2><span class="num live" id="target-sum"></span></div>
+        <p class="demo-note coin-demo" hidden></p>
         <div class="pl-sum" id="plan-sum">
           <div class="pl-meter"><div class="pl-meter-t"><span>লক্ষ্যের যোগফল</span><b id="plan-total">০%</b></div><span class="pl-track"><i id="plan-fill"></i></span><small id="plan-hint"></small></div>
           <div class="pl-stat"><span>ব্যালান্স করতে কিনতে হবে</span><b class="up" id="plan-buy">০</b></div>
@@ -2077,25 +2425,24 @@ p.err:empty, p.help:empty, .ai-key-help:empty { display: none; }
       <section class="side panel qc-card" id="qc-card" aria-labelledby="qc-h">
         <div class="panel-h">
           <h2 id="qc-h"><svg class="ic" aria-hidden="true"><use href="#i-wallet"/></svg><span>দ্রুত আয়-ব্যয়</span></h2>
-          <button type="button" class="btn ghost sm" id="qc-more-btn">বিস্তারিত →</button>
+          <span class="backup-row"><button type="button" class="btn ghost sm" id="qc-more-btn">বিস্তারিত →</button><button class="btn ghost icon" type="button" id="qc-close" aria-label="লেখার ঘর বন্ধ করুন"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button></span>
         </div>
         <div class="qc-sum" id="qc-sum" aria-live="polite"></div>
-        <form id="qc-form" novalidate aria-label="হোম থেকে দ্রুত আয় বা ব্যয়">
+        <form id="qc-form" novalidate aria-label="দ্রুত আয় বা ব্যয় লিখুন">
           <div class="seg" role="radiogroup" aria-label="আয় না ব্যয়">
             <label><input type="radio" name="qctype" id="qc-out" value="out" checked><span>ব্যয়</span></label>
             <label><input type="radio" name="qctype" id="qc-in" value="in"><span>আয়</span></label>
           </div>
-          <div class="row2">
-            <div class="fld"><label for="qc-amt">টাকার পরিমাণ</label><div class="affix"><input id="qc-amt" inputmode="decimal" placeholder="৫০০" autocomplete="off"><span class="unit" aria-hidden="true">৳</span></div></div>
-            <div class="fld"><label for="qc-cat">খাত</label><select id="qc-cat"></select></div>
-          </div>
+          <div class="fld qc-amt-fld"><label for="qc-amt">টাকার পরিমাণ</label><div class="affix"><input id="qc-amt" inputmode="decimal" placeholder="৫০০" autocomplete="off" enterkeyhint="done"><span class="unit" aria-hidden="true">৳</span></div></div>
+          <div class="fld"><label for="qc-cat">খাত</label><div class="cat-quick" id="qc-chips" role="group" aria-label="বেশি ব্যবহৃত খাত"></div><select id="qc-cat"></select></div>
           <div class="row2">
             <div class="fld"><label for="qc-date">তারিখ</label><input id="qc-date" type="date"></div>
-            <div class="fld"><label for="qc-note">বিবরণ (ঐচ্ছিক)</label><input id="qc-note" placeholder="বাজার, নাস্তা, বেতন…" autocomplete="off" maxlength="120"></div>
-            <div class="fld rc-fld"><span class="rc-lbl">রসিদ বা ছবি (ঐচ্ছিক)</span><div class="rc-slot" id="qc-rc"></div></div>
+            <div class="fld"><label for="qc-note">বিবরণ (ঐচ্ছিক)</label><input id="qc-note" placeholder="বাজার, নাস্তা, বেতন…" autocomplete="off" maxlength="120" enterkeyhint="done"></div>
           </div>
+          <div class="fld" id="qc-wallet-fld" hidden><label for="qc-wallet">ওয়ালেট (ঐচ্ছিক)</label><select id="qc-wallet"></select></div>
+          <div class="fld rc-fld"><span class="rc-lbl">রসিদ বা ছবি (ঐচ্ছিক)</span><div class="rc-slot" id="qc-rc"></div></div>
           <p class="err" id="qc-err" role="alert"></p>
-          <button class="btn" id="qc-submit" type="submit" style="width:100%">ব্যয় যোগ করুন</button>
+          <div class="qc-foot"><button class="btn" id="qc-submit" type="submit">ব্যয় সংরক্ষণ করুন</button></div>
         </form>
       </section>
       <section class="side panel sheet" id="tx-sheet" aria-labelledby="form-h">
@@ -2142,7 +2489,7 @@ p.err:empty, p.help:empty, .ai-key-help:empty { display: none; }
           <div class="fld"><label for="qa-loc">ঠিকানা বা বিবরণ</label><input id="qa-loc" placeholder="৫ কাঠা, সেক্টর ১০" autocomplete="off"></div>
           <div class="row2">
             <div class="fld" id="qa-cost-fld"><label for="qa-cost" id="qa-cost-l">মোট বিনিয়োগ</label><div class="affix"><input id="qa-cost" inputmode="decimal" placeholder="৫,০০,০০০"><span class="unit" aria-hidden="true">৳</span></div></div>
-            <div class="fld" id="qa-value-fld"><label for="qa-value">বর্তমান মূল্য (ঐচ্ছিক)</label><div class="affix"><input id="qa-value" inputmode="decimal" placeholder="না জানলে খালি"><span class="unit" aria-hidden="true">৳</span></div></div>
+            <div class="fld" id="qa-value-fld"><label for="qa-value">বর্তমান মূল্য (ঐচ্ছিক)</label><div class="affix"><input id="qa-value" inputmode="decimal" placeholder="৫,০০,০০০"><span class="unit" aria-hidden="true">৳</span></div></div>
             <div class="fld qa-inst-f" id="qa-monthly-fld" hidden><label for="qa-monthly">মাসিক কিস্তি</label><div class="affix"><input id="qa-monthly" inputmode="decimal" placeholder="৫,০০০"><span class="unit" aria-hidden="true">৳</span></div></div>
           </div>
           <div class="row2 qa-inst-f" hidden>
@@ -2182,11 +2529,28 @@ p.err:empty, p.help:empty, .ai-key-help:empty { display: none; }
   <button type="button" class="dock-btn" data-view="cash"><svg class="ic" aria-hidden="true"><use href="#i-wallet"/></svg><span>আয়-ব্যয়</span></button>
   <button type="button" class="dock-btn" data-view="holdings"><svg class="ic" aria-hidden="true"><use href="#i-coins"/></svg><span>কয়েন</span></button>
   <button type="button" class="dock-btn" data-view="assets"><svg class="ic" aria-hidden="true"><use href="#i-building"/></svg><span>সম্পদ</span></button>
-  <button type="button" class="dock-btn" data-view="tx"><svg class="ic" aria-hidden="true"><use href="#i-list"/></svg><span>লেনদেন</span></button>
-  <button type="button" class="dock-btn" data-view="plan"><svg class="ic" aria-hidden="true"><use href="#i-target"/></svg><span>লক্ষ্য</span></button>
+  <button type="button" class="dock-btn" id="dock-more" aria-haspopup="dialog" aria-controls="more-sheet" aria-expanded="false"><svg class="ic" aria-hidden="true"><use href="#i-menu"/></svg><span>আরও</span></button>
 </nav>
-<button type="button" class="fab" id="dock-add" aria-label="নতুন আয় বা ব্যয় লিখুন" aria-controls="tx-sheet" aria-expanded="false"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></button>
+<button type="button" class="fab" id="dock-add" aria-label="নতুন আয় বা ব্যয় লিখুন" aria-expanded="false"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></button>
 <div class="scrim" id="scrim" hidden></div>
+<div class="ov-scrim" id="ov-scrim" hidden></div>
+<section class="more-sheet" id="more-sheet" role="dialog" aria-modal="true" aria-labelledby="more-h" hidden>
+  <div class="panel-h"><h2 id="more-h">আরও</h2><button class="btn ghost icon" type="button" id="more-close" aria-label="মেনু বন্ধ করুন"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+  <div class="more-list" id="more-list">
+    <p class="more-sec">হিসাবের পাতা</p>
+    <button type="button" class="more-it" data-go="tx"><svg class="ic" aria-hidden="true"><use href="#i-list"/></svg><span><b>কয়েনের লেনদেন</b><small>কেনা, বিক্রি আর ট্রান্সফারের তালিকা</small></span></button>
+    <button type="button" class="more-it" data-go="plan"><svg class="ic" aria-hidden="true"><use href="#i-target"/></svg><span><b>লক্ষ্য ও ব্যালান্স</b><small>কোন কয়েনে কত রাখবেন, লাভের লক্ষ্য</small></span></button>
+    <button type="button" class="more-it" data-go="pl"><svg class="ic" aria-hidden="true"><use href="#i-percent"/></svg><span><b>লাভ-ক্ষতির খাতা</b><small>বিক্রি, ভাড়া আর মুনাফার হিস্ট্রি</small></span></button>
+    <p class="more-sec">কাজের জিনিস</p>
+    <button type="button" class="more-it" data-go="pdf"><svg class="ic" aria-hidden="true"><use href="#i-file"/></svg><span><b>PDF রিপোর্ট</b><small>যেকোনো হিসাবের ছাপার মতো রিপোর্ট</small></span></button>
+    <button type="button" class="more-it" data-go="ai"><svg class="ic" aria-hidden="true"><use href="#i-spark"/></svg><span><b>এআই সহকারী</b><small>নিজের হিসাব নিয়ে প্রশ্ন করুন</small></span></button>
+    <button type="button" class="more-it" data-go="backup"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg><span><b>ব্যাকআপ</b><small>ফাইল নামান বা গুগল ড্রাইভে রাখুন</small></span></button>
+    <p class="more-sec">সেটিংস ও অ্যাকাউন্ট</p>
+    <button type="button" class="more-it" data-go="settings"><svg class="ic" aria-hidden="true"><use href="#i-gear"/></svg><span><b>সেটিংস ও অ্যালার্ম</b><small>মুদ্রা, থিম, পিন লক, দামের অ্যালার্ম</small></span></button>
+    <button type="button" class="more-it" data-go="plans" id="more-plans"><svg class="ic" aria-hidden="true"><use href="#i-gift"/></svg><span><b>প্যাকেজ ও পেমেন্ট</b><small>আপনার প্যাকেজ আর মেয়াদ</small></span></button>
+    <button type="button" class="more-it" data-go="account"><svg class="ic" aria-hidden="true"><use href="#i-user"/></svg><span><b>অ্যাকাউন্ট</b><small>প্রোফাইল, সাইন আউট</small></span></button>
+  </div>
+</section>
 <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lb-cap" hidden>
   <div class="lb-inner">
     <div class="lb-top"><span class="muted" id="lb-count"></span><button class="btn ghost icon" type="button" id="lb-close" aria-label="ছবি বন্ধ করুন"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button></div>
@@ -2231,7 +2595,7 @@ p.err:empty, p.help:empty, .ai-key-help:empty { display: none; }
   <form class="ai-foot" id="ai-form" novalidate>
     <button class="btn ghost icon" type="button" id="ai-mic" aria-label="ভয়েস দিয়ে লিখুন" title="ভয়েস দিয়ে লিখুন" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-mic"/></svg></button>
     <button class="btn ghost sm" type="button" id="ai-vlang" title="ভয়েসের ভাষা বদলান (বাংলা / ইংরেজি)">বাং</button>
-    <textarea id="ai-in" rows="1" placeholder="লিখুন বা মাইক চেপে কথা বলুন…"></textarea>
+    <textarea id="ai-in" rows="1" aria-label="এআই সহকারীকে প্রশ্ন লিখুন" placeholder="লিখুন বা মাইক চেপে কথা বলুন…"></textarea>
     <button class="btn sm" type="submit" id="ai-send">পাঠান</button>
   </form>
 </aside>
@@ -2240,13 +2604,12 @@ p.err:empty, p.help:empty, .ai-key-help:empty { display: none; }
     <div class="gate-brand">
       <span class="coin-mark gate-mark" aria-hidden="true"><svg class="logo-mark" viewBox="0 0 32 32" focusable="false"><path class="lm-shadow" d="M4 23.6c4-1.7 8-1.4 12 .9 4-2.3 8-2.6 12-.9"/><path class="lm-page" d="M4.5 9.2c3.8-1.6 7.6-1.3 11.5.9v14.2c-3.9-2.2-7.7-2.5-11.5-.9z"/><path class="lm-page" d="M27.5 9.2c-3.8-1.6-7.6-1.3-11.5.9v14.2c3.9-2.2 7.7-2.5 11.5-.9z"/><path class="lm-line" d="M7.2 13.3c2.1-.6 4.2-.4 6.3.5M7.2 16.6c2.1-.6 4.2-.4 6.3.5M7.2 19.9c2.1-.6 4.2-.4 6.3.5"/><path class="lm-spine" d="M16 10.1v14.2"/><text class="lm-taka" x="21.9" y="21.2" text-anchor="middle">৳</text></svg></span>
       <h1 class="gate-name">টাকার খাতা</h1>
-      <p class="gate-sub">নিজের খাতায় ঢুকতে আগে লগইন করুন</p>
+      <p class="gate-sub">প্রতিদিনের আয়-ব্যয়, পাওনা-দেনা আর সম্পদের হিসাব এক খাতায় রাখুন।</p>
+      <ul class="gate-tags" aria-label="যা যা রাখা যায়"><li>দৈনিক আয়-ব্যয়</li><li>পাওনা-দেনা</li><li>বাজেট ও সঞ্চয়</li><li>জমি, এফডিআর, কয়েন</li></ul>
     </div>
     <div class="gate-slot" id="gate-slot"></div>
     <ul class="gate-points">
       <li><svg class="ic" aria-hidden="true"><use href="#i-user"/></svg><span>প্রত্যেকের হিসাব নিজের অ্যাকাউন্টে আলাদা। একজনের লেনদেন অন্য কেউ দেখতে পায় না।</span></li>
-      <li><svg class="ic" aria-hidden="true"><use href="#i-wallet"/></svg><span>দৈনিক আয়-ব্যয়, পাওনা-দেনা, বাজেট, সঞ্চয় আর ওয়ালেট</span></li>
-      <li><svg class="ic" aria-hidden="true"><use href="#i-building"/></svg><span>ক্রিপ্টো, জমি, ফ্ল্যাট, এফডিআর, সঞ্চয়পত্রসহ সব সম্পদ</span></li>
     </ul>
     <p class="gate-foot">টাকার খাতা · আয়, ব্যয়, পাওনা আর সম্পদ, এক জায়গায় · <a href="https://engrghm.github.io/sompodnama/privacy.html" target="_blank" rel="noopener">প্রাইভেসি পলিসি</a> · <a href="https://engrghm.github.io/sompodnama/terms.html" target="_blank" rel="noopener">শর্তাবলি</a></p>
   </div>
@@ -2284,7 +2647,7 @@ p.err:empty, p.help:empty, .ai-key-help:empty { display: none; }
       </div>
       <div id="auth-recaptcha"></div>
     </div>
-    <div class="auth-div"><span>অথবা সরাসরি ইমেইল দিয়ে</span></div>
+    <div class="auth-div"><span>অথবা ইমেইল বা মোবাইল নম্বর দিয়ে</span></div>
     <div class="auth-tabs" role="tablist" aria-label="লগইন বা নতুন অ্যাকাউন্ট">
       <button type="button" class="auth-tab on" id="auth-tab-login" role="tab" aria-selected="true">লগইন</button>
       <button type="button" class="auth-tab" id="auth-tab-signup" role="tab" aria-selected="false">নতুন অ্যাকাউন্ট</button>
@@ -2319,6 +2682,7 @@ p.err:empty, p.help:empty, .ai-key-help:empty { display: none; }
       </div>
       <p class="err" id="auth-err" role="alert"></p>
       <button type="submit" class="btn" id="auth-submit" style="width:100%">লগইন করুন</button>
+      <p class="auth-switch"><span id="auth-switch-q">অ্যাকাউন্ট নেই?</span> <button type="button" class="auth-link" id="auth-switch">নতুন অ্যাকাউন্ট খুলুন</button></p>
       <p class="auth-terms">চালিয়ে গেলে আপনি টাকার খাতার <a href="https://engrghm.github.io/sompodnama/terms.html" target="_blank" rel="noopener">শর্তাবলি</a> ও <a href="https://engrghm.github.io/sompodnama/privacy.html" target="_blank" rel="noopener">প্রাইভেসি পলিসি</a> মেনে নিচ্ছেন।</p>
     </form>
     <div class="auth-reset-box" id="auth-reset-box" hidden>
@@ -2385,7 +2749,7 @@ p.err:empty, p.help:empty, .ai-key-help:empty { display: none; }
 </section>
 <div class="auth-scrim plan-scrim" id="plan-scrim" hidden></div>
 <section class="auth-modal plan-modal" id="plan-modal" role="dialog" aria-modal="true" aria-labelledby="plan-title" hidden></section>
-<div class="toast" id="toast" hidden></div>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 <div class="pin-lock" id="pin-lock" role="dialog" aria-modal="true" aria-labelledby="pin-h" hidden>
   <div class="pin-box">
     <span class="coin-mark pin-mark" aria-hidden="true"></span>
@@ -2469,13 +2833,32 @@ p.err:empty, p.help:empty, .ai-key-help:empty { display: none; }
   let docRef = null;        // db document ref, null when saving is unavailable
   let canSave = false;
   let isLocalMode = false, navFromPop = false;
-  // back / forward between tabs (website and phone app only: isLocalMode)
+  let isCloudAccount = ()=> false;
+  // ---------- back button (website and phone app only: isLocalMode) ----------
+  // Each tab is one history step. Every sheet, menu or window that opens on top is one more step, so Back
+  // closes the top one first and only then returns to the last tab. OVERLAYS is filled further down,
+  // in stacking order: the last open one is the one Back closes.
+  const OVERLAYS = []; let ovDepth = 0, ovSkip = 0;
+  // people who asked their device for less motion get a plain jump instead of a glide
+  function smoothB(){ try{ return matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"; }catch(_){ return "smooth"; } }
+  function ovOpenList(){ return OVERLAYS.filter(o=>{ try{ return !!o.isOpen(); }catch(_){ return false; } }); }
+  function ovCloseAll(){ ovOpenList().reverse().forEach(o=>{ try{ o.close(); }catch(_){} }); }
+  function ovSync(){
+    if(!isLocalMode || navFromPop) return;
+    const n = ovOpenList().length;
+    try{
+      while(ovDepth < n){ ovDepth++; history.pushState({tkView: view, tkOv: ovDepth}, ""); }
+      if(ovDepth > n){ const k = ovDepth - n; ovDepth = n; ovSkip++; history.go(-k); }
+    }catch(_){}
+  }
   window.addEventListener("popstate", (e)=>{
     if(!isLocalMode) return;
+    if(ovSkip > 0){ ovSkip--; return; }   // our own step back, after something was closed on screen
     const st = e.state || {};
     navFromPop = true;
     try{
-      if(document.body.classList.contains("sheet-open") && !st.tkSheet) setSheet(false);
+      const open = ovOpenList();
+      if(open.length){ ovDepth = Math.max(0, ovDepth - 1); open[open.length-1].close(); return; }
       const v = st.tkView || "home";
       if(v !== view) setView(v);
     }finally{ navFromPop = false; }
@@ -2879,7 +3262,21 @@ p.err:empty, p.help:empty, .ai-key-help:empty { display: none; }
       const txt = isTime ? bnTimeStr(v) : (/^\d{4}-\d{2}-\d{2}$/.test(v||"") ? fmtDate(v) : "");
       disp.textContent = txt || (isTime ? "সময় বেছে নিন" : "তারিখ বেছে নিন");
       disp.classList.toggle("empty", !txt);
+      fitSoon();
     };
+    // the phone's "larger text" setting can make the text wider than its box: it shrinks until it shows whole again
+    let fitQ = false;
+    const fit = ()=>{
+      fitQ = false;
+      if(disp.style.fontSize) disp.style.fontSize = "";
+      if(!disp.clientWidth) return;
+      for(let n = 0; n < 6 && disp.scrollWidth > disp.clientWidth; n++){
+        const fs = parseFloat(getComputedStyle(disp).fontSize);
+        if(!(fs > 11)) break;
+        disp.style.fontSize = Math.max(11, Math.floor(fs * disp.clientWidth / disp.scrollWidth * 4) / 4 - 0.25) + "px";
+      }
+    };
+    const fitSoon = ()=>{ if(fitQ) return; fitQ = true; requestAnimationFrame(fit); };
     if(desc){
       Object.defineProperty(inp, "value", {
         get(){ return desc.get.call(inp); },
@@ -2891,6 +3288,7 @@ p.err:empty, p.help:empty, .ai-key-help:empty { display: none; }
     inp.addEventListener("change", paint);
     inp.addEventListener("click", ()=>{ if(typeof inp.showPicker==="function") try{ inp.showPicker(); }catch(_){} });
     paint();
+    if(typeof ResizeObserver==="function") try{ new ResizeObserver(fitSoon).observe(disp); }catch(_){}   // also when a hidden form comes into view
     return inp;
   }
   document.querySelectorAll('input[type="date"], input[type="time"]').forEach(enhanceBnPicker);
@@ -3185,7 +3583,9 @@ p.err:empty, p.help:empty, .ai-key-help:empty { display: none; }
   }
   function pct(n){ return (n>0?"+":"") + nf(2).format(n) + "%"; }
   function parseNum(s){ if(s==null) return NaN; s = String(s).trim().replace(/[০-৯]/g,d=>String(BN.indexOf(d))).replace(/,/g,""); if(s==="") return NaN; return Number(s); }
-  function colorFor(i){ return getComputedStyle(document.documentElement).getPropertyValue(COLORS[i % COLORS.length]).trim(); }
+  // a bar points at the theme's own colour name instead of a colour read back from the page: reading it made the
+  // browser re-style whatever had just been added, once for every row, and this way a theme change recolours the bars too
+  function colorFor(i){ return "var(--rs-" + (i % COLORS.length + 1) + ")"; }   // --rs-N: the page-wide value of --series-N
   function el(tag, attrs, ...kids){
     const e = document.createElement(tag);
     if(attrs) for(const k in attrs){
@@ -3198,7 +3598,13 @@ p.err:empty, p.help:empty, .ai-key-help:empty { display: none; }
     return e;
   }
   let toastT;
-  function toast(msg){ const t=$("toast"); t.textContent=msg; t.hidden=false; clearTimeout(toastT); toastT=setTimeout(()=>t.hidden=true,2400); }
+  // a short message; `act` ({text, fn}) adds one button, such as "ফেরত আনুন" after a delete, and keeps it up longer
+  function toast(msg, act){
+    const t = $("toast"), hasAct = !!(act && act.text && typeof act.fn==="function");
+    t.replaceChildren(el("span",{text:String(msg)}));
+    if(hasAct) t.append(el("button",{type:"button", class:"toast-act", text:act.text, onclick:()=>{ clearTimeout(toastT); t.hidden = true; act.fn(); }}));
+    t.hidden = false; clearTimeout(toastT); toastT = setTimeout(()=>{ t.hidden = true; }, hasAct ? 7000 : 2600);
+  }
 
   // ---------- portfolio maths (average cost method) ----------
   function vkey(v){ const t = String(v||"").trim().toLowerCase(); return t || "~none"; }
@@ -3397,6 +3803,7 @@ p.err:empty, p.help:empty, .ai-key-help:empty { display: none; }
 
     renderHoldings(R, demo); renderTx(R, demo); renderPlan(R, L, demo); if(view==="pl") renderPL(); renderDonut(R); renderAlerts(); renderPerf(); renderAssets(); renderDrive();
     syncLive(); maybeAutoDrive(); checkGoals();
+    renderHomeExtras();
   }
 
   function renderStatement(R){
@@ -3414,6 +3821,7 @@ p.err:empty, p.help:empty, .ai-key-help:empty { display: none; }
     const cInc = R.realized + R.income;
     const cVal = cryptoIn ? R.total : 0, cCost = cryptoIn ? R.cost : 0, cGain = cryptoIn ? R.unreal + cInc : 0, cReal = cryptoIn ? cInc : 0;
     const total = cVal + aVal, invested = cCost + aInv, gain = cGain + aUnreal + aReal, real = cReal + aReal;
+    hmWorth = total;
     const withAssets = list.length > 0;
     const vg = venueSel ? venueGroups(current()).find(g=>g.key===venueSel) : null;
     $("s-label").textContent = vg ? vg.name+"-এ মোট মূল্য" : (withAssets ? "মোট পোর্টফোলিও মূল্য" : "মোট বর্তমান মূল্য");
@@ -3584,7 +3992,7 @@ p.err:empty, p.help:empty, .ai-key-help:empty { display: none; }
 
   function profitCell(c, r, demo){
     const pts = current().profitTargets || {}, pt = +pts[c] || 0;
-    const inp = el("input",{class:"target-in",inputmode:"decimal","aria-label":c+" লাভের লক্ষ্য শতাংশ",id:"ptarget-"+c,placeholder:"যেমন ১০০০"});
+    const inp = el("input",{class:"target-in",inputmode:"decimal","aria-label":c+" লাভের লক্ষ্য শতাংশ",id:"ptarget-"+c,placeholder:"১০০০"});
     inp.value = pt ? bn(String(pt)) : "";
     if(demo) inp.disabled = true;
     inp.addEventListener("input",()=>{ inp.dataset.dirty = "1"; });
@@ -3640,7 +4048,7 @@ p.err:empty, p.help:empty, .ai-key-help:empty { display: none; }
       const w = r.share; if(w<=0) return;
       const rc = document.createElementNS(NS,"rect");
       rc.setAttribute("x", String(x)); rc.setAttribute("y","0"); rc.setAttribute("height","4");
-      rc.setAttribute("width", String(Math.max(0, w - (x + w < 99.9 ? 0.4 : 0)))); rc.setAttribute("fill", colorFor(i));
+      rc.setAttribute("width", String(Math.max(0, w - (x + w < 99.9 ? 0.4 : 0)))); rc.style.fill = colorFor(i);
       svg.append(rc); x += w;
       const sw = el("i"); sw.style.background = colorFor(i);
       lg.append(el("div",null, sw, el("span",{text:r.coin}), el("span",{class:"num",text:nf(1).format(r.share)+"%"})));
@@ -3929,7 +4337,7 @@ p.err:empty, p.help:empty, .ai-key-help:empty { display: none; }
     resetAsPick();
     sv("inst-rate", ii.rate); sv("inst-months", ii.months); sv("inst-monthly", ii.monthly); sv("inst-mat", ii.matAmt); $("inst-tax").value = bn(String(ii.tax!=null ? ii.tax : 10)); $("inst-payout").value = PAYOUT[ii.payout] ? ii.payout : "maturity";
     syncAsKind();
-    $("as-form").scrollIntoView({behavior:"smooth", block:"start"}); setTimeout(()=>$("as-name").focus({preventScroll:true}), 250);
+    $("as-form").scrollIntoView({behavior:smoothB(), block:"start"}); setTimeout(()=>$("as-name").focus({preventScroll:true}), 250);
   }
   function closeAssetForm(){ asEditId = null; $("as-form").hidden = true; $("dock-add").hidden = false; }
   function readInstPayload(kind, date, pfx, costVal){
@@ -4682,7 +5090,7 @@ p.err:empty, p.help:empty, .ai-key-help:empty { display: none; }
     rcLoadOld("f", t.photos);
     $("form-h").textContent = "লেনদেন সম্পাদনা"; $("f-cancel").hidden = false; $("f-err").textContent = "";
     syncTypeFields();
-    if(isPhone()) setSheet(true); else { $("tx-form").scrollIntoView({behavior:"smooth", block:"start"}); $("f-qty").focus({preventScroll:true}); }
+    if(isPhone()) setSheet(true); else { $("tx-form").scrollIntoView({behavior:smoothB(), block:"start"}); $("f-qty").focus({preventScroll:true}); }
   }
   function endEdit(){ editingId = null; $("f-cancel").hidden = true; setQuickMode("coin"); clearForm(); syncTypeFields(); }
   $("f-cancel").addEventListener("click", endEdit);
@@ -4856,21 +5264,30 @@ p.err:empty, p.help:empty, .ai-key-help:empty { display: none; }
   let lastView = "home";
   function openSettings(){
     if(isLocalMode && !isSignedIn()){ if(typeof onSettingsGate==="function") onSettingsGate(); return; }
-    setView(view==="settings" ? lastView : "settings"); const p = $("view-"+view); const y = p.getBoundingClientRect().top + window.scrollY - 80; window.scrollTo({top: Math.max(0,y), behavior: "smooth"});
+    setView(view==="settings" ? lastView : "settings"); const p = $("view-"+view); const y = p.getBoundingClientRect().top + window.scrollY - 80; window.scrollTo({top: Math.max(0,y), behavior:smoothB()});
   }
   $("set-btn").addEventListener("click", openSettings);
-  $("set-back").addEventListener("click",()=>{ setView(lastView); window.scrollTo({top:0, behavior:"smooth"}); });
+  $("set-back").addEventListener("click",()=>{ setView(lastView); window.scrollTo({top:0, behavior:smoothB()}); });
   function setView(v){
     if(v==="settings" && isLocalMode && !isSignedIn()) v = "home";
-    view = v;
+    const prevView = view;
+    view = v; document.body.dataset.view = v;
     document.querySelectorAll(".tabs button").forEach(x=>x.setAttribute("aria-selected", String(x.dataset.view===v)));
-    document.querySelectorAll(".dock-btn").forEach(x=>{ if(x.dataset.view===v) x.setAttribute("aria-current","page"); else x.removeAttribute("aria-current"); });
+    document.querySelectorAll(".dock-btn[data-view]").forEach(x=>{ if(x.dataset.view===v) x.setAttribute("aria-current","page"); else x.removeAttribute("aria-current"); });
+    // pages that live in the "আরও" sheet light up its dock button, and their own row inside the sheet
+    if($("dock-more")){ if(["tx","plan","pl","settings"].includes(v)) $("dock-more").setAttribute("aria-current","page"); else $("dock-more").removeAttribute("aria-current"); }
+    document.querySelectorAll("#more-list .more-it").forEach(x=>{ if(x.dataset.go===v) x.setAttribute("aria-current","page"); else x.removeAttribute("aria-current"); });
     ["home","cash","holdings","assets","tx","pl","plan","settings"].forEach(k=>{ $("view-"+k).hidden = v!==k; });
     if(v==="pl") renderPL();
     $("view-alerts").hidden = v!=="settings"; // alarms live on the settings page, under the settings cards
     // website and phone app: each tab is a history step, so the phone's back button returns to the last tab
     // (on the home tab back leaves the app as usual). Not inside claude.ai, whose frame owns its history.
-    if(isLocalMode && !navFromPop){ try{ const st = history.state; if(!(st && st.tkView===v && !st.tkSheet)) history.pushState({tkView: v}, ""); }catch(_){} }
+    if(isLocalMode && !navFromPop){ try{
+      // a tab change with a sheet or menu open closes it; its history step becomes the new tab's step
+      if(ovDepth > 0 && v!==prevView){ ovDepth = 0; ovCloseAll(); history.replaceState({tkView: v}, ""); }
+      else if(ovDepth > 0) ovCloseAll();
+      else { const st = history.state; if(!(st && st.tkView===v && !st.tkOv)) history.pushState({tkView: v}, ""); }
+    }catch(_){} }
     // one value chart, shown on the home page under the worth statement and on the coin tab under the platforms
     const perfEl = $("perf");
     if(perfEl && (v==="home" || v==="holdings")){
@@ -4884,30 +5301,25 @@ p.err:empty, p.help:empty, .ai-key-help:empty { display: none; }
     $("set-btn").setAttribute("aria-pressed", String(v==="settings")); if(v!=="settings") lastView = v;
     // the crypto entry form has nothing to do with daily cash, so the cash tab takes the full width
     $("main-grid").classList.toggle("solo", v==="cash"); $("tx-sheet").hidden = v==="cash";
-    if($("qc-card")) $("qc-card").hidden = v!=="home";
+    // quick entry: beside the home page on wide screens; on phones it is a sheet, open from any tab
+    if($("qc-card")) $("qc-card").hidden = !isPhone() && v!=="home";
     if(!editingId){ if(v==="assets") setQuickMode("asset"); else if(v==="holdings" || v==="tx" || v==="plan") setQuickMode("coin"); }
     $("dock-add").setAttribute("aria-label", v==="assets" ? "নতুন সম্পদ যোগ করুন" : (v==="holdings" || v==="tx" || v==="plan") ? "নতুন কয়েন লেনদেন যোগ করুন" : "নতুন আয় বা ব্যয় লিখুন");
-    $("dock-add").hidden = v==="assets" && !$("as-form").hidden;
+    $("dock-add").hidden = (v==="assets" && !$("as-form").hidden) || v==="settings";
+    renderHomeExtras(); syncScrollHints();
   }
   // the app opens on the home page, so the value chart starts there, under the worth statement
   { const st = document.querySelector("#view-home .statement"), pf = $("perf"); if(st && pf && view==="home") st.after(pf); }
-  document.querySelectorAll(".tabs button, .dock-btn").forEach(b=>b.addEventListener("click",()=>{
+  document.querySelectorAll(".tabs button, .dock-btn[data-view]").forEach(b=>b.addEventListener("click",()=>{
     setView(b.dataset.view);
-    if(b.classList.contains("dock-btn")){ const p = $("view-"+b.dataset.view); const y = p.getBoundingClientRect().top + window.scrollY - 80; window.scrollTo({top: Math.max(0,y), behavior: "smooth"}); }
+    if(b.classList.contains("dock-btn")){ const p = $("view-"+b.dataset.view); const y = p.getBoundingClientRect().top + window.scrollY - 80; window.scrollTo({top: Math.max(0,y), behavior:smoothB()}); }
   }));
   // phone: the entry form opens as a sheet from the dock
   let mq = null; try{ mq = matchMedia("(max-width: 64rem)"); }catch(e){}
   const isPhone = () => !!(mq && mq.matches);
   function setSheet(open){
     const sh = $("tx-sheet");
-    const wasOpen = document.body.classList.contains("sheet-open");
-    // phone back button: an open sheet is one history step, so back closes it instead of leaving the app
-    if(isLocalMode && isPhone() && !navFromPop){
-      try{
-        if(open && !wasOpen) history.pushState({tkView: view, tkSheet: true}, "");
-        else if(!open && wasOpen && history.state && history.state.tkSheet) history.back();
-      }catch(_){}
-    }
+    // the phone's back button closes it: see OVERLAYS and ovSync at the top
     document.body.classList.toggle("sheet-open", open && isPhone());
     $("scrim").hidden = !(open && isPhone());
     $("dock-add").setAttribute("aria-expanded", String(open && isPhone()));
@@ -4920,15 +5332,67 @@ p.err:empty, p.help:empty, .ai-key-help:empty { display: none; }
   $("dock-add").addEventListener("click",()=>{
     if(view==="assets"){ openAssetForm(null); return; }
     if(COIN_VIEWS.has(view)){ setSheet(true); return; }
-    if(view!=="cash") setView("cash");
-    if(cashMode!=="daily") setCashMode("daily");
-    focusCashForm();
+    if(view==="cash" && cashMode==="debts"){ focusCashForm(); return; }
+    setQcSheet(true);
+  });
+  // ---- quick income / expense: a sheet on phones (the + button, the home buttons, the cash page), the side card on wide screens ----
+  function syncScrim(){ const s = $("ov-scrim"); if(s) s.hidden = !(document.body.classList.contains("qc-open") || !$("more-sheet").hidden); }
+  function setQcSheet(open, type){
+    const card = $("qc-card"); if(!card) return;
+    if(type){ $("qc-in").checked = type==="in"; $("qc-out").checked = type!=="in"; fillCashCats(); }
+    if(!isPhone()){
+      document.body.classList.remove("qc-open"); card.inert = false; syncScrim();
+      if(open){ if(view!=="home") setView("home"); card.hidden = false; if(card.scrollIntoView) card.scrollIntoView({block:"nearest", behavior:smoothB()}); setTimeout(()=>$("qc-amt").focus({preventScroll:true}), 120); }
+      return;
+    }
+    const was = document.body.classList.contains("qc-open");
+    document.body.classList.toggle("qc-open", !!open);
+    card.hidden = false; card.inert = !open; syncScrim();
+    $("dock-add").setAttribute("aria-expanded", String(!!open));
+    if(open){
+      // a fresh sheet always starts on today, with an empty message line
+      if(!was){ $("qc-err").textContent = ""; $("qc-date").value = todayStr(); card.scrollTop = 0; }
+      setTimeout(()=>$("qc-amt").focus({preventScroll:true}), 90); syncScrollHints();
+    }
+  }
+  function setMore(open){
+    const sh = $("more-sheet"); if(!sh) return;
+    open = !!open && isPhone();
+    if(open){
+      const pb = $("auth-plan-btn"), ab = $("auth-btn");
+      if($("more-plans")) $("more-plans").hidden = !pb || pb.hidden;
+      const acc = sh.querySelector('[data-go="account"]'); if(acc) acc.hidden = !ab || ab.hidden;
+    }
+    sh.hidden = !open; document.body.classList.toggle("more-open", open);
+    $("dock-more").setAttribute("aria-expanded", String(open)); syncScrim();
+    if(open) setTimeout(()=>{ const f = sh.querySelector('.more-it[aria-current="page"]') || sh.querySelector(".more-it"); if(f) f.focus({preventScroll:true}); }, 60);
+  }
+  function moreGo(k){
+    setMore(false);
+    const top = (id)=>{ const n = $(id); if(n){ const y = n.getBoundingClientRect().top + window.scrollY - 80; window.scrollTo({top: Math.max(0, y), behavior:smoothB()}); } };
+    if(k==="tx" || k==="plan" || k==="pl"){ setView(k); top("view-"+k); }
+    else if(k==="settings"){ if(view!=="settings") setView("settings"); top("view-settings"); }
+    else if(k==="backup"){ if(view!=="settings") setView("settings"); if(view==="settings") setTimeout(()=>{ const c = document.querySelector("#view-settings .set-bk"); if(c) c.scrollIntoView({block:"start", behavior:smoothB()}); }, 80); }
+    else if(k==="pdf") $("pdf-btn").click();
+    else if(k==="ai") $("ai-btn").click();
+    else if(k==="plans") openPlans();
+    else if(k==="account") $("auth-btn").click();
+  }
+  $("dock-more").addEventListener("click", ()=>setMore($("more-sheet").hidden));
+  $("more-close").addEventListener("click", ()=>{ setMore(false); $("dock-more").focus(); });
+  document.querySelectorAll("#more-list .more-it").forEach(b=>b.addEventListener("click", ()=>moreGo(b.dataset.go)));
+  $("ov-scrim").addEventListener("click", ()=>{ if(!$("more-sheet").hidden) setMore(false); else setQcSheet(false); });
+  $("qc-close").addEventListener("click", ()=>{ setQcSheet(false); $("dock-add").focus(); });
+  document.addEventListener("keydown",(e)=>{
+    if(e.key!=="Escape") return;
+    if(!$("more-sheet").hidden){ setMore(false); $("dock-more").focus(); }
+    else if(document.body.classList.contains("qc-open")){ setQcSheet(false); $("dock-add").focus(); }
   });
   $("sheet-close").addEventListener("click",()=>{ setSheet(false); $("dock-add").focus(); });
   $("scrim").addEventListener("click",()=>setSheet(false));
   document.addEventListener("keydown",(e)=>{ if(e.key==="Escape" && document.body.classList.contains("sheet-open")){ setSheet(false); $("dock-add").focus(); } });
-  if(mq){ const onMq = ()=>setSheet(false); if(mq.addEventListener) mq.addEventListener("change", onMq); else if(mq.addListener) mq.addListener(onMq); }
-  setSheet(false);
+  if(mq){ const onMq = ()=>{ setSheet(false); setQcSheet(false); setMore(false); if($("qc-card")) $("qc-card").hidden = !isPhone() && view!=="home"; syncPhoneText(); }; if(mq.addEventListener) mq.addEventListener("change", onMq); else if(mq.addListener) mq.addListener(onMq); }
+  setSheet(false); setQcSheet(false);
 
   // ---------- daily cash (আয়-ব্যয়) ----------
   // One db document per book per month: data/users/<id>/cash-<book>-<YYYY-MM>, holding that month's entries.
@@ -4964,6 +5428,24 @@ p.err:empty, p.help:empty, .ai-key-help:empty { display: none; }
     ];
   })();
   function cashDemo(){ return !cashCol || (isLocalMode && !localStorage.getItem(cashTouchedKey())); }
+  // website and phone app: the first thing the person writes ends the examples, and starts the short guide on the home page
+  function markTouched(){ try{ if(!localStorage.getItem(cashTouchedKey())){ localStorage.setItem(cashTouchedKey(), "1"); if(!startGet()) startSet("on"); } }catch(_){} }
+  // an account that already holds data (a cloud account opened on a new phone) is not a new one:
+  // its examples go as soon as a real document arrives, and it is never shown the start guide
+  function cashSeen(){
+    if(!isLocalMode) return;
+    try{ if(localStorage.getItem(cashTouchedKey())) return; localStorage.setItem(cashTouchedKey(), "1"); }catch(_){ return; }
+    if(!startGet()) startSet("off");
+    renderCash(); refreshCashCarry(cashMonth); renderDebts(); if(cashMode!=="daily" && cashMode!=="debts") renderCashX();
+  }
+  var cashProbe = "", cashProbing = false;
+  function probeCash(){
+    if(!isLocalMode || !cashCol || !cashDemo() || typeof cashCol.getAllMonths!=="function") return;
+    const key = cashTouchedKey()+"|"+CASH_BOOK; if(cashProbe===key) return; cashProbe = key;
+    const col = cashCol; cashProbing = true;
+    col.getAllMonths(CASH_BOOK).then(by=>{ cashProbing = false; if(col===cashCol && Object.values(by||{}).some(a=>Array.isArray(a) && a.some(e=>e && !e.del))) cashSeen(); else renderHomeExtras(); })
+      .catch(()=>{ cashProbing = false; renderHomeExtras(); });
+  }
   function cashEntries(){
     if(cashDemo()) return DEMO_CASH.filter(e=>e.date.slice(0,7)===cashMonth);
     return validCashEntries(cashDoc);
@@ -5027,12 +5509,13 @@ p.err:empty, p.help:empty, .ai-key-help:empty { display: none; }
     cashDoc = null; cashConfirm = null; cashCarry = 0; cashCarrySrc = "";
     if(!cashCol){ cashLoading = false; renderCash(); return; }
     const m = cashMonth; cashLoading = true; cashWarn(""); renderCash();
+    probeCash();
     refreshCashCarry(m);
     const slow = setTimeout(()=>{ if(m===cashMonth && cashLoading) cashWarn("এই মাসের হিসাব এখনও আসেনি। সংযোগ দেখুন, পেজ নিজেই চেষ্টা করছে।"); }, 10000);
     cashUnsub = cashCol.doc(cashDocId(m)).onSnapshot((snap)=>{
       if(m!==cashMonth) return;
       if(!snap.metadata.fromCache){ clearTimeout(slow); if(cashLoading) cashWarn(""); }
-      cashLoading = false; cashDoc = snap.exists ? snap.data() : null; renderCash();
+      cashLoading = false; cashDoc = snap.exists ? snap.data() : null; if(snap.exists) cashSeen(); renderCash();
     }, ()=>{ clearTimeout(slow); if(m!==cashMonth) return; cashLoading = false; cashWarn("এই মাসের হিসাব আনা যায়নি। পেজটা আবার খুলুন।"); renderCash(); });
   }
   // every write goes through one queue, so two quick taps never overwrite each other
@@ -5071,9 +5554,11 @@ p.err:empty, p.help:empty, .ai-key-help:empty { display: none; }
   }
   function fillCatsFor(isIn, sel){
     if(!sel) return;
-    const type = isIn ? "in" : "out", keep = sel.value, cats = allCats(type);
+    const type = isIn ? "in" : "out", keep = sel.value, cats = allCats(type), has = (k)=> !!k && cats.some(c=>c[0]===k);
     sel.replaceChildren(...catOptions(type));
-    if(cats.some(([k])=>k===keep)) sel.value = keep;
+    // a choice the person made stays; otherwise the list opens on the category used last time (remembered per account)
+    if(has(keep) && keep!==sel.dataset.auto) sel.value = keep;
+    else { const last = lastPick()[type], v = has(last) ? last : has(keep) ? keep : (cats[0] ? cats[0][0] : ""); sel.value = v; sel.dataset.auto = v; }
     if(sel.id==="c-cat") wireNewCat(sel, ()=>$("c-in").checked ? "in" : "out", (id)=>{ fillCashCats(); sel.value = id; });
     else if(sel.id==="qc-cat") wireNewCat(sel, ()=>$("qc-in").checked ? "in" : "out", (id)=>{ fillCashCats(); sel.value = id; });
   }
@@ -5081,8 +5566,33 @@ p.err:empty, p.help:empty, .ai-key-help:empty { display: none; }
     fillCatsFor($("c-in").checked, $("c-cat"));
     if($("qc-cat")){
       fillCatsFor($("qc-in").checked, $("qc-cat"));
-      $("qc-submit").textContent = $("qc-in").checked ? "আয় যোগ করুন" : "ব্যয় যোগ করুন";
+      $("qc-submit").textContent = $("qc-in").checked ? "আয় সংরক্ষণ করুন" : "ব্যয় সংরক্ষণ করুন";
     }
+    renderCatChips();
+  }
+  // ---- remembered per account, on this device: the last category of each kind, the last wallet, and how often each category was used ----
+  function lastPick(){ try{ return JSON.parse(localStorage.getItem(scopedKey("tk-last-pick","last-pick"))||"{}") || {}; }catch(_){ return {}; } }
+  function rememberPick(type, cat, wallet){
+    const q = lastPick(); q[type] = cat; q.wallet = wallet || ""; q.n = (q.n && typeof q.n==="object") ? q.n : {}; q.n[cat] = (q.n[cat]||0) + 1;
+    try{ localStorage.setItem(scopedKey("tk-last-pick","last-pick"), JSON.stringify(q)); }catch(_){}
+  }
+  // the four categories used most (this device's count plus this month's entries); a new account sees the first four of its list
+  function topCats(type){
+    const cats = allCats(type), ok = new Set(cats.map(c=>c[0])), n = {}, q = lastPick();
+    Object.keys((q.n && typeof q.n==="object") ? q.n : {}).forEach(k=>{ if(ok.has(k)) n[k] = (n[k]||0) + (+q.n[k]||0); });
+    if(!cashDemo()) validCashEntries(cashDoc).forEach(e=>{ if(e.type===type && ok.has(e.cat)) n[e.cat] = (n[e.cat]||0) + 1; });
+    const out = Object.keys(n).sort((a,b)=> n[b]-n[a]).slice(0, 4);
+    for(const c of cats){ if(out.length >= 4) break; if(!out.includes(c[0])) out.push(c[0]); }
+    return out;
+  }
+  function syncCatChips(){ const sel = $("qc-cat"); if(sel) document.querySelectorAll("#qc-chips .cat-chip").forEach(b=>b.setAttribute("aria-pressed", String(b.dataset.k===sel.value))); }
+  function renderCatChips(){
+    const box = $("qc-chips"), sel = $("qc-cat"); if(!box || !sel) return;
+    box.replaceChildren(...topCats($("qc-in").checked ? "in" : "out").map(k=>{
+      const b = el("button",{type:"button", class:"cat-chip", "aria-pressed":String(sel.value===k), text:catName(k).split(" (")[0]});
+      b.dataset.k = k; b.addEventListener("click", ()=>{ sel.value = k; syncCatChips(); }); return b;
+    }));
+    if(!sel.dataset.chips){ sel.dataset.chips = "1"; sel.addEventListener("change", syncCatChips); }
   }
   function resetCashFields(pfx, keepDate){
     $(pfx+"-amt").value = ""; $(pfx+"-note").value = ""; $(pfx+"-err").textContent = "";
@@ -5094,11 +5604,27 @@ p.err:empty, p.help:empty, .ai-key-help:empty { display: none; }
     if($("qc-form")) resetCashFields("qc", keepDate);
   }
   function focusCashForm(){
-    if(cashMode==="debts"){ const f = $("debt-form"); const y = f.getBoundingClientRect().top + window.scrollY - 96; window.scrollTo({top: Math.max(0, y), behavior: "smooth"}); setTimeout(()=>$("d-name").focus({preventScroll:true}), 250); return; }
-    const f = $("cash-form"); const y = f.getBoundingClientRect().top + window.scrollY - 96;
-    window.scrollTo({top: Math.max(0, y), behavior: "smooth"});
+    if(cashMode==="debts"){ const f = $("debt-form"); const y = f.getBoundingClientRect().top + window.scrollY - 96; window.scrollTo({top: Math.max(0, y), behavior:smoothB()}); setTimeout(()=>$("d-name").focus({preventScroll:true}), 250); return; }
+    setCashFormOpen(true);
+    const row = $("cash-add-row"), f = (isPhone() && row && row.offsetParent) ? row : $("cash-form"); const y = f.getBoundingClientRect().top + window.scrollY - 96;
+    window.scrollTo({top: Math.max(0, y), behavior:smoothB()});
     setTimeout(()=>$("c-amt").focus({preventScroll:true}), 250);
   }
+  // phones: the long form (time, wallet, receipt, quick-entry maker) stays folded until asked for, or until an entry is edited
+  function setCashFormOpen(open){
+    const f = $("cash-form"), b = $("cash-form-toggle"); if(!f) return;
+    f.classList.toggle("open", !!open);
+    if(b){ b.setAttribute("aria-expanded", String(!!open)); b.textContent = open ? "ফর্ম বন্ধ করুন" : "বিস্তারিত ফর্ম"; }
+  }
+  // "write an income or expense" from anywhere: the sheet on phones, the nearest form on wide screens
+  function openCashEntry(type){
+    if(isPhone() || view==="home"){ setQcSheet(true, type); return; }
+    if(view!=="cash") setView("cash");
+    if(cashMode!=="daily") setCashMode("daily");
+    if(type){ $("c-in").checked = type==="in"; $("c-out").checked = type!=="in"; fillCashCats(); }
+    focusCashForm();
+  }
+  function clearCashFilters(){ cashFilter.q = ""; cashFilter.type = ""; cashFilter.cat = ""; if($("cash-q")) $("cash-q").value = ""; if($("cash-tf")) $("cash-tf").value = ""; renderCash(); }
   function renderCash(){
     $("cash-month").textContent = monthLabel(cashMonth);
     $("cash-next").disabled = cashMonth >= todayStr().slice(0,7);
@@ -5145,7 +5671,8 @@ p.err:empty, p.help:empty, .ai-key-help:empty { display: none; }
         ...keys.map(k=>el("button",{class:"cat-chip",type:"button","aria-pressed":String(cf===k),onclick:()=>{ cashFilter.cat = cf===k ? "" : k; renderCash(); }}, catName(k), el("small",{text:bn(counts[k])}))));
     }
     const qsum = $("qc-sum");
-    if(qsum){
+    if(qsum) qsum.hidden = cashDemo() && isLocalMode;
+    if(qsum && !qsum.hidden){
       const mT = cashTotals(cashDemo() ? DEMO_CASH.filter(e=>e.date.slice(0,7)===cashMonth) : cashEntries()), mc = cashCarryAmount(), mIn = cr2(mT.in + mc);
       qsum.replaceChildren(
         el("span",{text: monthLabel(cashMonth)+":"}),
@@ -5154,11 +5681,17 @@ p.err:empty, p.help:empty, .ai-key-help:empty { display: none; }
       );
     }
     renderQuickStrip();
+    const dn = $("cash-demo-note");
+    if(dn){ const ex = cashDemo(); dn.hidden = !ex; if(ex) dn.textContent = isLocalMode ? "নিচের হিসাবগুলো উদাহরণ, দেখানোর জন্য রাখা। আপনি প্রথম আয় বা ব্যয় লিখলেই এগুলো সরে গিয়ে শুধু আপনার হিসাব থাকবে।" : "নিচের হিসাবগুলো উদাহরণ। সাইন ইন করে খুললে আপনার নিজের হিসাব এখানে জমা থাকবে।"; }
+    renderHomeExtras(); syncScrollHints();
     const box = $("cash-days");
     if((cashLoading && !cashDoc && !["all","year","range"].includes(per)) || base===null){ box.replaceChildren(el("div",{class:"cash-day"}, el("span",{class:"skel",style:"width:40%"}), el("span",{class:"skel"}), el("span",{class:"skel"}))); return; }
     if(!list.length && !(carry>0)){
       const filtered = q || tf || cf;
-      box.replaceChildren(el("p",{class:"cash-empty", text: filtered ? "এই খোঁজ বা ফিল্টারে কোনো হিসাব পাওয়া যায়নি।" : per==="today" ? "আজ এখনও কিছু লেখা হয়নি।" : (per==="month" && cashMonth===todayStr().slice(0,7)) ? "এই মাসে এখনও কিছু লেখা হয়নি। উপরের ঘরে প্রথম খরচ বা আয়টা লিখুন।" : "এই সময়ে কোনো আয় বা ব্যয় লেখা নেই।"}));
+      const msg = filtered ? "এই খোঁজ বা ফিল্টারে কোনো হিসাব পাওয়া যায়নি।" : per==="today" ? "আজ এখনও কিছু লেখা হয়নি।" : (per==="month" && cashMonth===todayStr().slice(0,7)) ? "এই মাসে এখনও কিছু লেখা হয়নি।" : "এই সময়ে কোনো আয় বা ব্যয় লেখা নেই।";
+      box.replaceChildren(el("div",{class:"cash-empty"}, el("p",{text:msg}),
+        filtered ? el("button",{class:"btn ghost",type:"button",onclick:clearCashFilters}, "খোঁজ ও ফিল্টার সরান")
+                 : el("button",{class:"btn",type:"button",onclick:()=>openCashEntry()}, svgIcon("plus"), "আয় বা ব্যয় লিখুন")));
       return;
     }
     const byDay = {};
@@ -5194,7 +5727,7 @@ p.err:empty, p.help:empty, .ai-key-help:empty { display: none; }
             {icon:"pencil", text:"এডিট করুন", fn:()=>startCashEdit(e)},
             assetStore ? {icon:"image", text:"ছবি যোগ করুন", fn:()=>addCashPhotos(e, title)} : null,
             (e.photos||[]).some(ph=>ph && ph.id) ? {icon:"eye", text:"ছবি দেখুন", fn:()=>openPhotoView(e.photos, null, title, null)} : null,
-            {icon:"trash", text:"মুছুন", danger:true, fn:()=>{ cashConfirm = e.id; renderCash(); }}]);
+            {icon:"trash", text:"মুছুন", danger:true, fn:()=>deleteCash(e)}]);
           const chip = rcChip(e.photos, title, (ph)=>cashWrite(e.date.slice(0,7), (doc)=>{ const x = doc.entries.find(y=>y && y.id===e.id); if(x) x.photos = (x.photos||[]).filter(q=>q && q.id!==ph.id); }));
           return el("li",{class:"cash-row"+(cashEditing && cashEditing.id===e.id ? " editing" : "")}, el("span",{class:"cash-t"}, el("b",{text:title}), meta ? el("small",{text:meta}) : null), chip, amt, act);
         })));
@@ -5202,11 +5735,21 @@ p.err:empty, p.help:empty, .ai-key-help:empty { display: none; }
     if(per==="all" && days.length > shownDays.length) dayEls.push(el("p",{class:"help",text:"সবচেয়ে নতুন "+bn(shownDays.length)+" দিন দেখানো হচ্ছে। আগের হিসাব দেখতে মাস বেছে নিন বা খুঁজুন।"}));
     box.replaceChildren(...(carryCard ? [carryCard] : []), ...dayEls);
   }
+  // delete does not ask first: the entry goes to the trash (kept TRASH_DAYS days) and the message offers to bring it straight back
   function deleteCash(e){
     cashConfirm = null;
-    if(cashDemo() && !isLocalMode){ const i = DEMO_CASH.findIndex(x=>x.id===e.id); if(i>=0) DEMO_CASH.splice(i,1); renderCash(); toast("উদাহরণ থেকে মোছা হলো (সংরক্ষিত নয়)"); return; }
-    if(cashDemo()){ const i = DEMO_CASH.findIndex(x=>x.id===e.id); if(i>=0){ DEMO_CASH.splice(i,1); renderCash(); return; } }
-    cashWrite(e.date.slice(0,7), (doc)=>{ const x = doc.entries.find(y=>y && y.id===e.id); if(x) x.del = Date.now(); }).then(ok=>{ if(ok!==false) toast("ট্র্যাশে সরানো হয়েছে, "+bn(TRASH_DAYS)+" দিনের মধ্যে ফেরত আনা যাবে"); });
+    if(cashDemo()){
+      const i = DEMO_CASH.findIndex(x=>x.id===e.id);
+      if(i>=0){ DEMO_CASH.splice(i,1); renderCash(); toast("উদাহরণ থেকে মোছা হলো", {text:"ফেরত আনুন", fn:()=>{ if(!DEMO_CASH.some(x=>x.id===e.id)) DEMO_CASH.splice(Math.min(i, DEMO_CASH.length), 0, e); renderCash(); }}); return; }
+      if(!isLocalMode){ renderCash(); return; }
+    }
+    const m = e.date.slice(0,7);
+    cashWrite(m, (doc)=>{ const x = doc.entries.find(y=>y && y.id===e.id); if(x) x.del = Date.now(); }).then(ok=>{
+      if(ok===false) return;
+      toast("মুছে ট্র্যাশে রাখা হলো", {text:"ফেরত আনুন", fn:()=>{
+        cashWrite(m, (doc)=>{ const x = doc.entries.find(y=>y && y.id===e.id); if(x) delete x.del; }).then(ok2=>{ if(ok2!==false) toast("হিসাবটা ফেরত এসেছে"); });
+      }});
+    });
   }
   async function handleCashSubmit(pfx, hasTime, ev){
     ev.preventDefault();
@@ -5218,9 +5761,16 @@ p.err:empty, p.help:empty, .ai-key-help:empty { display: none; }
     const type = $(pfx+"-in").checked ? "in" : "out";
     const e = {id:"c"+Date.now().toString(36)+Math.random().toString(36).slice(2,6), type, amount:cr2(amount), cur:CASH_CUR, cat:$(pfx+"-cat").value, note:$(pfx+"-note").value.trim().slice(0,120), date, time:/^\d{2}:\d{2}$/.test(time) ? time : "", ts:Date.now()};
     const rc = await rcCollect(pfx, $(pfx+"-submit")); if(rc && rc.list.length) e.photos = rc.list; rcCommit(rc);
-    const wSel = pfx==="c" ? $("c-wallet") : null; if(wSel && wSel.value) e.wallet = wSel.value;
+    const wSel = $(pfx+"-wallet"); if(wSel && wSel.value) e.wallet = wSel.value;
     const m = date.slice(0,7);
-    const done = ()=>{ resetCashFields(pfx, true); rcField(pfx); $(pfx+"-amt").focus({preventScroll:true}); };
+    const savedMsg = (type==="in" ? "আয়" : "ব্যয়") + " লেখা হলো · " + moneyCur(e.amount, CASH_CUR);
+    if(!(pfx==="c" && cashEditing)) rememberPick(type, e.cat, e.wallet || "");
+    // phones: the sheet or the long form closes, so the new line shows in the list behind it; wide screens stay ready for the next one
+    const done = ()=>{
+      resetCashFields(pfx, true); rcField(pfx);
+      if(isPhone()){ if(pfx==="qc") setQcSheet(false); else setCashFormOpen(false); }
+      else $(pfx+"-amt").focus({preventScroll:true});
+    };
     // editing an existing entry: keep its id; if its date moved to another month, write the new month first
     if(pfx==="c" && cashEditing && !(cashDemo() && !isLocalMode)){
       const old = cashEditing, oldM = old.date.slice(0,7);
@@ -5233,23 +5783,37 @@ p.err:empty, p.help:empty, .ai-key-help:empty { display: none; }
     if(pfx==="c" && cashEditing){ const i = DEMO_CASH.findIndex(x=>x.id===cashEditing.id); if(i>=0){ e.id = cashEditing.id; DEMO_CASH[i] = e; } endCashEdit(); renderCash(); done(); toast("উদাহরণে আপডেট হলো (সংরক্ষিত নয়)"); return; }
     if(cashDemo()){
       if(isLocalMode){
-        try{ localStorage.setItem(cashTouchedKey(), "1"); }catch(_){}
-        if(m!==cashMonth){ cashMonth = m; watchCash(); toast(monthLabel(m)+"-এর খাতায় লেখা হচ্ছে"); }
+        markTouched();
+        if(m!==cashMonth){ cashMonth = m; watchCash(); }
         cashWrite(m, (doc)=>{ doc.entries.push(e); });
-        done(); toast("ব্রাউজারে সংরক্ষিত হয়েছে"); return;
+        done(); toast(savedMsg); return;
       }
       DEMO_CASH.push(e); if(m!==cashMonth){ cashMonth = m; } renderCash(); done(); toast("উদাহরণে যোগ হলো (সংরক্ষিত নয়)"); return;
     }
-    if(m!==cashMonth){ cashMonth = m; watchCash(); toast(monthLabel(m)+"-এর খাতায় লেখা হচ্ছে"); }
+    if(m!==cashMonth){ cashMonth = m; watchCash(); }
     cashWrite(m, (doc)=>{ doc.entries.push(e); });
     done();
-    toast((type==="in" ? "আয়" : "ব্যয়") + " খাতায় যোগ হয়েছে");
+    toast(savedMsg);
   }
   $("c-in").addEventListener("change", fillCashCats); $("c-out").addEventListener("change", fillCashCats);
   if($("qc-in")){
     $("qc-in").addEventListener("change", fillCashCats); $("qc-out").addEventListener("change", fillCashCats);
     $("qc-form").addEventListener("submit", (ev)=> handleCashSubmit("qc", false, ev));
-    $("qc-more-btn").addEventListener("click", ()=>{ setView("cash"); const p = $("view-cash"); if(p){ const y = p.getBoundingClientRect().top + window.scrollY - 80; window.scrollTo({top: Math.max(0, y), behavior: "smooth"}); } });
+    // "বিস্তারিত": carry what is already typed over to the long form on the cash page
+    $("qc-more-btn").addEventListener("click", ()=>{
+      const amt = $("qc-amt").value, note = $("qc-note").value;
+      if(isPhone()) setQcSheet(false);
+      if(view!=="cash") setView("cash");
+      if(cashMode!=="daily") setCashMode("daily");
+      if(amt || note){
+        $("c-out").checked = $("qc-out").checked; $("c-in").checked = $("qc-in").checked; fillCashCats();
+        $("c-cat").value = $("qc-cat").value; $("c-amt").value = amt; $("c-note").value = note; if($("qc-date").value) $("c-date").value = $("qc-date").value;
+        $("qc-amt").value = ""; $("qc-note").value = "";
+      }
+      focusCashForm();
+    });
+    $("cash-add-btn").addEventListener("click", ()=>openCashEntry());
+    $("cash-form-toggle").addEventListener("click", ()=>{ const open = !$("cash-form").classList.contains("open"); if(open) focusCashForm(); else setCashFormOpen(false); });
   }
   $("cash-prev").addEventListener("click",()=>{ cashMonth = shiftMonth(cashMonth, -1); watchCash(); });
   $("cash-next").addEventListener("click",()=>{ if(cashMonth < todayStr().slice(0,7)){ cashMonth = shiftMonth(cashMonth, 1); watchCash(); } });
@@ -5278,7 +5842,7 @@ p.err:empty, p.help:empty, .ai-key-help:empty { display: none; }
   function watchDebts(){
     if(debtsUnsub){ debtsUnsub(); debtsUnsub = null; }
     if(!cashCol){ renderDebts(); return; }
-    debtsUnsub = cashCol.doc(DEBTS_ID).onSnapshot((snap)=>{ debtsLoaded = true; debtsDoc = snap.exists ? snap.data() : null; renderDebts(); },
+    debtsUnsub = cashCol.doc(DEBTS_ID).onSnapshot((snap)=>{ debtsLoaded = true; debtsDoc = snap.exists ? snap.data() : null; if(snap.exists) cashSeen(); renderDebts(); },
       ()=>{ debtsLoaded = true; if(cashMode==="debts") cashWarn("পাওনা-দেনার হিসাব আনা যায়নি। পেজটা আবার খুলুন।"); renderDebts(); });
   }
   function debtsWrite(mut){
@@ -5312,6 +5876,10 @@ p.err:empty, p.help:empty, .ai-key-help:empty { display: none; }
     $("cash-h").textContent = MODES[m];
     cashWarn(""); debtConfirm = null;
     if(m==="debts") renderDebts(); else if(m==="daily") renderCash(); else renderCashX();
+    // bring the chosen part into view inside its own side-scrolling row (never scrolls the page)
+    const strip = $("cash-modes"), cur = strip && strip.querySelector('[aria-selected="true"]');
+    if(cur && strip.clientWidth){ const left = cur.getBoundingClientRect().left - strip.getBoundingClientRect().left + strip.scrollLeft - (strip.clientWidth - cur.offsetWidth)/2; try{ strip.scrollTo({left: Math.max(0, left), behavior:smoothB()}); }catch(_){ strip.scrollLeft = Math.max(0, left); } }
+    syncScrollHints();
   }
   function syncDebtDir(){ $("d-dir-help").textContent = $("d-got").checked ? "ধার নিলে, বা কেউ আপনার দেওয়া টাকা ফেরত দিলে।" : "ধার দিলে, বা আপনি কারও কাছ থেকে নেওয়া টাকা শোধ করলে।"; }
   function balText(b){ return b>0 ? "পাবো "+moneyCur(b, CASH_CUR) : b<0 ? "দিবো "+moneyCur(-b, CASH_CUR) : "হিসাব মিটে গেছে"; }
@@ -5363,10 +5931,12 @@ p.err:empty, p.help:empty, .ai-key-help:empty { display: none; }
     const n = $("dt-net"); n.textContent = (net>0 ? "+" : "") + moneyCur(net, CASH_CUR); n.className = "v " + (net>0 ? "up" : net<0 ? "down" : "");
     $("dt-net-sub").textContent = people.length ? "মোট "+bn(people.length)+" জন" : "";
     $("d-names").replaceChildren(...people.map(p=>el("option",{value:p.name})));
+    renderHomeExtras();
     if(cashMode!=="debts") return;
     $("cash-demo-tag").hidden = !cashDemo();
     const box = $("debt-list");
     if(!cashDemo() && !debtsLoaded){ box.replaceChildren(el("div",{class:"cash-day"}, el("span",{class:"skel",style:"width:40%"}), el("span",{class:"skel"}))); return; }
+    const ds = document.querySelector(".debt-search"); if(ds) ds.hidden = !people.length;
     if(!people.length){ box.replaceChildren(el("p",{class:"cash-empty", text:"এখনও কারও সাথে পাওনা-দেনা লেখা হয়নি। কাউকে টাকা ধার দিলে বা কারও কাছ থেকে নিলে উপরের ঘরে লিখে রাখুন।"})); return; }
     const q = normName($("d-q").value), qd = q.replace(/\D/g,"");
     const shown = people.filter(p=> !q || normName(p.name).includes(q) || (qd && String(p.phone||"").replace(/\D/g,"").includes(qd)));
@@ -5429,15 +5999,16 @@ p.err:empty, p.help:empty, .ai-key-help:empty { display: none; }
       if(!Array.isArray(p.lines)) p.lines = [];
       p.lines.push(line); pid = p.id;
     };
-    const after = ()=>{ rcField("d"); if(pid) debtOpen.add(pid); $("d-amt").value = ""; $("d-note").value = ""; $("d-name").value = ""; $("d-phone").value = ""; $("d-q").value = ""; $("d-gave").checked = true; syncDebtDir(); renderDebts(); $("d-name").focus({preventScroll:true}); };
+    const after = ()=>{ rcField("d"); if(pid) debtOpen.add(pid); $("d-amt").value = ""; $("d-note").value = ""; $("d-name").value = ""; $("d-phone").value = ""; $("d-q").value = ""; $("d-gave").checked = true; syncDebtDir(); renderDebts(); if(!isPhone()) $("d-name").focus({preventScroll:true}); };
+    const debtMsg = name + (dir==="got" ? "-এর কাছ থেকে পেলাম " : "-কে দিলাম ") + moneyCur(line.amount, CASH_CUR) + " · লেখা হলো";
     if(cashDemo()){
       if(isLocalMode){
-        try{ localStorage.setItem(cashTouchedKey(), "1"); }catch(_){}
-        debtsWrite(mut); after(); toast("ব্রাউজারে সংরক্ষিত হয়েছে"); return;
+        markTouched();
+        debtsWrite(mut); after(); toast(debtMsg); return;
       }
       mut(DEMO_DEBTS); after(); toast("উদাহরণে যোগ হলো (সংরক্ষিত নয়)"); return;
     }
-    debtsWrite(mut); after();
+    debtsWrite(mut); after(); toast(debtMsg);
   });
   $("d-date").value = todayStr(); syncDebtDir(); renderDebts();
 
@@ -5518,18 +6089,19 @@ p.err:empty, p.help:empty, .ai-key-help:empty { display: none; }
   function watchCashX(){ cashMonthsCache = null; cashxRanRepeats = false;
     if(cashxUnsub){ cashxUnsub(); cashxUnsub = null; }
     if(!cashCol){ cashxLoaded = true; xAfterLoad(); return; }
-    cashxUnsub = cashCol.doc(CASHX_ID).onSnapshot((snap)=>{ cashxLoaded = true; cashx = snap.exists ? snap.data() : null; xAfterLoad(); }, ()=>{ cashxLoaded = true; xAfterLoad(); });
+    cashxUnsub = cashCol.doc(CASHX_ID).onSnapshot((snap)=>{ cashxLoaded = true; cashx = snap.exists ? snap.data() : null; if(snap.exists) cashSeen(); xAfterLoad(); }, ()=>{ cashxLoaded = true; xAfterLoad(); });
   }
   function xAfterLoad(){
     const X = xData();
     if(!X.books.some(b=>b.id===CASH_BOOK)){ CASH_BOOK = "b1"; try{ localStorage.setItem("tk-book","b1"); }catch(_){} }
     refreshBookSelect(); fillCashCats(); fillWalletSelect(); runRepeats(); checkTasks(); if(typeof bellRefresh==="function") setTimeout(bellRefresh, 0);
     if(cashMode==="daily") renderCash(); else if(cashMode!=="debts") renderCashX();
+    renderHomeExtras();
   }
   function xWrite(mut, okMsg){
     if(!guardWrite()) return Promise.resolve(false);
     if(!cashCol){ cashx = JSON.parse(JSON.stringify(xData())); mut(cashx); xAfterLoad(); toast("উদাহরণে বদলানো হলো (সংরক্ষিত নয়)"); return Promise.resolve(true); }
-    if(isLocalMode){ try{ localStorage.setItem(cashTouchedKey(), "1"); }catch(_){} }
+    if(isLocalMode) markTouched();
     const job = cashQ.then(async ()=>{
       const ref = cashCol.doc(CASHX_ID);
       let cur; if(cashxLoaded) cur = cashx; else { const s = await ref.get(); cur = s.exists ? s.data() : null; }
@@ -5573,7 +6145,7 @@ p.err:empty, p.help:empty, .ai-key-help:empty { display: none; }
   function addCashEntry(e, msg){
     const m = e.date.slice(0,7);
     if(cashDemo() && !isLocalMode){ DEMO_CASH.push(e); renderCash(); toast("উদাহরণে যোগ হলো (সংরক্ষিত নয়)"); return; }
-    if(isLocalMode){ try{ localStorage.setItem(cashTouchedKey(), "1"); }catch(_){} }
+    if(isLocalMode) markTouched();
     cashWrite(m, (doc)=>{ if(!doc.entries.some(x=>x && x.id===e.id)) doc.entries.push(e); }).then(ok=>{ if(ok!==false && msg) toast(msg); });
   }
   // ---- editing ----
@@ -5582,6 +6154,7 @@ p.err:empty, p.help:empty, .ai-key-help:empty { display: none; }
     if(cashMode!=="daily") setCashMode("daily");
     $("c-in").checked = e.type==="in"; $("c-out").checked = e.type!=="in"; fillCashCats();
     $("c-cat").value = e.cat; $("c-amt").value = String(e.amount); $("c-date").value = e.date; $("c-time").value = e.time || ""; $("c-note").value = e.note || "";
+    $("c-cat").dataset.auto = "";   // the entry's own category, not a remembered default
     if($("c-wallet")) $("c-wallet").value = e.wallet || "";
     rcLoadOld("c", e.photos);
     $("c-submit").textContent = "আপডেট করুন"; $("c-cancel").hidden = false;
@@ -5613,13 +6186,17 @@ p.err:empty, p.help:empty, .ai-key-help:empty { display: none; }
     toast((xData().books.find(b=>b.id===id)||{}).name+" খাতা খোলা হলো");
   }
   // ---- wallets in the entry form ----
+  // both entry forms: the wallet set as default in ওয়ালেট wins, then the wallet used last time, until the person picks one
   function fillWalletSelect(){
-    const sel = $("c-wallet"); if(!sel) return;
-    const W = xData().wallets, keep = sel.value;
-    sel.replaceChildren(el("option",{value:"",text:"ওয়ালেট ছাড়া"}), ...W.map(w=>el("option",{value:w.id, text:w.name})));
-    const def = xData().walDefault, touched = sel.dataset.touched==="1";
-    sel.value = W.some(w=>w.id===keep) ? keep : (!touched && def && W.some(w=>w.id===def) ? def : ""); $("c-wallet-fld").hidden = !W.length;
-    if(!sel.dataset.wired){ sel.dataset.wired = "1"; sel.addEventListener("change",()=>{ sel.dataset.touched = "1"; }); }
+    const W = xData().wallets, def = xData().walDefault, last = lastPick().wallet, is = (id)=> !!id && W.some(w=>w.id===id);
+    ["c","qc"].forEach(pfx=>{
+      const sel = $(pfx+"-wallet"); if(!sel) return;
+      const keep = sel.value, touched = sel.dataset.touched==="1";
+      sel.replaceChildren(el("option",{value:"",text:"ওয়ালেট ছাড়া"}), ...W.map(w=>el("option",{value:w.id, text:w.name})));
+      sel.value = is(keep) ? keep : touched ? "" : is(def) ? def : is(last) ? last : "";
+      $(pfx+"-wallet-fld").hidden = !W.length;
+      if(!sel.dataset.wired){ sel.dataset.wired = "1"; sel.addEventListener("change",()=>{ sel.dataset.touched = "1"; }); }
+    });
   }
   // ---- repeat (recurring) entries: on load, add every due date up to today, then move "next" on ----
   function nextDate(d, freq){
@@ -5846,7 +6423,7 @@ p.err:empty, p.help:empty, .ai-key-help:empty { display: none; }
       }
       return card;
     });
-    const name = xinput({placeholder:"পকেটের টাকা, DBBL, বিকাশ", maxlength:"40"}), kind = xselect(WKINDS), open = xinput({inputmode:"decimal", placeholder:"০"}), col = xcolors("wcol","c6"), err = el("p",{class:"err",role:"alert"});
+    const name = xinput({placeholder:"পকেট, DBBL, বিকাশ", maxlength:"40"}), kind = xselect(WKINDS), open = xinput({inputmode:"decimal", placeholder:"০"}), col = xcolors("wcol","c6"), err = el("p",{class:"err",role:"alert"});
     const forms = [el("form",{class:"x-form",novalidate:"",onsubmit:(ev)=>{ ev.preventDefault(); const n = name.value.trim(); if(!n){ err.textContent = "ওয়ালেটের নাম লিখুন।"; name.focus(); return; }
         const o = parseNum(open.value); xWrite(doc=>{ doc.wallets.push({id:xid("w"), name:n.slice(0,40), kind:kind.value, opening: isFinite(o) ? cr2(o) : 0, color: xpicked(col)}); }, "ওয়ালেট যোগ হয়েছে"); }},
       el("h3",{text:"নতুন ওয়ালেট"}), el("div",{class:"x-grid"}, xfld("নাম", name), xfld("ধরন", kind), xfld("এখন কত আছে", open)), col, err, el("div",null, el("button",{class:"btn",type:"submit"},"ওয়ালেট যোগ করুন")))];
@@ -5891,8 +6468,12 @@ p.err:empty, p.help:empty, .ai-key-help:empty { display: none; }
     // six-month trend
     const months = []; for(let k=5;k>=0;k--) months.push(shiftMonth(month, -k));
     const mt = months.map(m=>cashTotals(byMonth[m] || [])), mx = Math.max(1, ...mt.map(t=>Math.max(t.in, t.out)));
-    const trend = el("div",{class:"trend",role:"img","aria-label":"গত ছয় মাসের আয় ও ব্যয়"}, ...months.map((m,i)=>{ const bi = el("i"), bo = el("i",{class:"o"}); bi.style.height = (mt[i].in/mx*100)+"%"; bo.style.height = (mt[i].out/mx*100)+"%"; bi.title = "আয় "+moneyCur(mt[i].in, CASH_CUR); bo.title = "ব্যয় "+moneyCur(mt[i].out, CASH_CUR);
-      return el("div",{class:"trend-col"}, el("div",{class:"trend-bars"}, bi, bo), el("small",{text:bnDateObj(new Date(m+"-01T00:00:00"),{monthOnly:true}).split(" ")[0]})); }));
+    // each month is a button: a tap (or the keyboard) writes that month's two numbers under the chart
+    const trendCap = el("p",{class:"trend-cap","aria-live":"polite"});
+    const trendPick = (i)=>{ trendCap.replaceChildren(el("b",{text:monthLabel(months[i])}), el("span",{class:"up", text:"আয় "+moneyCur(mt[i].in, CASH_CUR)}), el("span",{class:"down", text:"ব্যয় "+moneyCur(mt[i].out, CASH_CUR)})); [...trend.children].forEach((c,j)=>c.setAttribute("aria-pressed", String(j===i))); };
+    const trend = el("div",{class:"trend",role:"group","aria-label":"গত ছয় মাসের আয় ও ব্যয়"}, ...months.map((m,i)=>{ const bi = el("i"), bo = el("i",{class:"o"}); bi.style.height = (mt[i].in/mx*100)+"%"; bo.style.height = (mt[i].out/mx*100)+"%";
+      return el("button",{type:"button",class:"trend-col","aria-pressed":"false","aria-label":monthLabel(m)+": আয় "+moneyCur(mt[i].in, CASH_CUR)+", ব্যয় "+moneyCur(mt[i].out, CASH_CUR), onclick:()=>trendPick(i)}, el("span",{class:"trend-bars"}, bi, bo), el("small",{text:bnDateObj(new Date(m+"-01T00:00:00"),{monthOnly:true}).split(" ")[0]})); }));
+    trendPick(months.length-1);
     const topIn = Object.entries(list.filter(e=>e.type==="in").reduce((o,e)=>(o[e.cat]=(o[e.cat]||0)+(+e.amount),o),{})).sort((a,b)=>b[1]-a[1])[0];
     const topOut = Object.entries(list.filter(e=>e.type==="out").reduce((o,e)=>(o[e.cat]=(o[e.cat]||0)+(+e.amount),o),{})).sort((a,b)=>b[1]-a[1])[0];
     return [
@@ -5900,7 +6481,7 @@ p.err:empty, p.help:empty, .ai-key-help:empty { display: none; }
       el("dl",{class:"tally cash-tally"}, el("div",null, el("dt",{text:"আয়"}), el("dd",{class:"v up", text:moneyCur(T.in, CASH_CUR)})), el("div",null, el("dt",{text:"ব্যয়"}), el("dd",{class:"v down", text:moneyCur(T.out, CASH_CUR)})), el("div",null, el("dt",{text:"অবশিষ্ট"}), el("dd",{class:"v", text:moneyCur(cr2(T.in-T.out), CASH_CUR)}))),
       el("div",{class:"seg",role:"radiogroup","aria-label":"আয় না ব্যয়"}, ...[["out","ব্যয়ের খাত"],["in","আয়ের খাত"]].map(([k,t])=>{ const inp = el("input",{type:"radio",name:"rept",value:k}); inp.checked = type===k; inp.addEventListener("change",()=>{ xState.repType = k; renderReports(); }); return el("label",null, inp, el("span",{text:t})); })),
       el("div",{class:"x-sec"}, el("h3",{text:"খাত অনুযায়ী"}), keys.length ? el("div",{class:"x-grid"}, svg, bars) : el("p",{class:"x-empty",text:"এই মাসে এই ধরনের কোনো হিসাব নেই।"})),
-      el("div",{class:"x-sec"}, el("h3",{text:"গত ছয় মাস"}), trend, el("p",{class:"x-sub", text:"বাঁ দাগ আয়, ডান দাগ ব্যয়।"})),
+      el("div",{class:"x-sec"}, el("h3",{text:"গত ছয় মাস"}), trend, trendCap, el("p",{class:"x-sub", text:"বাঁ দাগ আয়, ডান দাগ ব্যয়। কোনো মাসে চাপলে তার সংখ্যা দেখায়।"})),
       el("div",{class:"x-sec"}, el("h3",{text:"সবচেয়ে বেশি"}), el("div",{class:"x-grid"},
         el("div",{class:"x-card"}, el("span",{class:"x-sub",text:"আয় এসেছে"}), el("b",{text: topIn ? catName(topIn[0]) : "নেই"}), topIn ? el("span",{class:"x-money up", text:moneyCur(cr2(topIn[1]), CASH_CUR)}) : null),
         el("div",{class:"x-card"}, el("span",{class:"x-sub",text:"খরচ হয়েছে"}), el("b",{text: topOut ? catName(topOut[0]) : "নেই"}), topOut ? el("span",{class:"x-money down", text:moneyCur(cr2(topOut[1]), CASH_CUR)}) : null)))
@@ -6700,7 +7281,7 @@ p.err:empty, p.help:empty, .ai-key-help:empty { display: none; }
         if(tt==="coin"){
           setView("tx"); setQuickMode("coin"); $("t-buy").checked = true; syncTypeFields();
           $("f-note").value = nt || "লাভ থেকে পুনঃবিনিয়োগ"; if(okCur(D)){ $("f-tcur").value = D; tcurTouched = true; } $("f-date").value = d;
-          if(isPhone()) setSheet(true); else $("tx-form").scrollIntoView({behavior:"smooth", block:"start"});
+          if(isPhone()) setSheet(true); else $("tx-form").scrollIntoView({behavior:smoothB(), block:"start"});
           setTimeout(()=>$("f-coin").focus({preventScroll:true}), 300);
           toast("হিসাব রাখা হলো। এখন কোন কয়েন কত দামে কিনলেন লিখুন (মোট "+money(v)+")");
         } else {
@@ -6770,8 +7351,8 @@ p.err:empty, p.help:empty, .ai-key-help:empty { display: none; }
       const detail = e.type==="sell" ? "বিক্রি "+money(e.proceeds)+" · খরচ "+money(e.cost) : e.src==="coin" ? "পাওয়া কয়েনের দাম "+money(e.proceeds) : "আয় "+money(e.proceeds);
       const rowActs = el("span",{class:"pl-row-acts"});
       if(can && !e.demo){
-        if(e.pl>0 && e.left>0.005) rowActs.append(xbtn("আবার বিনিয়োগ", ()=>{ plState.form = {kind:"reinvest", src:e.id}; renderPL(); $("pl-body").scrollIntoView({behavior:"smooth"}); }), xbtn("হাতে তুলুন", ()=>{ plState.form = {kind:"cash", src:e.id}; renderPL(); $("pl-body").scrollIntoView({behavior:"smooth"}); }));
-        if(e.pl<0 && e.left>0.005) rowActs.append(xbtn("সমন্বয় করুন", ()=>{ plState.form = {kind:"offset", src:e.id}; renderPL(); $("pl-body").scrollIntoView({behavior:"smooth"}); }));
+        if(e.pl>0 && e.left>0.005) rowActs.append(xbtn("আবার বিনিয়োগ", ()=>{ plState.form = {kind:"reinvest", src:e.id}; renderPL(); $("pl-body").scrollIntoView({behavior:smoothB()}); }), xbtn("হাতে তুলুন", ()=>{ plState.form = {kind:"cash", src:e.id}; renderPL(); $("pl-body").scrollIntoView({behavior:smoothB()}); }));
+        if(e.pl<0 && e.left>0.005) rowActs.append(xbtn("সমন্বয় করুন", ()=>{ plState.form = {kind:"offset", src:e.id}; renderPL(); $("pl-body").scrollIntoView({behavior:smoothB()}); }));
       }
       return el("li",{class:"pl-row"},
         el("span",{class:"pl-ic "+(e.src==="coin" ? "coin" : "asset")}, svgIcon(e.src==="coin" ? "coins" : "building")),
@@ -6808,8 +7389,8 @@ p.err:empty, p.help:empty, .ai-key-help:empty { display: none; }
     saveFile("takar-khata-labh-khoti-"+todayStr()+".csv", "﻿"+lines.join("\n"), "text/csv");
   }
   $("pl-csv").addEventListener("click", plCsv);
-  $("s-real-go").addEventListener("click", ()=>{ setView("pl"); window.scrollTo({top:0, behavior:"smooth"}); });
-  document.querySelectorAll(".pl-go").forEach(b=>b.addEventListener("click", ()=>{ setView("pl"); window.scrollTo({top:0, behavior:"smooth"}); }));
+  $("s-real-go").addEventListener("click", ()=>{ setView("pl"); window.scrollTo({top:0, behavior:smoothB()}); });
+  document.querySelectorAll(".pl-go").forEach(b=>b.addEventListener("click", ()=>{ setView("pl"); window.scrollTo({top:0, behavior:smoothB()}); }));
 
   // ===== নোট ও টাস্ক =====
   // ===== নোট: plain or checklist notes, a colour, labels, pinned first, a recycle bin, import / export, grid or list =====
@@ -6920,7 +7501,7 @@ p.err:empty, p.help:empty, .ai-key-help:empty { display: none; }
           : (n.body ? el("p",{class:"note-body", text:n.body}) : null),
         (n.labels||[]).length ? el("div",{class:"note-labs"}, ...n.labels.map(l=>el("span",{class:"pill", text:l}))) : null,
         el("div",{class:"x-acts"},
-          rowMenuBtn(n.title||"নোট", [mi("pencil","এডিট করুন", ()=>{ xState.note = n.id; xState.ndraft = null; renderNotes(); $("cash-notes").scrollIntoView({behavior:"smooth"}); }),
+          rowMenuBtn(n.title||"নোট", [mi("pencil","এডিট করুন", ()=>{ xState.note = n.id; xState.ndraft = null; renderNotes(); $("cash-notes").scrollIntoView({behavior:smoothB()}); }),
           mi("pin", n.pin ? "পিন সরান" : "পিন করুন", ()=>xWrite(doc=>{ const x = doc.notes.find(y=>y.id===n.id); if(x){ if(x.pin) delete x.pin; else x.pin = true; } })),
           mi("trash","মুছুন", ()=>{ if(xState.note===n.id) xState.note = null; xWrite(doc=>{ const x = doc.notes.find(y=>y.id===n.id); if(x) x.del = Date.now(); }, "নোট রিসাইকেল বিনে গেছে, "+bn(NOTE_BIN_DAYS)+" দিনের মধ্যে ফেরত আনা যাবে"); })]))); };
     return [bar, mgr, form, labChips,
@@ -7051,7 +7632,7 @@ p.err:empty, p.help:empty, .ai-key-help:empty { display: none; }
   $("cash-q").addEventListener("input",()=>{ cashFilter.q = $("cash-q").value; renderCash(); });
   $("cash-tf").addEventListener("change",()=>{ cashFilter.type = $("cash-tf").value; cashFilter.cat = ""; renderCash(); });
   $("cash-book").addEventListener("change",()=>switchBook($("cash-book").value));
-  $("c-cancel").addEventListener("click",()=>{ endCashEdit(); resetCashFields("c", true); renderCash(); });
+  $("c-cancel").addEventListener("click",()=>{ endCashEdit(); resetCashFields("c", true); if(isPhone()) setCashFormOpen(false); renderCash(); });
   $("c-save-quick").addEventListener("click",()=>{
     const v = parseNum($("c-amt").value); if(!(v>0)){ $("c-err").textContent = "কুইক এন্ট্রি বানাতে আগে টাকার পরিমাণ লিখুন।"; $("c-amt").focus(); return; }
     xWrite(doc=>{ doc.quick.push({id:xid("q"), type: $("c-in").checked ? "in" : "out", cat:$("c-cat").value, amount:cr2(v), note:$("c-note").value.trim().slice(0,80), ...($("c-wallet") && $("c-wallet").value ? {wallet:$("c-wallet").value} : {})}); }, "কুইক এন্ট্রি বানানো হয়েছে, ফর্মের ওপরের বোতামে এক চাপে যোগ হবে");
@@ -7067,6 +7648,222 @@ p.err:empty, p.help:empty, .ai-key-help:empty { display: none; }
   $("set-search").addEventListener("change",()=>{ setUiPref("nosearch", !$("set-search").checked); if(!$("set-search").checked && cashFilter.q){ cashFilter.q = ""; $("cash-q").value = ""; renderCash(); } });
   applyUi(); refreshBookSelect(); fillCashCats();
 
+  // ===================== home: this month first, a short start guide, investments only when there are some =====================
+  // State is `var` on purpose (see the note above cashx): renderCash and setView run before this block.
+  var hmReady = false, hmWorth = null, hmShowDemo = false;
+  function startGet(){ try{ return localStorage.getItem(scopedKey("tk-start","start")) || ""; }catch(_){ return ""; } }
+  function startSet(v){ try{ localStorage.setItem(scopedKey("tk-start","start"), v); }catch(_){} }
+  function renderHomeExtras(){
+    if(!hmReady || !$("hm-month")) return;
+    const nowM = todayStr().slice(0,7), today = todayStr(), demo = cashDemo(), example = demo && !isLocalMode;
+    // a new account on the website or the app starts at zero; the examples with their tag are for the claude.ai preview only
+    const list = example ? DEMO_CASH.filter(e=>e.date.slice(0,7)===cashMonth) : demo ? [] : validCashEntries(cashDoc);
+    const carry = (demo && isLocalMode) ? 0 : cashCarryAmount();
+    const T = cashTotals(list), tin = cr2(T.in + carry), net = cr2(tin - T.out), waiting = !demo && cashLoading && !cashDoc;
+    $("hm-month-h").textContent = cashMonth===nowM ? "এই মাসের হিসাব" : monthLabel(cashMonth)+"-এর হিসাব";
+    $("hm-demo-tag").hidden = !example;
+    const spent = cr2(list.filter(e=>e.type==="out" && e.date===today).reduce((s,e)=> s + (+e.amount), 0));
+    $("hm-month-sub").textContent = cashMonth!==nowM ? "" : monthLabel(nowM) + (spent>0 ? " · আজ খরচ "+moneyCur(spent, CASH_CUR) : "");
+    const din = $("hm-in"); din.textContent = waiting ? "…" : moneyCur(tin, CASH_CUR); din.previousElementSibling.textContent = carry>0 ? "আয় + আগের অবশিষ্ট" : "আয়";
+    $("hm-out").textContent = waiting ? "…" : moneyCur(T.out, CASH_CUR);
+    const dnet = $("hm-net"); dnet.textContent = waiting ? "…" : moneyCur(net, CASH_CUR); dnet.parentElement.classList.toggle("neg", net < 0);
+    const sp = $("hm-spend"), has = tin>0; sp.hidden = !has || waiting;
+    if(has){
+      const pc = T.out/tin*100, f = $("hm-spend-fill");
+      $("hm-spend-v").textContent = nf(0).format(Math.min(999, pc))+"%";
+      f.style.width = Math.min(100, pc)+"%"; f.classList.toggle("over", pc>100);
+    }
+    const box = $("hm-recent");
+    if(waiting) box.replaceChildren(el("span",{class:"skel",style:"width:45%"}), el("span",{class:"skel"}), el("span",{class:"skel",style:"width:70%"}));
+    else if(!list.length) box.replaceChildren(el("p",{class:"hm-empty", text: cashMonth===nowM ? "এই মাসে এখনও কিছু লেখা হয়নি। উপরের বোতাম চেপে প্রথম আয় বা ব্যয়টা লিখুন, কয়েক সেকেন্ডের কাজ।" : "এই মাসে কোনো আয় বা ব্যয় লেখা নেই।"}));
+    else {
+      const rec = list.slice().sort((a,b)=> b.date.localeCompare(a.date) || (b.time||"").localeCompare(a.time||"") || (b.ts||0)-(a.ts||0)).slice(0, 3);
+      box.replaceChildren(el("p",{class:"hm-recent-h", text:"সর্বশেষ লেখা"}), el("ul",{class:"hm-list"}, ...rec.map(e=>{
+        const cat = catName(e.cat) || (e.type==="in" ? "আয়" : "খরচ"), note = String(e.note||"").trim();
+        return el("li",{class:"hm-ent"},
+          el("span",{class:"hm-ent-t"}, el("b",{text: note || cat}), el("small",{text: [note ? cat : "", e.date===today ? "আজ" : fmtDate(e.date)].filter(Boolean).join(" · ")})),
+          el("span",{class:"hm-ent-amt "+(e.type==="in" ? "up" : "down"), text:(e.type==="in" ? "+" : "−")+moneyCur(+e.amount, CASH_CUR)}));
+      })));
+    }
+    // what is owed either way, and the worth of the investments, one tap from the top of the page
+    const chips = [], D = (demo && isLocalMode) ? {people:[]} : debtsData();
+    let get = 0, give = 0;
+    (D.people||[]).forEach(q=>{ if(!q || typeof q.name!=="string") return; const b = personBal(q); if(b>0) get += b; else if(b<0) give -= b; });
+    const goDebts = ()=>{ setView("cash"); setCashMode("debts"); window.scrollTo({top:0, behavior:smoothB()}); };
+    if(get>0) chips.push(el("button",{type:"button",class:"hm-chip get",onclick:goDebts}, "পাবো", el("b",{text:moneyCur(cr2(get), CASH_CUR)})));
+    if(give>0) chips.push(el("button",{type:"button",class:"hm-chip give",onclick:goDebts}, "দিবো", el("b",{text:moneyCur(cr2(give), CASH_CUR)})));
+    const real = !isDemo() || myAssets().length>0;
+    if(real && typeof hmWorth==="number") chips.push(el("button",{type:"button",class:"hm-chip",onclick:()=>{ const s = document.querySelector("#view-home .statement"); if(s) s.scrollIntoView({behavior:smoothB(), block:"start"}); }}, $("s-label").textContent, el("b",{text:money(hmWorth)})));
+    const cb = $("hm-debts"); cb.hidden = !chips.length; cb.replaceChildren(...chips);
+    // the coin pages keep their example coins for a new account, and say so in words
+    const coinEx = isDemo() && !loading;
+    document.querySelectorAll(".coin-demo").forEach(n=>{ n.hidden = !coinEx; if(coinEx && !n.textContent) n.textContent = "নিচের কয়েন আর লেনদেনগুলো উদাহরণ, দেখানোর জন্য রাখা। আপনি প্রথম লেনদেন যোগ করলেই এগুলো সরে গিয়ে শুধু আপনার হিসাব থাকবে।"; });
+    // no coin and no asset of their own yet: one quiet card instead of a page of example investments
+    const plain = !real && !hmShowDemo;
+    $("view-home").classList.toggle("no-invest", plain);
+    $("hm-invest").hidden = real;
+    if(!real){
+      $("hm-invest-p").textContent = "জমি, ফ্ল্যাট, এফডিআর, সঞ্চয়পত্র বা ক্রিপ্টো থাকলে এখানে যোগ করুন। তখন মোট মূল্য, লাভ-ক্ষতি আর বণ্টন এই পাতাতেই দেখাবে।";
+      const b = $("hm-invest-demo"); b.setAttribute("aria-expanded", String(hmShowDemo)); b.textContent = hmShowDemo ? "উদাহরণ লুকান" : "উদাহরণ দেখুন";
+    }
+    document.body.classList.toggle("hm-plain", view==="home" && plain);
+    // the start guide: for a new account on the website or the app, until its steps are done or it is put away
+    const st = $("hm-start"), stt = startGet();
+    const steps = [
+      {done: !demo, t:"প্রথম আয় বা ব্যয় লিখুন", s:"টাকার পরিমাণ লিখে সংরক্ষণ চাপলেই হলো", b:"লিখুন", fn:()=>openCashEntry("out")},
+      {done: xData().budgets.length>0, t:"মাসের বাজেট ঠিক করুন", s:"কোন খাতে কত খরচ করবেন, তার সীমা", b:"বাজেট", fn:()=>{ setView("cash"); setCashMode("budget"); window.scrollTo({top:0, behavior:smoothB()}); }},
+      {done: !demo && D.people.length>0, t:"পাওনা বা দেনা থাকলে লিখে রাখুন", s:"কে কত পাবে বা দেবে, নাম ধরে হিসাব", b:"লিখুন", fn:goDebts}
+    ];
+    const left = steps.filter(x=>!x.done).length;
+    const show = isLocalMode && stt!=="off" && (demo || stt==="on") && left>0 && !cashLoading && !cashProbing;
+    st.hidden = !show;
+    if(show){
+      $("hm-start-sub").textContent = bn(steps.length - left)+"/"+bn(steps.length)+" ধাপ হয়েছে";
+      $("hm-steps").replaceChildren(...steps.map((x,i)=>{
+        const n = el("span",{class:"hm-step-n","aria-hidden":"true"}); if(x.done) n.append(svgIcon("check")); else n.textContent = bn(i+1);
+        return el("li",{class:"hm-step"+(x.done ? " done" : "")}, n, el("span",{class:"hm-step-t"}, el("b",{text:x.t}), el("small",{text:x.done ? "হয়ে গেছে" : x.s})),
+          x.done ? el("span") : el("button",{type:"button",class:"btn ghost sm",onclick:x.fn}, x.b));
+      }));
+    }
+  }
+  $("hm-add-out").addEventListener("click", ()=>openCashEntry("out"));
+  $("hm-add-in").addEventListener("click", ()=>openCashEntry("in"));
+  $("hm-month-more").addEventListener("click", ()=>{ setView("cash"); if(cashMode!=="daily") setCashMode("daily"); window.scrollTo({top:0, behavior:smoothB()}); });
+  $("hm-start-x").addEventListener("click", ()=>{ startSet("off"); renderHomeExtras(); });
+  $("hm-invest-asset").addEventListener("click", ()=>openAssetForm(null));
+  $("hm-invest-coin").addEventListener("click", ()=>{ setView("holdings"); setQuickMode("coin"); if(isPhone()) setSheet(true); else setTimeout(()=>{ const c = $("f-coin"); if(c) c.focus(); }, 120); });
+  $("hm-invest-demo").addEventListener("click", ()=>{
+    hmShowDemo = !hmShowDemo; renderHomeExtras();
+    if(hmShowDemo){ renderPerf(); const s = document.querySelector("#view-home .statement"); if(s) setTimeout(()=>s.scrollIntoView({behavior:smoothB(), block:"start"}), 60); }
+  });
+
+  // ---- side-scrolling rows fade at the edge where more is waiting ----
+  function scrollHint(n){ if(!n) return; const max = n.scrollWidth - n.clientWidth; n.classList.toggle("more-l", n.scrollLeft > 8); n.classList.toggle("more-r", max - n.scrollLeft > 8); }
+  // asked for many times while a page draws: one pass per frame, all the measuring first and the marking after
+  var hintQ = false;
+  function syncScrollHints(){
+    if(hintQ) return; hintQ = true;
+    requestAnimationFrame(()=>{
+      hintQ = false;
+      const ns = ["cash-modes","cash-chips","quick-strip","qc-chips"].map(id=>$(id)).filter(Boolean);
+      const m = ns.map(n=>[n.scrollLeft, n.scrollWidth - n.clientWidth]);
+      ns.forEach((n,i)=>{ n.classList.toggle("more-l", m[i][0] > 8); n.classList.toggle("more-r", m[i][1] - m[i][0] > 8); });
+    });
+  }
+  ["cash-modes","cash-chips","quick-strip","qc-chips"].forEach(id=>{ const n = $(id); if(n) n.addEventListener("scroll", ()=>scrollHint(n), {passive:true}); });
+  addEventListener("resize", syncScrollHints);
+  // the search box is narrow on a phone: a short hint that fits
+  var mqSmall = null; try{ mqSmall = matchMedia("(max-width: 40rem)"); }catch(_){}
+  function syncPhoneText(){
+    const small = !!(mqSmall && mqSmall.matches), set = (id, s, l)=>{ const n = $(id); if(n) n.placeholder = small ? s : l; };
+    set("cash-q", "খুঁজুন", "বিবরণ বা খাত দিয়ে খুঁজুন");
+    set("c-note", "বাজার, যাতায়াত, বেতন", "কাঁচাবাজার, অফিসের যাতায়াত, এই মাসের বেতন");
+    set("d-name", "নাম লিখুন", "নাম লিখুন বা বেছে নিন");
+  }
+  if(mqSmall){ if(mqSmall.addEventListener) mqSmall.addEventListener("change", syncPhoneText); else if(mqSmall.addListener) mqSmall.addListener(syncPhoneText); }
+  syncPhoneText();
+
+  // ---- the on-screen keyboard: sheets ride above it, messages stay inside the part of the page that shows ----
+  if(window.visualViewport){
+    const vv = window.visualViewport, root = document.documentElement;
+    let kbNow = "0px", vvtNow = "0px";   // what the styles assume until told otherwise
+    const onVv = ()=>{
+      const zoomed = Math.abs((vv.scale || 1) - 1) > 0.01, top = vv.offsetTop, kb = zoomed ? 0 : Math.max(0, Math.round(window.innerHeight - vv.height - top));
+      const k = (kb > 80 ? kb : 0)+"px", v = (zoomed ? 0 : Math.max(0, Math.round(top)))+"px";
+      // measure first, write after, and only what changed: a new value here re-styles the whole page
+      if(k !== kbNow){ kbNow = k; root.style.setProperty("--kb", k); }
+      if(v !== vvtNow){ vvtNow = v; root.style.setProperty("--vvt", v); }
+    };
+    vv.addEventListener("resize", onVv); vv.addEventListener("scroll", onVv); requestAnimationFrame(onVv);
+  }
+
+  // ---- an error message sits under the field it is about ----
+  // Each form keeps one message line beside its button. When a check fails the form puts the cursor in the field
+  // that is wrong; this moves the line under that field and marks the field, and puts the line back when it clears.
+  document.querySelectorAll(".err[id]").forEach(err=>{
+    const home = err.parentNode, next = err.nextSibling, scope = (home.closest && home.closest("form")) || home; let bad = null;
+    const unmark = ()=>{ if(bad){ bad.removeAttribute("aria-invalid"); if(bad.getAttribute("aria-describedby")===err.id) bad.removeAttribute("aria-describedby"); bad = null; } };
+    const goHome = ()=>{ if(err.parentNode!==home && home.isConnected) home.insertBefore(err, next && next.parentNode===home ? next : null); };
+    const sync = ()=>{
+      unmark();
+      if(!err.textContent.trim()){ goHome(); return; }
+      const a = document.activeElement, fld = a && a.matches && a.matches("input, select, textarea") && scope.contains(a) ? a.closest(".fld, .auth-fld") : null;
+      if(!fld){ goHome(); return; }
+      if(err.parentNode!==fld) fld.append(err);
+      bad = a; a.setAttribute("aria-invalid","true"); a.setAttribute("aria-describedby", err.id);
+    };
+    try{ new MutationObserver(sync).observe(err, {childList:true, characterData:true, subtree:true}); }catch(_){}
+    // typing in the marked field clears its message; the form checks again on the next save
+    scope.addEventListener("input", (ev)=>{ if(bad && ev.target===bad && err.textContent) err.textContent = ""; });
+  });
+
+  // ---- no connection: say so, and say what still works ----
+  function syncNet(){
+    const b = $("net-banner"); if(!b) return;
+    const off = navigator.onLine===false; b.hidden = !off;
+    if(off) $("net-banner-t").textContent = !isLocalMode ? "ইন্টারনেট নেই। সংযোগ ফিরলে পেজ নিজেই আবার চেষ্টা করবে।"
+      : isCloudAccount() ? "ইন্টারনেট নেই। সংযোগ ফিরলে ক্লাউড সিঙ্ক আবার চালু হবে; ততক্ষণ অ্যাপটা খোলা রাখুন।"
+      : "ইন্টারনেট নেই। লাইভ দাম আসবে না, তবে আপনার লেখা এই ডিভাইসেই জমা থাকছে।";
+  }
+  addEventListener("online", syncNet); addEventListener("offline", syncNet);
+
+  // ---- everything that opens on top of the page, in stacking order, for the back button (see ovSync) ----
+  OVERLAYS.push(
+    {isOpen:()=>document.body.classList.contains("sheet-open"), close:()=>setSheet(false), box:()=>$("tx-sheet")},
+    {isOpen:()=>document.body.classList.contains("qc-open"), close:()=>setQcSheet(false), box:()=>$("qc-card")},
+    {isOpen:()=>!$("more-sheet").hidden, close:()=>setMore(false), box:()=>$("more-sheet")},
+    {isOpen:()=>!$("auth-modal").hidden && !document.body.classList.contains("gated"), close:()=>$("auth-close").click(), box:()=>$("auth-modal")},
+    {isOpen:()=>!$("bell-pop").hidden, close:()=>$("bell-btn").click()},
+    {isOpen:()=>document.body.classList.contains("ai-open"), close:()=>$("ai-close").click(), box:()=> isPhone() ? $("ai-drawer") : null},
+    {isOpen:()=>!$("pdf-modal").hidden, close:()=>$("pdf-close").click(), box:()=>$("pdf-modal")},
+    {isOpen:()=>!$("plan-modal").hidden, close:()=>closePlans(), box:()=>$("plan-modal")},
+    {isOpen:()=>!$("lightbox").hidden, close:()=>$("lb-close").click(), box:()=>$("lightbox")},
+    {isOpen:()=>!!rowMenu, close:()=>closeRowMenu()}
+  );
+  // ---- keyboard: Tab stays inside the sheet or window that is open on top (box above), and closing it
+  //      hands the focus back to the button that opened it ----
+  let ovSeen = 0; const ovFrom = [];
+  function ovFocus(){
+    const n = ovOpenList().length;
+    while(ovSeen < n){ ovSeen++; ovFrom.push(document.activeElement); }
+    if(ovSeen > n){
+      let from = null; while(ovSeen > n){ ovSeen--; from = ovFrom.pop() || from; }
+      setTimeout(()=>{
+        const a = document.activeElement;
+        if(a && a!==document.body && a.getClientRects().length && !a.closest("[inert]")) return;   // something else already has the focus
+        if(from && from.isConnected && from.getClientRects().length && !/^(INPUT|TEXTAREA|SELECT)$/.test(from.tagName)){ try{ from.focus({preventScroll:true}); }catch(_){} }
+      }, 0);
+    }
+  }
+  function ovBox(){
+    if(document.body.classList.contains("gated")) return null;
+    const open = ovOpenList();
+    for(let i = open.length-1; i>=0; i--){ const b = open[i].box ? open[i].box() : null; if(b) return b; }
+    return null;
+  }
+  document.addEventListener("keydown", (e)=>{
+    if(e.key!=="Tab" || e.altKey || e.ctrlKey || e.metaKey) return;
+    const box = ovBox(); if(!box) return;
+    const stops = [...box.querySelectorAll('a[href], button, input, select, textarea, summary, [tabindex]')].filter(n=>{
+      if(n.disabled || n.tabIndex < 0 || !n.getClientRects().length || n.closest("[inert]") || getComputedStyle(n).visibility==="hidden") return false;
+      // a group of radio buttons is one stop: the chosen one
+      if(n.type==="radio" && !n.checked && n.name && [...box.querySelectorAll('input[type="radio"]')].some(x=>x.name===n.name && x.checked)) return false;
+      return true;
+    });
+    if(!stops.length) return;
+    const first = stops[0], last = stops[stops.length-1], a = document.activeElement;
+    if(!box.contains(a)){ e.preventDefault(); (e.shiftKey ? last : first).focus(); }
+    else if(!e.shiftKey && a===last){ e.preventDefault(); first.focus(); }
+    else if(e.shiftKey && a===first){ e.preventDefault(); last.focus(); }
+  });
+  try{
+    const mo = new MutationObserver(()=>{ ovSync(); ovFocus(); });
+    mo.observe(document.body, {attributes:true, attributeFilter:["class"], childList:true});
+    ["more-sheet","auth-modal","bell-pop","pdf-modal","plan-modal","lightbox"].forEach(id=>{ const n = $(id); if(n) mo.observe(n, {attributes:true, attributeFilter:["hidden"]}); });
+  }catch(_){}
+
+  hmReady = true; renderHomeExtras(); syncScrollHints(); syncNet();
+
   // ===== background scenes (settings → ব্যাকগ্রাউন্ড): drawn with CSS gradients only =====
   function applyBg(k){ const r = document.documentElement; if(k) r.setAttribute("data-bg", k); else r.removeAttribute("data-bg"); if($("set-bg")) $("set-bg").value = k || ""; }
 
@@ -7074,7 +7871,7 @@ p.err:empty, p.help:empty, .ai-key-help:empty { display: none; }
   const BELL_KEY = "tk-bell-v1";
   const bellRead = ()=>{ try{ return JSON.parse(localStorage.getItem(scopedKey(BELL_KEY,"bell-v1"))||"{}") || {}; }catch(_){ return {}; } };
   const bellSave = (r)=>{ try{ localStorage.setItem(scopedKey(BELL_KEY,"bell-v1"), JSON.stringify(r)); }catch(_){} };
-  function bellGo(view, mode, extra){ return ()=>{ setView(view); if(mode) setCashMode(mode); if(extra) extra(); const p = $("view-"+view); if(p) window.scrollTo({top: Math.max(0, p.getBoundingClientRect().top + window.scrollY - 80), behavior:"smooth"}); }; }
+  function bellGo(view, mode, extra){ return ()=>{ setView(view); if(mode) setCashMode(mode); if(extra) extra(); const p = $("view-"+view); if(p) window.scrollTo({top: Math.max(0, p.getBoundingClientRect().top + window.scrollY - 80), behavior:smoothB()}); }; }
   function bellItems(){
     const out = [], now = Date.now(), t = todayStr(), m = t.slice(0,7);
     let X; try{ X = xData(); }catch(_){ return out; }
@@ -7277,15 +8074,15 @@ p.err:empty, p.help:empty, .ai-key-help:empty { display: none; }
         flushUl();
         return frag;
       }
-      function addMsg(role, text){
+      function addMsg(role, text, still){
         const box = el("div",{class:"ai-msg "+(role==="user"?"u":"m")});
         if(role==="user") box.textContent = text;
         else box.append(formatAiNode(text));
         msgsBox.append(box);
-        msgsBox.scrollTop = msgsBox.scrollHeight;
+        if(!still) msgsBox.scrollTop = msgsBox.scrollHeight;
         return box;
       }
-      addMsg("model", "স্বাগতম! আমি আপনার **টাকার খাতা এআই সহকারী**।\nআপনার পোর্টফোলিও, কয়েন, অন্যান্য সম্পদ, দৈনিক আয়-ব্যয় কিংবা পাওনা-দেনা নিয়ে যেকোনো প্রশ্ন করুন। চাইলে ওপরে **এপিআই কী** বাটনে গুগল এআই স্টুডিও-র জেমিনি কী-ও যুক্ত করতে পারেন।");
+      addMsg("model", "স্বাগতম! আমি আপনার **টাকার খাতা এআই সহকারী**।\nআপনার পোর্টফোলিও, কয়েন, অন্যান্য সম্পদ, দৈনিক আয়-ব্যয় কিংবা পাওনা-দেনা নিয়ে যেকোনো প্রশ্ন করুন। চাইলে ওপরে **এপিআই কী** বাটনে গুগল এআই স্টুডিও-র জেমিনি কী-ও যুক্ত করতে পারেন।", true);
 
       function buildAiContext(){
         const L = current(), R = compute(L, null), D = dispCur();
@@ -7471,6 +8268,7 @@ p.err:empty, p.help:empty, .ai-key-help:empty { display: none; }
       cashTouchedKey = ()=> userPrefix() + "cash-touched";
       accountScope = ()=> authUser ? ("u-" + authUser.uid + "-") : "";
       isSignedIn = ()=> !!authUser;
+      isCloudAccount = ()=> !!(authUser && authUser.mode==="firebase");
       onSettingsGate = ()=>{ toast("সেটিংস ব্যবহার করতে আগে লগইন করুন"); setAuthOpen(true); };
       if($("auth-btn")) $("auth-btn").hidden = false;
       if($("who")) $("who").hidden = true;
@@ -8109,6 +8907,7 @@ p.err:empty, p.help:empty, .ai-key-help:empty { display: none; }
         syncAuthUi();
         gateSync();
         loadPlan();
+        syncNet();
       }
 
       // 6. Auth Modal & Topbar UI Controller
@@ -8176,6 +8975,10 @@ p.err:empty, p.help:empty, .ai-key-help:empty { display: none; }
         $("auth-pass").autocomplete = isUp ? "new-password" : "current-password";
         $("auth-submit").textContent = isUp ? "নতুন অ্যাকাউন্ট খুলুন" : "লগইন করুন";
         $("auth-err").textContent = "";
+        // the other way in, in words, right under the button; and the card's heading follows the choice
+        $("auth-switch-q").textContent = isUp ? "আগে থেকেই অ্যাকাউন্ট আছে?" : "অ্যাকাউন্ট নেই?";
+        $("auth-switch").textContent = isUp ? "লগইন করুন" : "নতুন অ্যাকাউন্ট খুলুন";
+        if(!authUser) $("auth-title").textContent = isUp ? "নতুন অ্যাকাউন্ট খুলুন" : "লগইন করুন";
       }
       function gateSync(){
         const g = !authUser, modal = $("auth-modal"), slot = $("gate-slot");
@@ -8214,12 +9017,13 @@ p.err:empty, p.help:empty, .ai-key-help:empty { display: none; }
         setAuthOpen(false);
         setView("settings");
         const p = $("view-settings");
-        if(p){ const y = p.getBoundingClientRect().top + window.scrollY - 80; window.scrollTo({top: Math.max(0, y), behavior: "smooth"}); }
+        if(p){ const y = p.getBoundingClientRect().top + window.scrollY - 80; window.scrollTo({top: Math.max(0, y), behavior:smoothB()}); }
       });
       $("auth-scrim").addEventListener("click", ()=> setAuthOpen(false));
       document.addEventListener("keydown", (e)=>{ if(e.key==="Escape" && !$("auth-modal").hidden) setAuthOpen(false); });
       $("auth-tab-login").addEventListener("click", ()=> setAuthMode("login"));
       $("auth-tab-signup").addEventListener("click", ()=> setAuthMode("signup"));
+      $("auth-switch").addEventListener("click", ()=>{ setAuthMode(authMode==="signup" ? "login" : "signup"); (authMode==="signup" ? $("auth-name") : $("auth-email")).focus({preventScroll:true}); });
       $("auth-pass-toggle").addEventListener("click", ()=>{
         const inp = $("auth-pass"), show = inp.type === "password";
         inp.type = show ? "text" : "password";
@@ -8647,13 +9451,15 @@ p.err:empty, p.help:empty, .ai-key-help:empty { display: none; }
 
       // 9. PWA Offline Worker & Android Install Prompt
       let deferredInstall = null;
+      // "পরে" is remembered on this device for two weeks, so the offer does not come back on every visit
+      const PWA_SNOOZE = "tk-pwa-snooze", pwaSnoozed = ()=>{ try{ return +localStorage.getItem(PWA_SNOOZE) > Date.now(); }catch(_){ return false; } };
       if("serviceWorker" in navigator && !window.Capacitor && location.protocol.startsWith("http")){
         navigator.serviceWorker.register("./sw.js").catch(()=>{});
       }
       window.addEventListener("beforeinstallprompt", (e)=>{
         e.preventDefault();
         deferredInstall = e;
-        if($("pwa-banner") && !matchMedia("(display-mode: standalone)").matches) $("pwa-banner").hidden = false;
+        if($("pwa-banner") && !matchMedia("(display-mode: standalone)").matches && !pwaSnoozed()) $("pwa-banner").hidden = false;
       });
       window.addEventListener("appinstalled", ()=>{
         deferredInstall = null;
@@ -8667,7 +9473,7 @@ p.err:empty, p.help:empty, .ai-key-help:empty { display: none; }
         deferredInstall = null;
         $("pwa-banner").hidden = true;
       });
-      if($("pwa-dismiss-btn")) $("pwa-dismiss-btn").addEventListener("click", ()=>{ $("pwa-banner").hidden = true; });
+      if($("pwa-dismiss-btn")) $("pwa-dismiss-btn").addEventListener("click", ()=>{ $("pwa-banner").hidden = true; try{ localStorage.setItem(PWA_SNOOZE, String(Date.now() + 14*864e5)); }catch(_){} });
     }
 
     initAiAssistant();
