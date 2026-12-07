@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>টাকার খাতা</title>
-<meta name="theme-color" content="#1a3329">
+<meta name="theme-color" id="theme-color" content="#f5f9fc">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="টাকার খাতা">
@@ -93,7 +93,7 @@
 html, body { overflow-x: clip; }
 html { scrollbar-color: var(--color-muted) var(--color-paper); }
 body { margin: 0; background: var(--color-paper); color: var(--color-ink); font-family: var(--font-body); font-size: var(--text-md); line-height: 1.55; -webkit-font-smoothing: antialiased; caret-color: var(--color-accent); font-synthesis: none; }
-body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: var(--z-sticky-nav); background: var(--color-paper); }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: var(--sat); z-index: var(--z-sticky-nav); background: var(--color-paper); }
 ::selection { background: color-mix(in oklab, var(--color-accent) 30%, transparent); color: var(--color-ink); }
 :focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
 h1, h2, h3 { margin: 0; font-family: var(--font-display); font-weight: var(--display-weight); letter-spacing: var(--tracking-display); line-height: 1.15; overflow-wrap: break-word; min-width: 0; text-wrap: balance; }
@@ -106,8 +106,8 @@ button, input, select { font: inherit; color: inherit; }
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 /* shell */
-.topbar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: var(--z-sticky-nav); background: color-mix(in oklab, var(--color-paper) 88%, transparent); -webkit-backdrop-filter: blur(var(--glass-blur)); backdrop-filter: blur(var(--glass-blur)); border-bottom: var(--rule-hair) solid var(--color-rule); }
-.bar-in, .wrap, .foot { width: 100%; max-width: var(--container); margin-inline: auto; padding-left: max(var(--gutter), env(safe-area-inset-left, 0px)); padding-right: max(var(--gutter), env(safe-area-inset-right, 0px)); }
+.topbar { position: sticky; top: var(--sat); z-index: var(--z-sticky-nav); background: color-mix(in oklab, var(--color-paper) 88%, transparent); -webkit-backdrop-filter: blur(var(--glass-blur)); backdrop-filter: blur(var(--glass-blur)); border-bottom: var(--rule-hair) solid var(--color-rule); }
+.bar-in, .wrap, .foot { width: 100%; max-width: var(--container); margin-inline: auto; padding-left: max(var(--gutter), var(--sal)); padding-right: max(var(--gutter), var(--sar)); }
 .bar-in { display: flex; align-items: center; justify-content: space-between; gap: var(--space-md); min-height: 64px; }
 .brand { display: flex; align-items: center; gap: var(--space-sm); }
 .coin-mark { width: 32px; height: 32px; border-radius: var(--radius-pill); display: grid; place-items: center; background: var(--color-accent); color: var(--color-accent-ink); font-size: var(--text-lg); box-shadow: inset 0 1px 0 color-mix(in oklab, var(--color-light) 35%, transparent); }
@@ -272,7 +272,7 @@ button, input, select { font: inherit; color: inherit; }
   .split-t tr.sum td { font-size: var(--text-md); }
 }
 @media (max-width: 40rem) { .tally.as-tally { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-.panel, .as-form { scroll-margin-top: calc(84px + env(safe-area-inset-top, 0px)); }
+.panel, .as-form { scroll-margin-top: calc(84px + var(--sat)); }
 .as-form { padding: var(--space-md); border-radius: var(--radius-inner); background: var(--color-tint); }
 .as-form h3 { font-size: var(--text-md); }
 .as-list { display: grid; }
@@ -318,7 +318,7 @@ button, input, select { font: inherit; color: inherit; }
 .ph-tile:hover { opacity: 0.85; }
 .ph-tile:active { opacity: 0.7; }
 .ph-tile.broken img { visibility: hidden; }
-.lightbox { position: fixed; inset: 0; z-index: var(--z-modal); display: grid; place-items: center; padding: max(var(--space-md), env(safe-area-inset-top, 0px)) max(var(--space-md), env(safe-area-inset-right, 0px)) max(var(--space-md), env(safe-area-inset-bottom, 0px)) max(var(--space-md), env(safe-area-inset-left, 0px)); background: color-mix(in oklab, var(--color-shade) 90%, transparent); }
+.lightbox { position: fixed; inset: 0; z-index: var(--z-modal); display: grid; place-items: center; padding: max(var(--space-md), var(--sat)) max(var(--space-md), var(--sar)) max(var(--space-md), var(--sab)) max(var(--space-md), var(--sal)); background: color-mix(in oklab, var(--color-shade) 90%, transparent); }
 .lb-inner { width: min(960px, 100%); max-height: 100%; display: grid; gap: var(--space-sm); }
 .lb-top { display: flex; justify-content: space-between; align-items: center; font-size: var(--text-sm); }
 .lb-stage { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: var(--space-xs); }
@@ -534,32 +534,32 @@ form { display: grid; gap: var(--space-md); }
 .al-item .t b { font-weight: 400; font-family: var(--font-display); font-size: var(--text-md); }
 .al-item .t span { font-size: var(--text-sm); color: var(--color-muted); }
 .al-item.done .t b { color: var(--color-ink-2); }
-.toast { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(var(--space-lg) + env(safe-area-inset-bottom, 0px)); z-index: var(--z-toast); padding: var(--space-sm) var(--space-lg); border-radius: var(--radius-pill); background: var(--color-paper-3); color: var(--color-ink); box-shadow: var(--shadow-pop); font-size: var(--text-sm); }
+.toast { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(var(--space-lg) + var(--sab)); z-index: var(--z-toast); padding: var(--space-sm) var(--space-lg); border-radius: var(--radius-pill); background: var(--color-paper-3); color: var(--color-ink); box-shadow: var(--shadow-pop); font-size: var(--text-sm); }
 .foot { padding-block: 0 var(--space-2xl); font-size: var(--text-xs); color: var(--color-muted); }
 .foot p { max-width: 75ch; }
 
 @media (max-width: 64rem) {
   .grid { grid-template-columns: minmax(0, 1fr); } .statement { grid-template-columns: minmax(0, 1fr); align-items: start; }
   .tabs { display: none; }
-  body { padding-bottom: calc(76px + env(safe-area-inset-bottom, 0px)); }
-  .dock { position: fixed; left: 0; right: 0; bottom: 0; z-index: var(--z-sticky-nav); display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); align-items: center; padding: var(--space-2xs) max(var(--space-xs), env(safe-area-inset-right, 0px)) calc(var(--space-2xs) + env(safe-area-inset-bottom, 0px)) max(var(--space-xs), env(safe-area-inset-left, 0px)); background: color-mix(in oklab, var(--color-paper) 96%, transparent); -webkit-backdrop-filter: blur(var(--glass-blur)); backdrop-filter: blur(var(--glass-blur)); border-top: var(--rule-hair) solid var(--color-rule); }
+  body { padding-bottom: calc(76px + var(--sab)); }
+  .dock { position: fixed; left: 0; right: 0; bottom: 0; z-index: var(--z-sticky-nav); display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); align-items: center; padding: var(--space-2xs) max(var(--space-xs), var(--sar)) calc(var(--space-2xs) + var(--sab)) max(var(--space-xs), var(--sal)); background: color-mix(in oklab, var(--color-paper) 96%, transparent); -webkit-backdrop-filter: blur(var(--glass-blur)); backdrop-filter: blur(var(--glass-blur)); border-top: var(--rule-hair) solid var(--color-rule); }
   .dock-btn { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--space-3xs); min-height: 56px; border: 0; background: none; color: var(--color-muted); font-size: var(--text-xs); cursor: pointer; transition: color var(--dur-short) var(--ease-out); }
   .dock-btn .ic { width: 22px; height: 22px; }
   .dock-btn:active { color: var(--color-ink); }
   .dock-btn[aria-current="page"] { color: var(--color-ink); }
   .dock-btn[aria-current="page"] .ic { color: var(--color-accent); }
   .dock-btn .count { position: absolute; top: var(--space-2xs); left: calc(50% + var(--space-xs)); }
-  .fab { position: fixed; right: max(var(--space-md), env(safe-area-inset-right, 0px)); bottom: calc(76px + var(--space-md) + env(safe-area-inset-bottom, 0px)); z-index: var(--z-sticky-nav); width: 56px; height: 56px; border: 0; border-radius: var(--radius-pill); display: grid; place-items: center; background: var(--color-accent); color: var(--color-accent-ink); cursor: pointer; box-shadow: inset 0 1px 0 color-mix(in oklab, var(--color-light) 35%, transparent), var(--shadow-pop); transition: background-color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out); }
+  .fab { position: fixed; right: max(var(--space-md), var(--sar)); bottom: calc(76px + var(--space-md) + var(--sab)); z-index: var(--z-sticky-nav); width: 56px; height: 56px; border: 0; border-radius: var(--radius-pill); display: grid; place-items: center; background: var(--color-accent); color: var(--color-accent-ink); cursor: pointer; box-shadow: inset 0 1px 0 color-mix(in oklab, var(--color-light) 35%, transparent), var(--shadow-pop); transition: background-color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out); }
   .fab .ic { width: 24px; height: 24px; }
   .fab:hover { background: var(--color-accent-hi); }
   .fab:active { transform: translateY(1px); }
-  .sheet { position: fixed; left: 0; right: 0; bottom: 0; z-index: var(--z-modal); max-height: 90dvh; overflow-y: auto; overscroll-behavior: contain; border-radius: var(--radius-card) var(--radius-card) 0 0; padding-left: max(var(--space-lg), env(safe-area-inset-left, 0px)); padding-right: max(var(--space-lg), env(safe-area-inset-right, 0px)); padding-bottom: calc(var(--space-lg) + env(safe-area-inset-bottom, 0px)); background: var(--color-paper-2); box-shadow: var(--glass-hi), var(--shadow-pop); transform: translateY(105%); visibility: hidden; transition: transform var(--dur-long) var(--ease-out), visibility 0s linear var(--dur-long); }
+  .sheet { position: fixed; left: 0; right: 0; bottom: 0; z-index: var(--z-modal); max-height: 90dvh; overflow-y: auto; overscroll-behavior: contain; border-radius: var(--radius-card) var(--radius-card) 0 0; padding-left: max(var(--space-lg), var(--sal)); padding-right: max(var(--space-lg), var(--sar)); padding-bottom: calc(var(--space-lg) + var(--sab)); background: var(--color-paper-2); box-shadow: var(--glass-hi), var(--shadow-pop); transform: translateY(105%); visibility: hidden; transition: transform var(--dur-long) var(--ease-out), visibility 0s linear var(--dur-long); }
   body.sheet-open .sheet { transform: none; visibility: visible; transition: transform var(--dur-long) var(--ease-out), visibility 0s; }
   .scrim { display: block; position: fixed; inset: 0; z-index: calc(var(--z-modal) - 1); background: color-mix(in oklab, var(--color-shade) 62%, transparent); }
   .scrim[hidden] { display: none; }
   #sheet-close { display: inline-flex; }
-  .toast { bottom: calc(92px + env(safe-area-inset-bottom, 0px)); }
-  body { padding-bottom: calc(152px + env(safe-area-inset-bottom, 0px)); }
+  .toast { bottom: calc(92px + var(--sab)); }
+  body { padding-bottom: calc(152px + var(--sab)); }
 }
 @media (max-width: 40rem) {
   :root { --gutter: 16px; --gap-columns: 16px; }
@@ -874,7 +874,7 @@ body.ai-open .ai-drawer { transform: none; visibility: visible; transition: tran
 .ai-msg.m li { margin: 2px 0; }
 .ai-msg.m strong { color: var(--color-accent-deep); font-weight: 600; }
 @media (prefers-color-scheme: dark) { .ai-msg.m strong { color: var(--color-accent-hi); } }
-.ai-foot { display: flex; gap: var(--space-xs); align-items: flex-end; padding: var(--space-sm) var(--space-lg) calc(var(--space-md) + env(safe-area-inset-bottom, 0px)); border-top: var(--rule-hair) solid var(--color-rule); background: var(--color-paper-2); }
+.ai-foot { display: flex; gap: var(--space-xs); align-items: flex-end; padding: var(--space-sm) var(--space-lg) calc(var(--space-md) + var(--sab)); border-top: var(--rule-hair) solid var(--color-rule); background: var(--color-paper-2); }
 .ai-foot textarea { flex: 1; min-height: 40px; max-height: 120px; resize: none; border: 1px solid var(--color-muted); border-radius: var(--radius-inner); background: var(--surface); padding: var(--space-xs) var(--space-sm); font: inherit; font-size: var(--text-sm); line-height: 1.45; color: var(--color-ink); }
 .ai-foot textarea:focus { outline: 2px solid var(--color-focus); outline-offset: -2px; }
 .ai-voice-bar { display: flex; align-items: center; justify-content: space-between; gap: var(--space-xs); padding: 6px var(--space-lg); border-top: var(--rule-hair) solid var(--color-row); background: var(--color-accent-soft); color: var(--color-ink); font-size: var(--text-xs); }
@@ -1219,7 +1219,7 @@ tbody tr { transition: background-color var(--dur-micro) var(--ease-out); }
   .wrap { padding-left: calc(var(--gutter) + 236px); }
   .tabs {
     position: fixed; z-index: var(--z-raised);
-    top: calc(68px + env(safe-area-inset-top, 0px) + 24px);
+    top: calc(68px + var(--sat) + 24px);
     left: calc(max(0px, (100vw - var(--container)) / 2) + var(--gutter));
     width: 212px; flex-direction: column; align-items: stretch; gap: 4px;
     padding: 10px; border-radius: 24px; overflow: visible;
@@ -1234,8 +1234,8 @@ tbody tr { transition: background-color var(--dur-micro) var(--ease-out); }
 /* phones and tablets: a floating glass dock and a gradient action button */
 @media (max-width: 64rem) {
   .dock {
-    left: max(12px, env(safe-area-inset-left, 0px)); right: max(12px, env(safe-area-inset-right, 0px));
-    bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+    left: max(12px, var(--sal)); right: max(12px, var(--sar));
+    bottom: calc(10px + var(--sab));
     padding: 6px; border: 0; border-radius: 26px;
     background: color-mix(in oklab, var(--surface) 78%, transparent);
     -webkit-backdrop-filter: blur(24px) saturate(1.8); backdrop-filter: blur(24px) saturate(1.8);
@@ -1245,10 +1245,10 @@ tbody tr { transition: background-color var(--dur-micro) var(--ease-out); }
   .dock-btn .ic { transition: transform var(--dur-short) var(--ease-out); }
   .dock-btn[aria-current="page"] { color: var(--color-ink); background: color-mix(in oklab, var(--color-accent) 13%, transparent); }
   .dock-btn[aria-current="page"] .ic { color: var(--color-accent); transform: translateY(-1px) scale(1.08); }
-  .fab { border-radius: 20px; background: var(--grad-brand); color: #fff; bottom: calc(86px + env(safe-area-inset-bottom, 0px)); box-shadow: 0 16px 34px -12px color-mix(in oklab, var(--violet) 70%, transparent), inset 0 1px 0 oklch(100% 0 0 / 0.3); }
+  .fab { border-radius: 20px; background: var(--grad-brand); color: #fff; bottom: calc(86px + var(--sab)); box-shadow: 0 16px 34px -12px color-mix(in oklab, var(--violet) 70%, transparent), inset 0 1px 0 oklch(100% 0 0 / 0.3); }
   .fab:hover { background: var(--grad-brand); }
   .sheet { border-radius: 28px 28px 0 0; }
-  .toast { bottom: calc(100px + env(safe-area-inset-bottom, 0px)); }
+  .toast { bottom: calc(100px + var(--sab)); }
 }
 @media (max-width: 40rem) {
   .panel { padding: 18px; }
@@ -1260,7 +1260,7 @@ tbody tr { transition: background-color var(--dur-micro) var(--ease-out); }
 /* ===== PDF builder ===== */
 body.pdf-open { overflow: hidden; }
 .pdf-scrim { position: fixed; inset: 0; z-index: calc(var(--z-toast) - 2); background: color-mix(in oklab, var(--color-shade, #000) 52%, transparent); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); animation: tkFadeIn 200ms var(--ease-out) both; }
-.pdf-modal { position: fixed; z-index: calc(var(--z-toast) - 1); inset: max(18px, env(safe-area-inset-top, 0px)) 18px 18px; max-width: 1380px; margin-inline: auto; display: grid; grid-template-rows: auto auto minmax(0, 1fr) auto; overflow: hidden; border-radius: 28px; background: var(--color-paper); box-shadow: 0 0 0 1px var(--color-rule), 0 40px 100px -30px oklch(10% 0.03 262 / 0.6); animation: tkFadeUp 320ms var(--ease-out) both; }
+.pdf-modal { position: fixed; z-index: calc(var(--z-toast) - 1); inset: max(18px, var(--sat)) 18px 18px; max-width: 1380px; margin-inline: auto; display: grid; grid-template-rows: auto auto minmax(0, 1fr) auto; overflow: hidden; border-radius: 28px; background: var(--color-paper); box-shadow: 0 0 0 1px var(--color-rule), 0 40px 100px -30px oklch(10% 0.03 262 / 0.6); animation: tkFadeUp 320ms var(--ease-out) both; }
 .pdf-head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-md); padding: 16px 20px; border-bottom: 1px solid var(--color-rule); background: var(--surface); }
 .pdf-head-t { display: flex; align-items: center; gap: 14px; min-width: 0; }
 .pdf-head-t h2 { font-size: 1.25rem; }
@@ -1275,7 +1275,7 @@ body.pdf-open { overflow: hidden; }
 .pdf-page { display: block; width: min(100%, 680px); height: auto; border-radius: 6px; background: #fff; box-shadow: 0 0 0 1px oklch(20% 0.02 260 / 0.08), 0 24px 50px -24px oklch(20% 0.04 262 / 0.45); animation: tkFadeUp 300ms var(--ease-out) both; }
 .pdf-skel { width: min(100%, 680px); aspect-ratio: 1 / 1.414; border-radius: 6px; background: linear-gradient(90deg, var(--color-tint) 20%, var(--color-tint-2) 50%, var(--color-tint) 80%); background-size: 220% 100%; animation: tkShimmer 1.3s linear infinite; }
 .pdf-empty { padding: 60px 0; color: var(--color-muted); text-align: center; }
-.pdf-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 12px 20px calc(12px + env(safe-area-inset-bottom, 0px)); border-top: 1px solid var(--color-rule); background: var(--surface); }
+.pdf-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 12px 20px calc(12px + var(--sab)); border-top: 1px solid var(--color-rule); background: var(--surface); }
 .pdf-status { font-size: var(--text-sm); color: var(--color-muted); }
 .pdf-acts { display: flex; gap: 8px; flex-wrap: wrap; margin-left: auto; }
 .pdf-grp { border-radius: 18px; background: var(--surface); box-shadow: 0 0 0 1px var(--color-rule); }
@@ -1324,7 +1324,7 @@ body.pdf-open { overflow: hidden; }
   .pdf-body[data-tab="opts"] .pdf-prev, .pdf-body[data-tab="prev"] .pdf-opts { display: none; }
   .pdf-opts { border-right: 0; padding: 12px 14px; }
   .pdf-prev { padding: 16px 12px; }
-  .pdf-head { padding: calc(12px + env(safe-area-inset-top, 0px)) 14px 12px; }
+  .pdf-head { padding: calc(12px + var(--sat)) 14px 12px; }
   .pdf-head-t small { display: none; }
   .pdf-foot { padding-inline: 14px; }
   .pdf-status { width: 100%; }
@@ -1455,15 +1455,15 @@ body.no-search .cash-period { grid-column: 1; }
 @media (max-width: 520px) { .bell-pop { top: 58px; right: 12px; left: 12px; width: auto; } }
 
 /* background scenes (settings → ব্যাকগ্রাউন্ড), gradients only */
-:root[data-bg="plain"] body { background-image: none; }
-:root[data-bg="dawn"] body { background-image:
+:root[data-bg="plain"] body::after { background-image: none; }
+:root[data-bg="dawn"] body::after { background-image:
   radial-gradient(120vw 60vh at 50% 112%, color-mix(in oklab, oklch(78% 0.15 55) 42%, transparent), transparent 70%),
   radial-gradient(70vw 40vh at 50% 104%, color-mix(in oklab, oklch(82% 0.13 85) 40%, transparent), transparent 70%),
   linear-gradient(180deg, color-mix(in oklab, oklch(80% 0.07 240) 26%, transparent), transparent 55%); }
-:root[data-bg="dusk"] body { background-image:
+:root[data-bg="dusk"] body::after { background-image:
   radial-gradient(90vw 50vh at 80% 108%, color-mix(in oklab, oklch(70% 0.17 40) 40%, transparent), transparent 70%),
   linear-gradient(180deg, color-mix(in oklab, oklch(45% 0.14 290) 30%, transparent) 0%, color-mix(in oklab, oklch(62% 0.15 330) 22%, transparent) 55%, color-mix(in oklab, oklch(75% 0.14 55) 26%, transparent) 100%); }
-:root[data-bg="night"] body { background-image:
+:root[data-bg="night"] body::after { background-image:
   radial-gradient(1.4px 1.4px at 12% 18%, color-mix(in oklab, oklch(95% 0.03 90) 90%, transparent) 50%, transparent 51%),
   radial-gradient(1.2px 1.2px at 64% 9%, color-mix(in oklab, oklch(95% 0.03 90) 80%, transparent) 50%, transparent 51%),
   radial-gradient(1.6px 1.6px at 86% 30%, color-mix(in oklab, oklch(95% 0.03 90) 85%, transparent) 50%, transparent 51%),
@@ -1471,15 +1471,15 @@ body.no-search .cash-period { grid-column: 1; }
   radial-gradient(60px 60px at 82% 12%, color-mix(in oklab, oklch(96% 0.04 95) 70%, transparent), transparent 70%),
   linear-gradient(180deg, color-mix(in oklab, oklch(30% 0.09 265) 55%, transparent), color-mix(in oklab, oklch(42% 0.1 280) 25%, transparent) 70%, transparent);
   background-size: 260px 260px, 330px 330px, 410px 410px, 190px 190px, auto, auto; background-repeat: repeat, repeat, repeat, repeat, no-repeat, no-repeat; }
-:root[data-bg="river"] body { background-image:
+:root[data-bg="river"] body::after { background-image:
   repeating-radial-gradient(160% 60% at 50% 140%, transparent 0 28px, color-mix(in oklab, oklch(62% 0.11 220) 16%, transparent) 28px 30px),
   linear-gradient(180deg, transparent 30%, color-mix(in oklab, oklch(70% 0.1 210) 22%, transparent)); }
-:root[data-bg="nakshi"] body { background-image:
+:root[data-bg="nakshi"] body::after { background-image:
   repeating-linear-gradient(45deg, color-mix(in oklab, var(--color-accent) 10%, transparent) 0 1.5px, transparent 1.5px 22px),
   repeating-linear-gradient(-45deg, color-mix(in oklab, var(--color-accent) 10%, transparent) 0 1.5px, transparent 1.5px 22px),
   radial-gradient(circle at 50% 50%, color-mix(in oklab, oklch(70% 0.14 25) 18%, transparent) 0 2.5px, transparent 3px);
   background-size: auto, auto, 31.1px 31.1px; }
-:root[data-bg="paddy"] body { background-image:
+:root[data-bg="paddy"] body::after { background-image:
   radial-gradient(14vw 14vw at 84% 14%, color-mix(in oklab, oklch(88% 0.13 90) 55%, transparent), transparent 70%),
   repeating-linear-gradient(176deg, transparent 0 34px, color-mix(in oklab, oklch(62% 0.14 140) 12%, transparent) 34px 52px),
   linear-gradient(180deg, color-mix(in oklab, oklch(85% 0.06 220) 20%, transparent) 0 45%, color-mix(in oklab, oklch(66% 0.14 140) 26%, transparent) 45% 100%); }
@@ -1585,7 +1585,7 @@ p.err:empty, p.help:empty, .ai-key-help:empty { display: none; }
 }
 @media (min-width: 64.01rem) {
   /* the side column follows the page instead of leaving an empty strip under it */
-  .grid > aside.col { position: sticky; top: calc(84px + env(safe-area-inset-top, 0px)); }
+  .grid > aside.col { position: sticky; top: calc(84px + var(--sat)); }
   /* the daily entry form uses the full panel width: two fields per row */
   .cash-form { max-width: none; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--space-md); }
   .cash-form > .seg, .cash-form > .err, .cash-form > .backup-row, .cash-form > #c-wallet-fld { grid-column: 1 / -1; }
@@ -1792,10 +1792,10 @@ body.privacy .hm-stat dd, body.privacy .hm-ent-amt, body.privacy .hm-chip b { fi
 .qc-card .panel-h { flex-wrap: nowrap; }
 @media (min-width: 64.01rem) { #qc-close { display: none; } }
 @media (max-width: 64rem) {
-  #qc-card { position: fixed; left: 0; right: 0; bottom: var(--kb, 0px); z-index: var(--z-modal); max-height: calc(100dvh - var(--kb, 0px) - 12px); overflow-y: auto; overscroll-behavior: contain; margin: 0; border-radius: 28px 28px 0 0; padding: var(--space-md) max(var(--space-md), env(safe-area-inset-right, 0px)) 0 max(var(--space-md), env(safe-area-inset-left, 0px)); background: var(--sheet-bg); box-shadow: 0 0 0 1px var(--color-rule), var(--shadow-pop); -webkit-backdrop-filter: none; backdrop-filter: none; animation: none; transform: translateY(105%); visibility: hidden; transition: transform var(--dur-long) var(--ease-out), visibility 0s linear var(--dur-long); }
+  #qc-card { position: fixed; left: 0; right: 0; bottom: var(--kb, 0px); z-index: var(--z-modal); max-height: calc(100dvh - var(--kb, 0px) - 12px); overflow-y: auto; overscroll-behavior: contain; margin: 0; border-radius: 28px 28px 0 0; padding: var(--space-md) max(var(--space-md), var(--sar)) 0 max(var(--space-md), var(--sal)); background: var(--sheet-bg); box-shadow: 0 0 0 1px var(--color-rule), var(--shadow-pop); -webkit-backdrop-filter: none; backdrop-filter: none; animation: none; transform: translateY(105%); visibility: hidden; transition: transform var(--dur-long) var(--ease-out), visibility 0s linear var(--dur-long); }
   #qc-card[hidden] { display: grid !important; }
   body.qc-open #qc-card { transform: none; visibility: visible; transition: transform var(--dur-long) var(--ease-out), visibility 0s; }
-  #qc-card .qc-foot { position: sticky; bottom: 0; z-index: 3; margin: 0 calc(-1 * var(--space-md)); padding: var(--space-sm) var(--space-md) calc(var(--space-sm) + env(safe-area-inset-bottom, 0px)); background: var(--sheet-bg); box-shadow: 0 -1px 0 var(--color-rule); }
+  #qc-card .qc-foot { position: sticky; bottom: 0; z-index: 3; margin: 0 calc(-1 * var(--space-md)); padding: var(--space-sm) var(--space-md) calc(var(--space-sm) + var(--sab)); background: var(--sheet-bg); box-shadow: 0 -1px 0 var(--color-rule); }
   body.qc-open .fab, body.more-open .fab { visibility: hidden; }
   #qc-sum { display: none; }
   /* the page already leaves room for the dock and the + button, so the footer needs no second gap */
@@ -1808,7 +1808,7 @@ body.privacy .hm-stat dd, body.privacy .hm-ent-amt, body.privacy .hm-chip b { fi
 
 /* ---- 9. the "আরও" sheet and its scrim ---- */
 .ov-scrim { position: fixed; inset: 0; z-index: calc(var(--z-modal) - 1); background: color-mix(in oklab, var(--color-shade) 55%, transparent); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); animation: tkFadeIn 200ms var(--ease-out) both; }
-.more-sheet { position: fixed; z-index: var(--z-modal); left: 0; right: 0; bottom: 0; max-height: min(92dvh, 720px); overflow-y: auto; overscroll-behavior: contain; display: grid; gap: var(--space-xs); padding: var(--space-md) max(var(--space-md), env(safe-area-inset-right, 0px)) calc(var(--space-md) + env(safe-area-inset-bottom, 0px)) max(var(--space-md), env(safe-area-inset-left, 0px)); border-radius: 28px 28px 0 0; background: var(--sheet-bg); box-shadow: 0 0 0 1px var(--color-rule), var(--shadow-pop); animation: tkSheetUp 320ms var(--ease-out) both; }
+.more-sheet { position: fixed; z-index: var(--z-modal); left: 0; right: 0; bottom: 0; max-height: min(92dvh, 720px); overflow-y: auto; overscroll-behavior: contain; display: grid; gap: var(--space-xs); padding: var(--space-md) max(var(--space-md), var(--sar)) calc(var(--space-md) + var(--sab)) max(var(--space-md), var(--sal)); border-radius: 28px 28px 0 0; background: var(--sheet-bg); box-shadow: 0 0 0 1px var(--color-rule), var(--shadow-pop); animation: tkSheetUp 320ms var(--ease-out) both; }
 @keyframes tkSheetUp { from { transform: translateY(48px); opacity: 0; } to { transform: none; opacity: 1; } }
 .more-sheet .panel-h { flex-wrap: nowrap; }
 .more-list { display: grid; gap: 2px; }
@@ -1843,7 +1843,7 @@ body.privacy .hm-stat dd, body.privacy .hm-ent-amt, body.privacy .hm-chip b { fi
 @keyframes tkToastDrop { from { opacity: 0; transform: translateY(-10px) scale(0.97); } to { opacity: 1; transform: none; } }
 .toast-act { flex: none; min-height: 36px; margin-right: calc(-1 * var(--space-xs)); padding: 0 var(--space-sm); border: 0; border-radius: 999px; background: oklch(100% 0 0 / 0.16); color: inherit; font: inherit; font-size: var(--text-sm); cursor: pointer; }
 .toast-act:hover { background: oklch(100% 0 0 / 0.26); }
-@media (max-width: 64rem) { .toast { top: calc(var(--vvt, 0px) + env(safe-area-inset-top, 0px) + 10px); bottom: auto; } }
+@media (max-width: 64rem) { .toast { top: calc(var(--vvt, 0px) + var(--sat) + 10px); bottom: auto; } }
 .pwa-note { padding-block: var(--space-xs); }
 body[data-view]:not([data-view="home"]) .pwa-note { display: none; }
 .net-note { border-left: 3px solid var(--color-loss); }
@@ -2007,6 +2007,32 @@ body.viewing .grid { grid-template-columns: minmax(0, 1fr); }
 .share-code > span:first-child { font-size: var(--text-sm); color: var(--color-ink-2); }
 .share-code b { font-weight: 400; font-size: var(--text-lg); letter-spacing: 0.06em; margin-right: auto; overflow-wrap: anywhere; }
 .share-code b.none { font-size: var(--text-sm); letter-spacing: 0; color: var(--color-muted); }
+/* ===== phone: the status-bar area, the top bar and the page background =====
+ * --sat and friends: how much room the phone's own bars take. The Android app writes --safe-area-inset-* itself
+ * (env() is not reliable in every WebView); in a browser the env() value is used. */
+:root { --sat: var(--safe-area-inset-top, env(safe-area-inset-top, 0px)); --sab: var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px)); --sal: var(--safe-area-inset-left, env(safe-area-inset-left, 0px)); --sar: var(--safe-area-inset-right, env(safe-area-inset-right, 0px)); }
+/* the top bar itself reaches up under the status bar, so nothing scrolls behind the clock and the battery */
+.topbar { top: 0; padding-top: var(--sat); }
+html { scroll-padding-top: calc(84px + var(--sat)); }
+body::before { display: none; }
+body.gated::before { display: block; background: var(--color-paper); }
+/* the colour wash (and a chosen background scene) sits on its own fixed layer: a phone does not hold a fixed
+ * background on the page itself, it stretches it over the whole length of the page and drags it along */
+body { background-image: none; background-attachment: scroll; }
+body::after { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background-image:
+    radial-gradient(900px 520px at 0% -10%, color-mix(in oklab, var(--color-accent) 13%, transparent), transparent 70%),
+    radial-gradient(800px 520px at 100% 0%, color-mix(in oklab, var(--violet) 10%, transparent), transparent 70%),
+    radial-gradient(700px 600px at 60% 110%, color-mix(in oklab, var(--cyan) 8%, transparent), transparent 70%); }
+/* on a phone the bar is nearly solid: text sliding under a see-through bar reads as a bar that does not belong */
+@media (max-width: 64rem) { .topbar { background: color-mix(in oklab, var(--color-paper) 93%, transparent); } }
+/* one tap on the home page */
+.hm-quick { display: grid; gap: var(--space-2xs); min-width: 0; }
+.hm-quick .lbl { margin: 0; }
+.hm-quick .quick-chip.in small { color: var(--color-gain); }
+/* the red of a "delete" button, a shade stronger against its own surface (dark theme was just under the reading line) */
+.btn.danger { color: color-mix(in oklab, var(--color-accent-2) 78%, var(--color-ink)); }
+body.viewing .hm-quick { display: none; }
 </style>
 </head>
 <body>
@@ -2097,6 +2123,7 @@ body.viewing .grid { grid-template-columns: minmax(0, 1fr); }
           <button type="button" class="btn hm-add" id="hm-add-out"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg>ব্যয় লিখুন</button>
           <button type="button" class="btn ghost hm-add" id="hm-add-in"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg>আয় লিখুন</button>
         </div>
+        <div class="hm-quick" id="hm-quick" hidden><span class="lbl" id="hm-quick-h">এক ট্যাপে লিখুন</span><div class="quick-strip" id="hm-quick-strip" role="group" aria-labelledby="hm-quick-h"></div></div>
         <div class="hm-recent" id="hm-recent"></div>
         <div class="hm-debts" id="hm-debts" hidden></div>
       </section>
@@ -7073,6 +7100,27 @@ body.viewing .grid { grid-template-columns: minmax(0, 1fr); }
     const X = xData(); const c = [...X.cats.in, ...X.cats.out].find(x=>x && x.id===k);
     return c ? c.name : "অন্যান্য";
   }
+  // ---- the browser's own bar, and the phone's status bar in the app, take the page's colour (light or dark) ----
+  function chromeColor(){
+    try{
+      const c = document.createElement("canvas"); c.width = c.height = 1; const x = c.getContext("2d");
+      x.fillStyle = "#010203"; x.fillStyle = getComputedStyle(document.body).backgroundColor;
+      if(x.fillStyle==="#010203") return null;   // a browser that cannot read this colour keeps the bar it has
+      x.fillRect(0, 0, 1, 1); const d = x.getImageData(0, 0, 1, 1).data;
+      return {hex:"#"+[d[0], d[1], d[2]].map(v=>v.toString(16).padStart(2,"0")).join(""), dark:(0.2126*d[0] + 0.7152*d[1] + 0.0722*d[2]) < 128};
+    }catch(_){ return null; }
+  }
+  function syncChrome(){
+    const c = chromeColor(); if(!c) return;
+    const m = $("theme-color"); if(m && m.getAttribute("content")!==c.hex) m.setAttribute("content", c.hex);
+    // phone app: when the page is drawn under the status bar, its icons must be readable on the page's colour
+    const C = window.Capacitor, SB = C && typeof C.isNativePlatform==="function" && C.isNativePlatform() && C.Plugins && C.Plugins.SystemBars;
+    if(SB && typeof SB.setStyle==="function" && parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--safe-area-inset-top")) > 0){
+      try{ const p = SB.setStyle({style: c.dark ? "DARK" : "LIGHT"}); if(p && typeof p.catch==="function") p.catch(()=>{}); }catch(_){}
+    }
+  }
+  try{ const dm = window.matchMedia("(prefers-color-scheme: dark)"); if(dm.addEventListener) dm.addEventListener("change", ()=>setTimeout(syncChrome, 60)); }catch(_){}
+  [700, 2500].forEach(ms=>setTimeout(syncChrome, ms));   // the app tells the page the height of the status bar a moment after it opens
   // ---- per-device view settings ----
   function uiPrefs(){ try{ return JSON.parse(localStorage.getItem("tk-ui")||"{}") || {}; }catch(_){ return {}; } }
   function setUiPref(k, v){ const p = uiPrefs(); if(v===undefined || v===null || v==="" || v===false) delete p[k]; else p[k] = v; try{ localStorage.setItem("tk-ui", JSON.stringify(p)); }catch(_){} applyUi(); }
@@ -7087,7 +7135,7 @@ body.viewing .grid { grid-template-columns: minmax(0, 1fr); }
     if($("set-pctbar")) $("set-pctbar").checked = !!p.pctbar;
     document.body.classList.toggle("no-search", !!p.nosearch);
     if($("set-search")) $("set-search").checked = !p.nosearch;
-    applyBg(p.bg || "");
+    applyBg(p.bg || ""); syncChrome();
   }
   // ---- the extra document: watch it, and write through the same queue as the months ----
   function watchCashX(){ cashMonthsCache = null; cashxRanRepeats = false;
@@ -7146,11 +7194,15 @@ body.viewing .grid { grid-template-columns: minmax(0, 1fr); }
   }
   function allEntriesCached(){ return cashMonthsCache && cashMonthsCache.book===CASH_BOOK ? [].concat(...Object.values(cashMonthsCache.byMonth)) : null; }
   // ---- adding an entry from code (quick entry, repeat, transfers into a wallet) ----
-  function addCashEntry(e, msg){
+  function addCashEntry(e, msg, undo){
     const m = e.date.slice(0,7);
     if(cashDemo() && !isLocalMode){ DEMO_CASH.push(e); renderCash(); toast("উদাহরণে যোগ হলো (সংরক্ষিত নয়)"); return; }
     if(isLocalMode) markTouched();
-    cashWrite(m, (doc)=>{ if(!doc.entries.some(x=>x && x.id===e.id)) doc.entries.push(e); }).then(ok=>{ if(ok!==false && msg) toast(msg); });
+    cashWrite(m, (doc)=>{ if(!doc.entries.some(x=>x && x.id===e.id)) doc.entries.push(e); }).then(ok=>{
+      if(ok===false || !msg) return;
+      // a one-tap entry can be taken back from the same message: it goes to the trash like any deleted entry
+      toast(msg, undo ? {text:"বাতিল", fn:()=>cashWrite(m, (doc)=>{ const x = doc.entries.find(y=>y && y.id===e.id); if(x) x.del = Date.now(); }).then(k=>{ if(k!==false) toast("লেখাটা বাতিল হলো, ট্র্যাশে আছে"); })} : undefined);
+    });
   }
   // ---- editing ----
   function startCashEdit(e){
@@ -7165,6 +7217,42 @@ body.viewing .grid { grid-template-columns: minmax(0, 1fr); }
     renderCash(); focusCashForm();
   }
   function endCashEdit(){ if(cashEditing) rcField("c"); cashEditing = null; $("c-submit").textContent = "খাতায় লিখুন"; $("c-cancel").hidden = true; }
+  // ---- one tap on the home page: the saved quick entries first, then what is written most often ----
+  const quickKey = (q)=> [q.type, q.cat, String(q.note||"").trim(), cr2(+q.amount)].join("|");
+  var quickPrev = null;   // last month's entries, read once, so the chips are not empty on the first days of a month
+  function quickPrevList(){
+    const m = shiftMonth(todayStr().slice(0,7), -1);
+    if(quickPrev && quickPrev.col===cashCol && quickPrev.book===CASH_BOOK && quickPrev.m===m) return quickPrev.list;
+    const mine = quickPrev = {col:cashCol, book:CASH_BOOK, m, list:[]};
+    try{ cashCol.doc("cash-"+CASH_BOOK+"-"+m).get().then(s=>{ if(quickPrev!==mine) return; mine.list = (s && s.exists) ? validCashEntries(s.data()) : []; if(mine.list.length) renderHomeQuick(); }).catch(()=>{}); }catch(_){}
+    return mine.list;
+  }
+  function quickChips(){
+    const out = xData().quick.filter(q=>q && +q.amount>0).map(q=>({type:q.type==="in" ? "in" : "out", cat:q.cat, note:q.note||"", amount:+q.amount, wallet:q.wallet||""})).slice(0,8);
+    if(out.length>=6 || cashDemo()) return out;
+    const seen = new Set(out.map(quickKey)), by = {};
+    (allEntriesCached() || validCashEntries(cashDoc).concat(quickPrevList())).forEach(e=>{
+      if(!e || e.del || !(+e.amount>0) || (e.type!=="in" && e.type!=="out") || (e.cur && e.cur!==CASH_CUR) || /^r/.test(String(e.id))) return;   // what a repeat wrote by itself does not count
+      const k = quickKey(e); if(seen.has(k)) return;
+      const g = by[k] || (by[k] = {n:0, ts:0, e}); g.n++; if((+e.ts||0) >= g.ts){ g.ts = +e.ts||0; g.e = e; }
+    });
+    const all = Object.values(by), add = (g)=>out.push({type:g.e.type, cat:g.e.cat, note:g.e.note||"", amount:+g.e.amount, wallet:g.e.wallet||""});
+    all.filter(g=>g.n>=2).sort((a,b)=> b.n-a.n || b.ts-a.ts).slice(0, 6-out.length).forEach(add);
+    // a new ledger has nothing written twice yet: the latest entries stand in, so one tap works from the first day
+    if(out.length<3) all.filter(g=>g.n<2).sort((a,b)=> b.ts-a.ts).slice(0, 3-out.length).forEach(add);
+    return out;
+  }
+  function renderHomeQuick(){
+    const box = $("hm-quick"), strip = $("hm-quick-strip"); if(!box || !strip) return;
+    const Q = (viewOnly || !cashCol) ? [] : quickChips();
+    box.hidden = !Q.length;
+    strip.replaceChildren(...Q.map(q=>{
+      const name = q.note || catName(q.cat), kind = q.type==="in" ? "আয়" : "ব্যয়";
+      return el("button",{class:"quick-chip "+q.type, type:"button", "aria-label":kind+" লিখুন: "+name+", "+moneyCur(q.amount, CASH_CUR), onclick:()=>{
+        addCashEntry({id:xid("c"), type:q.type, amount:q.amount, cur:CASH_CUR, cat:q.cat, note:q.note, date:todayStr(), time:nowHM(), ts:Date.now(), ...(q.wallet ? {wallet:q.wallet} : {})}, kind+" লেখা হলো: "+name+" · "+moneyCur(q.amount, CASH_CUR), true);
+      }}, el("span",{text:name}), el("small",{text:(q.type==="in" ? "+" : "−")+moneyCur(q.amount, CASH_CUR)}));
+    }));
+  }
   // ---- quick entries: one tap adds a saved entry for now ----
   function renderQuickStrip(){
     const s = $("quick-strip"); if(!s) return;
@@ -8657,8 +8745,13 @@ body.viewing .grid { grid-template-columns: minmax(0, 1fr); }
   var hmReady = false, hmWorth = null, hmShowDemo = false;
   function startGet(){ try{ return localStorage.getItem(scopedKey("tk-start","start")) || ""; }catch(_){ return ""; } }
   function startSet(v){ try{ localStorage.setItem(scopedKey("tk-start","start"), v); }catch(_){} }
+  // "#add-out" / "#add-in": the app icon's shortcut. The form opens once the ledger is open; the mark leaves the address at once.
+  var pendingAdd = null;
+  try{ const hm = /^#add-(in|out)$/.exec(location.hash); if(hm){ pendingAdd = hm[1]; history.replaceState(null, "", location.pathname + location.search); } }catch(_){}
   function renderHomeExtras(){
     if(!hmReady || !$("hm-month")) return;
+    if(pendingAdd && cashCol && !viewOnly && !document.body.classList.contains("gated")){ const k = pendingAdd; pendingAdd = null; setTimeout(()=>setQcSheet(true, k), 150); }
+    renderHomeQuick();
     const nowM = todayStr().slice(0,7), today = todayStr(), demo = cashDemo(), example = demo && !isLocalMode;
     // a new account on the website or the app starts at zero; the examples with their tag are for the claude.ai preview only
     const list = example ? DEMO_CASH.filter(e=>e.date.slice(0,7)===cashMonth) : demo ? [] : validCashEntries(cashDoc);

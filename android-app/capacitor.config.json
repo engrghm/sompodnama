@@ -3,11 +3,14 @@
   "appName": "টাকার খাতা",
   "webDir": "www",
   "android": {
-    "backgroundColor": "#f7f4ec",
+    "backgroundColor": "#f5f9fc",
     "allowMixedContent": false,
     "captureInput": true
   },
   "plugins": {
+    "SystemBars": {
+      "initialViewportFitValueHint": "cover"
+    },
     "FirebaseAuthentication": {
       "skipNativeAuth": true,
       "providers": [

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- the page's background when the phone is in dark mode -->
+    <color name="paper">#060A13</color>
+</resources>
