@@ -1,8 +1,10 @@
 rules_version = '2';
 
 // টাকার খাতা: Firebase console → Firestore Database → Rules-এ এই পুরো লেখা বসিয়ে Publish করুন।
-// - users/fb_<uid>/...  : প্রত্যেকে শুধু নিজের হিসাব পড়তে-লিখতে পারবে।
-// - ent/<uid>           : ট্রায়াল আর প্যাকেজ। ব্যবহারকারী শুধু একবার ট্রায়াল শুরু করতে পারে; প্যাকেজ চালু করতে পারে শুধু অ্যাডমিন।
+// - users/fb_<uid>/...  : প্রত্যেকে শুধু নিজের হিসাব পড়তে-লিখতে পারবে। মালিক যাঁদের অনুমতি দিয়েছেন (সর্বোচ্চ ২ জন) তাঁরা শুধু পড়তে পারবেন, লিখতে নয়।
+// - shares/fb_<uid>     : কে কে এই খাতা দেখতে পারবে তার তালিকা (সর্বোচ্চ ২ জন)। শুধু খাতার মালিক বদলাতে পারেন।
+// - viewerCodes/<কোড>   : প্রত্যেকের নিজের "দর্শক কোড"। কোড জানা থাকলে তবেই সেটা কার, তা জানা যায়; তালিকা ধরে খোঁজা যায় না।
+// - ent/<uid>         : ট্রায়াল আর প্যাকেজ। ব্যবহারকারী শুধু একবার ট্রায়াল শুরু করতে পারে; প্যাকেজ চালু করতে পারে শুধু অ্যাডমিন।
 // - trialUsed/<email>   : একই ইমেইলে (বা মোবাইল নম্বরে) দ্বিতীয়বার ট্রায়াল ঠেকায় (অ্যাকাউন্ট মুছে নতুন খুললেও); uid রাখে, যাতে অ্যাডমিন ইমেইল দিয়ে প্যাকেজ চালু করতে পারেন।
 // - payReqs/<id>        : ওয়েবসাইটে বিকাশ বা নগদে টাকা পাঠিয়ে দেওয়া প্যাকেজের অনুরোধ।
 // - playBuys/<token>    : অ্যান্ড্রয়েড অ্যাপে Google Play দিয়ে কেনা প্যাকেজ, যাচাইয়ের অপেক্ষায়।
@@ -22,8 +24,44 @@ service cloud.firestore {
     function myEmail() { return hasEmail() ? request.auth.token.email.lower() : request.auth.token.phone_number; }
     function planOk(p) { return p in ['life', 'y10', 'y1', 'm3']; }
 
+    // view-only sharing: is the signed-in person on this owner's list of people allowed to look?
+    function isViewerOf(userDoc) {
+      return exists(/databases/$(database)/documents/shares/$(userDoc))
+        && request.auth.uid in get(/databases/$(database)/documents/shares/$(userDoc)).data.viewers;
+    }
+
     match /users/{userDoc}/{document=**} {
-      allow read, write: if signedIn() && userDoc == 'fb_' + request.auth.uid;
+      // the owner reads and writes; a listed viewer only reads (the owner's own requests never reach the second check)
+      allow read: if signedIn() && (userDoc == 'fb_' + request.auth.uid || isViewerOf(userDoc));
+      allow write: if signedIn() && userDoc == 'fb_' + request.auth.uid;
+    }
+
+    match /shares/{userDoc} {
+      // the owner sees their own list; a listed viewer can see that they are on it, and find the ledgers shared with them
+      allow get: if signedIn() && (userDoc == 'fb_' + request.auth.uid || request.auth.uid in resource.data.viewers);
+      allow list: if signedIn() && request.auth.uid in resource.data.viewers;
+      // only the owner writes the list, and never more than two people on it
+      allow create, update: if signedIn() && userDoc == 'fb_' + request.auth.uid
+        && request.resource.data.keys().hasOnly(['viewers', 'info', 'owner', 'at'])
+        && request.resource.data.viewers is list
+        && request.resource.data.viewers.size() <= 2;
+      allow delete: if signedIn() && userDoc == 'fb_' + request.auth.uid;
+    }
+
+    match /viewerCodes/{code} {
+      // whoever was handed a code can look up whose it is; nobody can list other people's codes
+      allow get: if signedIn();
+      allow list: if signedIn() && resource.data.uid == request.auth.uid;
+      allow create: if signedIn()
+        && request.resource.data.uid == request.auth.uid
+        && code.matches('^[A-Z2-9]{8,16}$')
+        && request.resource.data.keys().hasOnly(['uid', 'name', 'at'])
+        && request.resource.data.name is string && request.resource.data.name.size() <= 80;
+      allow update: if signedIn() && resource.data.uid == request.auth.uid
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.keys().hasOnly(['uid', 'name', 'at'])
+        && request.resource.data.name is string && request.resource.data.name.size() <= 80;
+      allow delete: if signedIn() && resource.data.uid == request.auth.uid;
     }
 
     match /config/admins {

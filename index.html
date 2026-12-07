@@ -1961,6 +1961,52 @@ button.trend-col:focus-visible { outline: 2px solid var(--color-focus); outline-
 .al-list > .empty { padding-block: var(--space-sm); }
 /* the install note shows on the home page only; elsewhere it must not keep an empty row open above the page */
 body[data-view]:not([data-view="home"]) .notes:not(:has(> :not([hidden]):not(.pwa-note))) { display: none; }
+/* auto sync (coin page): one slim bar; the connections, the add form and the "look before it is written" list open under it */
+.sync { display: grid; gap: var(--space-xs); min-width: 0; padding: var(--space-sm) var(--space-md); border-radius: var(--radius-inner); background: var(--surface); box-shadow: 0 0 0 1px var(--color-rule); }
+.sync-bar { display: flex; align-items: center; justify-content: space-between; gap: var(--space-xs) var(--space-sm); flex-wrap: wrap; }
+.sync-t { display: flex; align-items: center; gap: var(--space-xs); min-width: 0; flex: 1 1 220px; }
+.sync-t > span { display: grid; min-width: 0; }
+.sync-t b, .sync-row-t b, .sync-pr-c b { font-weight: 400; }
+.sync-t small, .sync-row-t small, .sync-pr-c small { font-size: var(--text-xs); color: var(--color-muted); overflow-wrap: anywhere; }
+.sync-acts { display: flex; gap: var(--space-xs); flex-wrap: wrap; }
+#sync-now[aria-busy="true"] .ic { animation: spin 0.9s linear infinite; }
+.sync-body { display: grid; gap: var(--space-sm); padding-top: var(--space-sm); border-top: 1px solid var(--color-row); }
+.sync-list { display: grid; gap: var(--space-xs); }
+.sync-row { display: flex; align-items: center; justify-content: space-between; gap: var(--space-xs) var(--space-sm); flex-wrap: wrap; padding: var(--space-xs) var(--space-sm); border-radius: var(--radius-inner); background: var(--color-tint); }
+.sync-row-t { display: grid; min-width: 0; flex: 1 1 140px; }
+.sync-row-t b { overflow-wrap: anywhere; }
+.sync-row.warn .sync-st { color: var(--color-accent-2); }
+.sync-row-a { display: flex; align-items: center; gap: var(--space-xs); }
+.sync-form { display: grid; gap: var(--space-sm); padding: var(--space-md); border-radius: var(--radius-inner); background: var(--color-tint); }
+.sync-form h3 { font-size: var(--text-md); }
+.sync-form .seg { max-width: 440px; }
+.sync-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: var(--space-sm); }
+.secret { -webkit-text-security: disc; }
+.sync-prev { display: grid; gap: var(--space-xs); padding: var(--space-sm); border-radius: var(--radius-inner); background: var(--color-accent-soft); color: var(--color-ink); font-size: var(--text-sm); }
+.sync-rows { display: grid; gap: 2px; max-height: 340px; overflow: auto; }
+.sync-pr { display: grid; grid-template-columns: minmax(5.5em, auto) minmax(0, 1fr) auto; gap: var(--space-xs); align-items: center; padding: var(--space-2xs) var(--space-xs); border-radius: 8px; background: var(--surface); }
+.sync-pr-c { display: grid; min-width: 0; }
+.sync-pr-v { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.sync-pr.buy .sync-pr-t, .sync-pr.income .sync-pr-t { color: var(--color-gain); }
+.sync-pr.sell .sync-pr-t { color: var(--color-loss); }
+/* view-only sharing: the banner while someone else's ledger is on screen, and the two settings cards */
+.vw-banner { box-shadow: 0 0 0 1px color-mix(in oklab, var(--violet) 45%, var(--color-rule)); background: color-mix(in oklab, var(--violet) 8%, var(--surface)); }
+body.viewing .topbar { box-shadow: inset 0 3px 0 var(--violet), 0 1px 0 var(--color-rule); }
+body.viewing #view-settings .set-grid { display: none; }
+/* nothing can be written while looking at someone else's ledger, so the buttons that only open a "write" form are put away */
+body.viewing .fab, body.viewing .hm-acts, body.viewing .vchip.vadd, body.viewing #pl-pop, body.viewing #al-form, body.viewing .grid > aside.col { display: none; }
+body.viewing .grid { grid-template-columns: minmax(0, 1fr); }
+.share-list { display: grid; gap: var(--space-xs); }
+.share-list:empty { display: none; }
+.share-row { display: flex; align-items: center; justify-content: space-between; gap: var(--space-xs) var(--space-sm); flex-wrap: wrap; padding: var(--space-xs) var(--space-sm); border-radius: var(--radius-inner); background: var(--surface); box-shadow: 0 0 0 1px var(--color-rule); }
+.share-row > span:first-child { display: grid; min-width: 0; flex: 1 1 150px; }
+.share-row b { font-weight: 400; overflow-wrap: anywhere; }
+.share-row small { font-size: var(--text-xs); color: var(--color-muted); overflow-wrap: anywhere; }
+.share-add { display: grid; gap: var(--space-sm); }
+.share-code { display: flex; align-items: center; gap: var(--space-xs) var(--space-sm); flex-wrap: wrap; padding: var(--space-xs) var(--space-sm); border-radius: var(--radius-inner); background: var(--surface); box-shadow: 0 0 0 1px var(--color-rule); }
+.share-code > span:first-child { font-size: var(--text-sm); color: var(--color-ink-2); }
+.share-code b { font-weight: 400; font-size: var(--text-lg); letter-spacing: 0.06em; margin-right: auto; overflow-wrap: anywhere; }
+.share-code b.none { font-size: var(--text-sm); letter-spacing: 0; color: var(--color-muted); }
 </style>
 </head>
 <body>
@@ -2008,8 +2054,10 @@ body[data-view]:not([data-view="home"]) .notes:not(:has(> :not([hidden]):not(.pw
 
 <main class="wrap">
   <div class="notes">
+    <div class="note vw-banner" id="vw-banner" role="status" hidden><p><b>শুধু দেখা।</b> <span id="vw-banner-t"></span> এখানে কিছু লেখা, বদলানো বা মোছা যাবে না।</p><div class="backup-row"><button type="button" class="btn sm" id="vw-exit">নিজের খাতায় ফিরুন</button></div></div>
     <div class="note plan-banner" id="plan-banner" hidden><p id="plan-banner-t"></p><div class="backup-row"><button type="button" class="btn sm" id="plan-banner-btn">প্যাকেজ দেখুন</button></div></div>
     <div class="note pwa-note" id="pwa-banner" hidden><p><b>টাকার খাতা অ্যাপ।</b> ফোনে ইনস্টল করলে অফলাইনেও চলে।</p><div class="backup-row"><button type="button" class="btn sm" id="pwa-install-btn">ইনস্টল করুন</button><button type="button" class="btn ghost sm" id="pwa-dismiss-btn">পরে</button></div></div>
+    <div class="note pwa-note" id="share-note" hidden><p id="share-note-t"></p><div class="backup-row"><button type="button" class="btn sm" id="share-note-go">খাতা দেখুন</button><button type="button" class="btn ghost sm" id="share-note-x">লুকান</button></div></div>
     <div class="note" id="signin-banner" hidden><p><b>সংরক্ষণ বন্ধ।</b> হিসাব জমা রাখতে claude.ai-তে সাইন ইন করে পেজটা খুলুন।</p></div>
     <div class="note" id="slow-banner" hidden><p>খাতা এখনও লোড হয়নি। সংযোগ দেখুন, পেজ নিজেই আবার চেষ্টা করছে।</p></div>
     <div class="note net-note" id="net-banner" role="status" hidden><p id="net-banner-t"></p></div>
@@ -2223,6 +2271,41 @@ body[data-view]:not([data-view="home"]) .notes:not(:has(> :not([hidden]):not(.pw
           <ul class="pl-items" id="pl-items" aria-label="আমার প্ল্যাটফর্ম"></ul>
         </div>
       </section>
+      <section class="sync" id="sync-panel" aria-labelledby="sync-h" hidden>
+        <div class="sync-bar">
+          <span class="sync-t"><svg class="ic" aria-hidden="true"><use href="#i-refresh"/></svg><span><b id="sync-h">অটো সিঙ্ক</b><small id="sync-sum"></small></span></span>
+          <span class="sync-acts"><button class="btn ghost sm" type="button" id="sync-now" hidden><svg class="ic" aria-hidden="true"><use href="#i-refresh"/></svg><span>এখনই মিলান</span></button><button class="btn ghost sm" type="button" id="sync-toggle" aria-expanded="false" aria-controls="sync-body">সংযোগ যোগ করুন</button></span>
+        </div>
+        <p class="help" id="sync-note" role="status" hidden></p>
+        <div class="sync-prev" id="sync-prev" hidden></div>
+        <div class="sync-body" id="sync-body" hidden>
+          <p class="help" id="sync-help">এক্সচেঞ্জের <b>শুধু পড়ার (Read) API চাবি</b> বা ওয়ালেটের <b>ঠিকানা</b> যোগ করলে সেখানে জমা কয়েন নিজে থেকে এই খাতায় আসে। ব্যালান্স বাড়লে কেনা বা জমা, কমলে বিক্রি, আর এক সংযোগ থেকে আরেকটায় গেলে ট্রান্সফার হিসেবে লেনদেনে বসে, তাই লাভ-ক্ষতিও নিজে থেকে হিসাব হয়। চাবি শুধু এই ডিভাইসেই থাকে: ক্লাউডে, ব্যাকআপ ফাইলে বা অন্য কারও কাছে যায় না, আর লগআউট করলে মুছে যায়।</p>
+          <div class="sync-list" id="sync-list"></div>
+          <div class="set-row" id="sync-auto-row" hidden><span><b>নিজে থেকে মিলানো</b><small>অ্যাপ খোলা থাকলে আধা ঘণ্টা পরপর দেখে নেয়</small></span><label class="switch"><input type="checkbox" id="sync-auto" checked><span aria-hidden="true"></span><span class="visually-hidden">নিজে থেকে মিলানো</span></label></div>
+          <div class="backup-row" id="sync-add-row"><button class="btn sm" type="button" id="sync-add"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg>নতুন সংযোগ</button></div>
+          <form class="sync-form" id="sync-form" hidden novalidate>
+            <h3 id="sync-form-h">নতুন সংযোগ</h3>
+            <div class="seg" id="sync-kind" role="radiogroup" aria-label="কী যোগ করবেন">
+              <label><input type="radio" name="sync-kind" id="sync-k-ex" value="ex" checked><span>এক্সচেঞ্জ (API চাবি)</span></label>
+              <label><input type="radio" name="sync-kind" id="sync-k-w" value="wallet"><span>ওয়ালেটের ঠিকানা</span></label>
+            </div>
+            <div class="sync-grid" id="sync-ex-wrap">
+              <div class="fld"><label for="sync-ex">কোন এক্সচেঞ্জ</label><select id="sync-ex"></select></div>
+              <div class="fld"><label for="sync-key">API Key</label><input id="sync-key" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"></div>
+              <div class="fld"><label for="sync-sec">Secret Key</label><input id="sync-sec" class="secret" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"></div>
+              <div class="fld" id="sync-pass-w" hidden><label for="sync-pass">Passphrase</label><input id="sync-pass" class="secret" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"></div>
+            </div>
+            <div class="sync-grid" id="sync-w-wrap" hidden>
+              <div class="fld"><label for="sync-addr">ওয়ালেটের ঠিকানা</label><input id="sync-addr" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="যেমন: 0x…, bc1…, T…"></div>
+              <div class="fld"><label for="sync-chain">কোন নেটওয়ার্ক</label><select id="sync-chain"></select></div>
+            </div>
+            <div class="fld" id="sync-venue-w"><label for="sync-venue">খাতায় যে প্ল্যাটফর্মের নামে দেখাবে</label><input id="sync-venue" maxlength="40" autocomplete="off" list="sync-venues"><datalist id="sync-venues"></datalist></div>
+            <p class="help" id="sync-exnote"></p>
+            <p class="err" id="sync-err" role="alert"></p>
+            <div class="backup-row"><button class="btn" type="submit" id="sync-submit">যাচাই করে যোগ করুন</button><button class="btn ghost" type="button" id="sync-cancel">বাতিল</button></div>
+          </form>
+        </div>
+      </section>
       <section class="glass panel perf" id="perf" aria-labelledby="perf-h">
         <div class="panel-h">
           <div class="perf-title"><h2 id="perf-h">মূল্যের গতিপথ</h2>
@@ -2340,6 +2423,7 @@ body[data-view]:not([data-view="home"]) .notes:not(:has(> :not([hidden]):not(.pw
 
       <section class="glass panel" id="view-settings" hidden aria-labelledby="set-h">
         <div class="panel-h"><div><h2 id="set-h">সেটিংস</h2><small class="muted" id="set-owner"></small></div><button class="btn ghost sm" type="button" id="set-back">ফিরে যান</button></div>
+        <p class="demo-note" id="vw-set-note" hidden>অন্যের খাতা দেখার সময় সেটিংস বদলানো যায় না। নিচে তাঁর দামের অ্যালার্ম আর রিমাইন্ডারগুলো দেখা যাচ্ছে। নিজের সেটিংস পেতে আগে নিজের খাতায় ফিরুন।</p>
         <div class="set-grid">
         <div class="set-col">
         <div class="set-card">
@@ -2382,6 +2466,13 @@ body[data-view]:not([data-view="home"]) .notes:not(:has(> :not([hidden]):not(.pw
           </div>
         </div>
         </div>
+        <div class="set-card set-share" id="set-view" hidden>
+          <h3><svg class="ic" aria-hidden="true"><use href="#i-user"/></svg>অন্যের খাতা দেখা</h3>
+          <p class="help">কেউ তাঁর খাতা আপনাকে দেখাতে চাইলে নিচের কোডটা তাঁকে পাঠান। তিনি নিজের সেটিংসে কোডটা বসালে তাঁর খাতা এখানে চলে আসবে। কোডটা পাসওয়ার্ড নয়: এটা দিয়ে কেউ আপনার খাতায় ঢুকতে পারে না।</p>
+          <div class="share-code"><span>আমার দর্শক কোড</span><b id="vw-code"></b><span class="backup-row"><button class="btn ghost sm" type="button" id="vw-code-copy" hidden>কপি করুন</button><button class="btn sm" type="button" id="vw-code-make" hidden>কোড বানান</button></span></div>
+          <div class="share-list" id="vw-list"></div>
+          <p class="err" id="vw-err" role="alert"></p>
+        </div>
         </div>
         <div class="set-col">
         <div class="set-card" id="set-app">
@@ -2398,6 +2489,19 @@ body[data-view]:not([data-view="home"]) .notes:not(:has(> :not([hidden]):not(.pw
           <h3><svg class="ic" aria-hidden="true"><use href="#i-file"/></svg>PDF রিপোর্ট</h3>
           <p class="help">সম্পদ, কয়েন, আয়-ব্যয়, পাওনা-দেনা, বাজেট, সঞ্চয় — যেটা চান বেছে নিন। সময়, খাত, কলাম, রং, কাগজের মাপ, শিরোনাম, স্বাক্ষর, জলছাপ সব নিজের মতো। নিজের টেমপ্লেটও রেখে দেওয়া যায়।</p>
           <div class="backup-row"><button class="btn" type="button" data-pdf=""><svg class="ic" aria-hidden="true"><use href="#i-file"/></svg>PDF বানান</button><button class="btn ghost sm" type="button" data-pdf="cash">মাসিক আয়-ব্যয়</button><button class="btn ghost sm" type="button" data-pdf="port">পোর্টফোলিও</button></div>
+        </div>
+        <div class="set-card set-share" id="set-share" hidden>
+          <h3><svg class="ic" aria-hidden="true"><use href="#i-eye"/></svg>আমার খাতা কে দেখতে পারবে</h3>
+          <p class="help">আপনার পছন্দের সর্বোচ্চ দুজন মানুষকে আপনার পুরো খাতা শুধু দেখার অনুমতি দিতে পারেন, যেমন পরিবারের কেউ, যাতে আপনার অনুপস্থিতিতেও তাঁরা সব সম্পদের খোঁজ রাখতে পারেন। তাঁরা কিছু লিখতে, বদলাতে বা মুছতে পারবেন না, আর অনুমতি যেকোনো সময় তুলে নেওয়া যায়।</p>
+          <div class="share-list" id="share-list"></div>
+          <div class="share-add" id="share-add" hidden>
+            <div class="fld"><label for="share-code">তাঁর দর্শক কোড</label><input id="share-code" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="20" placeholder="যেমন K7M4-P2XQ"></div>
+            <div class="fld"><label for="share-label">সম্পর্ক বা নাম (নিজের মনে রাখার জন্য)</label><input id="share-label" autocomplete="off" maxlength="30" placeholder="যেমন স্ত্রী, বড় ছেলে"></div>
+            <p class="help">কোডটা তাঁর কাছ থেকে নিন: তিনি নিজের ফোনে টাকার খাতায় লগইন করে সেটিংসের "অন্যের খাতা দেখা" অংশে কোডটা পাবেন।</p>
+            <div class="backup-row"><button class="btn sm" type="button" id="share-find">কোড মিলিয়ে দেখুন</button></div>
+          </div>
+          <div class="restore-confirm" id="share-confirm" hidden><p id="share-confirm-t"></p><div class="backup-row"><button class="btn sm" type="button" id="share-yes">হ্যাঁ, অনুমতি দিন</button><button class="btn ghost sm" type="button" id="share-no">না</button></div></div>
+          <p class="err" id="share-err" role="alert"></p>
         </div>
         <div class="set-card set-del" id="set-del">
           <h3><svg class="ic" aria-hidden="true"><use href="#i-user"/></svg>অ্যাকাউন্ট</h3>
@@ -2848,6 +2952,11 @@ body[data-view]:not([data-view="home"]) .notes:not(:has(> :not([hidden]):not(.pw
   let ledger = null;        // the viewer's saved ledger, or null when empty / not loaded
   let docRef = null;        // db document ref, null when saving is unavailable
   let canSave = false;
+  // view only: the signed-in person is looking at a ledger someone else shared with them. Nothing may be
+  // written while this is true: every save stops here, the storage adapters refuse, and so do the server rules.
+  let viewOnly = false;
+  const VIEW_MSG = "এটা অন্যের খাতা: শুধু দেখার অনুমতি আছে";
+  function viewBlock(){ if(!viewOnly) return false; toast(VIEW_MSG); return true; }
   let isLocalMode = false, navFromPop = false;
   let isCloudAccount = ()=> false;
   // ---------- back button (website and phone app only: isLocalMode) ----------
@@ -3004,7 +3113,7 @@ body[data-view]:not([data-view="home"]) .notes:not(:has(> :not([hidden]):not(.pw
       const r = await mcp.callTool(CG,"search-coingecko",{query:sym,type:"coin"});
       const id = pickId(r && r.payload, sym);
       if(id){
-        if(isDemo() || !canSave){ demoIds[sym] = id; render(); }
+        if(isDemo() || !canSave || !canWrite()){ demoIds[sym] = id; render(); }   // a ledger that cannot be written keeps the id for this visit only
         else { const n = base(); n.ids = n.ids || {}; n.ids[sym] = id; save(n); }
       } else unresolvable.add(sym);
     }catch(e){ unresolvable.add(sym); if(e && e.code!=="tool_error") liveError(e); }
@@ -3151,7 +3260,7 @@ body[data-view]:not([data-view="home"]) .notes:not(:has(> :not([hidden]):not(.pw
     $("alarm-banner").hidden = false;
   }
   function checkAlerts(){
-    if(!alertsOn) return;
+    if(!alertsOn || viewOnly) return;   // someone else's alarms do not ring here, and are not marked as rung
     const today = todayStr();
     alerts.forEach(a=>{
       if(a.status!=="active") return;
@@ -3222,10 +3331,10 @@ body[data-view]:not([data-view="home"]) .notes:not(:has(> :not([hidden]):not(.pw
         else sub = "দাম আসছে…"; }
       const actions = el("div",{class:"tx-actions"});
       if(alConfirm===a.id){
-        actions.append("মুছবেন? ", el("button",{class:"btn danger sm",type:"button",onclick:async()=>{ alConfirm=null; try{ await alertsRef.doc(a.id).delete(); }catch(e){ toast("মোছা যায়নি"); } }},"হ্যাঁ"),
+        actions.append("মুছবেন? ", el("button",{class:"btn danger sm",type:"button",onclick:async()=>{ alConfirm=null; if(viewBlock()){ renderAlerts(); return; } try{ await alertsRef.doc(a.id).delete(); }catch(e){ toast("মোছা যায়নি"); } }},"হ্যাঁ"),
           el("button",{class:"btn ghost sm",type:"button",onclick:()=>{alConfirm=null;renderAlerts();}},"না"));
       } else {
-        if(done) actions.append(el("button",{class:"btn ghost sm",type:"button",onclick:async()=>{ try{ await alertsRef.doc(a.id).update({status:"active",triggeredAt:null,triggeredPrice:null}); }catch(e){ toast("চালু করা যায়নি"); } }},"আবার চালু"));
+        if(done) actions.append(el("button",{class:"btn ghost sm",type:"button",onclick:async()=>{ if(viewBlock()) return; try{ await alertsRef.doc(a.id).update({status:"active",triggeredAt:null,triggeredPrice:null}); }catch(e){ toast("চালু করা যায়নি"); } }},"আবার চালু"));
         actions.append(delMenu("অ্যালার্ম মুছুন",()=>{alConfirm=a.id;renderAlerts();}));
       }
       const ico = el("span",{class:"al-ico k-"+(a.kind||"date"),"aria-hidden":"true"}); ico.append(svgIcon(a.kind==="above" ? "sell" : a.kind==="below" ? "buy" : "cal"));
@@ -3340,12 +3449,14 @@ body[data-view]:not([data-view="home"]) .notes:not(:has(> :not([hidden]):not(.pw
   var plan = {kind:"free"};      // free | loading | trial | paid | expired | needGoogle
   var planHooks = {};            // filled by the website/app mode: google, requestPay, myRequests, adminList, adminApprove, adminReject, playBuy
   var planPick = "y1";
-  function canWrite(){ return !(plan.kind==="expired" || plan.kind==="needGoogle"); }
+  var shareHooks = null;         // filled by the website/app mode: refresh() loads who may view this ledger and whose ledgers this person may view
+  function planLocked(){ return plan.kind==="expired" || plan.kind==="needGoogle"; }
+  function canWrite(){ return !viewOnly && !planLocked(); }
   // blocks writes while locked; opens the plans window only when the person just tapped something, never for background saves
   function guardWrite(){
     if(canWrite()) return true;
     const ua = navigator.userActivation;
-    if(!ua || ua.isActive) openPlans();
+    if(!ua || ua.isActive){ if(viewOnly) toast(VIEW_MSG); else openPlans(); }
     return false;
   }
   if(/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__tkPlan = (p)=>setPlan(p.ent ? planFromEnt(p.ent) : p);
@@ -3376,10 +3487,11 @@ body[data-view]:not([data-view="home"]) .notes:not(:has(> :not([hidden]):not(.pw
     return "";
   }
   function paintPlanUi(){
-    const b = $("plan-banner"), locked = !canWrite();
-    document.body.classList.toggle("read-only", locked);
+    const b = $("plan-banner"), locked = planLocked();
+    document.body.classList.toggle("read-only", !canWrite()); document.body.classList.toggle("viewing", viewOnly);
     if(b){
-      const warn = locked || (plan.kind==="trial" && daysLeft(plan.trialEnd) <= 7);
+      // with someone else's ledger on screen the viewer's own package is not the subject
+      const warn = !viewOnly && (locked || (plan.kind==="trial" && daysLeft(plan.trialEnd) <= 7));
       b.hidden = !warn;
       if(warn){ $("plan-banner-t").textContent = planStatusText(); b.classList.toggle("lock", locked); }
     }
@@ -3395,7 +3507,7 @@ body[data-view]:not([data-view="home"]) .notes:not(:has(> :not([hidden]):not(.pw
   const isNativeApp = ()=>!!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
   function paintPlans(){
     const box = $("plan-modal"); if(!box) return;
-    const st = planStatusText(), locked = !canWrite();
+    const st = planStatusText(), locked = planLocked();
     const head = el("div",{class:"plan-h"}, el("h2",{id:"plan-title", text:"প্যাকেজ"}), (()=>{ const x = el("button",{type:"button", class:"btn ghost icon", id:"plan-close", "aria-label":"বন্ধ করুন"}); x.append(svgIcon("x")); x.addEventListener("click", closePlans); return x; })());
     const kids = [head];
     if(st) kids.push(el("p",{class:"plan-st"+(locked ? " lock" : plan.kind==="paid" ? " ok" : ""), text:st}));
@@ -3758,7 +3870,7 @@ body[data-view]:not([data-view="home"]) .notes:not(:has(> :not([hidden]):not(.pw
   attachVenuePicker($("pl-name"), $("pl-list"), ()=>{});
   $("pl-close").addEventListener("click",()=>{ setPlOpen(false); const b = document.querySelector(".vadd"); if(b) b.focus(); });
   $("pl-form").addEventListener("submit",(e)=>{
-    e.preventDefault(); const err = $("pl-err"); err.textContent = "";
+    e.preventDefault(); const err = $("pl-err"); err.textContent = ""; if(!guardWrite()) return;
     const name = $("pl-name").value.trim();
     if(!name){ err.textContent = "প্ল্যাটফর্মের নাম লিখুন বা তালিকা থেকে বেছে নিন।"; $("pl-name").focus(); return; }
     if(savedVenues().some(v=>vkey(v)===vkey(name))){ err.textContent = name+" আগেই আপনার তালিকায় আছে।"; return; }
@@ -3807,9 +3919,872 @@ body[data-view]:not([data-view="home"]) .notes:not(:has(> :not([hidden]):not(.pw
     renderPlatformList(groups);
   }
 
+  // ---------- auto sync: exchange API keys and wallet addresses (website and phone app only) ----------
+  // A connection is one exchange account (a read-only API key) or one wallet address. What it holds is read and
+  // compared with what the ledger says that platform holds; each difference becomes an ordinary transaction, so the
+  // coin table and the profit-loss book need nothing new. Rows made here carry an id that starts with "aj_"
+  // (a balance difference) or "at_" (a trade read from the exchange); they can be edited or deleted like any other.
+  // The list of connections (no secrets) is ledger.conns. API keys and secrets stay in this device's localStorage
+  // only: never in the cloud copy, the backup file, a PDF or the AI assistant, and they go when the person signs out.
+  const TK_API_RELAY = "";       // optional: the site owner's own relay, for exchanges that refuse browsers (see API-SYNC.md)
+  const SYNC_TRADES = true;      // also read spot trades made since the last sync, for their real prices
+  const SYNC_DUST = 1;           // a difference worth less than about one dollar is left alone
+  const SYNC_EVERY = 30*60000;   // the automatic check runs at most this often
+  const SYNC_MAX = 30;
+  const SYNC_EDGE = 3000;        // trades this close to the moment the balances were read are left to the balance comparison
+  const SYNC_STABLE = new Set(["USDT","USDC","FDUSD","DAI","BUSD","TUSD","USDE","USDD","PYUSD","USD1","USDP"]);
+  const SYNC_QUOTE = ["USDT","USDC","FDUSD"];
+  const SYNC_IDS = {FDUSD:"first-digital-usd", USDE:"ethena-usde", STETH:"staked-ether", WBTC:"wrapped-bitcoin", CBBTC:"coinbase-wrapped-btc", BUSD:"binance-usd", CAKE:"pancakeswap-token", AAVE:"aave", TUSD:"true-usd"};
+  const SYNC_TYPE_BN = {buy:"কেনা বা জমা", sell:"বিক্রি", transfer:"ট্রান্সফার", income:"আয়"};
+  const SYNC_PART_BN = {spot:"Spot", fund:"Funding", earn:"Earn"};
+
+  const syncKeysKey = ()=> scopedKey("tk-sync-keys", "sync-keys");
+  const syncLocalKey = ()=> scopedKey("tk-sync-state", "sync-state");
+  function syncKeys(){ try{ const o = JSON.parse(localStorage.getItem(syncKeysKey()) || "{}"); return o && typeof o==="object" ? o : {}; }catch(_){ return {}; } }
+  function setSyncKeys(o){ try{ if(Object.keys(o).length) localStorage.setItem(syncKeysKey(), JSON.stringify(o)); else localStorage.removeItem(syncKeysKey()); }catch(_){} }
+  function syncForgetKeys(){ try{ localStorage.removeItem(syncKeysKey()); }catch(_){} }
+  // what only this device knows: when each connection was last read here, what went wrong, and the on/off switch
+  function syncLocal(){ let o = null; try{ o = JSON.parse(localStorage.getItem(syncLocalKey()) || "null"); }catch(_){} o = o && typeof o==="object" ? o : {}; if(!o.st || typeof o.st!=="object") o.st = {}; return o; }
+  function setSyncLocal(o){ try{ localStorage.setItem(syncLocalKey(), JSON.stringify(o)); }catch(_){} }
+  function syncConnsOf(L){ return (L && Array.isArray(L.conns)) ? L.conns.filter(c=>c && typeof c.id==="string" && typeof c.venue==="string" && c.venue.trim() && (c.kind==="ex" ? !!SYNC_EX[c.ex] : c.kind==="wallet" ? !!(SYNC_CHAINS[c.chain] && typeof c.addr==="string") : false)) : []; }
+  const syncConns = ()=> syncConnsOf(ledger);
+  const syncSym = (s)=> String(s==null ? "" : s).toUpperCase().replace(/[^A-Z0-9.\-]/g,"").slice(0,12);
+  function addBal(bal, sym, q){ sym = syncSym(sym); q = Number(q); if(sym && q>0 && isFinite(q)) bal[sym] = (bal[sym]||0) + q; }
+  function syncHash(s){ let a = 2166136261, b = 5381; for(let i=0;i<s.length;i++){ const ch = s.charCodeAt(i); a = Math.imul(a ^ ch, 16777619); b = (Math.imul(b, 33) ^ ch) | 0; } return (a>>>0).toString(36) + (b>>>0).toString(36); }
+  const syncDay = (t)=>{ const d = new Date(t); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); };
+
+  // ---- how a request leaves the device ----
+  // phone app: the app's own HTTP (no browser rule in the way); website: straight from the page where the exchange
+  // allows it, else through the owner's relay if one is set; on this computer's test address, a stand-in server
+  const syncTestBase = ()=> (/^(localhost|127\.0\.0\.1)$/.test(location.hostname) && typeof window.__tkSyncBase==="string") ? window.__tkSyncBase : "";
+  const syncNative = ()=>{ const C = window.Capacitor; return !!(C && typeof C.isNativePlatform==="function" && C.isNativePlatform() && C.Plugins && C.Plugins.CapacitorHttp); };
+  function exWay(ex){ if(syncNative()) return "native"; if(syncTestBase()) return "test"; if(SYNC_EX[ex] && SYNC_EX[ex].cors) return "direct"; return TK_API_RELAY ? "relay" : ""; }
+  async function syncHttp(url, o){
+    o = o || {}; const method = o.method || "GET", headers = o.headers || {}; const tb = syncTestBase();
+    if(tb) url = tb + "/" + url.replace(/^https?:\/\//, "");
+    try{
+      if(o.way==="native" && syncNative()){
+        // the address goes out exactly as written here (it is already encoded, and the signature covers it as it stands)
+        const r = await window.Capacitor.Plugins.CapacitorHttp.request({url, method, headers, connectTimeout:20000, readTimeout:20000, shouldEncodeUrlParams:false});
+        let d = r ? r.data : null; if(typeof d==="string"){ try{ d = JSON.parse(d); }catch(_){} }
+        return {status: (r && +r.status) || 0, data: d};
+      }
+      if(o.way==="relay" && !tb) url = TK_API_RELAY + (TK_API_RELAY.includes("?") ? "&" : "?") + "u=" + encodeURIComponent(url);
+      const ac = new AbortController(), tm = setTimeout(()=>ac.abort(), 20000);
+      try{
+        const r = await fetch(url, {method, headers, credentials:"omit", cache:"no-store", referrerPolicy:"no-referrer", signal:ac.signal});
+        const text = await r.text(); let d = text; try{ d = JSON.parse(text); }catch(_){}
+        return {status:r.status, data:d};
+      } finally { clearTimeout(tm); }
+    }catch(e){ throw {code:"net"}; }
+  }
+  // open, key-less services (chain explorers, price lists): plain requests from the page
+  async function syncPub(url, o){
+    o = o || {}; const tb = syncTestBase(); if(tb) url = tb + "/" + url.replace(/^https?:\/\//, "");
+    const ac = new AbortController(), tm = setTimeout(()=>ac.abort(), 20000);
+    try{
+      const r = await fetch(url, {method:o.method || "GET", headers:o.headers, body:o.body, credentials:"omit", cache:"no-store", referrerPolicy:"no-referrer", signal:ac.signal});
+      if(!r.ok) throw {code:"api", status:r.status, msg:""};
+      return await r.json();
+    }catch(e){ if(e && e.code==="api") throw e; throw {code:"net"}; }
+    finally{ clearTimeout(tm); }
+  }
+  const syncQs = (p)=> Object.keys(p||{}).filter(k=>p[k]!==undefined && p[k]!==null && p[k]!=="").map(k=>encodeURIComponent(k)+"="+encodeURIComponent(p[k])).join("&");
+  async function hmacSig(hash, secret, msg, out){
+    const te = new TextEncoder();
+    const key = await crypto.subtle.importKey("raw", te.encode(secret), {name:"HMAC", hash}, false, ["sign"]);
+    const b = new Uint8Array(await crypto.subtle.sign("HMAC", key, te.encode(msg)));
+    if(out==="hex") return Array.from(b, x=>x.toString(16).padStart(2,"0")).join("");
+    let s = ""; b.forEach(x=>{ s += String.fromCharCode(x); }); return btoa(s);
+  }
+  let sha512Empty = "";
+  async function sha512OfNothing(){ if(!sha512Empty){ const b = new Uint8Array(await crypto.subtle.digest("SHA-512", new Uint8Array(0))); sha512Empty = Array.from(b, x=>x.toString(16).padStart(2,"0")).join(""); } return sha512Empty; }
+  function syncApiErr(r, apiCode, msg){ return {code:"api", status:(r && r.status) || 0, apiCode: apiCode==null ? "" : apiCode, msg: String(msg==null ? "" : msg).slice(0,140)}; }
+  function syncErrText(e){
+    if(!e) return "পড়া যায়নি";
+    if(e.code==="net") return "সার্ভারে পৌঁছানো যায়নি (ইন্টারনেট দেখুন), পরে আবার চেষ্টা হবে";
+    if(e.code==="noway") return "এই এক্সচেঞ্জ ব্রাউজার থেকে সংযোগ নেয় না, অ্যান্ড্রয়েড অ্যাপে চলবে";
+    if(e.code==="nokey") return "এই ডিভাইসে এর চাবি নেই";
+    if(e.code==="withdraw") return "এই চাবিতে টাকা তোলার (Withdraw) অনুমতি আছে। নিরাপত্তার জন্য অ্যাপ এমন চাবি নেয় না: এক্সচেঞ্জে শুধু 'Read' অনুমতি দিয়ে নতুন চাবি বানিয়ে সেটা দিন";
+    if(e.code==="part") return "অ্যাকাউন্টের "+(SYNC_PART_BN[e.part] || e.part)+" অংশ এবার পড়া যায়নি, পরে আবার চেষ্টা হবে";
+    const m = String(e.msg || ""), c = String(e.apiCode==null ? "" : e.apiCode), all = m+" "+c;
+    if(/timestamp|recvwindow|recv_window|request expired|-1021|10002|50102|400002|40008|700003/i.test(all)) return "ডিভাইসের ঘড়ি ঠিক নেই মনে হচ্ছে। তারিখ ও সময় 'অটোমেটিক' করে আবার চেষ্টা করুন";
+    if(/\bip\b|whitelist|white list|-2015|10010|50110|400006|40018/i.test(all)) return "চাবি বা IP মিলছে না। চাবিতে IP বাঁধা থাকলে সেটা তুলে দিন, আর চাবি ও সিক্রেট ঠিক আছে কি না দেখুন";
+    if(e.status===401 || e.status===403 || /invalid|signature|api.?key|passphrase|permission|denied|unauthor|10003|10004|-2014|-1022|50111|50113|400003|400004|400005|40006|40009|40012/i.test(all)) return "API চাবি, সিক্রেট বা পাসফ্রেজ মিলছে না, অথবা চাবিতে 'Read' অনুমতি নেই";
+    if(e.status===429 || /too many|rate limit|frequen/i.test(m)) return "সার্ভার একটু থামতে বলছে, কিছুক্ষণ পরে আবার চেষ্টা হবে";
+    return "সার্ভার ঠিকমতো উত্তর দেয়নি" + (m ? " ("+m.slice(0,80)+")" : c ? " (কোড "+c+")" : "");
+  }
+  // One part of an account (spot, funding, earn). A part that was read before has to be read again, or the whole
+  // connection waits for the next try: counting it as empty would look like a sale. One that never answered is skipped.
+  async function syncPart(ctx, name, fn){
+    const b = {};
+    try{ await fn(b); }
+    catch(e){ if(name==="spot" || ctx.had.includes(name) || (e && e.code==="net")) throw (e && e.code==="net") || name==="spot" ? e : {code:"part", part:name}; ctx.skipped.push(name); return false; }
+    Object.keys(b).forEach(k=>{ ctx.bal[k] = (ctx.bal[k]||0) + b[k]; }); ctx.parts.push(name); return true;
+  }
+  const splitPair = (s)=>{ s = String(s||"").toUpperCase().replace(/[^A-Z0-9]/g,""); for(const q of SYNC_QUOTE){ if(s.endsWith(q) && s.length>q.length) return [s.slice(0, -q.length), q]; } return null; };
+
+  // ---- the eight exchanges: signing, balances, key permissions, trades ----
+  async function binanceGet(c, path, params, method){
+    const q = syncQs({...(params||{}), recvWindow:15000, timestamp:Date.now()+c.off}), sig = await hmacSig("SHA-256", c.s, q, "hex");
+    const r = await syncHttp("https://api.binance.com"+path+"?"+q+"&signature="+sig, {method:method || "GET", headers:{"X-MBX-APIKEY":c.k}, way:c.way});
+    const d = r.data;
+    if(r.status>=400 || (d && typeof d.code==="number" && d.code<0)) throw syncApiErr(r, d && d.code, d && d.msg);
+    return d;
+  }
+  async function mexcGet(c, path, params){
+    const q = syncQs({...(params||{}), recvWindow:15000, timestamp:Date.now()+c.off}), sig = await hmacSig("SHA-256", c.s, q, "hex");
+    const r = await syncHttp("https://api.mexc.com"+path+"?"+q+"&signature="+sig, {headers:{"X-MEXC-APIKEY":c.k, "Content-Type":"application/json"}, way:c.way});
+    const d = r.data;
+    if(r.status>=400 || (d && typeof d.code==="number" && d.code!==200 && d.code!==0)) throw syncApiErr(r, d && d.code, d && d.msg);
+    return d;
+  }
+  async function bybitGet(c, path, params, rawCursor){
+    let q = syncQs(params||{}); if(rawCursor) q += (q ? "&" : "") + "cursor=" + (/%[0-9A-Fa-f]{2}/.test(rawCursor) ? rawCursor : encodeURIComponent(rawCursor));
+    const ts = String(Date.now()+c.off), rw = "15000", sig = await hmacSig("SHA-256", c.s, ts+c.k+rw+q, "hex");
+    const r = await syncHttp("https://api.bybit.com"+path+(q ? "?"+q : ""), {headers:{"X-BAPI-API-KEY":c.k, "X-BAPI-TIMESTAMP":ts, "X-BAPI-RECV-WINDOW":rw, "X-BAPI-SIGN":sig}, way:c.way});
+    const d = r.data;
+    if(r.status>=400 || !d || d.retCode!==0) throw syncApiErr(r, d && d.retCode, d && d.retMsg);
+    return d.result || {};
+  }
+  async function okxGet(c, path, params){
+    const q = syncQs(params||{}), full = path+(q ? "?"+q : ""), ts = new Date(Date.now()+c.off).toISOString();
+    const sig = await hmacSig("SHA-256", c.s, ts+"GET"+full, "b64");
+    const r = await syncHttp("https://www.okx.com"+full, {headers:{"OK-ACCESS-KEY":c.k, "OK-ACCESS-SIGN":sig, "OK-ACCESS-TIMESTAMP":ts, "OK-ACCESS-PASSPHRASE":c.p || ""}, way:c.way});
+    const d = r.data;
+    if(r.status>=400 || !d || String(d.code)!=="0") throw syncApiErr(r, d && d.code, d && d.msg);
+    return Array.isArray(d.data) ? d.data : [];
+  }
+  async function kucoinGet(c, path, params){
+    const q = syncQs(params||{}), full = path+(q ? "?"+q : ""); let last = null;
+    for(const ver of (c.kv ? [c.kv] : ["2","3"])){
+      const ts = String(Date.now()+c.off);
+      const sig = await hmacSig("SHA-256", c.s, ts+"GET"+full, "b64"), pp = await hmacSig("SHA-256", c.s, c.p || "", "b64");
+      const r = await syncHttp("https://api.kucoin.com"+full, {headers:{"KC-API-KEY":c.k, "KC-API-SIGN":sig, "KC-API-TIMESTAMP":ts, "KC-API-PASSPHRASE":pp, "KC-API-KEY-VERSION":ver}, way:c.way});
+      const d = r.data;
+      if(r.status<400 && d && String(d.code)==="200000"){ c.kv = ver; return d.data; }
+      last = syncApiErr(r, d && d.code, d && d.msg);
+      if(c.kv || !/version|400004|400005|400007/i.test(String(last.apiCode)+" "+last.msg)) break;   // a newer key wants version 3
+    }
+    throw last;
+  }
+  async function bitgetGet(c, path, params){
+    const q = syncQs(params||{}), full = path+(q ? "?"+q : ""), ts = String(Date.now()+c.off);
+    const sig = await hmacSig("SHA-256", c.s, ts+"GET"+full, "b64");
+    const r = await syncHttp("https://api.bitget.com"+full, {headers:{"ACCESS-KEY":c.k, "ACCESS-SIGN":sig, "ACCESS-TIMESTAMP":ts, "ACCESS-PASSPHRASE":c.p || "", "locale":"en-US", "Content-Type":"application/json"}, way:c.way});
+    const d = r.data;
+    if(r.status>=400 || !d || String(d.code)!=="00000") throw syncApiErr(r, d && d.code, d && d.msg);
+    return d.data;
+  }
+  async function gateGet(c, path, params){
+    // Gate signs the query exactly as sent, so these values are plain letters and digits only
+    const q = Object.keys(params||{}).map(k=>k+"="+params[k]).join("&"), ts = String(Math.floor((Date.now()+c.off)/1000));
+    const sig = await hmacSig("SHA-512", c.s, "GET\n/api/v4"+path+"\n"+q+"\n"+(await sha512OfNothing())+"\n"+ts, "hex");
+    const r = await syncHttp("https://api.gateio.ws/api/v4"+path+(q ? "?"+q : ""), {headers:{"KEY":c.k, "SIGN":sig, "Timestamp":ts, "Accept":"application/json"}, way:c.way});
+    const d = r.data;
+    if(r.status>=400 || d==null || (d && !Array.isArray(d) && d.label)) throw syncApiErr(r, d && d.label, d && d.message);
+    return d;
+  }
+  async function htxGet(c, path, params){
+    const host = "api.huobi.pro", p = {...(params||{}), AccessKeyId:c.k, SignatureMethod:"HmacSHA256", SignatureVersion:"2", Timestamp:new Date(Date.now()+c.off).toISOString().slice(0,19)};
+    const q = Object.keys(p).sort().map(k=>encodeURIComponent(k)+"="+encodeURIComponent(p[k])).join("&");
+    const sig = await hmacSig("SHA-256", c.s, "GET\n"+host+"\n"+path+"\n"+q, "b64");
+    const r = await syncHttp("https://"+host+path+"?"+q+"&Signature="+encodeURIComponent(sig), {way:c.way});
+    const d = r.data;
+    if(r.status>=400 || !d || (d.status!==undefined ? d.status!=="ok" : (d.code!==undefined && d.code!==200))) throw syncApiErr(r, d && (d["err-code"] || d.code), d && (d["err-msg"] || d.message));
+    return d.data;
+  }
+  const SYNC_EX = {
+    binance:{name:"Binance", cors:false, pass:false, time:["https://api.binance.com/api/v3/time", d=>d.serverTime],
+      tick:["https://api.binance.com/api/v3/ticker/price", d=>d.map(x=>[x.symbol, x.price])],
+      check: async (c)=>{ const d = await binanceGet(c, "/sapi/v1/account/apiRestrictions"); return {withdraw:!!d.enableWithdrawals, trade:!!(d.enableSpotAndMarginTrading || d.enableMargin || d.enableFutures || d.enableInternalTransfer || d.enableVanillaOptions)}; },
+      read: async (c, ctx)=>{
+        // coins put into Simple Earn also show in the spot list under an "LD" name: they are counted once, from Earn
+        const inEarn = new Set(); let earnOk = false;
+        earnOk = await syncPart(ctx, "earn", async (b)=>{
+          for(const [path, f] of [["/sapi/v1/simple-earn/flexible/position","totalAmount"],["/sapi/v1/simple-earn/locked/position","amount"]]){
+            for(let page=1; page<=5; page++){
+              const d = await binanceGet(c, path, {size:100, current:page}); const rows = (d && Array.isArray(d.rows)) ? d.rows : [];
+              rows.forEach(x=>{ addBal(b, x.asset, x[f]); inEarn.add(syncSym(x.asset)); });
+              if(rows.length<100) break;
+            }
+          }
+        });
+        await syncPart(ctx, "spot", async (b)=>{
+          const d = await binanceGet(c, "/api/v3/account", {omitZeroBalances:"true"});
+          (d.balances||[]).forEach(x=>{ const a = syncSym(x.asset); if(/^LD[A-Z0-9]+$/.test(a) && (earnOk ? inEarn.has(a.slice(2)) : a!=="LDO")) return; addBal(b, a, (+x.free||0)+(+x.locked||0)); });
+        });
+        await syncPart(ctx, "fund", async (b)=>{ const d = await binanceGet(c, "/sapi/v1/asset/get-funding-asset", {}, "POST"); (Array.isArray(d) ? d : []).forEach(x=>addBal(b, x.asset, (+x.free||0)+(+x.locked||0)+(+x.freeze||0)+(+x.withdrawing||0))); });
+      },
+      trades: async (c, ctx, coins, since)=>{
+        const out = [];
+        for(const coin of coins.slice(0,12)){
+          for(const q of SYNC_QUOTE){
+            if(coin===q || !ctx.tk || !(ctx.tk[coin+q]>0)) continue;
+            const d = await binanceGet(c, "/api/v3/myTrades", {symbol:coin+q, limit:1000});
+            (Array.isArray(d) ? d : []).forEach(t=>{ if(+t.time>since) out.push({id:"b"+coin+q+t.id, t:+t.time, base:coin, quote:q, side:t.isBuyer ? "buy" : "sell", qty:+t.qty, price:+t.price, fee:+t.commission||0, feeCcy:t.commissionAsset}); });
+          }
+        }
+        // P2P orders carry the real price in taka (or another everyday currency), so they are worth reading. An order is
+        // listed by the time it was opened but moves the balance only when it is finished, so the unfinished ones are
+        // reported too (open:true) and remembered until they finish.
+        const now = Date.now()+c.off, from = Math.max(since, now-29*864e5);
+        for(const side of ["BUY","SELL"]){
+          try{
+            const d = await binanceGet(c, "/sapi/v1/c2c/orderMatch/listUserOrderHistory", {tradeType:side, startTimestamp:Math.floor(Math.max(since-3*864e5, now-29*864e5)), page:1, rows:100});
+            ((d && Array.isArray(d.data)) ? d.data : []).forEach(o=>{ const st = String(o.orderStatus||"").toUpperCase(), id = "p"+o.orderNumber;
+              if(st!=="COMPLETED"){ if(!/CANCEL|EXPIRE|FAIL|REJECT/.test(st)) out.push({id, open:true}); return; }
+              out.push({id, t:+o.createTime, base:o.asset, quote:String(o.fiat||"").toUpperCase(), side:side==="BUY" ? "buy" : "sell", qty:+o.amount, price:+o.unitPrice, total:+o.totalPrice||0, fee:+o.commission||0, feeCcy:o.asset, fiat:true}); });
+          }catch(_){}
+        }
+        try{
+          const d = await binanceGet(c, "/sapi/v1/convert/tradeFlow", {startTime:Math.floor(from), endTime:Math.floor(now), limit:1000});
+          ((d && Array.isArray(d.list)) ? d.list : []).forEach(o=>{ if(o.orderStatus!=="SUCCESS" || !(+o.createTime>since)) return; const f = syncSym(o.fromAsset), t = syncSym(o.toAsset), fa = +o.fromAmount, ta = +o.toAmount; if(!(fa>0 && ta>0)) return;
+            if(SYNC_QUOTE.includes(f) && !SYNC_STABLE.has(t)) out.push({id:"c"+o.orderId, t:+o.createTime, base:t, quote:f, side:"buy", qty:ta, price:fa/ta, fee:0, feeCcy:""});
+            else if(SYNC_QUOTE.includes(t) && !SYNC_STABLE.has(f)) out.push({id:"c"+o.orderId, t:+o.createTime, base:f, quote:t, side:"sell", qty:fa, price:ta/fa, fee:0, feeCcy:""}); });
+        }catch(_){}
+        return out;
+      }},
+    bybit:{name:"Bybit", cors:true, pass:false, time:["https://api.bybit.com/v5/market/time", d=>+d.time || (d.result && d.result.timeSecond*1000)],
+      tick:["https://api.bybit.com/v5/market/tickers?category=spot", d=>((d.result && d.result.list) || []).map(x=>[x.symbol, x.lastPrice])],
+      check: async (c)=>{ const d = await bybitGet(c, "/v5/user/query-api"); const p = d.permissions || {}; return {withdraw:(p.Wallet||[]).includes("Withdraw"), trade:d.readOnly===0}; },
+      read: async (c, ctx)=>{
+        await syncPart(ctx, "spot", async (b)=>{
+          let d; try{ d = await bybitGet(c, "/v5/account/wallet-balance", {accountType:"UNIFIED"}); }
+          catch(e){ if(e && e.code==="net") throw e; d = await bybitGet(c, "/v5/account/wallet-balance", {accountType:"SPOT"}); }
+          (((d.list||[])[0] || {}).coin || []).forEach(x=>{ const q = +x.walletBalance||0; addBal(b, x.coin, q); if(q>0 && +x.usdValue>0) ctx.px[syncSym(x.coin)] = +x.usdValue/q; });
+        });
+        await syncPart(ctx, "fund", async (b)=>{ const d = await bybitGet(c, "/v5/asset/transfer/query-account-coins-balance", {accountType:"FUND"}); (d.balance||[]).forEach(x=>addBal(b, x.coin, x.walletBalance)); });
+        await syncPart(ctx, "earn", async (b)=>{ for(const cat of ["FlexibleSaving","OnChain"]){ const d = await bybitGet(c, "/v5/earn/position", {category:cat}); (d.list||[]).forEach(x=>addBal(b, x.coin, x.amount)); } });
+      },
+      trades: async (c, ctx, coins, since)=>{
+        const out = [], now = Date.now()+c.off; let from = Math.max(since, now-34*864e5);
+        for(let w=0; w<5 && from<now; w++){
+          const to = Math.min(from+7*864e5-1000, now); let cursor = "";
+          for(let page=0; page<5; page++){
+            const d = await bybitGet(c, "/v5/execution/list", {category:"spot", startTime:Math.floor(from), endTime:Math.floor(to), limit:100}, cursor);
+            (d.list||[]).forEach(t=>{ if(t.execType && t.execType!=="Trade") return; const m = splitPair(t.symbol); if(!m) return;
+              out.push({id:"y"+t.execId, t:+t.execTime, base:m[0], quote:m[1], side:String(t.side).toLowerCase()==="buy" ? "buy" : "sell", qty:+t.execQty, price:+t.execPrice, fee:Math.abs(+t.execFee||0), feeCcy:t.feeCurrency}); });
+            cursor = d.nextPageCursor || ""; if(!cursor || !(d.list||[]).length) break;
+          }
+          from = to+1;
+        }
+        return out;
+      }},
+    okx:{name:"OKX", cors:true, pass:true, time:["https://www.okx.com/api/v5/public/time", d=>d.data && d.data[0] && +d.data[0].ts],
+      tick:["https://www.okx.com/api/v5/market/tickers?instType=SPOT", d=>(d.data||[]).map(x=>[String(x.instId).replace("-",""), x.last])],
+      check: async (c)=>{ const d = await okxGet(c, "/api/v5/account/config"); const p = String((d[0] && d[0].perm) || ""); return {withdraw:/withdraw/i.test(p), trade:/trade/i.test(p)}; },
+      read: async (c, ctx)=>{
+        await syncPart(ctx, "spot", async (b)=>{ const d = await okxGet(c, "/api/v5/account/balance"); ((d[0] && d[0].details) || []).forEach(x=>{ const q = x.cashBal!==undefined && x.cashBal!=="" ? +x.cashBal : +x.eq; addBal(b, x.ccy, q); if(+x.eq>0 && +x.eqUsd>0) ctx.px[syncSym(x.ccy)] = +x.eqUsd / +x.eq; }); });
+        await syncPart(ctx, "fund", async (b)=>{ const d = await okxGet(c, "/api/v5/asset/balances"); d.forEach(x=>addBal(b, x.ccy, x.bal)); });
+        await syncPart(ctx, "earn", async (b)=>{ const d = await okxGet(c, "/api/v5/finance/savings/balance"); d.forEach(x=>addBal(b, x.ccy, x.amt)); });
+      },
+      trades: async (c, ctx, coins, since)=>{
+        const out = []; let after = "";
+        for(let page=0; page<5; page++){
+          const d = await okxGet(c, "/api/v5/trade/fills-history", {instType:"SPOT", begin:Math.floor(since), limit:100, ...(after ? {after} : {})});
+          d.forEach(t=>{ const m = String(t.instId||"").split("-"); if(m.length!==2) return;
+            out.push({id:"o"+t.instId+t.tradeId, t:+t.ts || +t.fillTime, base:m[0], quote:m[1], side:t.side==="buy" ? "buy" : "sell", qty:+t.fillSz, price:+t.fillPx, fee:Math.abs(+t.fee||0), feeCcy:t.feeCcy}); });
+          if(d.length<100) break; after = d[d.length-1].billId; if(!after) break;
+        }
+        return out;
+      }},
+    kucoin:{name:"KuCoin", cors:false, pass:true, time:["https://api.kucoin.com/api/v1/timestamp", d=>+d.data],
+      tick:["https://api.kucoin.com/api/v1/market/allTickers", d=>((d.data && d.data.ticker) || []).map(x=>[String(x.symbol).replace("-",""), x.last])],
+      check: async (c)=>{ const d = await kucoinGet(c, "/api/v1/user/api-key"); const p = String((d && d.permission) || ""); return {withdraw:/withdraw/i.test(p), trade:p.split(/[,\s]+/).some(x=>x && !/^(general|earn)$/i.test(x))}; },
+      read: async (c, ctx)=>{
+        await syncPart(ctx, "spot", async (b)=>{ const d = await kucoinGet(c, "/api/v1/accounts"); (Array.isArray(d) ? d : []).forEach(x=>{ if(["main","trade","trade_hf"].includes(x.type)) addBal(b, x.currency, x.balance); }); });
+        await syncPart(ctx, "earn", async (b)=>{ const d = await kucoinGet(c, "/api/v1/earn/hold-assets", {currentPage:1, pageSize:100}); ((d && d.items) || []).forEach(x=>addBal(b, x.currency, x.holdAmount)); });
+      },
+      trades: async (c, ctx, coins, since)=>{
+        const out = [], seen = new Set(), now = Date.now()+c.off;
+        const put = (t)=>{ const m = String(t.symbol||"").split("-"); if(m.length!==2) return; const k = t.symbol+t.tradeId; if(seen.has(k)) return; seen.add(k);
+          out.push({id:"k"+k, t:+t.createdAt, base:m[0], quote:m[1], side:t.side==="buy" ? "buy" : "sell", qty:+t.size, price:+t.price, fee:+t.fee||0, feeCcy:t.feeCurrency}); };
+        let from = Math.max(since, now-20*864e5);
+        for(let w=0; w<3 && from<now; w++){
+          const to = Math.min(from+7*864e5-1000, now);
+          try{ const d = await kucoinGet(c, "/api/v1/fills", {tradeType:"TRADE", startAt:Math.floor(from), endAt:Math.floor(to), pageSize:500, currentPage:1}); ((d && d.items) || []).forEach(put); }catch(e){ if(e && e.code==="net") throw e; }
+          from = to+1;
+        }
+        for(const coin of coins.slice(0,12)){ for(const q of ["USDT","USDC"]){ if(coin===q) continue;
+          try{ const d = await kucoinGet(c, "/api/v1/hf/fills", {symbol:coin+"-"+q, startAt:Math.floor(Math.max(since, now-6*864e5)), limit:100}); ((d && d.items) || []).forEach(put); }catch(e){ if(e && e.code==="net") throw e; }
+        } }
+        return out;
+      }},
+    bitget:{name:"Bitget", cors:false, pass:true, time:["https://api.bitget.com/api/v2/public/time", d=>d.data && +d.data.serverTime],
+      tick:["https://api.bitget.com/api/v2/spot/market/tickers", d=>(d.data||[]).map(x=>[x.symbol, x.lastPr])],
+      check: async (c)=>{ const d = await bitgetGet(c, "/api/v2/spot/account/info"); const a = (d && Array.isArray(d.authorities)) ? d.authorities.map(String) : []; return {withdraw:a.some(x=>/withdraw/i.test(x)), trade:a.some(x=>/trade|transfer/i.test(x))}; },
+      read: async (c, ctx)=>{
+        await syncPart(ctx, "spot", async (b)=>{ const d = await bitgetGet(c, "/api/v2/spot/account/assets", {assetType:"hold_only"}); (Array.isArray(d) ? d : []).forEach(x=>addBal(b, x.coin, (+x.available||0)+(+x.frozen||0)+(+x.locked||0))); });
+        await syncPart(ctx, "fund", async (b)=>{ const d = await bitgetGet(c, "/api/v2/account/funding-assets"); (Array.isArray(d) ? d : []).forEach(x=>addBal(b, x.coin, (+x.available||0)+(+x.frozen||0))); });
+        await syncPart(ctx, "earn", async (b)=>{ const d = await bitgetGet(c, "/api/v2/earn/account/assets"); (Array.isArray(d) ? d : []).forEach(x=>addBal(b, x.coin, x.amount)); });
+      },
+      trades: async (c, ctx, coins, since)=>{
+        const out = [], now = Date.now()+c.off;
+        for(const coin of coins.slice(0,12)){ for(const q of ["USDT","USDC"]){ if(coin===q) continue;
+          let d; try{ d = await bitgetGet(c, "/api/v2/spot/trade/fills", {symbol:coin+q, startTime:Math.floor(Math.max(since, now-80*864e5)), endTime:Math.floor(now), limit:100}); }catch(e){ if(e && e.code==="net") throw e; continue; }
+          (Array.isArray(d) ? d : []).forEach(t=>{ const fd = t.feeDetail || {}; out.push({id:"g"+coin+q+t.tradeId, t:+t.cTime, base:coin, quote:q, side:t.side==="buy" ? "buy" : "sell", qty:+t.size, price:+t.priceAvg, fee:Math.abs(+fd.totalFee||0), feeCcy:fd.feeCoin}); });
+        } }
+        return out;
+      }},
+    gate:{name:"Gate.io", cors:false, pass:false, time:["https://api.gateio.ws/api/v4/spot/time", d=>+d.server_time],
+      tick:["https://api.gateio.ws/api/v4/spot/tickers", d=>d.map(x=>[String(x.currency_pair).replace("_",""), x.last])],
+      read: async (c, ctx)=>{
+        await syncPart(ctx, "spot", async (b)=>{ const d = await gateGet(c, "/spot/accounts"); (Array.isArray(d) ? d : []).forEach(x=>addBal(b, x.currency, (+x.available||0)+(+x.locked||0))); });
+        await syncPart(ctx, "earn", async (b)=>{ const d = await gateGet(c, "/earn/uni/lends"); (Array.isArray(d) ? d : []).forEach(x=>addBal(b, x.currency, x.amount)); });
+      },
+      trades: async (c, ctx, coins, since)=>{
+        const now = Math.floor((Date.now()+c.off)/1000), from = Math.max(Math.floor(since/1000), now-29*86400);
+        const d = await gateGet(c, "/spot/my_trades", {from, to:now, limit:1000});
+        return (Array.isArray(d) ? d : []).map(t=>{ const m = String(t.currency_pair||"").split("_"); return m.length!==2 ? null : {id:"t"+t.currency_pair+t.id, t:Math.floor(+t.create_time_ms) || +t.create_time*1000, base:m[0], quote:m[1], side:t.side==="buy" ? "buy" : "sell", qty:+t.amount, price:+t.price, fee:+t.fee||0, feeCcy:t.fee_currency}; }).filter(Boolean);
+      }},
+    mexc:{name:"MEXC", cors:false, pass:false, time:["https://api.mexc.com/api/v3/time", d=>d.serverTime],
+      tick:["https://api.mexc.com/api/v3/ticker/price", d=>d.map(x=>[x.symbol, x.price])],
+      read: async (c, ctx)=>{ await syncPart(ctx, "spot", async (b)=>{ const d = await mexcGet(c, "/api/v3/account"); (d.balances||[]).forEach(x=>addBal(b, x.asset, (+x.free||0)+(+x.locked||0))); }); },
+      trades: async (c, ctx, coins, since)=>{
+        const out = [];
+        for(const coin of coins.slice(0,12)){ for(const q of ["USDT","USDC"]){ if(coin===q) continue;
+          let d; try{ d = await mexcGet(c, "/api/v3/myTrades", {symbol:coin+q, limit:1000}); }catch(e){ if(e && e.code==="net") throw e; continue; }
+          (Array.isArray(d) ? d : []).forEach(t=>{ if(+t.time>since) out.push({id:"m"+coin+q+t.id, t:+t.time, base:coin, quote:q, side:t.isBuyer ? "buy" : "sell", qty:+t.qty, price:+t.price, fee:+t.commission||0, feeCcy:t.commissionAsset}); });
+        } }
+        return out;
+      }},
+    htx:{name:"HTX", cors:true, pass:false, time:["https://api.huobi.pro/v1/common/timestamp", d=>+d.data],
+      tick:["https://api.huobi.pro/market/tickers", d=>(d.data||[]).map(x=>[String(x.symbol).toUpperCase(), x.close])],
+      check: async (c)=>{ const uid = await htxGet(c, "/v2/user/uid"); const d = await htxGet(c, "/v2/user/api-key", {uid, accessKey:c.k}); const p = String(((Array.isArray(d) ? d : [])[0] || {}).permission || ""); return {withdraw:/withdraw/i.test(p), trade:/trade/i.test(p)}; },
+      read: async (c, ctx)=>{
+        await syncPart(ctx, "spot", async (b)=>{
+          const acc = await htxGet(c, "/v1/account/accounts");
+          for(const a of (Array.isArray(acc) ? acc : []).filter(x=>x && x.type==="spot" && (!x.state || x.state==="working"))){
+            const d = await htxGet(c, "/v1/account/accounts/"+encodeURIComponent(a.id)+"/balance");
+            ((d && d.list) || []).forEach(x=>{ if(["trade","frozen","lock"].includes(x.type)) addBal(b, x.currency, x.balance); });
+          }
+        });
+      },
+      trades: async (c, ctx, coins, since)=>{
+        const out = [], now = Date.now()+c.off;
+        for(const coin of coins.slice(0,8)){ for(const q of ["usdt","usdc"]){ if(coin.toLowerCase()===q) continue;
+          let from = Math.max(since, now-8*864e5);
+          for(let w=0; w<4 && from<now; w++){
+            const to = Math.min(from+2*864e5-1000, now);
+            let d; try{ d = await htxGet(c, "/v1/order/matchresults", {symbol:coin.toLowerCase()+q, "start-time":Math.floor(from), "end-time":Math.floor(to), size:500}); }catch(e){ if(e && e.code==="net") throw e; break; }
+            (Array.isArray(d) ? d : []).forEach(t=>{ out.push({id:"h"+t.symbol+(t["trade-id"] || t.id), t:+t["created-at"], base:coin, quote:q.toUpperCase(), side:/^buy/.test(String(t.type)) ? "buy" : "sell", qty:+t["filled-amount"], price:+t.price, fee:Math.abs(+t["filled-fees"]||0), feeCcy:t["fee-currency"]}); });
+            from = to+1;
+          }
+        } }
+        return out;
+      }}
+  };
+
+  // ---- wallet addresses: open chain services, no key ----
+  const hexBig = (h)=>{ try{ return BigInt(h && h!=="0x" ? h : "0x0"); }catch(_){ return 0n; } };
+  // a whole-number amount (a BigInt or a string of digits) with `dec` decimal places, as an ordinary number
+  function unitNum(v, dec){
+    let s; try{ s = (typeof v==="bigint" ? v : BigInt(String(v==null ? "0" : v).split(".")[0] || "0")).toString(); }catch(_){ return 0; }
+    if(s[0]==="-") return 0;
+    s = s.padStart(dec+1, "0"); return Number(s.slice(0, s.length-dec) + "." + (s.slice(s.length-dec) || "0"));
+  }
+  // only well-known tokens are read (contract address → name in the ledger, decimals): a wallet also collects junk
+  // tokens that anyone can send to it, and those must not show up as money
+  const EVM_NETS = [
+    {name:"Ethereum", sym:"ETH", rpc:["https://ethereum-rpc.publicnode.com","https://eth.drpc.org"], tok:[["USDT","0xdAC17F958D2ee523a2206206994597C13D831ec7",6],["USDC","0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",6],["DAI","0x6B175474E89094C44Da98b954EedeAC495271d0F",18],["WBTC","0x2260FAC5E5542a773Aa44fBCfeDf7C193bc2C599",8],["ETH","0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2",18],["LINK","0x514910771AF9Ca656af840dff83E8264EcF986CA",18],["UNI","0x1f9840a85d5aF5bf1D1762F925BDADdC4201F984",18],["SHIB","0x95aD61b0a150d79219dCF64E1E6Cc01f0B64C4cE",18],["PEPE","0x6982508145454Ce325dDbE47a25d4ec3d2311933",18],["AAVE","0x7Fc66500c84A76Ad7e9c93437bFc5Ac33E2DDaE9",18],["STETH","0xae7ab96520DE3A18E5e111B5EaAb095312D7fE84",18],["FDUSD","0xc5f0f7b66764F6ec8C8Dff7BA683102295E16409",18],["USDE","0x4c9EDD5852cd905f086C759E8383e09bff1E68B3",18]]},
+    {name:"BNB Chain", sym:"BNB", rpc:["https://bsc-dataseed.binance.org","https://bsc-rpc.publicnode.com"], tok:[["USDT","0x55d398326f99059fF775485246999027B3197955",18],["USDC","0x8AC76a51cc950d9822D68b83fE1Ad97B32Cd580d",18],["BUSD","0xe9e7CEA3DedcA5984780Bafc599bD69ADd087D56",18],["FDUSD","0xc5f0f7b66764F6ec8C8Dff7BA683102295E16409",18],["ETH","0x2170Ed0880ac9A755fd29B2688956BD959F933F8",18],["BTC","0x7130d2A12B9BCbFAe4f2634d864A1Ee1Ce3Ead9c",18],["CAKE","0x0E09FaBB73Bd3Ade0a17ECC321fD13a19e81cE82",18],["DOGE","0xbA2aE424d960c26247Dd6c32edC70B295c744C43",8],["XRP","0x1D2F0da169ceB9fC7B3144628dB156f3F6c60dBE",18],["BNB","0xbb4CdB9CBd36B01bD1cBaEBF2De08d9173bc095c",18],["DAI","0x1AF3F329e8BE154074D8769D1FFa4eE058B1DBc3",18]]},
+    {name:"Polygon", sym:"POL", rpc:["https://polygon-bor-rpc.publicnode.com","https://polygon.drpc.org"], tok:[["USDT","0xc2132D05D31c914a87C6611C10748AEb04B58e8F",6],["USDC","0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359",6],["USDC","0x2791Bca1f2de4661ED88A30C99A7a9449Aa84174",6],["DAI","0x8f3Cf7ad23Cd3CaDbD9735AFf958023239c6A063",18],["ETH","0x7ceB23fD6bC0adD59E62ac25578270cFf1b9f619",18],["WBTC","0x1BFD67037B42Cf73acF2047067bd4F2C47D9BfD6",8]]},
+    {name:"Arbitrum", sym:"ETH", rpc:["https://arb1.arbitrum.io/rpc","https://arbitrum-one-rpc.publicnode.com"], tok:[["USDT","0xFd086bC7CD5C481DCC9C85ebE478A1C0b69FCbb9",6],["USDC","0xaf88d065e77c8cC2239327C5EDb3A432268e5831",6],["USDC","0xFF970A61A04b1cA14834A43f5dE4533eBDDB5CC8",6],["ETH","0x82aF49447D8a07e3bd95BD0d56f35241523fBab1",18],["WBTC","0x2f2a2543B76A4166549F7aaB2e75Bef0aefC5B0f",8],["ARB","0x912CE59144191C1204E64559FE8253a0e49E6548",18],["DAI","0xDA10009cBd5D07dd0CeCc66161FC93D7c9000da1",18]]},
+    {name:"Optimism", sym:"ETH", rpc:["https://mainnet.optimism.io","https://optimism-rpc.publicnode.com"], tok:[["USDT","0x94b008aA00579c1307B0EF2c499aD98a8ce58e58",6],["USDC","0x0b2C639c533813f4Aa9D7837CAf62653d097Ff85",6],["USDC","0x7F5c764cBc14f9669B88837ca1490cCa17c31607",6],["ETH","0x4200000000000000000000000000000000000006",18],["OP","0x4200000000000000000000000000000000000042",18],["DAI","0xDA10009cBd5D07dd0CeCc66161FC93D7c9000da1",18],["WBTC","0x68f180fcCe6836688e9084f035309E29Bf0A2095",8]]},
+    {name:"Base", sym:"ETH", rpc:["https://mainnet.base.org","https://base-rpc.publicnode.com"], tok:[["USDC","0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",6],["ETH","0x4200000000000000000000000000000000000006",18],["DAI","0x50c5725949A6F0c72E6C4a641F24049A917DB0Cb",18],["CBBTC","0xcbB7C0000aB88B473b1f5aFd9ef808440eed33Bf",8],["USDT","0xfde4C96c8593536E31F229EA8f37b2ADa2699bb2",6]]},
+    {name:"Avalanche", sym:"AVAX", rpc:["https://api.avax.network/ext/bc/C/rpc","https://avalanche-c-chain-rpc.publicnode.com"], tok:[["USDT","0x9702230A8Ea53601f5cD2dc00fDBc13d4dF4A8c7",6],["USDC","0xB97EF9Ef8734C71904D8002F8b6Bc66Dd9c48a6E",6],["AVAX","0xB31f66AA3C1e785363F0875A1B74E27b85FD66c7",18],["ETH","0x49D5c2BdFfac6CE2BFdB6640F4F80f226bc10bAB",18],["BTC","0x152b9d0FdC40C096757F570A51E494bd4b943E50",8]]}
+  ];
+  const TRON_TOK = {TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t:["USDT",6], TEkxiTehnzSmSe2XqrBj4w32RUN966rdz8:["USDC",6]};
+  const TON_TOK = {"0:b113a994b5024a16719f69139328eb759596c38a25f59028b146fecdc3621dfe":"USDT"};
+  async function evmRead(addr, ctx){
+    const pad = addr.toLowerCase().slice(2).padStart(64, "0");
+    const perNet = await Promise.all(EVM_NETS.map(async (net)=>{
+      const calls = [{m:"eth_getBalance", p:[addr, "latest"], sym:net.sym, dec:18}, ...net.tok.map(t=>({m:"eth_call", p:[{to:t[1], data:"0x70a08231"+pad}, "latest"], sym:t[0], dec:t[2]}))];
+      let last = null;
+      for(const url of net.rpc){
+        try{
+          const res = new Array(calls.length);
+          for(let i=0; i<calls.length; i+=10){   // some of these servers refuse more than ten questions at once
+            const part = calls.slice(i, i+10);
+            const r = await syncPub(url, {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(part.map((q, j)=>({jsonrpc:"2.0", id:i+j, method:q.m, params:q.p})))});
+            if(!Array.isArray(r) || r.length!==part.length) throw {code:"api", msg:"rpc"};
+            r.forEach(x=>{ if(!x || x.error || typeof x.result!=="string" || !(x.id>=0 && x.id<calls.length)) throw {code:"api", msg:"rpc"}; res[x.id] = x.result; });
+          }
+          if(res.some(x=>typeof x!=="string") || res.includes(undefined)) throw {code:"api", msg:"rpc"};
+          const b = {}; calls.forEach((q, i)=>addBal(b, q.sym, unitNum(hexBig(res[i]), q.dec)));
+          return b;
+        }catch(e){ last = e; }
+      }
+      throw last || {code:"net"};
+    }));
+    // every network answered: only now do the amounts count (one silent network would look like coins sold)
+    perNet.forEach(b=>{ Object.keys(b).forEach(k=>{ ctx.bal[k] = (ctx.bal[k]||0) + b[k]; }); });
+  }
+  const SYNC_CHAINS = {
+    evm:{name:"Ethereum, BNB Chain, Polygon, Arbitrum, Optimism, Base, Avalanche (0x… ঠিকানা)", short:"EVM", venue:"EVM ওয়ালেট", re:/^0x[a-fA-F0-9]{40}$/, read:evmRead},
+    btc:{name:"Bitcoin (BTC)", short:"Bitcoin", venue:"Bitcoin ওয়ালেট", re:/^(bc1[a-z0-9]{20,90}|[13][1-9A-HJ-NP-Za-km-z]{25,34})$/,
+      read: async (addr, ctx)=>{
+        let d = null;
+        for(const u of ["https://mempool.space/api/address/", "https://blockstream.info/api/address/"]){ try{ d = await syncPub(u+addr); if(d && d.chain_stats) break; d = null; }catch(_){ d = null; } }
+        if(!d) throw {code:"net"};
+        addBal(ctx.bal, "BTC", ((+d.chain_stats.funded_txo_sum||0) - (+d.chain_stats.spent_txo_sum||0))/1e8);
+      }},
+    tron:{name:"Tron (TRX, USDT-TRC20)", short:"Tron", venue:"Tron ওয়ালেট", re:/^T[1-9A-HJ-NP-Za-km-z]{33}$/,
+      read: async (addr, ctx)=>{
+        const d = await syncPub("https://api.trongrid.io/v1/accounts/"+addr);
+        if(!d || d.success===false || !Array.isArray(d.data)) throw {code:"api", msg:"tron"};
+        const a = d.data[0]; if(!a) return;   // an address that has never been used
+        let sun = Number(a.balance)||0; (a.frozenV2||[]).forEach(f=>{ sun += Number(f && f.amount)||0; }); (a.frozen||[]).forEach(f=>{ sun += Number(f && f.frozen_balance)||0; });
+        addBal(ctx.bal, "TRX", sun/1e6);
+        (a.trc20||[]).forEach(o=>{ Object.keys(o||{}).forEach(k=>{ const t = TRON_TOK[k]; if(t) addBal(ctx.bal, t[0], unitNum(String(o[k]), t[1])); }); });
+      }},
+    ton:{name:"TON", short:"TON", venue:"TON ওয়ালেট", re:/^((EQ|UQ)[A-Za-z0-9_\-]{46}|-?\d:[a-fA-F0-9]{64})$/,
+      read: async (addr, ctx)=>{
+        const a = await syncPub("https://tonapi.io/v2/accounts/"+encodeURIComponent(addr));
+        if(!a || a.balance===undefined) throw {code:"api", msg:"ton"};
+        const j = await syncPub("https://tonapi.io/v2/accounts/"+encodeURIComponent(addr)+"/jettons");
+        if(!j || !Array.isArray(j.balances)) throw {code:"api", msg:"ton"};
+        addBal(ctx.bal, "TON", unitNum(String(a.balance), 9));
+        j.balances.forEach(x=>{ const jt = x && x.jetton; if(!jt || jt.verification!=="whitelist") return;
+          const known = TON_TOK[String(jt.address||"").toLowerCase()], sym = known || syncSym(jt.symbol);
+          if(!known && (!/^[A-Z0-9]{2,12}$/.test(sym) || KNOWN[sym] || SYNC_STABLE.has(sym))) return;   // a look-alike of a big coin's name is not taken on trust
+          addBal(ctx.bal, sym, unitNum(String(x.balance), Math.min(30, Math.max(0, +jt.decimals||0)))); });
+      }},
+    sol:{name:"Solana (শুধু SOL)", short:"Solana", venue:"Solana ওয়ালেট", re:/^[1-9A-HJ-NP-Za-km-z]{32,44}$/,
+      read: async (addr, ctx)=>{
+        const d = await syncPub("https://solana-rpc.publicnode.com", {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({jsonrpc:"2.0", id:1, method:"getBalance", params:[addr]})});
+        if(!d || d.error || !d.result || typeof d.result.value!=="number") throw {code:"api", msg:"sol"};
+        addBal(ctx.bal, "SOL", d.result.value/1e9);
+      }},
+    ltc:{name:"Litecoin (LTC)", short:"Litecoin", venue:"Litecoin ওয়ালেট", re:/^(ltc1[a-z0-9]{20,90}|[LM3][1-9A-HJ-NP-Za-km-z]{25,34})$/,
+      read: async (addr, ctx)=>{ const d = await syncPub("https://api.blockcypher.com/v1/ltc/main/addrs/"+addr+"/balance"); if(!d || typeof d.balance!=="number") throw {code:"api", msg:"ltc"}; addBal(ctx.bal, "LTC", d.balance/1e8); }},
+    doge:{name:"Dogecoin (DOGE)", short:"Dogecoin", venue:"Dogecoin ওয়ালেট", re:/^[DA9][1-9A-HJ-NP-Za-km-z]{25,34}$/,
+      read: async (addr, ctx)=>{ const d = await syncPub("https://api.blockcypher.com/v1/doge/main/addrs/"+addr+"/balance"); if(!d || typeof d.balance!=="number") throw {code:"api", msg:"doge"}; addBal(ctx.bal, "DOGE", d.balance/1e8); }},
+    xrp:{name:"XRP", short:"XRP", venue:"XRP ওয়ালেট", re:/^r[1-9A-HJ-NP-Za-km-z]{24,34}$/,
+      read: async (addr, ctx)=>{
+        const d = await syncPub("https://xrplcluster.com/", {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({method:"account_info", params:[{account:addr, ledger_index:"validated"}]})});
+        const r = d && d.result; if(!r) throw {code:"api", msg:"xrp"};
+        if(r.error==="actNotFound") return;   // an address that has never been funded
+        if(r.error || !r.account_data) throw {code:"api", msg:String(r.error||"xrp")};
+        addBal(ctx.bal, "XRP", unitNum(String(r.account_data.Balance), 6));
+      }}
+  };
+  function guessChain(a){ a = String(a||"").trim(); if(/^0x/i.test(a)) return "evm"; if(/^(bc1|[13])/.test(a) && SYNC_CHAINS.btc.re.test(a)) return "btc"; if(SYNC_CHAINS.tron.re.test(a)) return "tron"; if(SYNC_CHAINS.ton.re.test(a)) return "ton"; if(SYNC_CHAINS.xrp.re.test(a)) return "xrp"; if(/^ltc1|^[LM]/.test(a) && SYNC_CHAINS.ltc.re.test(a)) return "ltc"; if(a.length===34 && SYNC_CHAINS.doge.re.test(a)) return "doge"; if(SYNC_CHAINS.sol.re.test(a)) return "sol"; return ""; }
+
+  // ---- reading one connection (never throws: the result says what happened) ----
+  async function syncExCtx(ex, key){
+    const c = {k:key.k, s:key.s, p:key.p || "", way:exWay(ex), off:0};
+    if(!c.way) throw {code:"noway"};
+    try{ const t = SYNC_EX[ex].time, r = await syncHttp(t[0], {way:c.way}), v = +t[1](r.data || {}); if(v>1e12) c.off = v - Date.now(); }catch(_){}
+    return c;
+  }
+  function venueHeld(L, venue){ const h = {}; compute(L, vkey(venue)).rows.forEach(r=>{ h[r.coin] = r.qty; }); return h; }
+  async function syncRead(conn, key, since, pend){
+    const ctx = {bal:{}, px:{}, parts:[], had:Array.isArray(conn.parts) ? conn.parts : [], skipped:[], tk:null};
+    const out = {conn, ok:false, bal:ctx.bal, px:ctx.px, parts:ctx.parts, skipped:ctx.skipped, trades:[], tradeErr:false, err:null, cur:0, pend:null};
+    try{
+      if(conn.kind==="wallet"){ await SYNC_CHAINS[conn.chain].read(conn.addr, ctx); out.ok = true; out.cur = Date.now(); return out; }
+      if(!key || !key.k || !key.s) throw {code:"nokey"};
+      const X = SYNC_EX[conn.ex], c = await syncExCtx(conn.ex, key);
+      const r0 = Date.now() + c.off;
+      await X.read(c, ctx); out.ok = true;
+      // On the exchange's own clock: a trade made before `r0` is already inside the balances just read, and one made
+      // after `out.cur` is looked for next time. The few seconds in between are left to the balance comparison, so no
+      // trade can be counted twice.
+      out.cur = Date.now() + c.off + SYNC_EDGE;
+      if(SYNC_TRADES && X.trades && since>0){
+        try{
+          // Exchanges that list trades one market at a time are asked about a short list of coins: those whose balance
+          // moved first, then the ones held, then the ones this platform's newest rows are about.
+          const L0 = ledger || emptyLedger(), vk = vkey(conn.venue), held = venueHeld(L0, conn.venue);
+          const all = [...new Set([...Object.keys(ctx.bal), ...Object.keys(held)])].filter(s=>!SYNC_STABLE.has(s));
+          const moved = all.filter(s=>Math.abs((ctx.bal[s]||0) - (held[s]||0)) > 1e-9*Math.max(1, held[s]||0));
+          const recent = []; for(let i=L0.tx.length-1; i>=0 && recent.length<12; i--){ const t = L0.tx[i]; if(vkey(t.venue)===vk && !SYNC_STABLE.has(t.coin) && !recent.includes(t.coin)) recent.push(t.coin); }
+          const coins = [...new Set([...moved, ...all, ...recent])];
+          if(conn.ex==="binance" && coins.length){ try{ ctx.tk = await syncTicker("binance", c.way); }catch(_){ ctx.tk = null; } }
+          const raw = (await X.trades(c, ctx, coins, since)).filter(Boolean), was = Array.isArray(pend) ? pend : [];
+          out.pend = raw.filter(t=>t.open).map(t=>String(t.id)).slice(0,50);
+          out.trades = raw.filter(t=>!t.open && t.t<r0-SYNC_EDGE && (t.t>since || (t.fiat && was.includes(String(t.id)))));
+        }catch(e){ out.trades = []; out.tradeErr = true; }
+      }
+    }catch(e){ out.ok = false; out.err = e || {code:"net"}; }
+    return out;
+  }
+  // price lists: "BTCUSDT" → price. Binance's public list answers any page; an exchange's own list goes the way its keys go
+  const tickCache = {};
+  async function syncTicker(ex, way){
+    const hit = tickCache[ex]; if(hit && Date.now()-hit.at < 120000) return hit.map;
+    const t = SYNC_EX[ex].tick; let d;
+    if(ex==="binance" && way!=="native" && way!=="relay") d = await syncPub(t[0]);
+    else { const r = await syncHttp(t[0], {way}); if(r.status>=400) throw {code:"api", status:r.status}; d = r.data; }
+    const map = {}; t[1](d).forEach(([s, p])=>{ const v = +p; if(v>0) map[String(s).toUpperCase().replace(/[^A-Z0-9]/g,"")] = v; });
+    tickCache[ex] = {at:Date.now(), map}; return map;
+  }
+  const tickPrice = (map, sym)=>{ if(!map) return 0; for(const q of SYNC_QUOTE){ const v = map[sym+q]; if(v>0) return v; } return 0; };
+
+  // ---- turning what was read into ledger rows ----
+  // trades of one connection, oldest first, as buy and sell rows on the working copy `n`; `held` is what the ledger
+  // has on that platform and is kept current, so a sale of coins the ledger never saw arrive gets a matching entry first
+  // the newest row the ledger has for one coin on one platform
+  function syncLastRow(n, coin, vk){ let last = null; n.tx.forEach(t=>{ if(t.coin!==coin || !(vkey(t.venue)===vk || (t.type==="transfer" && vkey(t.toVenue)===vk))) return; if(!last || t.date>last.date || (t.date===last.date && (t.ts||0)>=(last.ts||0))) last = t; }); return last; }
+  // A new row always comes after it, whatever the clocks say: the exchange's clock, this device's clock and a date typed
+  // by hand need not agree, and a row that sorted too early could turn into a sale of coins that are not there yet.
+  function syncPlace(row, last){ if(last && (row.date<last.date || (row.date===last.date && row.ts<=(last.ts||0)))){ row.date = last.date; row.ts = (last.ts||0)+1; } return row; }
+  function syncTradeRows(conn, list, n, held){
+    const have = new Set(n.tx.map(t=>t.id)), rows = [], vk = vkey(conn.venue);
+    const put = (row)=>{ syncPlace(row, syncLastRow(n, row.coin, vk)); n.tx.push(row); rows.push(row); };
+    list.slice().sort((a, b)=>a.t-b.t).forEach(tr=>{
+      const base = syncSym(tr.base), quote = String(tr.quote||"").toUpperCase(); let qty = +tr.qty, price = +tr.price;
+      if(!base || !(qty>0) || !(price>0) || !(tr.t>0)) return;
+      let cur;
+      if(tr.fiat){ cur = okCur(quote); if(!cur) return; } else { if(!SYNC_QUOTE.includes(quote) || SYNC_STABLE.has(base)) return; cur = "USDT"; }
+      const id = "at_"+syncHash(conn.id+"|"+tr.id); if(have.has(id)) return; have.add(id);
+      const f = +tr.fee>0 ? +tr.fee : 0, fc = syncSym(tr.feeCcy), sell = tr.side==="sell"; let fee = 0;
+      if(tr.fiat){ if(!sell && f>0 && fc===base && f<qty) qty -= f; if(tr.total>0) price = tr.total/qty; }
+      else if(f>0){ if(fc===base){ fee = f*price; if(!sell && f<qty) qty -= f; } else if(fc===quote || SYNC_STABLE.has(fc)) fee = f; }
+      const date = syncDay(tr.t);
+      if(sell){
+        const h = held[base]||0;
+        if(qty > h*(1+1e-9) + 1e-12){
+          const miss = +(qty-h).toPrecision(12);
+          put({id:"aj_"+syncHash(id+"|in"), type:"buy", coin:base, qty:miss, price:+price.toPrecision(10), fee:0, date, venue:conn.venue, cur, note:"অটো সিঙ্ক: বিক্রির আগে বাইরে থেকে আসা কয়েন (কেনা দাম জানলে বদলে নিন)", ts:tr.t-1});
+          held[base] = h + miss;
+        }
+        qty = Math.min(qty, held[base]||0); held[base] = Math.max(0, (held[base]||0) - qty);
+      } else held[base] = (held[base]||0) + qty;
+      if(!(qty>0)) return;
+      put({id, type:sell ? "sell" : "buy", coin:base, qty:+qty.toPrecision(12), price:+price.toPrecision(10), fee:+fee.toPrecision(8), date, venue:conn.venue, cur,
+        note:tr.fiat ? "অটো সিঙ্ক: P2P "+(sell ? "বিক্রি" : "কেনা") : "অটো সিঙ্ক: "+base+"/"+quote+" ট্রেড", ts:tr.t});
+    });
+    return rows;
+  }
+  // Works on a copy of the ledger: adds the trades, then one row for every balance that still differs.
+  // Returns what it added; nothing is saved here.
+  function planSync(n, fetched, priceOf, run){
+    const added = [], skipped = [], ready = new Set(), traded = new Set(), now = Date.now(), day = todayStr();
+    const got = {}; fetched.forEach(f=>{ got[f.conn.id] = f; });
+    // a platform is settled only when every one of its connections answered: half a picture would look like sales
+    const groups = {}; syncConnsOf(n).forEach(c=>{ const k = vkey(c.venue); (groups[k] = groups[k] || {venue:c.venue, conns:[]}).conns.push(c); });
+    const todo = Object.values(groups).filter(g=>g.conns.every(c=>got[c.id] && got[c.id].ok));
+    todo.forEach(g=>{
+      ready.add(vkey(g.venue));
+      const held = venueHeld(n, g.venue);
+      g.conns.forEach(c=>{ const f = got[c.id]; if(f.trades && f.trades.length) syncTradeRows(c, f.trades, n, held).forEach(r=>{ added.push(r); traded.add(vkey(g.venue)); }); });
+    });
+    const diffs = [];
+    todo.forEach(g=>{
+      const bal = {}, hint = {}; let ex = "";
+      g.conns.forEach(c=>{ const f = got[c.id]; Object.keys(f.bal).forEach(s=>{ bal[s] = (bal[s]||0) + f.bal[s]; }); Object.assign(hint, f.px || {}); if(c.kind==="ex") ex = c.ex; });
+      const held = venueHeld(n, g.venue);
+      new Set([...Object.keys(bal), ...Object.keys(held)]).forEach(coin=>{
+        const h = held[coin]||0, d = (bal[coin]||0) - h; if(Math.abs(d) <= 1e-9*Math.max(1, h)) return;
+        const p = priceOf(coin, hint, ex);
+        if(!(p>0)){ skipped.push({venue:g.venue, coin, d}); return; }
+        if(Math.abs(d)*p < SYNC_DUST) return;
+        diffs.push({venue:g.venue, coin, d, p, h});
+      });
+    });
+    let i = 0;
+    const mk = (r)=>{
+      const qty = +r.qty.toPrecision(12), price = r.price ? +r.price.toPrecision(8) : 0;
+      // the same kind of change to the same coin on the same day is one row, not many (interest that arrives every hour,
+      // say), but only while it is the newest thing that happened to that coin there: folding it into an older row
+      // would change the order of events
+      const vk = vkey(r.venue), lastRow = syncLastRow(n, r.coin, vk);
+      const span = r.type==="income" ? 7 : 10;   // interest folds by the month (it would otherwise be a row a day for every coin), the rest by the day
+      const old = (r.type!=="transfer" && lastRow && /^aj_/.test(String(lastRow.id)) && lastRow.type===r.type && String(lastRow.date).slice(0,span)===day.slice(0,span) && vkey(lastRow.venue)===vk && lastRow.cur==="USDT" && lastRow.note===r.note) ? lastRow : null;
+      if(old){ const tot = old.qty + qty; old.price = +((old.qty*old.price + qty*price)/tot).toPrecision(8); old.qty = +tot.toPrecision(12); added.push({...old, qty, price, merged:true}); return; }
+      const row = syncPlace({id:"aj_"+run+"_"+i, type:r.type, coin:r.coin, qty, price, fee:r.fee ? +r.fee.toPrecision(8) : 0, date:day, venue:r.venue, cur:"USDT", note:r.note, ts:now + (i++)}, lastRow);
+      if(r.type==="transfer") row.toVenue = r.toVenue;
+      n.tx.push(row); added.push(row);
+    };
+    // a coin that left one connected platform and reached another in the same run was sent, not sold and bought
+    const used = new Set(), pos = diffs.filter(x=>x.d>0);
+    diffs.filter(x=>x.d<0).sort((a, b)=>a.d-b.d).forEach(a=>{
+      const sent = -a.d; let best = null;
+      pos.forEach(b=>{ if(used.has(b) || b.coin!==a.coin || vkey(b.venue)===vkey(a.venue)) return; const lost = sent - b.d;
+        if(lost < -sent*0.0005 || lost*a.p > Math.max(30, sent*a.p*0.03)) return; if(!best || Math.abs(lost) < Math.abs(sent-best.d)) best = b; });
+      if(best){ used.add(best); used.add(a); mk({type:"transfer", coin:a.coin, qty:sent, fee:Math.max(0, sent-best.d), venue:a.venue, toVenue:best.venue, price:0, note:"অটো সিঙ্ক: এক প্ল্যাটফর্ম থেকে আরেকটায় পাঠানো"}); }
+    });
+    diffs.forEach(x=>{
+      if(used.has(x)) return;
+      const cashSide = SYNC_STABLE.has(x.coin) && traded.has(vkey(x.venue));   // the dollar side of the trades just read
+      if(x.d>0){ const small = !cashSide && x.h>0 && x.d <= x.h*0.01;
+        mk({type:small ? "income" : "buy", coin:x.coin, qty:x.d, price:x.p, venue:x.venue, note:cashSide ? "অটো সিঙ্ক: ট্রেড থেকে পাওয়া বা নতুন জমা" : small ? "অটো সিঙ্ক: সুদ বা রিওয়ার্ড" : "অটো সিঙ্ক: নতুন জমা বা কেনা (আসল কেনা দাম জানলে বদলে নিন)"}); }
+      else mk({type:"sell", coin:x.coin, qty:-x.d, price:x.p, venue:x.venue, note:cashSide ? "অটো সিঙ্ক: ট্রেডে খরচ বা তুলে নেওয়া" : "অটো সিঙ্ক: কমেছে, বিক্রি ধরা হলো (অন্য কোথাও পাঠালে ট্রান্সফার করে নিন)"});
+    });
+    if(added.length){
+      n.venues = Array.isArray(n.venues) ? n.venues : []; n.ids = n.ids || {};
+      added.forEach(r=>{ [r.venue, r.toVenue].forEach(v=>{ if(v && !n.venues.some(x=>vkey(x)===vkey(v))) n.venues.push(v); }); if(SYNC_IDS[r.coin] && !n.ids[r.coin] && !KNOWN[r.coin]) n.ids[r.coin] = SYNC_IDS[r.coin]; });
+      if(!okCur(n.legacyCur)) n.legacyCur = legacyCur(n);
+      if(!n.currency) n.currency = dispCur();
+    }
+    return {added, skipped, ready};
+  }
+
+  // ---- one run ----
+  let syncBusy = false, syncOpen = false, syncPending = null, syncConfirm = null, syncFormFor = "", syncNoteText = "", syncEpoch = 0;
+  // Another account, or someone else's shared ledger, is on screen now: whatever was read for the last one is
+  // dropped (a run still on its way sees the new epoch and stops), so it can never be written into this one.
+  function syncReset(){
+    syncEpoch++; syncBusy = false; syncPending = null; syncConfirm = null; syncNoteText = ""; syncOpen = false; syncFormFor = "";
+    const f = $("sync-form"); if(f && !f.hidden){ f.hidden = true; ["sync-key","sync-sec","sync-pass","sync-addr"].forEach(id=>{ $(id).value = ""; }); $("sync-err").textContent = ""; }
+  }
+  function syncUsable(c, keys){ return c.kind==="wallet" || !!(keys[c.id] && keys[c.id].k && keys[c.id].s && exWay(c.ex)); }
+  async function runSync(o){
+    o = o || {};
+    if(syncBusy || !isLocalMode || !canSave) return;
+    if(o.manual ? !guardWrite() : !canWrite()) return;
+    const all = syncConns(), keys = syncKeys(), loc = syncLocal();
+    const byV = {}; all.forEach(c=>{ (byV[vkey(c.venue)] = byV[vkey(c.venue)] || []).push(c); });
+    let groups = Object.values(byV).filter(g=>g.every(c=>syncUsable(c, keys)));
+    if(o.venue) groups = groups.filter(g=>vkey(g[0].venue)===vkey(o.venue));
+    if(!o.manual) groups = groups.filter(g=>g.every(c=>c.cur>0));   // the first sync of a connection waits for the person to look at it
+    const list = groups.flat();
+    if(!list.length){ if(o.manual){ syncNoteText = all.length ? "এই ডিভাইস থেকে পড়া যায় এমন কোনো সংযোগ নেই।" : ""; renderSync(); } return; }
+    const started = Date.now(), run = started.toString(36), ep = syncEpoch;
+    syncBusy = true; syncPending = null; syncNoteText = ""; loc.at = started; setSyncLocal(loc); renderSync();
+    try{
+      const fetched = await Promise.all(list.map(c=>syncRead(c, keys[c.id], c.cur>0 ? Math.max(c.cur, (loc.st[c.id] && loc.st[c.id].cur) || 0) : 0, loc.st[c.id] && loc.st[c.id].pend)));
+      if(ep!==syncEpoch) return;
+      // prices are fetched only when something differs from the ledger
+      const n0 = base(), need = new Set(), exOf = {};
+      const got = {}; fetched.forEach(f=>{ got[f.conn.id] = f; });
+      Object.values(byV).forEach(g=>{
+        if(!g.every(c=>got[c.id] && got[c.id].ok)) return;
+        const bal = {}; g.forEach(c=>{ const f = got[c.id]; Object.keys(f.bal).forEach(s=>{ bal[s] = (bal[s]||0) + f.bal[s]; }); });
+        const held = venueHeld(n0, g[0].venue), ex = (g.find(c=>c.kind==="ex") || {}).ex || "";
+        new Set([...Object.keys(bal), ...Object.keys(held)]).forEach(s=>{ if(!SYNC_STABLE.has(s) && Math.abs((bal[s]||0) - (held[s]||0)) > 1e-9*Math.max(1, held[s]||0)){ need.add(s); if(ex) (exOf[ex] = exOf[ex] || new Set()).add(s); } });
+      });
+      const maps = {};
+      if(need.size){
+        try{ maps.binance = await syncTicker("binance", ""); }catch(_){}
+        for(const ex of Object.keys(exOf)){
+          if(ex==="binance" && maps.binance) continue;
+          if([...exOf[ex]].every(s=>tickPrice(maps.binance, s)>0 || (live[s] && live[s].price>0))) continue;
+          try{ maps[ex] = await syncTicker(ex, exWay(ex)); }catch(_){}
+        }
+      }
+      const priceOf = (sym, hint, ex)=>{ if(SYNC_STABLE.has(sym)) return 1; if(hint && hint[sym]>0) return hint[sym]; const own = ex && tickPrice(maps[ex], sym); if(own>0) return own; const b = tickPrice(maps.binance, sym); if(b>0) return b; const lv = live[sym]; return lv && lv.price>0 ? lv.price : 0; };
+      if(ep!==syncEpoch) return;
+      const n = base(), plan = planSync(n, fetched, priceOf, run);
+      const first = fetched.some(f=>f.ok && plan.ready.has(vkey(f.conn.venue)) && !(f.conn.cur>0));
+      if(first && plan.added.length){ syncPending = {fetched, priceOf, run, started, plan, at:Date.now()}; syncOpen = true; syncBusy = false; renderSync(); const pv = $("sync-prev"); if(pv && o.manual) pv.scrollIntoView({behavior:smoothB(), block:"nearest"}); return; }
+      commitSync(n, plan, fetched, started, !!o.manual);
+    }catch(e){ if(o.manual && ep===syncEpoch) toast("মিলানো যায়নি, আবার চেষ্টা করুন"); }
+    finally{ if(ep===syncEpoch){ syncBusy = false; renderSync(); } }
+  }
+  function commitSync(n, plan, fetched, started, manual){
+    const loc = syncLocal(); let dirty = plan.added.length>0; const touched = new Set(); let failed = 0;
+    plan.added.forEach(r=>{ touched.add(vkey(r.venue)); if(r.toVenue) touched.add(vkey(r.toVenue)); });
+    fetched.forEach(f=>{
+      const st = loc.st[f.conn.id] = loc.st[f.conn.id] || {};
+      if(!f.ok){ st.err = syncErrText(f.err); failed++; return; }
+      st.err = f.tradeErr ? "ব্যালান্স মিলেছে, তবে ট্রেডের তালিকা এবার পড়া যায়নি" : "";
+      st.skip = f.skipped.length ? f.skipped.map(p=>SYNC_PART_BN[p] || p).join(", ") : "";
+      if(!plan.ready.has(vkey(f.conn.venue))){ st.err = st.err || "একই প্ল্যাটফর্মের আরেকটা সংযোগ পড়া যায়নি, তাই এটা অপেক্ষায় আছে"; return; }
+      st.last = started; st.cur = f.cur || started; if(f.pend){ if(f.pend.length) st.pend = f.pend; else delete st.pend; }
+      const c = (n.conns||[]).find(x=>x && x.id===f.conn.id); if(!c) return;
+      const parts = [...new Set([...(Array.isArray(c.parts) ? c.parts : []), ...f.parts])].sort();
+      if(!(c.cur>0) || touched.has(vkey(c.venue)) || parts.join()!==(Array.isArray(c.parts) ? c.parts : []).join()){ c.cur = f.cur || started; if(parts.length) c.parts = parts; dirty = true; }
+    });
+    setSyncLocal(loc);
+    syncNoteText = plan.skipped.length ? "দাম জানা যায়নি বলে এগুলো এবার মেলানো হয়নি: "+[...new Set(plan.skipped.map(s=>s.coin))].slice(0,12).join(", ")+"।" : "";
+    if(dirty) save(n);
+    const cnt = plan.added.length;
+    if(cnt) toast((manual ? "" : "অটো সিঙ্ক: ")+"খাতায় "+bn(cnt)+"টি লেনদেন বসানো হয়েছে", {text:"দেখুন", fn:()=>{ setView("tx"); window.scrollTo({top:0, behavior:smoothB()}); }});
+    else if(manual) toast(failed ? bn(failed)+"টি সংযোগ পড়া যায়নি" : "সব মিলে আছে, নতুন কিছু নেই");
+  }
+  function maybeAutoSync(){
+    if(!isLocalMode || !isSignedIn() || !canSave || loading || syncBusy || syncPending || document.hidden || navigator.onLine===false || !canWrite() || !ledger) return;
+    const loc = syncLocal(); if(loc.auto===false || Date.now() - (loc.at||0) < SYNC_EVERY) return;
+    if(!syncConns().length) return;
+    runSync({});
+  }
+  setInterval(maybeAutoSync, 60000); setTimeout(maybeAutoSync, 9000);
+  document.addEventListener("visibilitychange", ()=>{ if(!document.hidden) setTimeout(maybeAutoSync, 1500); });
+
+  // ---- the panel on the coin page ----
+  function syncWhen(t){ if(!(t>0)) return ""; const d = new Date(t); return (d.toDateString()===new Date().toDateString() ? "আজ " : bnDateObj(d, {noYear:true})+", ") + bnTime(d); }
+  function connLabel(c){ return c.kind==="ex" ? SYNC_EX[c.ex].name+" · API চাবি" : SYNC_CHAINS[c.chain].short+" · "+c.addr.slice(0,6)+"…"+c.addr.slice(-4); }
+  function syncIssue(c, keys, loc){
+    const st = loc.st[c.id] || {};
+    if(c.kind==="ex" && !(keys[c.id] && keys[c.id].k)) return "এই ডিভাইসে এর চাবি নেই। 'চাবি দিন' চেপে একবার বসিয়ে নিন";
+    if(c.kind==="ex" && !exWay(c.ex)) return "এই এক্সচেঞ্জ ব্রাউজার থেকে সংযোগ নেয় না, অ্যান্ড্রয়েড অ্যাপে চলবে";
+    if(st.err) return st.err;
+    if(!(c.cur>0)) return (syncPending && syncPending.plan.ready.has(vkey(c.venue))) ? "উপরের তালিকাটা দেখে 'খাতায় বসান' চাপুন" : "প্রথমবার মিলানো বাকি: 'মিলান' চাপুন";
+    return "";
+  }
+  let syncSig = "";
+  function renderSync(){
+    const box = $("sync-panel"); if(!box) return;
+    const list = syncConns(), on = isLocalMode && isSignedIn() && !(viewOnly && !list.length); box.hidden = !on; if(!on){ syncSig = ""; return; }
+    const loc = syncLocal(), keys = syncKeys(), ro = !canWrite();
+    // render() runs on every price tick: the panel is rebuilt only when something it shows has changed
+    const sig = JSON.stringify([list, loc.st, loc.auto, list.map(c=>!!(keys[c.id] && keys[c.id].k)), ro, viewOnly, syncBusy, syncOpen, syncConfirm, syncNoteText, syncPending ? syncPending.at : 0, dispCur(), $("sync-form").hidden, new Date().toDateString()]);
+    if(sig===syncSig) return; syncSig = sig;
+    const last = list.reduce((m, c)=>Math.max(m, (loc.st[c.id] && loc.st[c.id].last) || 0), 0);
+    const bad = viewOnly ? 0 : list.filter(c=>syncIssue(c, keys, loc)).length;
+    $("sync-sum").textContent = syncBusy ? "মিলানো হচ্ছে…" : !list.length ? "এক্সচেঞ্জের API বা ওয়ালেটের ঠিকানা দিলে কয়েন নিজে থেকে আসে"
+      : bn(list.length)+"টি সংযোগ" + (last ? " · শেষ মিলানো "+syncWhen(last) : "") + (bad ? " · "+bn(bad)+"টিতে নজর দিন" : "");
+    const now = $("sync-now"); now.hidden = !list.length || ro; now.disabled = syncBusy; if(syncBusy) now.setAttribute("aria-busy","true"); else now.removeAttribute("aria-busy");
+    const tg = $("sync-toggle"); tg.setAttribute("aria-expanded", String(syncOpen)); tg.textContent = syncOpen ? "বন্ধ করুন" : list.length ? "সংযোগ দেখুন" : "সংযোগ যোগ করুন"; tg.hidden = ro && !list.length;
+    $("sync-body").hidden = !syncOpen;
+    const note = $("sync-note"); note.hidden = !syncNoteText; note.textContent = syncNoteText;
+    $("sync-add-row").hidden = ro || !$("sync-form").hidden; $("sync-auto-row").hidden = ro || !list.length; $("sync-auto").checked = loc.auto!==false;
+    $("sync-help").hidden = list.length>0 && $("sync-form").hidden;   // the long explanation is for someone adding a connection
+    const ul = $("sync-list"); ul.replaceChildren();
+    list.forEach(c=>{
+      const st = loc.st[c.id] || {}, issue = viewOnly ? "" : syncIssue(c, keys, loc);
+      const row = el("div", {class:"sync-row"+(issue ? " warn" : "")}, el("span", {class:"sync-row-t"}, el("b", {text:c.venue}), el("small", {text:connLabel(c)}),
+        el("small", {class:"sync-st", text:issue || (viewOnly ? "খাতার মালিকের ডিভাইস থেকে মিলানো হয়" : ("ঠিক আছে" + (st.last ? " · "+syncWhen(st.last) : "") + (st.skip ? " · "+st.skip+" পড়া যায়নি" : "")))})));
+      if(!ro){
+        const acts = el("span", {class:"sync-row-a"});
+        if(c.kind==="ex" && !(keys[c.id] && keys[c.id].k)) acts.append(el("button", {type:"button", class:"btn ghost sm", text:"চাবি দিন", onclick:()=>openSyncForm(c)}));
+        else { const b = el("button", {type:"button", class:"btn ghost sm", text:"মিলান", onclick:()=>runSync({manual:true, venue:c.venue})}); b.disabled = syncBusy; acts.append(b); }
+        acts.append(iconBtn("trash", c.venue+" সংযোগ মুছুন", ()=>{ syncConfirm = syncConfirm===c.id ? null : c.id; renderSync(); }));
+        row.append(acts);
+      }
+      ul.append(row);
+      if(syncConfirm===c.id && !ro){
+        const shared = list.some(x=>x.id!==c.id && vkey(x.venue)===vkey(c.venue));
+        const autoN = (ledger.tx||[]).filter(t=>/^(aj|at)_/.test(String(t.id)) && (vkey(t.venue)===vkey(c.venue) || (t.type==="transfer" && vkey(t.toVenue)===vkey(c.venue)))).length;
+        ul.append(el("div", {class:"restore-confirm"}, el("p", {text:c.venue+" সংযোগটা মুছবেন? "+(shared || !autoN ? "এর আনা লেনদেনগুলো খাতায় থেকে যাবে।" : "এর আনা "+bn(autoN)+"টি অটো লেনদেন রেখে দিতে পারেন, বা সেগুলোও মুছে ফেলতে পারেন।")}),
+          el("div", {class:"backup-row"}, el("button", {type:"button", class:"btn sm", text:"শুধু সংযোগ মুছুন", onclick:()=>removeConn(c.id, false)}),
+            (!shared && autoN) ? el("button", {type:"button", class:"btn danger sm", text:"সংযোগ ও অটো লেনদেন দুটোই মুছুন", onclick:()=>removeConn(c.id, true)}) : null,
+            el("button", {type:"button", class:"btn ghost sm", text:"না", onclick:()=>{ syncConfirm = null; renderSync(); }}))));
+      }
+    });
+    if(!list.length) ul.append(el("p", {class:"muted sm", text: ro ? "কোনো সংযোগ নেই।" : "এখনও কোনো সংযোগ নেই। নিচের বোতাম চেপে প্রথমটা যোগ করুন।"}));
+    const pv = $("sync-prev"); pv.replaceChildren(); pv.hidden = !syncPending;
+    if(syncPending){
+      const P = syncPending.plan, D = dispCur();
+      pv.append(el("p", null, el("b", {text:"খাতায় বসানোর আগে দেখে নিন। "}), "সংযোগে যা পাওয়া গেছে আর খাতায় যা লেখা আছে, তার ফারাক নিচের "+bn(P.added.length)+"টি লেনদেন দিয়ে মেলানো হবে। দাম ধরা হয়েছে এখনকার বাজারদরে; পরে যেকোনোটা সম্পাদনা করে আসল দাম বসানো যায়।"));
+      const rows = el("div", {class:"sync-rows"});
+      P.added.slice(0,80).forEach(r=>{ const v = r.qty*r.price, eq = r.cur!==D ? conv(v, r.cur, D) : null;
+        rows.append(el("div", {class:"sync-pr "+r.type}, el("span", {class:"sync-pr-t", text:SYNC_TYPE_BN[r.type] || r.type}),
+          el("span", {class:"sync-pr-c"}, el("b", {text:qtyFmt(r.qty)+" "+r.coin}), el("small", {text:r.type==="transfer" ? vname(r.venue)+" → "+vname(r.toVenue) : vname(r.venue)})),
+          el("span", {class:"sync-pr-v", text:r.type==="transfer" ? "" : (eq!=null ? "≈ "+money(eq) : moneyCur(v, r.cur))}))); });
+      pv.append(rows);
+      if(P.added.length>80) pv.append(el("p", {class:"muted sm", text:"আরও "+bn(P.added.length-80)+"টি আছে।"}));
+      if(P.skipped.length) pv.append(el("p", {class:"muted sm", text:"দাম জানা যায়নি বলে বাদ: "+[...new Set(P.skipped.map(s=>s.coin))].slice(0,12).join(", ")}));
+      pv.append(el("div", {class:"backup-row"}, el("button", {type:"button", class:"btn sm", text:"খাতায় বসান", onclick:confirmSync}), el("button", {type:"button", class:"btn ghost sm", text:"বাতিল", onclick:()=>{ syncPending = null; renderSync(); }})));
+    }
+  }
+  function confirmSync(){
+    const P = syncPending; if(!P) return; if(!guardWrite()) return;
+    syncPending = null;
+    if(Date.now() - P.at > 15*60000){ runSync({manual:true}); return; }   // what was read is old by now: read again
+    const n = base(), plan = planSync(n, P.fetched, P.priceOf, P.run);
+    commitSync(n, plan, P.fetched, P.started, true); renderSync();
+  }
+  function removeConn(id, withRows){
+    if(!guardWrite()) return;
+    const n = base(); const c = (n.conns||[]).find(x=>x && x.id===id); syncConfirm = null; if(!c){ renderSync(); return; }
+    n.conns = n.conns.filter(x=>x && x.id!==id);
+    if(withRows && !n.conns.some(x=>vkey(x.venue)===vkey(c.venue))){ const vk = vkey(c.venue); n.tx = n.tx.filter(t=>!(/^(aj|at)_/.test(String(t.id)) && (vkey(t.venue)===vk || (t.type==="transfer" && vkey(t.toVenue)===vk)))); }
+    const k = syncKeys(); delete k[id]; setSyncKeys(k);
+    const loc = syncLocal(); delete loc.st[id]; setSyncLocal(loc);
+    if(syncPending) syncPending = null;
+    save(n); toast("সংযোগ মুছে ফেলা হয়েছে");
+  }
+  function syncFormKind(){
+    const ex = $("sync-k-ex").checked, kf = !!syncFormFor;
+    $("sync-ex-wrap").hidden = !ex; $("sync-w-wrap").hidden = ex || kf; $("sync-kind").hidden = kf; $("sync-venue-w").hidden = kf; $("sync-ex").disabled = kf;
+    const e = $("sync-ex").value, X = SYNC_EX[e];
+    $("sync-pass-w").hidden = !(ex && X && X.pass);
+    const way = X ? exWay(e) : "";
+    $("sync-exnote").textContent = !ex ? "শুধু ওয়ালেটের ঠিকানা দিন (যেটা দিয়ে কয়েন গ্রহণ করেন)। গোপন শব্দ (seed phrase) বা প্রাইভেট কি কখনও কোথাও দেবেন না, এই অ্যাপও চায় না। একই ওয়ালেটের একাধিক ঠিকানা থাকলে সবগুলোতে একই প্ল্যাটফর্মের নাম দিন। শুধু পরিচিত কয়েন আর টোকেন ধরা হয়।"
+      : !way ? (X ? X.name : "এই এক্সচেঞ্জ")+" ব্রাউজার থেকে সংযোগ নেয় না। টাকার খাতার অ্যান্ড্রয়েড অ্যাপ খুলে সেখানে এই চাবি যোগ করুন; মিলানো লেনদেন এখানেও দেখা যাবে।"
+      : "এক্সচেঞ্জের API Management থেকে নতুন চাবি বানান আর শুধু 'Read' (পড়ার) অনুমতি দিন; ট্রেড আর উত্তোলন বন্ধ রাখুন। "
+        + (X && X.check ? "উত্তোলনের অনুমতি থাকা চাবি অ্যাপ নেয় না। " : X.name+"-এ চাবির অনুমতি অ্যাপ নিজে দেখে নিতে পারে না, তাই বানানোর সময় নিজেই নিশ্চিত হোন। ")
+        + "Spot, Funding আর Earn-এ রাখা কয়েন ধরা হয়; Futures আর Margin ধরা হয় না।";
+    $("sync-submit").disabled = syncBusy || (ex && !way);
+    if(!kf && !$("sync-venue").dataset.touched) $("sync-venue").value = ex ? (X ? X.name : "") : ((SYNC_CHAINS[$("sync-chain").value] || {}).venue || "");
+  }
+  function openSyncForm(forConn){
+    if(!guardWrite()) return;
+    syncFormFor = forConn ? forConn.id : ""; syncOpen = true;
+    const f = $("sync-form"); f.hidden = false; $("sync-err").textContent = "";
+    ["sync-key","sync-sec","sync-pass","sync-addr"].forEach(id=>{ $(id).value = ""; });
+    $("sync-venue").dataset.touched = ""; $("sync-venue").value = "";
+    $("sync-form-h").textContent = forConn ? forConn.venue+": এই ডিভাইসে চাবি দিন" : "নতুন সংযোগ";
+    if(forConn){ $("sync-k-ex").checked = true; $("sync-ex").value = forConn.ex; }
+    $("sync-venues").replaceChildren(...myVenues().slice(0,40).map(v=>el("option", {value:v})));
+    syncFormKind(); renderSync();
+    setTimeout(()=>{ try{ (forConn ? $("sync-key") : $("sync-ex")).focus({preventScroll:true}); f.scrollIntoView({behavior:smoothB(), block:"nearest"}); }catch(_){} }, 30);
+  }
+  function closeSyncForm(){ syncFormFor = ""; $("sync-form").hidden = true; ["sync-key","sync-sec","sync-pass","sync-addr"].forEach(id=>{ $(id).value = ""; }); $("sync-err").textContent = ""; renderSync(); }
+  $("sync-ex").replaceChildren(...Object.keys(SYNC_EX).map(k=>el("option", {value:k, text:SYNC_EX[k].name})));
+  $("sync-chain").replaceChildren(...Object.keys(SYNC_CHAINS).map(k=>el("option", {value:k, text:SYNC_CHAINS[k].name})));
+  $("sync-toggle").addEventListener("click", ()=>{ syncOpen = !syncOpen; if(!syncOpen && !$("sync-form").hidden) closeSyncForm(); else if(syncOpen && !syncConns().length && $("sync-form").hidden && canWrite()) openSyncForm(null); else renderSync(); });
+  $("sync-now").addEventListener("click", ()=>runSync({manual:true}));
+  $("sync-add").addEventListener("click", ()=>openSyncForm(null));
+  $("sync-cancel").addEventListener("click", closeSyncForm);
+  $("sync-auto").addEventListener("change", ()=>{ const loc = syncLocal(); loc.auto = $("sync-auto").checked; setSyncLocal(loc); toast(loc.auto ? "নিজে থেকে মিলানো চালু হলো" : "নিজে থেকে মিলানো বন্ধ হলো; 'এখনই মিলান' চাপলে মিলবে"); });
+  ["sync-k-ex","sync-k-w","sync-ex","sync-chain"].forEach(id=>$(id).addEventListener("change", syncFormKind));
+  $("sync-venue").addEventListener("input", ()=>{ $("sync-venue").dataset.touched = "1"; });
+  $("sync-addr").addEventListener("input", ()=>{ const g = guessChain($("sync-addr").value); if(g && g!==$("sync-chain").value){ $("sync-chain").value = g; syncFormKind(); } });
+  $("sync-form").addEventListener("submit", async (e)=>{
+    e.preventDefault(); const err = $("sync-err"); err.textContent = "";
+    if(syncBusy) return; if(!guardWrite()) return;
+    const fail = (m, f)=>{ err.textContent = m; if(f) f.focus(); };
+    const kf = syncFormFor ? syncConns().find(c=>c.id===syncFormFor) : null;
+    if(syncFormFor && !kf){ closeSyncForm(); return; }
+    const isEx = kf ? true : $("sync-k-ex").checked;
+    const venue = (kf ? kf.venue : $("sync-venue").value).trim().replace(/\s+/g," ").slice(0,40);
+    if(!kf && syncConns().length >= SYNC_MAX){ fail("সর্বোচ্চ "+bn(SYNC_MAX)+"টি সংযোগ রাখা যায়।"); return; }
+    let conn, key = null;
+    if(isEx){
+      const ex = kf ? kf.ex : $("sync-ex").value; if(!SYNC_EX[ex]){ fail("এক্সচেঞ্জ বেছে নিন।", $("sync-ex")); return; }
+      if(!exWay(ex)){ fail(SYNC_EX[ex].name+" ব্রাউজার থেকে সংযোগ নেয় না। অ্যান্ড্রয়েড অ্যাপে এই চাবি যোগ করুন।"); return; }
+      const k = $("sync-key").value.trim(), s = $("sync-sec").value.trim(), p = $("sync-pass").value.trim();
+      if(k.length<8 || /\s/.test(k)){ fail("API Key পুরোটা ঠিকমতো পেস্ট করুন।", $("sync-key")); return; }
+      if(s.length<8 || /\s/.test(s)){ fail("Secret Key পুরোটা ঠিকমতো পেস্ট করুন।", $("sync-sec")); return; }
+      if(SYNC_EX[ex].pass && !p){ fail("এই এক্সচেঞ্জে চাবি বানানোর সময় দেওয়া Passphrase-ও লাগে।", $("sync-pass")); return; }
+      if(!venue){ fail("প্ল্যাটফর্মের একটা নাম লিখুন।", $("sync-venue")); return; }
+      const keys = syncKeys(); if(!kf && syncConns().some(c=>c.kind==="ex" && c.ex===ex && keys[c.id] && keys[c.id].k===k)){ fail("এই চাবি আগেই যোগ করা আছে।"); return; }
+      key = {k, s, ...(p ? {p} : {})};
+      conn = kf || {id:"c"+Date.now().toString(36)+Math.random().toString(36).slice(2,6), kind:"ex", ex, venue, at:Date.now()};
+    } else {
+      const chain = $("sync-chain").value, C = SYNC_CHAINS[chain], addr = $("sync-addr").value.trim();
+      if(!C){ fail("নেটওয়ার্ক বেছে নিন।", $("sync-chain")); return; }
+      if(/\s/.test(addr) && addr.split(/\s+/).length>=6){ fail("এটা ঠিকানা নয়, গোপন শব্দ মনে হচ্ছে। গোপন শব্দ কখনও কোথাও দেবেন না; এখানে শুধু ওয়ালেটের ঠিকানা লাগে।", $("sync-addr")); $("sync-addr").value = ""; return; }
+      if(!C.re.test(addr)){ fail("ঠিকানাটা "+C.short+" নেটওয়ার্কের সঙ্গে মিলছে না। ওয়ালেট থেকে পুরো ঠিকানা কপি করে বসান।", $("sync-addr")); return; }
+      if(!venue){ fail("প্ল্যাটফর্মের একটা নাম লিখুন।", $("sync-venue")); return; }
+      const same = (a, b)=> chain==="evm" ? a.toLowerCase()===b.toLowerCase() : a===b;
+      if(syncConns().some(c=>c.kind==="wallet" && c.chain===chain && same(c.addr, addr))){ fail("এই ঠিকানা আগেই যোগ করা আছে।"); return; }
+      conn = {id:"c"+Date.now().toString(36)+Math.random().toString(36).slice(2,6), kind:"wallet", chain, addr, venue, at:Date.now()};
+    }
+    const btn = $("sync-submit"), label = btn.textContent, ep = syncEpoch; let warn = "";
+    syncBusy = true; btn.disabled = true; btn.textContent = "যাচাই হচ্ছে…"; renderSync();
+    try{
+      const ctx = {bal:{}, px:{}, parts:[], had:[], skipped:[], tk:null};
+      if(isEx){
+        const X = SYNC_EX[conn.ex], c = await syncExCtx(conn.ex, key);
+        if(X.check){
+          let perm = null; try{ perm = await X.check(c); }catch(e2){ if(e2 && e2.code==="net") throw e2; }   // not every key may ask about itself: the read below is the real test
+          if(perm && perm.withdraw) throw {code:"withdraw"};
+          if(perm && perm.trade) warn = "এই চাবিতে ট্রেডের অনুমতিও আছে। শুধু 'Read' অনুমতির চাবি দেওয়াই নিরাপদ।";
+        }
+        await X.read(c, ctx);
+      } else await SYNC_CHAINS[conn.chain].read(conn.addr, ctx);
+    }catch(e2){ btn.disabled = false; btn.textContent = label; if(ep!==syncEpoch) return; syncBusy = false; fail(syncErrText(e2)); renderSync(); return; }
+    btn.disabled = false; btn.textContent = label;
+    if(ep!==syncEpoch) return;   // another account came on screen while the key was being checked
+    syncBusy = false;
+    if(key){ const keys = syncKeys(); keys[conn.id] = key; setSyncKeys(keys); }
+    if(!kf){ const n = base(); n.conns = Array.isArray(n.conns) ? n.conns : []; n.conns.push(conn); n.venues = Array.isArray(n.venues) ? n.venues : []; if(!n.venues.some(v=>vkey(v)===vkey(venue))) n.venues.push(venue); save(n); }
+    const loc = syncLocal(); if(loc.st[conn.id]) loc.st[conn.id].err = ""; setSyncLocal(loc);
+    closeSyncForm();
+    toast(warn || (kf ? "চাবি বসানো হয়েছে" : "সংযোগ যোগ হয়েছে, এবার মিলানো হচ্ছে"));
+    runSync({manual:true, venue:conn.venue});
+  });
+
   // ---------- rendering ----------
   function render(){
-    renderVenues();
+    renderVenues(); renderSync();
     const L = current(); const R = compute(L, venueSel || null); const demo = isDemo();
     $("s-demo-tag").hidden = !demo || loading;
     $("f-cur").value = dispCur();
@@ -4436,6 +5411,7 @@ body[data-view]:not([data-view="home"]) .notes:not(:has(> :not([hidden]):not(.pw
   $("as-cancel").addEventListener("click", closeAssetForm);
   $("as-form").addEventListener("submit", async (e)=>{
     e.preventDefault();
+    if(!guardWrite()) return;
     if(!asEditId){ await submitNewAsset("as", asPick, $("as-save"), (a)=>{ asOpen = a.inst ? null : a.id; closeAssetForm(); }); return; }
     const err = $("as-err"); err.textContent = "";
     const name = $("as-name").value.trim().slice(0,60), date = $("as-date").value;
@@ -4498,6 +5474,7 @@ body[data-view]:not([data-view="home"]) .notes:not(:has(> :not([hidden]):not(.pw
   ["qa-date","qa-cost","qa-value","qa-monthly","qa-rate","qa-months","qa-tax","qa-mat","qa-tx-income","qa-tx-vat","qa-tx-other","qa-tx-fixed"].forEach(id=>$(id).addEventListener("input", updateQaCalc));
   $("qa-form").addEventListener("submit", async (e)=>{
     e.preventDefault();
+    if(!guardWrite()) return;
     await submitNewAsset("qa", qaPick, $("qa-save"), (a)=>{ asOpen = a.inst ? null : a.id; resetQaForm(); toast("নতুন সম্পদ যোগ করা হয়েছে"); if(isPhone()) setSheet(false); });
   });
   function saveRate(c, raw){
@@ -4873,7 +5850,7 @@ body[data-view]:not([data-view="home"]) .notes:not(:has(> :not([hidden]):not(.pw
           sf.append(fld("কত টাকা পেয়েছেন", amt), fld("কবে তুলেছেন", dt), fld("নোট", nt),
             el("label",{class:"renew",for:rn.id}, rn, "একই শর্তে নতুন মেয়াদে আবার রাখলাম (নবায়ন)"), phField, prev, btns, er);
           enhanceBnPicker(dt);
-          sf.addEventListener("submit", async (ev)=>{ ev.preventDefault(); er.textContent = "";
+          sf.addEventListener("submit", async (ev)=>{ ev.preventDefault(); er.textContent = ""; if(!guardWrite()) return;
             const sv = parseNum(amt.value);
             if(!(sv>0)){ er.textContent = "কত টাকা পেয়েছেন, শূন্যের বেশি একটা সংখ্যা লিখুন।"; amt.focus(); return; }
             if(!/^\d{4}-\d{2}-\d{2}$/.test(dt.value)){ er.textContent = "কবে তুলেছেন, তারিখ বেছে নিন।"; dt.focus(); return; }
@@ -4914,7 +5891,7 @@ body[data-view]:not([data-view="home"]) .notes:not(:has(> :not([hidden]):not(.pw
           const ntF = fld("নোট", nt); ntF.classList.add("al-note");
           sf.append(fld(word+" ("+sym+")", amt), fld("তারিখ", dt), taxBox, ntF, phField, prev, btns, er);
           enhanceBnPicker(dt);
-          sf.addEventListener("submit", async (ev)=>{ ev.preventDefault(); er.textContent = "";
+          sf.addEventListener("submit", async (ev)=>{ ev.preventDefault(); er.textContent = ""; if(!guardWrite()) return;
             const c = calc();
             if(!(c.sv>0)){ er.textContent = "টাকার পরিমাণ শূন্যের বেশি একটা সংখ্যা হতে হবে।"; amt.focus(); return; }
             if(![c.r.income, c.r.vat, c.r.other].every(v=>v>=0 && v<=100)){ er.textContent = "কর ও ভ্যাটের হার ০ থেকে ১০০-এর মধ্যে লিখুন।"; inc.focus(); return; }
@@ -4948,7 +5925,7 @@ body[data-view]:not([data-view="home"]) .notes:not(:has(> :not([hidden]):not(.pw
         if(!st.sold){
           ef.append(fld("কী হলো", tSel), fld("পরিমাণ", amt), fld("তারিখ", dt), fld("নোট", nt), epk ? el("div",{class:"fld al-note"}, el("span",{class:"lbl-like",text:"ছবি বা রসিদ (ঐচ্ছিক)"}), epk.node) : null, el("div",null, eBtn), er);
           enhanceBnPicker(dt);
-          ef.addEventListener("submit", async (ev)=>{ ev.preventDefault(); er.textContent = "";
+          ef.addEventListener("submit", async (ev)=>{ ev.preventDefault(); er.textContent = ""; if(!guardWrite()) return;
             const v = parseNum(amt.value); if(!(v>=0) || isNaN(v) || (tSel.value!=="value" && !(v>0))){ er.textContent = "পরিমাণ একটা সংখ্যা হতে হবে।"; amt.focus(); return; }
             if(!/^\d{4}-\d{2}-\d{2}$/.test(dt.value)){ er.textContent = "তারিখ বেছে নিন।"; return; }
             const en = {id:"e"+Date.now().toString(36)+Math.random().toString(36).slice(2,6), type:tSel.value, amount:v, date:dt.value, note:nt.value.trim().slice(0,120)};
@@ -5020,7 +5997,7 @@ body[data-view]:not([data-view="home"]) .notes:not(:has(> :not([hidden]):not(.pw
   // Rings the alarm when a coin reaches its share goal or its profit goal. Each goal rings once;
   // changing the goal's number arms it again. What already rang is kept in ledger.goalFired.
   function checkGoals(){
-    if(!canSave || !ledger || loading) return;
+    if(!canSave || !ledger || loading || viewOnly) return;
     const L = ledger, R = compute(L, null), saved = L.goalFired || {}, hits = [];
     // a goal counts as rung if the ledger says so, or if it already rang in this visit
     // (an older snapshot arriving late must not ring it again)
@@ -5112,6 +6089,7 @@ body[data-view]:not([data-view="home"]) .notes:not(:has(> :not([hidden]):not(.pw
   $("f-cancel").addEventListener("click", endEdit);
   $("tx-form").addEventListener("submit",async (e)=>{
     e.preventDefault();
+    if(!guardWrite()) return;
     const err = $("f-err"); err.textContent = "";
     const type = curType();
     const coin = $("f-coin").value.trim().toUpperCase().replace(/[^A-Z0-9.\-]/g,"").slice(0,12);
@@ -5238,7 +6216,11 @@ body[data-view]:not([data-view="home"]) .notes:not(:has(> :not([hidden]):not(.pw
     const plMv = (L.pl && Array.isArray(L.pl.moves)) ? L.pl.moves.filter(m=>m && ["reinvest","cash","offset"].includes(m.kind) && Number(m.amount)>0).slice(0,2000).map(m=>({id:String(m.id||"").slice(0,40), kind:m.kind, amount:Number(m.amount), cur: okCur(m.cur) || "BDT", date:String(m.date||"").slice(0,10), from:String(m.from||"").slice(0,120), to: m.to && typeof m.to==="object" ? {type:String(m.to.type||"").slice(0,20), id:String(m.to.id||"").slice(0,60), name:String(m.to.name||"").slice(0,80)} : null, note:String(m.note||"").slice(0,120), ts:Number(m.ts)||0})) : [];
     const rates = {}; if(L.rates && typeof L.rates==="object") CUR_CODES.forEach(c=>{ const v = Number(L.rates[c]); if(v>0) rates[c] = v; });
     const taxRates = {}; ["buy","sell"].forEach(ph=>{ const t = L.taxRates && L.taxRates[ph]; if(t && typeof t==="object"){ taxRates[ph] = {}; ["income","vat","other"].forEach(k=>{ const v = Number(t[k]); if(v>=0 && v<=100) taxRates[ph][k] = v; }); } });
-    return {v:1, currency: okCur(L.currency) || (L.currency==="USD" ? "USD" : "BDT"), legacyCur: okCur(L.legacyCur) || legacyCur(L), txCur: okCur(L.txCur) || "USDT", rates, taxRates, ...(plMv.length ? {pl:{moves:plMv}} : {}), ...(cleanDrive(L.drive) ? {drive: cleanDrive(L.drive)} : {}), tx: txs, prices: obj(L.prices), targets: obj(L.targets), profitTargets: obj(L.profitTargets), goalFired: obj(L.goalFired), ids: obj(L.ids),
+    // auto-sync connections (they hold no secret): the list comes back with a restored ledger, but each one starts over,
+    // so its first sync shows what it would add before anything is written
+    const conns = Array.isArray(L.conns) ? L.conns.filter(c=>c && typeof c.id==="string" && typeof c.venue==="string" && c.venue.trim() && (c.kind==="ex" || c.kind==="wallet")).slice(0,30).map(c=>({id:c.id.slice(0,40), kind:c.kind,
+      ...(c.kind==="ex" ? {ex:String(c.ex||"").slice(0,20)} : {chain:String(c.chain||"").slice(0,20), addr:String(c.addr||"").slice(0,120)}), venue:c.venue.slice(0,40), at:Number(c.at)||0})) : [];
+    return {v:1, currency: okCur(L.currency) || (L.currency==="USD" ? "USD" : "BDT"), legacyCur: okCur(L.legacyCur) || legacyCur(L), txCur: okCur(L.txCur) || "USDT", rates, taxRates, ...(plMv.length ? {pl:{moves:plMv}} : {}), ...(cleanDrive(L.drive) ? {drive: cleanDrive(L.drive)} : {}), tx: txs, prices: obj(L.prices), targets: obj(L.targets), profitTargets: obj(L.profitTargets), goalFired: obj(L.goalFired), ids: obj(L.ids), ...(conns.length ? {conns} : {}),
       venues: Array.isArray(L.venues) ? L.venues.filter(v=>typeof v==="string").map(v=>v.slice(0,40)).slice(0,200) : [],
       fx: Number(L.fx)>0 ? Number(L.fx) : 0,
       assets: Array.isArray(L.assets) ? L.assets.slice(0,500).filter(a=>a && typeof a.name==="string").map(a=>({
@@ -5288,6 +6270,7 @@ body[data-view]:not([data-view="home"]) .notes:not(:has(> :not([hidden]):not(.pw
     if(v==="settings" && isLocalMode && !isSignedIn()) v = "home";
     const prevView = view;
     view = v; document.body.dataset.view = v;
+    if(v==="settings" && prevView!=="settings" && shareHooks) shareHooks.refresh();
     document.querySelectorAll(".tabs button").forEach(x=>x.setAttribute("aria-selected", String(x.dataset.view===v)));
     document.querySelectorAll(".dock-btn[data-view]").forEach(x=>{ if(x.dataset.view===v) x.setAttribute("aria-current","page"); else x.removeAttribute("aria-current"); });
     // pages that live in the "আরও" sheet light up its dock button, and their own row inside the sheet
@@ -5305,9 +6288,10 @@ body[data-view]:not([data-view="home"]) .notes:not(:has(> :not([hidden]):not(.pw
       else { const st = history.state; if(!(st && st.tkView===v && !st.tkOv)) history.pushState({tkView: v}, ""); }
     }catch(_){} }
     // one value chart, shown on the home page under the worth statement and on the coin tab under the platforms
+    // (and under the auto-sync bar, which belongs to the platforms)
     const perfEl = $("perf");
     if(perfEl && (v==="home" || v==="holdings")){
-      const anchor = v==="home" ? document.querySelector("#view-home .statement") : document.querySelector("#view-holdings .venues");
+      const anchor = v==="home" ? document.querySelector("#view-home .statement") : ($("sync-panel") || document.querySelector("#view-holdings .venues"));
       if(anchor && perfEl.previousElementSibling!==anchor) anchor.after(perfEl);
       renderPerf();
     }
@@ -5334,6 +6318,7 @@ body[data-view]:not([data-view="home"]) .notes:not(:has(> :not([hidden]):not(.pw
   let mq = null; try{ mq = matchMedia("(max-width: 64rem)"); }catch(e){}
   const isPhone = () => !!(mq && mq.matches);
   function setSheet(open){
+    if(open && viewBlock()) return;
     const sh = $("tx-sheet");
     // the phone's back button closes it: see OVERLAYS and ovSync at the top
     document.body.classList.toggle("sheet-open", open && isPhone());
@@ -5355,6 +6340,7 @@ body[data-view]:not([data-view="home"]) .notes:not(:has(> :not([hidden]):not(.pw
   function syncScrim(){ const s = $("ov-scrim"); if(s) s.hidden = !(document.body.classList.contains("qc-open") || !$("more-sheet").hidden); }
   function setQcSheet(open, type){
     const card = $("qc-card"); if(!card) return;
+    if(open && viewBlock()) return;
     if(type){ $("qc-in").checked = type==="in"; $("qc-out").checked = type!=="in"; fillCashCats(); }
     if(!isPhone()){
       document.body.classList.remove("qc-open"); card.inert = false; syncScrim();
@@ -5769,6 +6755,7 @@ body[data-view]:not([data-view="home"]) .notes:not(:has(> :not([hidden]):not(.pw
   }
   async function handleCashSubmit(pfx, hasTime, ev){
     ev.preventDefault();
+    if(!guardWrite()) return;
     const err = $(pfx+"-err"); err.textContent = "";
     const amount = parseNum($(pfx+"-amt").value), date = $(pfx+"-date").value, time = hasTime ? $(pfx+"-time").value : nowHM();
     if(!(amount>0)){ err.textContent = "টাকার পরিমাণ লিখুন, শূন্যের বেশি।"; $(pfx+"-amt").focus(); return; }
@@ -5999,6 +6986,7 @@ body[data-view]:not([data-view="home"]) .notes:not(:has(> :not([hidden]):not(.pw
   $("d-q").addEventListener("input", ()=>renderDebts());
   $("debt-form").addEventListener("submit",async (ev)=>{
     ev.preventDefault();
+    if(!guardWrite()) return;
     const err = $("d-err"); err.textContent = "";
     const name = $("d-name").value.trim().replace(/\s+/g," ").slice(0,60), amount = parseNum($("d-amt").value), date = $("d-date").value;
     const phone = $("d-phone").value.trim().slice(0,20), note = $("d-note").value.trim().slice(0,120), dir = $("d-got").checked ? "got" : "gave";
@@ -6223,7 +7211,7 @@ body[data-view]:not([data-view="home"]) .notes:not(:has(> :not([hidden]):not(.pw
     return addMonths(d, 1);
   }
   function runRepeats(){
-    if(cashxRanRepeats || !cashxLoaded || !cashCol) return;
+    if(cashxRanRepeats || !cashxLoaded || !cashCol || viewOnly) return;
     const X = xData(), today = todayStr(); if(!X.repeats.length){ cashxRanRepeats = true; return; }
     const due = []; const nexts = {};
     X.repeats.forEach(r=>{
@@ -6244,7 +7232,7 @@ body[data-view]:not([data-view="home"]) .notes:not(:has(> :not([hidden]):not(.pw
   function r_book_check(){ return true; }
   // ---- task reminders, while the app is open ----
   function checkTasks(){
-    const X = xData(); if(!X.tasks.length || !cashCol) return;
+    const X = xData(); if(!X.tasks.length || !cashCol || viewOnly) return;
     const now = Date.now(), hit = X.tasks.filter(t=>!t.done && !t.notified && t.due && Date.parse(t.due) <= now);
     if(!hit.length) return;
     hit.forEach(t=>toast("মনে করিয়ে দিচ্ছি: "+t.text)); try{ beep(); }catch(_){}
@@ -7713,7 +8701,7 @@ body[data-view]:not([data-view="home"]) .notes:not(:has(> :not([hidden]):not(.pw
     const cb = $("hm-debts"); cb.hidden = !chips.length; cb.replaceChildren(...chips);
     // the coin pages keep their example coins for a new account, and say so in words
     const coinEx = isDemo() && !loading;
-    document.querySelectorAll(".coin-demo").forEach(n=>{ n.hidden = !coinEx; if(coinEx && !n.textContent) n.textContent = "নিচের কয়েন আর লেনদেনগুলো উদাহরণ, দেখানোর জন্য রাখা। আপনি প্রথম লেনদেন যোগ করলেই এগুলো সরে গিয়ে শুধু আপনার হিসাব থাকবে।"; });
+    document.querySelectorAll(".coin-demo").forEach(n=>{ n.hidden = !coinEx; if(coinEx) n.textContent = viewOnly ? "এই খাতায় এখনও কোনো কয়েনের লেনদেন লেখা হয়নি। নিচের কয়েন আর লেনদেনগুলো শুধু উদাহরণ, কারও আসল হিসাব নয়।" : "নিচের কয়েন আর লেনদেনগুলো উদাহরণ, দেখানোর জন্য রাখা। আপনি প্রথম লেনদেন যোগ করলেই এগুলো সরে গিয়ে শুধু আপনার হিসাব থাকবে।"; });
     // no coin and no asset of their own yet: one quiet card instead of a page of example investments
     const plain = !real && !hmShowDemo;
     $("view-home").classList.toggle("no-invest", plain);
@@ -8277,12 +9265,17 @@ body[data-view]:not([data-view="home"]) .notes:not(:has(> :not([hidden]):not(.pw
       const USERS_KEY = "tk-auth-users-v1", SESSION_KEY = "tk-auth-session-v1", FB_CFG_KEY = "tk-firebase-cfg-v1";
       const CG_CACHE_KEY = "tk-cg-cache-v1", FX_CACHE_KEY = "tk-fx-cache-v1";
       let authUser = null, fbCtx = null, alertsUnsub = null, fbLedgerUnsub = null;
-      const userPrefix = ()=> authUser ? ("tk-u-" + authUser.uid + "-") : "tk-local-";
+      // viewAs: the owner whose shared ledger is on screen (view only), or null for the signed-in person's own.
+      // Everything is then read from that owner's cloud folder and cached under its own "tk-view-" keys, which
+      // are wiped when the viewer goes back, signs out, or opens the app again.
+      let viewAs = null;
+      const dataUid = ()=> viewAs ? viewAs.uid : (authUser ? authUser.uid : "");
+      const userPrefix = ()=> viewAs ? ("tk-view-" + viewAs.uid + "-") : authUser ? ("tk-u-" + authUser.uid + "-") : "tk-local-";
       const ledgerKey = ()=> userPrefix() + "ledger-v1";
       const alertsKey = ()=> userPrefix() + "alerts-v1";
       const docKey = (id)=> userPrefix() + "doc-" + id;
       cashTouchedKey = ()=> userPrefix() + "cash-touched";
-      accountScope = ()=> authUser ? ("u-" + authUser.uid + "-") : "";
+      accountScope = ()=> viewAs ? ("view-" + viewAs.uid + "-") : authUser ? ("u-" + authUser.uid + "-") : "";
       isSignedIn = ()=> !!authUser;
       isCloudAccount = ()=> !!(authUser && authUser.mode==="firebase");
       onSettingsGate = ()=>{ toast("সেটিংস ব্যবহার করতে আগে লগইন করুন"); setAuthOpen(true); };
@@ -8334,6 +9327,7 @@ body[data-view]:not([data-view="home"]) .notes:not(:has(> :not([hidden]):not(.pw
       }
       assetStore = {
         upload: async (blob, meta)=>{
+          if(viewAs) throw { code: "view_only" };
           const id = "ph_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2,8);
           const fb = cloudPhotos();
           if(fb){
@@ -8352,7 +9346,7 @@ body[data-view]:not([data-view="home"]) .notes:not(:has(> :not([hidden]):not(.pw
         getUrl: async (id)=>{
           const fb = cloudPhotos();
           if(fb){
-            try{ const snap = await fb.fs.getDoc(fb.fs.doc(fb.db, "users", authUser.uid, "photos", id)); const d = snap.exists() ? snap.data() : null; if(d && typeof d.data==="string" && d.data.startsWith("data:image/")) return d.data; }catch(_){}
+            try{ const snap = await fb.fs.getDoc(fb.fs.doc(fb.db, "users", dataUid(), "photos", id)); const d = snap.exists() ? snap.data() : null; if(d && typeof d.data==="string" && d.data.startsWith("data:image/")) return d.data; }catch(_){}
           }
           const db = await openPhotoDb();
           return new Promise((res)=>{
@@ -8363,6 +9357,7 @@ body[data-view]:not([data-view="home"]) .notes:not(:has(> :not([hidden]):not(.pw
           });
         },
         delete: async (id)=>{
+          if(viewAs) return;
           if(localPhotoUrls.has(id)){ const u = localPhotoUrls.get(id); if(u.startsWith("blob:")) URL.revokeObjectURL(u); localPhotoUrls.delete(id); }
           const fb = cloudPhotos();
           if(fb){ try{ await fb.fs.deleteDoc(fb.fs.doc(fb.db, "users", authUser.uid, "photos", id)); }catch(_){} }
@@ -8637,10 +9632,11 @@ body[data-view]:not([data-view="home"]) .notes:not(:has(> :not([hidden]):not(.pw
         const useCloud = !!(fbCtx && fbCtx.db && authUser && authUser.mode==="firebase");
         const fs = useCloud ? fbCtx.fs : null;
         const fdb = useCloud ? fbCtx.db : null;
-        const uid = authUser ? authUser.uid : "";
+        const uid = dataUid(), ro = !!viewAs;   // ro: someone else's ledger is on screen, every write below refuses
 
         docRef = {
           set: async (body)=>{
+            if(ro) throw { code: "view_only" };
             try{ localStorage.setItem(ledgerKey(), JSON.stringify(body)); }
             catch(_){ throw { code: "quota_exceeded" }; }
             if(useCloud){
@@ -8687,6 +9683,7 @@ body[data-view]:not([data-view="home"]) .notes:not(:has(> :not([hidden]):not(.pw
                 return makeLocalDoc(docKey(id)).get();
               },
               set: async (data)=>{
+                if(ro) throw { code: "view_only" };
                 await makeLocalDoc(docKey(id)).set(data);
                 try{ await fs.setDoc(fs.doc(fdb, "users", uid, "cashDocs", id), data); }catch(_){}
               },
@@ -8718,22 +9715,23 @@ body[data-view]:not([data-view="home"]) .notes:not(:has(> :not([hidden]):not(.pw
               }catch(_){ return localAlertsRef().onSnapshot(cb); }
               return unsub;
             },
-            add: async (doc)=>{ await fs.addDoc(fs.collection(fdb, "users", uid, "alerts"), doc); },
+            add: async (doc)=>{ if(ro) throw { code: "view_only" }; await fs.addDoc(fs.collection(fdb, "users", uid, "alerts"), doc); },
             doc: (id)=>({
-              update: async (patch)=>{ await fs.updateDoc(fs.doc(fdb, "users", uid, "alerts", id), patch); },
-              delete: async ()=>{ await fs.deleteDoc(fs.doc(fdb, "users", uid, "alerts", id)); }
+              update: async (patch)=>{ if(ro) throw { code: "view_only" }; await fs.updateDoc(fs.doc(fdb, "users", uid, "alerts", id), patch); },
+              delete: async ()=>{ if(ro) throw { code: "view_only" }; await fs.deleteDoc(fs.doc(fdb, "users", uid, "alerts", id)); }
             })
           };
           try{
             fbLedgerUnsub = fs.onSnapshot(fs.doc(fdb, "users", uid, "app", "ledger"), (snap)=>{
               if(snap.metadata.hasPendingWrites) return;
+              const waited = ro && loading; if(waited) loading = false;   // a shared ledger shows its "loading" rows until this first answer
               if(snap.exists()){
                 const d = snap.data();
                 ledger = {v:1,currency:"BDT",tx:[],prices:{},targets:{}, ...JSON.parse(JSON.stringify(d))};
                 try{ localStorage.setItem(ledgerKey(), JSON.stringify(ledger)); }catch(_){}
                 render();
-              }
-            }, ()=>{});
+              } else if(waited) render();
+            }, ()=>{ if(ro) exitView("এই খাতা দেখার অনুমতি আর নেই"); });
           }catch(_){}
         } else {
           cashCol = {
@@ -8762,6 +9760,11 @@ body[data-view]:not([data-view="home"]) .notes:not(:has(> :not([hidden]):not(.pw
         try{ auth = isNative ? authMod.initializeAuth(app, {persistence: authMod.indexedDBLocalPersistence}) : authMod.getAuth(app); }
         catch(_){ auth = authMod.getAuth(app); }
         const db = fsMod.getFirestore(app);
+        // testing on this computer only: a page opened from localhost can be pointed at the Firebase emulators
+        if(!existing && /^(localhost|127\.0\.0\.1)$/.test(location.hostname)){
+          try{ const emu = JSON.parse(localStorage.getItem("tk-fb-emu") || "null");
+            if(emu && emu.auth>0 && emu.fs>0){ authMod.connectAuthEmulator(auth, "http://127.0.0.1:" + emu.auth, {disableWarnings:true}); fsMod.connectFirestoreEmulator(db, "127.0.0.1", emu.fs); } }catch(_){}
+        }
         fbCtx = { key, app, auth, db, authMod, fs: fsMod };
         authMod.onAuthStateChanged(auth, (u)=>{
           if(u){
@@ -8884,8 +9887,15 @@ body[data-view]:not([data-view="home"]) .notes:not(:has(> :not([hidden]):not(.pw
       };
       function applyActiveUser(user){
         authUser = user || null;
+        dropView();
+        loadAccount(false);
+        shareLoad(true);
+      }
+      // puts one account's data on screen: the signed-in person's own, or (sw) a shared ledger they just opened or left
+      function loadAccount(sw){
         if(editingId) endEdit();
         ledger = null; writing = false; pendingWrite = null; confirmId = null;
+        syncReset();
         cashDoc = null; cashConfirm = null;
         debtsDoc = null; debtsLoaded = false; debtConfirm = null;
         alerts = []; firedNow = []; asSig = "";
@@ -8896,7 +9906,7 @@ body[data-view]:not([data-view="home"]) .notes:not(:has(> :not([hidden]):not(.pw
         if(typeof aiRefreshPrefs==="function") aiRefreshPrefs();
         if($("who")) $("who").hidden = true;
         if($("set-btn")) $("set-btn").hidden = true;
-        if($("set-owner")) $("set-owner").textContent = authUser ? ((authUser.name || authUser.email) + "-এর ব্যক্তিগত সেটিংস") : "";
+        if($("set-owner")) $("set-owner").textContent = viewAs ? (viewAs.name + "-এর খাতা · শুধু দেখা") : authUser ? ((authUser.name || authUser.email) + "-এর ব্যক্তিগত সেটিংস") : "";
 
         bindStorageAdapters();
         try{
@@ -8921,10 +9931,236 @@ body[data-view]:not([data-view="home"]) .notes:not(:has(> :not([hidden]):not(.pw
         liveKey = ""; syncLive();
         render();
         syncAuthUi();
-        gateSync();
-        loadPlan();
+        if(sw) paintPlanUi(); else { gateSync(); loadPlan(); }
         syncNet();
+        paintView();
       }
+
+      // ----- view-only sharing: the owner names up to two people who may look at the whole ledger -----
+      // shares/fb_<owner uid> = {viewers:[uid, uid], info:{<uid>:{label, name, at}}, owner:{name}, at}   written by the owner only
+      // viewerCodes/<code>    = {uid, name, at}   a person's own code: they hand it to the owner, who types it in
+      // The viewer then reads users/fb_<owner uid>/... ; the server rules let a listed viewer read and never write.
+      const SHARE_MAX = 2, CODE_AB = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+      let shareMine = null, shareOwners = [], shareCode = "", shareFor = "", shareLoaded = false, shareFail = false, shareBusy = false, sharePick = null, shareRm = "", shareAt = 0;
+      let viewUnsub = null, viewBook = null, viewBusy = false, viewWait = null;
+      const shareOn = ()=> !!(authUser && authUser.mode==="firebase" && authUser.rawUid && fbCtx && fbCtx.db);
+      const fmtCode = (c)=> c ? c.slice(0,4) + "-" + c.slice(4) : "";
+      const normCode = (s)=> String(s||"").toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0,16);
+      const cleanShare = (d)=>{
+        const viewers = d && Array.isArray(d.viewers) ? [...new Set(d.viewers.filter(x=>typeof x==="string" && x))].slice(0, SHARE_MAX) : [];
+        const src = d && d.info && typeof d.info==="object" ? d.info : {}, info = {};
+        viewers.forEach(u=>{ const i = src[u]; if(i && typeof i==="object") info[u] = {label:String(i.label||"").slice(0,30), name:String(i.name||"").slice(0,60), at:Number(i.at)||0}; });
+        return {viewers, info};
+      };
+      const myName = ()=> String((authUser && authUser.name) || "").slice(0,60);
+      const codeKey = ()=> "tk-u-" + (authUser ? authUser.uid : "") + "-viewer-code";
+      const hideKey = ()=> "tk-u-" + (authUser ? authUser.uid : "") + "-share-hide";
+      const hidList = ()=>{ try{ const a = JSON.parse(localStorage.getItem(hideKey()) || "[]"); return Array.isArray(a) ? a : []; }catch(_){ return []; } };
+      const freshOwners = ()=>{ const h = hidList(); return shareOwners.filter(o=>!h.includes(o.rawUid)); };
+
+      async function shareLoad(force){
+        const me = authUser && authUser.rawUid;
+        if(!shareOn()){ shareMine = null; shareOwners = []; shareCode = ""; shareFor = ""; shareLoaded = false; shareFail = false; sharePick = null; shareRm = ""; renderShare(); return; }
+        if(shareFor!==me){
+          shareMine = null; shareOwners = []; shareLoaded = false; shareFail = false; sharePick = null; shareRm = ""; shareFor = me; shareAt = 0;
+          try{ shareCode = localStorage.getItem(codeKey()) || ""; }catch(_){ shareCode = ""; }
+        }
+        if(!force && Date.now() - shareAt < 15000){ renderShare(); return; }
+        shareAt = Date.now(); renderShare();
+        const fs = fbCtx.fs, db = fbCtx.db; let mine, own, code;
+        try{ [mine, own, code] = await Promise.allSettled([
+          fs.getDoc(fs.doc(db, "shares", "fb_" + me)),
+          fs.getDocs(fs.query(fs.collection(db, "shares"), fs.where("viewers", "array-contains", me))),
+          fs.getDocs(fs.query(fs.collection(db, "viewerCodes"), fs.where("uid", "==", me)))]); }
+        catch(_){ shareFail = true; renderShare(); return; }
+        if(!authUser || authUser.rawUid!==me) return;   // signed out, or another account, while this was on its way
+        // an answer made up from this device's memory (no connection) is not an answer
+        const live = (r)=> r.status==="fulfilled" && !(r.value.metadata && r.value.metadata.fromCache);
+        if(live(mine)) shareMine = cleanShare(mine.value.exists() ? mine.value.data() : null);
+        if(live(own)) shareOwners = own.value.docs.map(d=>({rawUid:d.id.replace(/^fb_/, ""), name:String((d.data().owner || {}).name || "").slice(0,60) || "নাম দেওয়া নেই"})).filter(o=>o.rawUid && o.rawUid!==me);
+        if(live(code)){ shareCode = code.value.docs.length ? code.value.docs[0].id : ""; try{ if(shareCode) localStorage.setItem(codeKey(), shareCode); else localStorage.removeItem(codeKey()); }catch(_){} }
+        // the server saying "not allowed" for a person's own list means the new access rules are not published yet (see VIEW-SHARING.md)
+        const denied = [mine, own, code].some(r=> r.status==="rejected" && r.reason && r.reason.code==="permission-denied");
+        shareLoaded = live(mine) && live(code); shareFail = shareLoaded ? false : denied ? "off" : true;
+        renderShare();
+      }
+      function renderShare(){
+        const A = $("set-share"), B = $("set-view"); if(!A || !B) return;
+        const cloud = !!(authUser && authUser.mode==="firebase"), ready = shareOn() && shareLoaded, busy = shareBusy;
+        A.hidden = !authUser; B.hidden = !authUser || !cloud;
+        const note = $("share-note"), fresh = (authUser && !viewAs && shareOn()) ? freshOwners() : [];
+        note.hidden = !fresh.length;
+        if(fresh.length){
+          $("share-note-t").textContent = fresh.length===1 ? fresh[0].name + " তাঁর খাতা আপনাকে দেখার অনুমতি দিয়েছেন।" : bn(fresh.length) + " জন তাঁদের খাতা আপনাকে দেখার অনুমতি দিয়েছেন।";
+          $("share-note-go").textContent = fresh.length===1 ? "খাতা দেখুন" : "তালিকা দেখুন";
+        }
+        if(!authUser) return;
+        const wait = shareFail==="off" ? "এই সুবিধা এখনও চালু করা হয়নি। চালু হলে এখানেই দেখা যাবে।" : shareFail ? "তথ্য আনা যায়নি। ইন্টারনেট সংযোগ দেখে সেটিংস আবার খুলুন।" : "তথ্য আনা হচ্ছে…";
+        // who may view mine
+        const list = $("share-list"), mine = shareMine || {viewers:[], info:{}}; list.replaceChildren();
+        if(!cloud) list.append(el("p", {class:"muted sm", text:"এই সুবিধা ক্লাউডে রাখা অ্যাকাউন্টে চলে। এই অ্যাকাউন্টের হিসাব শুধু এই ব্রাউজারে আছে, তাই অন্য কারও ফোন থেকে দেখা সম্ভব নয়।"}));
+        else if(!ready) list.append(el("p", {class:"muted sm", text:wait}));
+        else {
+          mine.viewers.forEach(u=>{
+            const i = mine.info[u] || {}, nm = i.label || i.name || "নাম দেওয়া নেই";
+            const sub = (i.label && i.name ? i.name + " · " : "") + (i.at ? bnDateObj(new Date(i.at), {long:true}) + " থেকে দেখতে পারেন" : "শুধু দেখতে পারেন");
+            const row = el("div", {class:"share-row"}, el("span", null, el("b", {text:nm}), el("small", {text:sub})));
+            if(shareRm===u){
+              const yes = el("button", {type:"button", class:"btn danger sm", text:"হ্যাঁ, তুলে নিন", onclick:()=>shareRemove(u)}); yes.disabled = busy;
+              list.append(row, el("div", {class:"restore-confirm"}, el("p", {text:nm + " আর আপনার খাতা দেখতে পারবেন না। অনুমতি তুলে নেবেন?"}),
+                el("div", {class:"backup-row"}, yes, el("button", {type:"button", class:"btn ghost sm", text:"না", onclick:()=>{ shareRm = ""; renderShare(); }}))));
+            } else {
+              const b = el("button", {type:"button", class:"btn ghost sm", text:"অনুমতি তুলুন", onclick:()=>{ shareRm = u; renderShare(); }}); b.disabled = busy;
+              row.append(b); list.append(row);
+            }
+          });
+          if(!mine.viewers.length) list.append(el("p", {class:"muted sm", text:"এখনও কাউকে অনুমতি দেওয়া হয়নি।"}));
+          else if(mine.viewers.length >= SHARE_MAX) list.append(el("p", {class:"muted sm", text:"দুজনই ঠিক করা আছে। নতুন কাউকে অনুমতি দিতে আগে একজনের অনুমতি তুলে নিন।"}));
+        }
+        $("share-add").hidden = !ready || !!sharePick || mine.viewers.length >= SHARE_MAX;
+        $("share-confirm").hidden = !ready || !sharePick;
+        if(sharePick) $("share-confirm-t").textContent = "এই কোডের মালিক: " + (sharePick.name || "নাম দেওয়া নেই") + "। তাঁকে" + (sharePick.label ? " (" + sharePick.label + ")" : "") + " আপনার পুরো খাতা শুধু দেখার অনুমতি দেবেন? সম্পদ, কয়েন, আয়-ব্যয়, পাওনা-দেনা, নোট, রসিদের ছবি সবই তিনি দেখতে পাবেন, তবে কিছু বদলাতে পারবেন না।";
+        $("share-find").disabled = busy; $("share-find").textContent = busy && !sharePick ? "মিলিয়ে দেখা হচ্ছে…" : "কোড মিলিয়ে দেখুন"; $("share-yes").disabled = busy;
+        // whose ledgers this person may view, and their own code
+        $("vw-code").classList.toggle("none", !shareCode);
+        $("vw-code").textContent = shareCode ? fmtCode(shareCode) : ready ? "এখনও বানানো হয়নি" : "…";
+        $("vw-code-copy").hidden = !shareCode; $("vw-code-make").hidden = !!shareCode || !ready; $("vw-code-make").disabled = busy;
+        const vl = $("vw-list"); vl.replaceChildren();
+        if(!shareOn() || (!shareLoaded && !shareOwners.length)) vl.append(el("p", {class:"muted sm", text:wait}));
+        else if(!shareOwners.length) vl.append(el("p", {class:"muted sm", text:"এখনও কেউ আপনাকে তাঁর খাতা দেখার অনুমতি দেননি।"}));
+        shareOwners.forEach(o=>{ vl.append(el("div", {class:"share-row"}, el("span", null, el("b", {text:o.name}), el("small", {text:"তাঁর পুরো খাতা শুধু দেখতে পারবেন"})),
+          el("button", {type:"button", class:"btn sm", text:"খাতা দেখুন", onclick:()=>enterView(o)}))); });
+      }
+      async function shareMakeCode(){
+        const err = $("vw-err"); err.textContent = "";
+        if(!shareOn() || !shareLoaded || shareCode || shareBusy) return;
+        shareBusy = true; renderShare();
+        const fs = fbCtx.fs, db = fbCtx.db, me = authUser.rawUid; let made = "";
+        try{
+          for(let i=0; i<2 && !made; i++){
+            const b = new Uint8Array(8); crypto.getRandomValues(b);
+            const c = [...b].map(x=>CODE_AB[x % 32]).join("");
+            try{ await fs.setDoc(fs.doc(db, "viewerCodes", c), {uid:me, name:myName(), at:Date.now()}); made = c; }
+            catch(e){ if(i) throw e; }   // the same code in someone else's hands (as good as never): one more try with another
+          }
+          if(authUser && authUser.rawUid===me){ shareCode = made; try{ localStorage.setItem(codeKey(), made); }catch(_){} toast("আপনার দর্শক কোড তৈরি হয়েছে"); }
+        }catch(e){ err.textContent = "কোড বানানো যায়নি। ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন।"; }
+        finally{ shareBusy = false; renderShare(); }
+      }
+      async function shareFind(){
+        const err = $("share-err"); err.textContent = "";
+        if(!shareOn() || !shareLoaded || shareBusy) return;
+        const code = normCode($("share-code").value), label = $("share-label").value.trim().replace(/\s+/g, " ").slice(0,30), me = authUser.rawUid;
+        if(code.length < 8){ err.textContent = "দর্শক কোডটা পুরো লিখুন (৮ অক্ষর)।"; $("share-code").focus(); return; }
+        const cur = shareMine || {viewers:[], info:{}};
+        if(cur.viewers.length >= SHARE_MAX){ err.textContent = "সর্বোচ্চ দুজনকে অনুমতি দেওয়া যায়। নতুন কাউকে দিতে আগে একজনের অনুমতি তুলে নিন।"; return; }
+        shareBusy = true; renderShare();
+        try{
+          const snap = await fbCtx.fs.getDoc(fbCtx.fs.doc(fbCtx.db, "viewerCodes", code));
+          if(!authUser || authUser.rawUid!==me) return;
+          const d = snap.exists() ? snap.data() : null;
+          if(!d || typeof d.uid!=="string" || !d.uid) err.textContent = "এই কোডে কাউকে পাওয়া যায়নি। কোডটা আবার মিলিয়ে দেখুন।";
+          else if(d.uid===me) err.textContent = "এটা আপনার নিজের কোড। যাঁকে দেখাতে চান, তাঁর কোড লিখুন।";
+          else if(cur.viewers.includes(d.uid)) err.textContent = "এই ব্যক্তি আগে থেকেই আপনার তালিকায় আছেন।";
+          else sharePick = {uid:d.uid, name:String(d.name||"").slice(0,60), label};
+        }catch(e){ err.textContent = "কোড মিলিয়ে দেখা যায়নি। ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন।"; }
+        finally{ shareBusy = false; renderShare(); }
+      }
+      async function shareAdd(){
+        const P = sharePick, err = $("share-err"); if(!P || !shareOn() || shareBusy) return;
+        const me = authUser.rawUid; shareBusy = true; err.textContent = ""; renderShare();
+        try{
+          // the list is read again first, so a change made on another phone is not overwritten
+          const fs = fbCtx.fs, ref = fs.doc(fbCtx.db, "shares", "fb_" + me), snap = await fs.getDoc(ref), cur = cleanShare(snap.exists() ? snap.data() : null);
+          if(!authUser || authUser.rawUid!==me) return;
+          if(cur.viewers.includes(P.uid)){ shareMine = cur; sharePick = null; return; }
+          if(cur.viewers.length >= SHARE_MAX){ shareMine = cur; sharePick = null; err.textContent = "সর্বোচ্চ দুজনকে অনুমতি দেওয়া যায়।"; return; }
+          const next = {viewers:[...cur.viewers, P.uid], info:{...cur.info, [P.uid]:{label:P.label, name:P.name, at:Date.now()}}, owner:{name:myName()}, at:Date.now()};
+          await fs.setDoc(ref, next);
+          shareMine = cleanShare(next); sharePick = null; $("share-code").value = ""; $("share-label").value = "";
+          toast((P.label || P.name || "তিনি") + " এখন আপনার খাতা দেখতে পারবেন");
+        }catch(e){ err.textContent = "অনুমতি দেওয়া যায়নি। ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন।"; }
+        finally{ shareBusy = false; renderShare(); }
+      }
+      async function shareRemove(uid){
+        const err = $("share-err"); if(!shareOn() || shareBusy) return;
+        const me = authUser.rawUid; shareBusy = true; shareRm = ""; err.textContent = ""; renderShare();
+        try{
+          const fs = fbCtx.fs, ref = fs.doc(fbCtx.db, "shares", "fb_" + me), snap = await fs.getDoc(ref), cur = cleanShare(snap.exists() ? snap.data() : null);
+          if(!authUser || authUser.rawUid!==me) return;
+          const viewers = cur.viewers.filter(u=>u!==uid), info = {}; viewers.forEach(u=>{ if(cur.info[u]) info[u] = cur.info[u]; });
+          if(viewers.length) await fs.setDoc(ref, {viewers, info, owner:{name:myName()}, at:Date.now()});
+          else await fs.deleteDoc(ref);
+          shareMine = {viewers, info}; toast("অনুমতি তুলে নেওয়া হয়েছে");
+        }catch(e){ err.textContent = "অনুমতি তোলা যায়নি। ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন।"; }
+        finally{ shareBusy = false; renderShare(); }
+      }
+      // back to the signed-in person's own scope; true if someone else's ledger was on screen
+      function dropView(){
+        if(viewUnsub){ try{ viewUnsub(); }catch(_){} viewUnsub = null; }
+        if(viewWait){ clearTimeout(viewWait); viewWait = null; }
+        const was = !!viewAs; viewAs = null; viewOnly = false; if(was) loading = false;
+        try{ Object.keys(localStorage).filter(k=>k.startsWith("tk-view-")).forEach(k=>localStorage.removeItem(k)); }catch(_){}
+        if(viewBook!==null){ try{ if(viewBook) localStorage.setItem("tk-book", viewBook); else localStorage.removeItem("tk-book"); }catch(_){} CASH_BOOK = viewBook || "b1"; viewBook = null; }
+        return was;
+      }
+      async function enterView(o){
+        if(!shareOn() || !o || !o.rawUid || o.rawUid===authUser.rawUid || viewBusy) return;
+        viewBusy = true;
+        // anything still being saved lands in the viewer's own account before the other ledger comes on screen
+        try{ for(let i=0; i<50 && (writing || pendingWrite); i++) await new Promise(r=>setTimeout(r, 100)); await cashQ; }catch(_){}
+        viewBusy = false;
+        if(!shareOn() || writing || pendingWrite) return;
+        dropView();
+        try{ viewBook = localStorage.getItem("tk-book") || ""; }catch(_){ viewBook = ""; }
+        CASH_BOOK = "b1";
+        const who = "fb_" + o.rawUid, me = authUser.rawUid, fs = fbCtx.fs;
+        viewAs = {uid:who, rawUid:o.rawUid, name:String(o.name || "একজন")}; viewOnly = true; loading = true;
+        viewWait = setTimeout(()=>{ viewWait = null; if(viewAs && viewAs.uid===who && loading){ loading = false; render(); } }, 9000);
+        loadAccount(true);
+        // the owner can take the permission back at any moment: the list is watched while the ledger is open
+        try{
+          viewUnsub = fs.onSnapshot(fs.doc(fbCtx.db, "shares", who), (snap)=>{
+            if(!viewAs || viewAs.uid!==who || snap.metadata.fromCache) return;
+            const d = snap.exists() ? snap.data() : null;
+            if(!d || !Array.isArray(d.viewers) || !d.viewers.includes(me)) exitView("এই খাতা দেখার অনুমতি তুলে নেওয়া হয়েছে");
+          }, ()=>{ if(viewAs && viewAs.uid===who) exitView("এই খাতা দেখার অনুমতি আর নেই"); });
+        }catch(_){}
+        setView("home"); window.scrollTo(0, 0);
+        toast(viewAs.name + "-এর খাতা খোলা হয়েছে · শুধু দেখা");
+      }
+      function exitView(msg){
+        if(!dropView()) return;
+        loadAccount(true);
+        setView("home"); window.scrollTo(0, 0);
+        toast(msg || "নিজের খাতায় ফিরে এসেছেন");
+        shareLoad(true);
+      }
+      function paintView(){
+        const b = $("vw-banner"); if(b){ b.hidden = !viewAs; if(viewAs) $("vw-banner-t").textContent = "আপনি এখন " + viewAs.name + "-এর খাতা দেখছেন।"; }
+        const n = $("vw-set-note"); if(n) n.hidden = !viewAs;
+        renderShare();
+      }
+      shareHooks = {refresh: ()=>{ if(!viewAs) shareLoad(false); }};
+      $("share-find").addEventListener("click", shareFind);
+      ["share-code","share-label"].forEach(id=>$(id).addEventListener("keydown", (e)=>{ if(e.key==="Enter"){ e.preventDefault(); shareFind(); } }));
+      $("share-yes").addEventListener("click", shareAdd);
+      $("share-no").addEventListener("click", ()=>{ sharePick = null; renderShare(); });
+      $("vw-code-make").addEventListener("click", shareMakeCode);
+      $("vw-code-copy").addEventListener("click", async ()=>{
+        const c = fmtCode(shareCode); if(!c) return;
+        try{ await navigator.clipboard.writeText(c); toast("কোড কপি হয়েছে: " + c); }
+        catch(_){ toast("কপি করা যায়নি। কোডটা দেখে লিখে নিন: " + c); }
+      });
+      $("vw-exit").addEventListener("click", ()=>exitView());
+      $("share-note-go").addEventListener("click", ()=>{
+        const f = freshOwners(); if(f.length===1){ enterView(f[0]); return; }
+        setView("settings"); setTimeout(()=>{ const c = $("set-view"); if(c) c.scrollIntoView({behavior:smoothB(), block:"start"}); }, 60);
+      });
+      $("share-note-x").addEventListener("click", ()=>{
+        try{ localStorage.setItem(hideKey(), JSON.stringify([...new Set([...hidList(), ...shareOwners.map(o=>o.rawUid)])].slice(-40))); }catch(_){}
+        renderShare(); toast("সেটিংসের \"অন্যের খাতা দেখা\" অংশ থেকে পরে খোলা যাবে");
+      });
 
       // 6. Auth Modal & Topbar UI Controller
       let authMode = "login";
@@ -9342,6 +10578,8 @@ body[data-view]:not([data-view="home"]) .notes:not(:has(> :not([hidden]):not(.pw
         if(C && typeof C.isNativePlatform==="function" && C.isNativePlatform() && C.Plugins && C.Plugins.FirebaseAuthentication){
           try{ await C.Plugins.FirebaseAuthentication.signOut(); }catch(_){}
         }
+        dropView();         // back to the signed-in person's own scope first, so the next line wipes their own keys
+        syncForgetKeys();   // exchange API keys do not stay on a device after its owner signs out
         writeSession(null);
         applyActiveUser(null);
         setAuthOpen(false);
@@ -9352,6 +10590,7 @@ body[data-view]:not([data-view="home"]) .notes:not(:has(> :not([hidden]):not(.pw
       $("auth-del-go").addEventListener("click", async ()=>{
         const err = $("auth-del-err"); err.textContent = "";
         if(!authUser){ return; }
+        if(viewAs){ err.textContent = "আগে নিজের খাতায় ফিরুন।"; return; }
         if(authUser.isAdmin){ err.textContent = "অ্যাডমিন আইডি মোছা যায় না।"; return; }
         if($("auth-del-confirm").value.trim() !== "মুছুন"){ err.textContent = "নিশ্চিত করতে ঘরে \"মুছুন\" লিখুন।"; $("auth-del-confirm").focus(); return; }
         const btn = $("auth-del-go"); btn.disabled = true; const label = btn.textContent; btn.textContent = "মোছা হচ্ছে…";
@@ -9369,6 +10608,9 @@ body[data-view]:not([data-view="home"]) .notes:not(:has(> :not([hidden]):not(.pw
               for(const d of snap.docs){ await fs.deleteDoc(d.ref); }
             }
             try{ await fs.deleteDoc(fs.doc(fb.db, "users", uid)); }catch(_){}
+            // the list of people allowed to view this ledger, and this person's own viewer code, go with the account
+            try{ await fs.deleteDoc(fs.doc(fb.db, "shares", uid)); }catch(_){}
+            try{ const vc = await fs.getDocs(fs.query(fs.collection(fb.db, "viewerCodes"), fs.where("uid", "==", authUser.rawUid))); for(const d of vc.docs){ await fs.deleteDoc(d.ref); } }catch(_){}
             const C = window.Capacitor;
             const nativeFA = C && typeof C.isNativePlatform==="function" && C.isNativePlatform() && C.Plugins && C.Plugins.FirebaseAuthentication;
             try{ await fb.authMod.deleteUser(user); }
