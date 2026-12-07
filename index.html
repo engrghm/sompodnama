@@ -1949,6 +1949,18 @@ button.trend-col:focus-visible { outline: 2px solid var(--color-focus); outline-
   #pdf-btn { display: none; }
   .bar-r { gap: 4px; }
 }
+/* settings: the cards stack in two columns of their own, so a short card never leaves a hole beside a tall one */
+.set-col { display: grid; gap: var(--space-md); align-content: start; min-width: 0; }
+/* no rule and no extra room under the "ব্যাকআপ" heading when the Drive part is not shown */
+.drive-bk[hidden] + .backup { border-top: 0; padding-top: 0; }
+/* alarm form: the price line takes room only when it has something to say; the empty-list note sits close to the form */
+#al-now:empty { display: none; }
+#al-form .al-grid { display: flex; flex-wrap: wrap; align-items: flex-start; }
+#al-form .al-grid > .fld { flex: 1 1 180px; min-width: 0; }
+#al-form .al-grid > .al-note { flex: 2 1 240px; }
+.al-list > .empty { padding-block: var(--space-sm); }
+/* the install note shows on the home page only; elsewhere it must not keep an empty row open above the page */
+body[data-view]:not([data-view="home"]) .notes:not(:has(> :not([hidden]):not(.pwa-note))) { display: none; }
 </style>
 </head>
 <body>
@@ -2329,6 +2341,7 @@ button.trend-col:focus-visible { outline: 2px solid var(--color-focus); outline-
       <section class="glass panel" id="view-settings" hidden aria-labelledby="set-h">
         <div class="panel-h"><div><h2 id="set-h">সেটিংস</h2><small class="muted" id="set-owner"></small></div><button class="btn ghost sm" type="button" id="set-back">ফিরে যান</button></div>
         <div class="set-grid">
+        <div class="set-col">
         <div class="set-card">
           <h3><svg class="ic" aria-hidden="true"><use href="#i-coins"/></svg>মুদ্রা ও রেট</h3>
         <div class="fld"><label for="f-cur">হিসাব দেখানোর মুদ্রা</label><select id="f-cur"></select></div>
@@ -2350,21 +2363,6 @@ button.trend-col:focus-visible { outline: 2px solid var(--color-focus); outline-
             <label for="tr-buy-other">অন্যান্য</label><input id="tr-buy-other" inputmode="decimal" placeholder="০"><input id="tr-sell-other" inputmode="decimal" placeholder="০" aria-label="বিক্রির সময় অন্যান্য (%)">
           </div>
         </div>
-        <div class="set-card set-pdf" id="set-pdf">
-          <h3><svg class="ic" aria-hidden="true"><use href="#i-file"/></svg>PDF রিপোর্ট</h3>
-          <p class="help">সম্পদ, কয়েন, আয়-ব্যয়, পাওনা-দেনা, বাজেট, সঞ্চয় — যেটা চান বেছে নিন। সময়, খাত, কলাম, রং, কাগজের মাপ, শিরোনাম, স্বাক্ষর, জলছাপ সব নিজের মতো। নিজের টেমপ্লেটও রেখে দেওয়া যায়।</p>
-          <div class="backup-row"><button class="btn" type="button" data-pdf=""><svg class="ic" aria-hidden="true"><use href="#i-file"/></svg>PDF বানান</button><button class="btn ghost sm" type="button" data-pdf="cash">মাসিক আয়-ব্যয়</button><button class="btn ghost sm" type="button" data-pdf="port">পোর্টফোলিও</button></div>
-        </div>
-        <div class="set-card" id="set-app">
-          <h3><svg class="ic" aria-hidden="true"><use href="#i-gear"/></svg>দেখা ও নিরাপত্তা</h3>
-          <div class="set-row"><span><b>প্রাইভেসি মোড</b><small>সব টাকার অঙ্ক ঝাপসা করে রাখে, পাশে কেউ থাকলে কাজে লাগে</small></span><label class="switch"><input type="checkbox" id="set-privacy"><span aria-hidden="true"></span><span class="visually-hidden">প্রাইভেসি মোড</span></label></div>
-          <div class="fld"><label for="set-theme">আলো বা অন্ধকার</label><select id="set-theme"><option value="">ফোন বা কম্পিউটারের মতো</option><option value="light">সবসময় আলো</option><option value="dark">সবসময় অন্ধকার</option></select></div>
-          <div class="fld"><label for="set-accent">রঙের থিম</label><select id="set-accent"><option value="">সবুজ</option><option value="blue">নীল</option><option value="plum">বেগুনি</option><option value="amber">কমলা</option></select></div>
-          <div class="fld"><label for="set-bg">ব্যাকগ্রাউন্ড</label><select id="set-bg"><option value="">অরোরা (এখনকার)</option><option value="plain">সাদামাটা</option><option value="dawn">ভোরের আলো</option><option value="dusk">গোধূলি</option><option value="night">তারার রাত</option><option value="river">নদীর ঢেউ</option><option value="nakshi">নকশি নকশা</option><option value="paddy">সবুজ মাঠ</option></select></div>
-          <div class="set-row"><span><b>মাসিক খরচের বার</b><small>দৈনিক হিসাবে আয়ের কত শতাংশ খরচ হলো তার দাগ</small></span><label class="switch"><input type="checkbox" id="set-pctbar"><span aria-hidden="true"></span><span class="visually-hidden">মাসিক খরচের বার</span></label></div>
-          <div class="set-row"><span><b>সার্চবার দেখান</b><small>দৈনিক হিসাবের ওপরে খোঁজার ঘর রাখবে কি না</small></span><label class="switch"><input type="checkbox" id="set-search"><span aria-hidden="true"></span><span class="visually-hidden">সার্চবার দেখান</span></label></div>
-          <div class="set-row"><span><b>পিন লক</b><small id="set-pin-note">অ্যাপ খোলার সময় ৪ অঙ্কের পিন চাইবে, শুধু এই ডিভাইসে</small></span><button class="btn ghost sm" type="button" id="set-pin">পিন সেট করুন</button></div>
-        </div>
         <div class="set-card set-bk">
           <h3><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg>ব্যাকআপ</h3>
         <div class="drive-bk" id="drive-bk">
@@ -2384,6 +2382,23 @@ button.trend-col:focus-visible { outline: 2px solid var(--color-focus); outline-
           </div>
         </div>
         </div>
+        </div>
+        <div class="set-col">
+        <div class="set-card" id="set-app">
+          <h3><svg class="ic" aria-hidden="true"><use href="#i-gear"/></svg>দেখা ও নিরাপত্তা</h3>
+          <div class="set-row"><span><b>প্রাইভেসি মোড</b><small>সব টাকার অঙ্ক ঝাপসা করে রাখে, পাশে কেউ থাকলে কাজে লাগে</small></span><label class="switch"><input type="checkbox" id="set-privacy"><span aria-hidden="true"></span><span class="visually-hidden">প্রাইভেসি মোড</span></label></div>
+          <div class="fld"><label for="set-theme">আলো বা অন্ধকার</label><select id="set-theme"><option value="">ফোন বা কম্পিউটারের মতো</option><option value="light">সবসময় আলো</option><option value="dark">সবসময় অন্ধকার</option></select></div>
+          <div class="fld"><label for="set-accent">রঙের থিম</label><select id="set-accent"><option value="">সবুজ</option><option value="blue">নীল</option><option value="plum">বেগুনি</option><option value="amber">কমলা</option></select></div>
+          <div class="fld"><label for="set-bg">ব্যাকগ্রাউন্ড</label><select id="set-bg"><option value="">অরোরা (এখনকার)</option><option value="plain">সাদামাটা</option><option value="dawn">ভোরের আলো</option><option value="dusk">গোধূলি</option><option value="night">তারার রাত</option><option value="river">নদীর ঢেউ</option><option value="nakshi">নকশি নকশা</option><option value="paddy">সবুজ মাঠ</option></select></div>
+          <div class="set-row"><span><b>মাসিক খরচের বার</b><small>দৈনিক হিসাবে আয়ের কত শতাংশ খরচ হলো তার দাগ</small></span><label class="switch"><input type="checkbox" id="set-pctbar"><span aria-hidden="true"></span><span class="visually-hidden">মাসিক খরচের বার</span></label></div>
+          <div class="set-row"><span><b>সার্চবার দেখান</b><small>দৈনিক হিসাবের ওপরে খোঁজার ঘর রাখবে কি না</small></span><label class="switch"><input type="checkbox" id="set-search"><span aria-hidden="true"></span><span class="visually-hidden">সার্চবার দেখান</span></label></div>
+          <div class="set-row"><span><b>পিন লক</b><small id="set-pin-note">অ্যাপ খোলার সময় ৪ অঙ্কের পিন চাইবে, শুধু এই ডিভাইসে</small></span><button class="btn ghost sm" type="button" id="set-pin">পিন সেট করুন</button></div>
+        </div>
+        <div class="set-card set-pdf" id="set-pdf">
+          <h3><svg class="ic" aria-hidden="true"><use href="#i-file"/></svg>PDF রিপোর্ট</h3>
+          <p class="help">সম্পদ, কয়েন, আয়-ব্যয়, পাওনা-দেনা, বাজেট, সঞ্চয় — যেটা চান বেছে নিন। সময়, খাত, কলাম, রং, কাগজের মাপ, শিরোনাম, স্বাক্ষর, জলছাপ সব নিজের মতো। নিজের টেমপ্লেটও রেখে দেওয়া যায়।</p>
+          <div class="backup-row"><button class="btn" type="button" data-pdf=""><svg class="ic" aria-hidden="true"><use href="#i-file"/></svg>PDF বানান</button><button class="btn ghost sm" type="button" data-pdf="cash">মাসিক আয়-ব্যয়</button><button class="btn ghost sm" type="button" data-pdf="port">পোর্টফোলিও</button></div>
+        </div>
         <div class="set-card set-del" id="set-del">
           <h3><svg class="ic" aria-hidden="true"><use href="#i-user"/></svg>অ্যাকাউন্ট</h3>
           <p class="help">অ্যাকাউন্ট বন্ধ করলে এর সব হিসাব চিরতরে মুছে যায়। কোন তথ্য মোছে আর কোনটা থেকে যায়, দেখুন <a href="https://engrghm.github.io/sompodnama/delete-account.html" target="_blank" rel="noopener">ডেটা মোছার নিয়ম</a>।</p>
@@ -2396,6 +2411,7 @@ button.trend-col:focus-visible { outline: 2px solid var(--color-focus); outline-
               <button type="button" class="btn danger sm" id="auth-del-go">সব মুছে অ্যাকাউন্ট বন্ধ করুন</button>
             </div>
           </details>
+        </div>
         </div>
         </div>
       </section>
