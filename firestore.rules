@@ -1,8 +1,9 @@
 rules_version = '2';
 
 // টাকার খাতা: Firebase console → Firestore Database → Rules-এ এই পুরো লেখা বসিয়ে Publish করুন।
-// - users/fb_<uid>/...  : প্রত্যেকে শুধু নিজের হিসাব পড়তে-লিখতে পারবে। মালিক যাঁদের অনুমতি দিয়েছেন (সর্বোচ্চ ২ জন) তাঁরা শুধু পড়তে পারবেন, লিখতে নয়।
-// - shares/fb_<uid>     : কে কে এই খাতা দেখতে পারবে তার তালিকা (সর্বোচ্চ ২ জন)। শুধু খাতার মালিক বদলাতে পারেন।
+// - users/fb_<uid>/...  : প্রত্যেকে শুধু নিজের হিসাব পড়তে-লিখতে পারবে। মালিক যাঁকে অনুমতি দিয়েছেন, তিনি শুধু তাঁর জন্য বাছা অংশগুলো পড়তে পারবেন, লিখতে পারবেন না।
+// - users/fb_<uid>/parts/<অংশ> : কয়েন, অন্যান্য সম্পদ, নোট ইত্যাদির আলাদা কপি, যাতে একজন দর্শককে একটা অংশ দেখিয়ে অন্যটা না দেখানো যায়।
+// - shares/fb_<uid>     : কে কে এই খাতা দেখতে পারবে আর কে কোন অংশ দেখবে তার তালিকা। শুধু খাতার মালিক লিখতে পারেন।
 // - viewerCodes/<কোড>   : প্রত্যেকের নিজের "দর্শক কোড"। কোড জানা থাকলে তবেই সেটা কার, তা জানা যায়; তালিকা ধরে খোঁজা যায় না।
 // - ent/<uid>         : ট্রায়াল আর প্যাকেজ। ব্যবহারকারী শুধু একবার ট্রায়াল শুরু করতে পারে; প্যাকেজ চালু করতে পারে শুধু অ্যাডমিন।
 // - trialUsed/<email>   : একই ইমেইলে (বা মোবাইল নম্বরে) দ্বিতীয়বার ট্রায়াল ঠেকায় (অ্যাকাউন্ট মুছে নতুন খুললেও); uid রাখে, যাতে অ্যাডমিন ইমেইল দিয়ে প্যাকেজ চালু করতে পারেন।
@@ -24,27 +25,57 @@ service cloud.firestore {
     function myEmail() { return hasEmail() ? request.auth.token.email.lower() : request.auth.token.phone_number; }
     function planOk(p) { return p in ['life', 'y10', 'y1', 'm3']; }
 
-    // view-only sharing: is the signed-in person on this owner's list of people allowed to look?
+    // view-only sharing: is the signed-in person on this owner's list, and which parts did the owner pick for them?
+    function shareOf(userDoc) {
+      return get(/databases/$(database)/documents/shares/$(userDoc)).data;
+    }
     function isViewerOf(userDoc) {
       return exists(/databases/$(database)/documents/shares/$(userDoc))
-        && request.auth.uid in get(/databases/$(database)/documents/shares/$(userDoc)).data.viewers;
+        && request.auth.uid in shareOf(userDoc).viewers;
+    }
+    // nothing picked for a person means nothing shown to them
+    function sees(userDoc, part) {
+      return isViewerOf(userDoc)
+        && 'parts' in shareOf(userDoc)
+        && request.auth.uid in shareOf(userDoc).parts
+        && part in shareOf(userDoc).parts[request.auth.uid];
     }
 
     match /users/{userDoc}/{document=**} {
-      // the owner reads and writes; a listed viewer only reads (the owner's own requests never reach the second check)
-      allow read: if signedIn() && (userDoc == 'fb_' + request.auth.uid || isViewerOf(userDoc));
-      allow write: if signedIn() && userDoc == 'fb_' + request.auth.uid;
+      // the owner, and only the owner, reads and writes everything in their own folder
+      allow read, write: if signedIn() && userDoc == 'fb_' + request.auth.uid;
+    }
+    // what a listed viewer may read (never write). The whole ledger (app/ledger) is not on this list:
+    // কয়েন and অন্যান্য সম্পদ live together in it, so a viewer reads the owner's separate copies below instead.
+    match /users/{userDoc}/parts/{part} {
+      allow get: if signedIn() && (
+        (part in ['coins', 'assets', 'notes'] && sees(userDoc, part))
+        || (part == 'cashx' && (sees(userDoc, 'cash') || sees(userDoc, 'debts'))));
+    }
+    match /users/{userDoc}/cashDocs/{id} {
+      // one month of আয়-ব্যয়, or the পাওনা-দেনা list; the folder as a whole cannot be listed by a viewer
+      allow get: if signedIn() && (
+        (id.matches('cash-.*') && sees(userDoc, 'cash'))
+        || (id.matches('debts-.*') && sees(userDoc, 'debts')));
+    }
+    match /users/{userDoc}/alerts/{id} {
+      allow read: if signedIn() && sees(userDoc, 'coins');
+    }
+    match /users/{userDoc}/photos/{id} {
+      // a receipt photo is found only through an entry the viewer was already shown (its id is in that entry)
+      allow get: if signedIn() && isViewerOf(userDoc);
     }
 
     match /shares/{userDoc} {
       // the owner sees their own list; a listed viewer can see that they are on it, and find the ledgers shared with them
       allow get: if signedIn() && (userDoc == 'fb_' + request.auth.uid || request.auth.uid in resource.data.viewers);
       allow list: if signedIn() && request.auth.uid in resource.data.viewers;
-      // only the owner writes the list, and never more than two people on it
+      // only the owner writes the list
       allow create, update: if signedIn() && userDoc == 'fb_' + request.auth.uid
-        && request.resource.data.keys().hasOnly(['viewers', 'info', 'owner', 'at'])
+        && request.resource.data.keys().hasOnly(['viewers', 'info', 'parts', 'owner', 'at'])
         && request.resource.data.viewers is list
-        && request.resource.data.viewers.size() <= 2;
+        && request.resource.data.viewers.size() <= 50
+        && (!('parts' in request.resource.data) || request.resource.data.parts is map);
       allow delete: if signedIn() && userDoc == 'fb_' + request.auth.uid;
     }
 

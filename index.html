@@ -2033,6 +2033,23 @@ body::after { content: ""; position: fixed; inset: 0; z-index: -1; pointer-event
 /* the red of a "delete" button, a shade stronger against its own surface (dark theme was just under the reading line) */
 .btn.danger { color: color-mix(in oklab, var(--color-accent-2) 78%, var(--color-ink)); }
 body.viewing .hm-quick { display: none; }
+/* ===== sharing: the parts picked for each person ===== */
+.share-parts { display: grid; gap: var(--space-2xs); margin-block: var(--space-xs); }
+.share-part { display: flex; align-items: center; gap: var(--space-sm); min-height: 48px; padding: var(--space-2xs) var(--space-sm); border-radius: var(--radius-inner); background: var(--surface); box-shadow: 0 0 0 1px var(--color-rule); cursor: pointer; }
+.share-part input { flex: none; width: 22px; height: 22px; margin: 0; accent-color: var(--color-accent); }
+.share-part > span { display: grid; min-width: 0; }
+.share-part b { font-weight: 400; }
+.share-part small { font-size: var(--text-xs); color: var(--color-muted); overflow-wrap: anywhere; }
+.share-parts > .btn { justify-self: start; }
+.share-acts { display: flex; gap: var(--space-xs); flex-wrap: wrap; }
+/* a shared ledger shows only what its owner picked for this viewer (the rest is not even sent: firestore.rules) */
+body.vw-no-coins :is(#tab-holdings, #tab-tx, #tab-plan, .dock-btn[data-view="holdings"], .more-it[data-go="tx"], .more-it[data-go="plan"], #hm-top-sec),
+body.vw-no-assets :is(#tab-assets, .dock-btn[data-view="assets"]),
+body.vw-no-coins.vw-no-assets :is(#view-home .statement, #view-home .home-grid, #hm-invest, .more-it[data-go="pl"]),
+body.vw-no-cash :is(#hm-month, #cash-modes [data-cmode="daily"], #cash-modes [data-cmode="budget"], #cash-modes [data-cmode="savings"], #cash-modes [data-cmode="wallets"], #cash-modes [data-cmode="reports"], #cash-modes [data-cmode="more"]),
+body.vw-no-debts :is(#cash-modes [data-cmode="debts"], #hm-debts),
+body.vw-no-notes #cash-modes [data-cmode="notes"],
+body.vw-no-cash.vw-no-debts.vw-no-notes :is(#tab-cash, .dock-btn[data-view="cash"]) { display: none; }
 </style>
 </head>
 <body>
@@ -2519,7 +2536,7 @@ body.viewing .hm-quick { display: none; }
         </div>
         <div class="set-card set-share" id="set-share" hidden>
           <h3><svg class="ic" aria-hidden="true"><use href="#i-eye"/></svg>আমার খাতা কে দেখতে পারবে</h3>
-          <p class="help">আপনার পছন্দের সর্বোচ্চ দুজন মানুষকে আপনার পুরো খাতা শুধু দেখার অনুমতি দিতে পারেন, যেমন পরিবারের কেউ, যাতে আপনার অনুপস্থিতিতেও তাঁরা সব সম্পদের খোঁজ রাখতে পারেন। তাঁরা কিছু লিখতে, বদলাতে বা মুছতে পারবেন না, আর অনুমতি যেকোনো সময় তুলে নেওয়া যায়।</p>
+          <p class="help">পরিবারের যাঁকে চান, তাঁকে আপনার খাতা শুধু দেখার অনুমতি দিতে পারেন, যাতে আপনার অবর্তমানে তাঁরা আপনার সম্পদের খোঁজ রাখতে পারেন। প্রত্যেকের জন্য আলাদা করে বেছে দিন তিনি কোন কোন অংশ দেখবেন: একজন শুধু আয়-ব্যয়, আরেকজন শুধু জমি-ফ্ল্যাট, এভাবে। তাঁরা কিছু বদলাতে পারবেন না। যখন খুশি অংশ বদলাতে বা অনুমতি তুলে নিতে পারবেন।</p>
           <div class="share-list" id="share-list"></div>
           <div class="share-add" id="share-add" hidden>
             <div class="fld"><label for="share-code">তাঁর দর্শক কোড</label><input id="share-code" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="20" placeholder="যেমন K7M4-P2XQ"></div>
@@ -2527,7 +2544,7 @@ body.viewing .hm-quick { display: none; }
             <p class="help">কোডটা তাঁর কাছ থেকে নিন: তিনি নিজের ফোনে টাকার খাতায় লগইন করে সেটিংসের "অন্যের খাতা দেখা" অংশে কোডটা পাবেন।</p>
             <div class="backup-row"><button class="btn sm" type="button" id="share-find">কোড মিলিয়ে দেখুন</button></div>
           </div>
-          <div class="restore-confirm" id="share-confirm" hidden><p id="share-confirm-t"></p><div class="backup-row"><button class="btn sm" type="button" id="share-yes">হ্যাঁ, অনুমতি দিন</button><button class="btn ghost sm" type="button" id="share-no">না</button></div></div>
+          <div class="restore-confirm" id="share-confirm" hidden><p id="share-confirm-t"></p><div id="share-parts"></div><div class="backup-row"><button class="btn sm" type="button" id="share-yes">হ্যাঁ, অনুমতি দিন</button><button class="btn ghost sm" type="button" id="share-no">না</button></div></div>
           <p class="err" id="share-err" role="alert"></p>
         </div>
         <div class="set-card set-del" id="set-del">
@@ -3476,6 +3493,8 @@ body.viewing .hm-quick { display: none; }
   var plan = {kind:"free"};      // free | loading | trial | paid | expired | needGoogle
   var planHooks = {};            // filled by the website/app mode: google, requestPay, myRequests, adminList, adminApprove, adminReject, playBuy
   var planPick = "y1";
+  const viewLacks = (k)=> document.body.classList.contains("vw-no-" + k);   // a shared ledger is open and this part of it was not shown to the viewer
+  var viewGate = null;           // while a shared ledger is open: may this page be shown to the viewer?
   var shareHooks = null;         // filled by the website/app mode: refresh() loads who may view this ledger and whose ledgers this person may view
   function planLocked(){ return plan.kind==="expired" || plan.kind==="needGoogle"; }
   function canWrite(){ return !viewOnly && !planLocked(); }
@@ -4813,7 +4832,7 @@ body.viewing .hm-quick { display: none; }
   function render(){
     renderVenues(); renderSync();
     const L = current(); const R = compute(L, venueSel || null); const demo = isDemo();
-    $("s-demo-tag").hidden = !demo || loading;
+    $("s-demo-tag").hidden = !demo || loading || viewLacks("coins");
     $("f-cur").value = dispCur();
     if(!tcurTouched && !editingId){ $("f-tcur").value = defaultTxCur(); updateTotal(); }
 
@@ -4850,12 +4869,12 @@ body.viewing .hm-quick { display: none; }
       : bn(R.rows.length) + "টি কয়েন, " + bn(R.sorted.length) + "টি লেনদেন";
     const nw = $("s-networth"); const notes = [];
     if(missing) notes.push("রেট পেলে আরও "+bn(missing)+"টি সম্পদ মোটে যোগ হবে।");
-    if(!cryptoIn) notes.push("ক্রিপ্টোর হিসাব এখনও উদাহরণ, তাই মোটে যোগ করা হয়নি।");
+    if(!cryptoIn && !viewLacks("coins")) notes.push("ক্রিপ্টোর হিসাব এখনও উদাহরণ, তাই মোটে যোগ করা হয়নি।");
     if(!venueSel){ const due = assetList().filter(a=>{ const st2 = assetStats(a); return st2.ic && !st2.sold && st2.ic.matured; }).length; if(due) notes.push(bn(due)+"টি সঞ্চয়ের মেয়াদ পূর্ণ হয়েছে, অন্যান্য সম্পদ ট্যাবে দেখুন।"); }
     if(R.missing && R.missing.length) notes.push(R.missing.join(", ")+"-এর রেট নেই, তাই সেই লেনদেনগুলো বদল না করেই ধরা হয়েছে। মুদ্রা অংশে রেট দিন।");
     nw.hidden = !notes.length; nw.textContent = notes.join(" ");
     $("s-cost").textContent = money(invested);
-    $("s-cost-sub").textContent = withAssets ? "ক্রিপ্টো ও অন্যান্য সম্পদ মিলিয়ে" : "হাতে থাকা কয়েনের খরচ";
+    $("s-cost-sub").textContent = withAssets ? (viewLacks("coins") ? "অন্যান্য সম্পদের খরচ" : "ক্রিপ্টো ও অন্যান্য সম্পদ মিলিয়ে") : "হাতে থাকা কয়েনের খরচ";
     const u = $("s-unreal"); u.textContent = signed(gain); u.className = "v " + (gain>=0?"up":"down");
     const up = $("s-unreal-pct"); up.textContent = invested>0 ? pct(gain/invested*100) + " বিনিয়োগের উপর" : ""; up.className = "s " + (gain>=0?"up":"down");
     const re = $("s-real"); re.textContent = signed(real); re.className = "v " + (real>=0?"up":"down");
@@ -6295,6 +6314,7 @@ body.viewing .hm-quick { display: none; }
   $("set-back").addEventListener("click",()=>{ setView(lastView); window.scrollTo({top:0, behavior:smoothB()}); });
   function setView(v){
     if(v==="settings" && isLocalMode && !isSignedIn()) v = "home";
+    if(viewGate && !viewGate(v)) v = "home";
     const prevView = view;
     view = v; document.body.dataset.view = v;
     if(v==="settings" && prevView!=="settings" && shareHooks) shareHooks.refresh();
@@ -7149,6 +7169,7 @@ body.viewing .hm-quick { display: none; }
     refreshBookSelect(); fillCashCats(); fillWalletSelect(); runRepeats(); checkTasks(); if(typeof bellRefresh==="function") setTimeout(bellRefresh, 0);
     if(cashMode==="daily") renderCash(); else if(cashMode!=="debts") renderCashX();
     renderHomeExtras();
+    if(shareHooks && shareHooks.sync) shareHooks.sync();
   }
   function xWrite(mut, okMsg){
     if(!guardWrite()) return Promise.resolve(false);
@@ -9733,7 +9754,7 @@ body.viewing .hm-quick { display: none; }
             try{ localStorage.setItem(ledgerKey(), JSON.stringify(body)); }
             catch(_){ throw { code: "quota_exceeded" }; }
             if(useCloud){
-              try{ await fs.setDoc(fs.doc(fdb, "users", uid, "app", "ledger"), body); }
+              try{ await fs.setDoc(fs.doc(fdb, "users", uid, "app", "ledger"), body); if(shareHooks && shareHooks.sync) shareHooks.sync(); }
               catch(_){ toast("ক্লাউডে সংরক্ষণ যায়নি (Firestore নিয়ম দেখুন); ব্রাউজারে সেভ হয়েছে"); }
             }
           }
@@ -9752,10 +9773,60 @@ body.viewing .hm-quick { display: none; }
           return out;
         };
 
+        // ---- a shared ledger (ro): only the parts its owner picked for this viewer are asked for ----
+        const vp = (k)=> !ro || !!(viewAs && Array.isArray(viewAs.parts) && viewAs.parts.includes(k));
+        const noDoc = ()=>({get: async ()=>({exists:false, metadata:{fromCache:false}}), set: async ()=>{ throw { code: "view_only" }; },
+          onSnapshot: (cb)=>{ const t = setTimeout(()=>cb({exists:false, metadata:{fromCache:false}}), 0); return ()=>clearTimeout(t); }});
+        // one document for the page, put together from the owner's copies ("parts") this viewer may read
+        const partDoc = (keys)=>{
+          if(!keys.length) return noDoc();
+          const refs = keys.map(k=>fs.doc(fdb, "users", uid, "parts", k));
+          const merge = (arr)=>{ const got = arr.filter(Boolean); return got.length ? Object.assign({}, ...got) : null; };
+          const shape = (d)=> d ? {exists:true, data:()=>d, metadata:{fromCache:false}} : {exists:false, metadata:{fromCache:false}};
+          return {
+            get: async ()=> shape(merge(await Promise.all(refs.map(r=>fs.getDoc(r).then(x=>x.exists() ? x.data() : null).catch(()=>null))))),
+            set: async ()=>{ throw { code: "view_only" }; },
+            onSnapshot: (cb)=>{
+              const cur = refs.map(()=>undefined), fire = ()=>{ if(!cur.some(x=>x===undefined)) cb(shape(merge(cur))); };
+              const un = refs.map((r, i)=>{ try{ return fs.onSnapshot(r, (x)=>{ cur[i] = x.exists() ? x.data() : null; fire(); }, ()=>{ cur[i] = null; fire(); }); }catch(_){ cur[i] = null; return ()=>{}; } });
+              fire();
+              return ()=>un.forEach(f=>{ try{ f(); }catch(_){} });
+            }
+          };
+        };
+        const roDoc = (id)=>{
+          if(!ro || !useCloud) return null;
+          if(id===CASHX_ID) return partDoc([(vp("cash") || vp("debts")) ? "cashx" : "", vp("notes") ? "notes" : ""].filter(Boolean));
+          if(id.startsWith("cash-") ? !vp("cash") : id.startsWith("debts-") ? !vp("debts") : true) return noDoc();
+          return null;   // a month of আয়-ব্যয় or the পাওনা-দেনা list that this viewer may read as it is
+        };
+        // কয়েন and অন্যান্য সম্পদ sit in one document; a viewer gets the owner's separate copies of the two
+        const watchParts = ()=>{
+          const keys = ["coins", "assets"].filter(vp), cur = keys.map(()=>undefined), who = uid;
+          const paint = ()=>{
+            if(!viewAs || viewAs.uid!==who || cur.some(x=>x===undefined)) return;
+            const c = cur[keys.indexOf("coins")] || null, a = cur[keys.indexOf("assets")] || null;
+            loading = false;
+            ledger = JSON.parse(JSON.stringify({v:1,currency:"BDT",tx:[],prices:{},targets:{}, ...(a||{}), ...(c||{}), assets:(a && Array.isArray(a.assets)) ? a.assets : [], assetsTouched:true}));
+            try{ localStorage.setItem(ledgerKey(), JSON.stringify(ledger)); }catch(_){}
+            render();
+          };
+          if(!keys.length){ const t = setTimeout(paint, 0); return ()=>clearTimeout(t); }
+          const un = keys.map((k, i)=>{ try{ return fs.onSnapshot(fs.doc(fdb, "users", uid, "parts", k), (x)=>{ cur[i] = x.exists() ? x.data() : null; paint(); }, ()=>{ cur[i] = null; paint(); }); }catch(_){ cur[i] = null; return ()=>{}; } });
+          return ()=>un.forEach(f=>{ try{ f(); }catch(_){} });
+        };
+
         if(useCloud){
           cashCol = {
             getAllMonths: async (book)=>{
               const out = readLocalCashMonths(book);
+              if(ro){
+                // a viewer may not list the whole folder (it also holds what is not shown to them): the months are asked for one by one, five years back
+                if(!vp("cash")) return {};
+                const now = todayStr().slice(0,7), jobs = [];
+                for(let k=-1; k<60; k++){ const m = shiftMonth(now, -k); jobs.push(fs.getDoc(fs.doc(fdb, "users", uid, "cashDocs", "cash-" + book + "-" + m)).then(x=>{ if(x.exists()) out[m] = validCashEntries(x.data()); }).catch(()=>{})); }
+                await Promise.all(jobs); return out;
+              }
               try{
                 const snap = await fs.getDocs(fs.collection(fdb, "users", uid, "cashDocs"));
                 const pfx = "cash-" + book + "-";
@@ -9767,7 +9838,7 @@ body.viewing .hm-quick { display: none; }
               }catch(_){}
               return out;
             },
-            doc: (id)=>({
+            doc: (id)=> roDoc(id) || ({
               get: async ()=>{
                 try{
                   const snap = await fs.getDoc(fs.doc(fdb, "users", uid, "cashDocs", id));
@@ -9814,7 +9885,8 @@ body.viewing .hm-quick { display: none; }
               delete: async ()=>{ if(ro) throw { code: "view_only" }; await fs.deleteDoc(fs.doc(fdb, "users", uid, "alerts", id)); }
             })
           };
-          try{
+          if(ro) fbLedgerUnsub = watchParts();
+          else try{
             fbLedgerUnsub = fs.onSnapshot(fs.doc(fdb, "users", uid, "app", "ledger"), (snap)=>{
               if(snap.metadata.hasPendingWrites) return;
               const waited = ro && loading; if(waited) loading = false;   // a shared ledger shows its "loading" rows until this first answer
@@ -9822,7 +9894,7 @@ body.viewing .hm-quick { display: none; }
                 const d = snap.data();
                 ledger = {v:1,currency:"BDT",tx:[],prices:{},targets:{}, ...JSON.parse(JSON.stringify(d))};
                 try{ localStorage.setItem(ledgerKey(), JSON.stringify(ledger)); }catch(_){}
-                render();
+                render(); if(shareHooks && shareHooks.sync) shareHooks.sync();
               } else if(waited) render();
             }, ()=>{ if(ro) exitView("এই খাতা দেখার অনুমতি আর নেই"); });
           }catch(_){}
@@ -10033,7 +10105,18 @@ body.viewing .hm-quick { display: none; }
       // shares/fb_<owner uid> = {viewers:[uid, uid], info:{<uid>:{label, name, at}}, owner:{name}, at}   written by the owner only
       // viewerCodes/<code>    = {uid, name, at}   a person's own code: they hand it to the owner, who types it in
       // The viewer then reads users/fb_<owner uid>/... ; the server rules let a listed viewer read and never write.
-      const SHARE_MAX = 2, CODE_AB = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+      const SHARE_MAX = 50, CODE_AB = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+      // the parts of a ledger its owner can show, one by one, to each person (the server checks the same list: firestore.rules)
+      const SHARE_PARTS = [
+        ["cash", "আয়-ব্যয়", "দৈনিক হিসাব, বাজেট, সঞ্চয়, ওয়ালেট, রিপোর্ট"],
+        ["debts", "পাওনা-দেনা", "কে কত পাবে বা দেবে, নামসহ"],
+        ["coins", "কয়েন", "ক্রিপ্টো হোল্ডিং, লেনদেন, লক্ষ্য, দামের অ্যালার্ম"],
+        ["assets", "অন্যান্য সম্পদ", "জমি, ফ্ল্যাট, এফডিআর, সঞ্চয়পত্র, লাভ-ক্ষতির খাতা"],
+        ["notes", "নোট ও টাস্ক", "নোট, তালিকা আর করণীয়"]];
+      const PART_OK = SHARE_PARTS.map(p=>p[0]), PART_DOCS = ["coins", "assets", "cashx", "notes"];
+      const partPick = (a)=> PART_OK.filter(k=>Array.isArray(a) && a.includes(k));
+      const partNames = (a)=> SHARE_PARTS.filter(p=>a.includes(p[0])).map(p=>p[1]).join(", ");
+      let shareEd = null, partsT = null, partsBusy = false, partsAgain = false;
       let shareMine = null, shareOwners = [], shareCode = "", shareFor = "", shareLoaded = false, shareFail = false, shareBusy = false, sharePick = null, shareRm = "", shareAt = 0;
       let viewUnsub = null, viewBook = null, viewBusy = false, viewWait = null;
       const shareOn = ()=> !!(authUser && authUser.mode==="firebase" && authUser.rawUid && fbCtx && fbCtx.db);
@@ -10043,7 +10126,10 @@ body.viewing .hm-quick { display: none; }
         const viewers = d && Array.isArray(d.viewers) ? [...new Set(d.viewers.filter(x=>typeof x==="string" && x))].slice(0, SHARE_MAX) : [];
         const src = d && d.info && typeof d.info==="object" ? d.info : {}, info = {};
         viewers.forEach(u=>{ const i = src[u]; if(i && typeof i==="object") info[u] = {label:String(i.label||"").slice(0,30), name:String(i.name||"").slice(0,60), at:Number(i.at)||0}; });
-        return {viewers, info};
+        // what each person may see; someone with nothing picked sees nothing
+        const ps = d && d.parts && typeof d.parts==="object" ? d.parts : {}, parts = {};
+        viewers.forEach(u=>{ parts[u] = partPick(ps[u]); });
+        return {viewers, info, parts};
       };
       const myName = ()=> String((authUser && authUser.name) || "").slice(0,60);
       const codeKey = ()=> "tk-u-" + (authUser ? authUser.uid : "") + "-viewer-code";
@@ -10070,12 +10156,66 @@ body.viewing .hm-quick { display: none; }
         // an answer made up from this device's memory (no connection) is not an answer
         const live = (r)=> r.status==="fulfilled" && !(r.value.metadata && r.value.metadata.fromCache);
         if(live(mine)) shareMine = cleanShare(mine.value.exists() ? mine.value.data() : null);
-        if(live(own)) shareOwners = own.value.docs.map(d=>({rawUid:d.id.replace(/^fb_/, ""), name:String((d.data().owner || {}).name || "").slice(0,60) || "নাম দেওয়া নেই"})).filter(o=>o.rawUid && o.rawUid!==me);
+        if(live(own)) shareOwners = own.value.docs.map(d=>({rawUid:d.id.replace(/^fb_/, ""), parts:partPick((d.data().parts || {})[me]), name:String((d.data().owner || {}).name || "").slice(0,60) || "নাম দেওয়া নেই"})).filter(o=>o.rawUid && o.rawUid!==me);
         if(live(code)){ shareCode = code.value.docs.length ? code.value.docs[0].id : ""; try{ if(shareCode) localStorage.setItem(codeKey(), shareCode); else localStorage.removeItem(codeKey()); }catch(_){} }
         // the server saying "not allowed" for a person's own list means the new access rules are not published yet (see VIEW-SHARING.md)
         const denied = [mine, own, code].some(r=> r.status==="rejected" && r.reason && r.reason.code==="permission-denied");
         shareLoaded = live(mine) && live(code); shareFail = shareLoaded ? false : denied ? "off" : true;
-        renderShare();
+        renderShare(); partsSoon();
+      }
+      // ---- the owner's side: separate copies ("parts") of what sits together in one document, so the server can hand a viewer one without the other ----
+      const hashStr = (t)=>{ let h = 5381; for(let i=0; i<t.length; i++) h = ((h<<5) + h + t.charCodeAt(i)) | 0; return t.length + ":" + (h>>>0).toString(36); };
+      const partsKey = ()=> "tk-u-" + (authUser ? authUser.uid : "") + "-parts-h";
+      function partBodies(){
+        const out = {};
+        if(ledger && Array.isArray(ledger.tx)){
+          const {assets, assetsTouched, pl, conns, drive, ...rest} = JSON.parse(JSON.stringify(ledger));
+          out.coins = rest;
+          out.assets = {currency:rest.currency || "BDT", ...(rest.rates ? {rates:rest.rates} : {}), ...(rest.fx ? {fx:rest.fx} : {}), ...(rest.taxRates ? {taxRates:rest.taxRates} : {}), assets:Array.isArray(assets) ? assets : [], ...(pl ? {pl} : {})};
+        }
+        if(cashxLoaded && cashCol){
+          const {notes, noteLabels, tasks, ...rest} = cashx ? JSON.parse(JSON.stringify(cashx)) : {};
+          out.cashx = rest;
+          out.notes = {...(notes ? {notes} : {}), ...(noteLabels ? {noteLabels} : {}), ...(tasks ? {tasks} : {})};
+        }
+        return out;
+      }
+      // writes the copies that changed. strict: called right before a permission is given, so a failure stops it.
+      async function syncParts(force, strict){
+        if(!shareOn() || viewAs || !shareLoaded || !shareMine) return;
+        if(partsBusy && strict){ for(let i=0; i<80 && partsBusy; i++) await new Promise(r=>setTimeout(r, 100)); }
+        if(partsBusy){ partsAgain = true; if(strict) throw { code: "busy" }; return; }
+        const me = authUser.rawUid, uid = authUser.uid, fs = fbCtx.fs, db = fbCtx.db;
+        partsBusy = true;
+        try{
+          let seen = {}; try{ seen = JSON.parse(localStorage.getItem(partsKey()) || "{}") || {}; }catch(_){}
+          if(!strict && !shareMine.viewers.length){
+            // nobody is allowed to look any more: the copies go
+            if(seen.on){ for(const k of PART_DOCS){ try{ await fs.deleteDoc(fs.doc(db, "users", uid, "parts", k)); }catch(_){} } try{ localStorage.removeItem(partsKey()); }catch(_){} }
+            return;
+          }
+          const B = partBodies(); let changed = false;
+          for(const k of Object.keys(B)){
+            const h = hashStr(JSON.stringify(B[k])); if(!force && seen[k]===h) continue;
+            await fs.setDoc(fs.doc(db, "users", uid, "parts", k), B[k]);
+            if(!authUser || authUser.rawUid!==me) return;
+            seen[k] = h; changed = true;
+          }
+          if(changed || !seen.on){ seen.on = 1; try{ localStorage.setItem(partsKey(), JSON.stringify(seen)); }catch(_){} }
+        }catch(e){ if(strict) throw e; }
+        finally{ partsBusy = false; if(partsAgain){ partsAgain = false; partsSoon(); } }
+      }
+      function partsSoon(){ clearTimeout(partsT); partsT = setTimeout(()=>{ syncParts(false); }, 1200); }
+      // the tick boxes for one person; arr is changed in place, so drawing the card again keeps the ticks
+      function partBoxes(arr, pfx){
+        const box = el("div", {class:"share-parts", role:"group", "aria-label":"কোন কোন অংশ দেখতে পারবেন"}), cbs = [];
+        SHARE_PARTS.forEach(([k, t, sub])=>{
+          const cb = el("input", {type:"checkbox", id:pfx + k}); cb.checked = arr.includes(k);
+          cb.addEventListener("change", ()=>{ const i = arr.indexOf(k); if(cb.checked && i<0) arr.push(k); if(!cb.checked && i>=0) arr.splice(i, 1); $("share-err").textContent = ""; });
+          cbs.push(cb); box.append(el("label", {class:"share-part", for:pfx + k}, cb, el("span", null, el("b", {text:t}), el("small", {text:sub}))));
+        });
+        box.append(el("button", {type:"button", class:"btn ghost sm", id:pfx + "all", text:"সব বাছুন", onclick:()=>{ const all = cbs.every(c=>c.checked); cbs.forEach(c=>{ c.checked = !all; c.dispatchEvent(new Event("change")); }); }}));
+        return box;
       }
       function renderShare(){
         const A = $("set-share"), B = $("set-view"); if(!A || !B) return;
@@ -10095,24 +10235,31 @@ body.viewing .hm-quick { display: none; }
         else if(!ready) list.append(el("p", {class:"muted sm", text:wait}));
         else {
           mine.viewers.forEach(u=>{
-            const i = mine.info[u] || {}, nm = i.label || i.name || "নাম দেওয়া নেই";
-            const sub = (i.label && i.name ? i.name + " · " : "") + (i.at ? bnDateObj(new Date(i.at), {long:true}) + " থেকে দেখতে পারেন" : "শুধু দেখতে পারেন");
+            const i = mine.info[u] || {}, nm = i.label || i.name || "নাম দেওয়া নেই", has = mine.parts[u] || [];
+            const sub = (i.label && i.name ? i.name + " · " : "") + (has.length ? "দেখতে পারেন: " + partNames(has) : "কোনো অংশ বাছা নেই, তাই এখন কিছুই দেখতে পান না");
             const row = el("div", {class:"share-row"}, el("span", null, el("b", {text:nm}), el("small", {text:sub})));
             if(shareRm===u){
               const yes = el("button", {type:"button", class:"btn danger sm", text:"হ্যাঁ, তুলে নিন", onclick:()=>shareRemove(u)}); yes.disabled = busy;
               list.append(row, el("div", {class:"restore-confirm"}, el("p", {text:nm + " আর আপনার খাতা দেখতে পারবেন না। অনুমতি তুলে নেবেন?"}),
                 el("div", {class:"backup-row"}, yes, el("button", {type:"button", class:"btn ghost sm", text:"না", onclick:()=>{ shareRm = ""; renderShare(); }}))));
+            } else if(shareEd && shareEd.uid===u){
+              const save = el("button", {type:"button", class:"btn sm", text:"সেভ করুন", onclick:()=>shareSaveParts(u)}); save.disabled = busy;
+              list.append(row, el("div", {class:"restore-confirm"}, el("p", {text:nm + " কী কী দেখতে পারবেন, বেছে দিন। যেটায় টিক নেই, সেটা তিনি দেখতে পাবেন না।"}), partBoxes(shareEd.parts, "share-ed-"),
+                el("div", {class:"backup-row"}, save, el("button", {type:"button", class:"btn ghost sm", text:"বাতিল", onclick:()=>{ shareEd = null; $("share-err").textContent = ""; renderShare(); }}))));
             } else {
-              const b = el("button", {type:"button", class:"btn ghost sm", text:"অনুমতি তুলুন", onclick:()=>{ shareRm = u; renderShare(); }}); b.disabled = busy;
-              row.append(b); list.append(row);
+              const e = el("button", {type:"button", class:"btn ghost sm", text:"অংশ বদলান", onclick:()=>{ shareEd = {uid:u, parts:has.slice()}; shareRm = ""; $("share-err").textContent = ""; renderShare(); }}); e.disabled = busy;
+              const b = el("button", {type:"button", class:"btn ghost sm", text:"অনুমতি তুলুন", onclick:()=>{ shareRm = u; shareEd = null; renderShare(); }}); b.disabled = busy;
+              row.append(el("span", {class:"share-acts"}, e, b)); list.append(row);
             }
           });
           if(!mine.viewers.length) list.append(el("p", {class:"muted sm", text:"এখনও কাউকে অনুমতি দেওয়া হয়নি।"}));
-          else if(mine.viewers.length >= SHARE_MAX) list.append(el("p", {class:"muted sm", text:"দুজনই ঠিক করা আছে। নতুন কাউকে অনুমতি দিতে আগে একজনের অনুমতি তুলে নিন।"}));
+          else if(mine.viewers.length >= SHARE_MAX) list.append(el("p", {class:"muted sm", text:"তালিকা ভরে গেছে (" + bn(SHARE_MAX) + " জন)। নতুন কাউকে অনুমতি দিতে আগে একজনের অনুমতি তুলে নিন।"}));
         }
         $("share-add").hidden = !ready || !!sharePick || mine.viewers.length >= SHARE_MAX;
         $("share-confirm").hidden = !ready || !sharePick;
-        if(sharePick) $("share-confirm-t").textContent = "এই কোডের মালিক: " + (sharePick.name || "নাম দেওয়া নেই") + "। তাঁকে" + (sharePick.label ? " (" + sharePick.label + ")" : "") + " আপনার পুরো খাতা শুধু দেখার অনুমতি দেবেন? সম্পদ, কয়েন, আয়-ব্যয়, পাওনা-দেনা, নোট, রসিদের ছবি সবই তিনি দেখতে পাবেন, তবে কিছু বদলাতে পারবেন না।";
+        if(sharePick) $("share-confirm-t").textContent = "এই কোডের মালিক: " + (sharePick.name || "নাম দেওয়া নেই") + "। তিনি" + (sharePick.label ? " (" + sharePick.label + ")" : "") + " আপনার খাতার কোন কোন অংশ দেখতে পারবেন, নিচে টিক দিয়ে বেছে দিন। যেটায় টিক নেই, সেটা তিনি দেখতে পাবেন না। তিনি শুধু দেখবেন, কিছু বদলাতে পারবেন না।";
+        if(sharePick){ if(!$("share-parts").firstChild || $("share-parts").dataset.for!==sharePick.uid){ $("share-parts").replaceChildren(partBoxes(sharePick.parts, "share-new-")); $("share-parts").dataset.for = sharePick.uid; } }
+        else { $("share-parts").replaceChildren(); $("share-parts").dataset.for = ""; }
         $("share-find").disabled = busy; $("share-find").textContent = busy && !sharePick ? "মিলিয়ে দেখা হচ্ছে…" : "কোড মিলিয়ে দেখুন"; $("share-yes").disabled = busy;
         // whose ledgers this person may view, and their own code
         $("vw-code").classList.toggle("none", !shareCode);
@@ -10121,8 +10268,11 @@ body.viewing .hm-quick { display: none; }
         const vl = $("vw-list"); vl.replaceChildren();
         if(!shareOn() || (!shareLoaded && !shareOwners.length)) vl.append(el("p", {class:"muted sm", text:wait}));
         else if(!shareOwners.length) vl.append(el("p", {class:"muted sm", text:"এখনও কেউ আপনাকে তাঁর খাতা দেখার অনুমতি দেননি।"}));
-        shareOwners.forEach(o=>{ vl.append(el("div", {class:"share-row"}, el("span", null, el("b", {text:o.name}), el("small", {text:"তাঁর পুরো খাতা শুধু দেখতে পারবেন"})),
-          el("button", {type:"button", class:"btn sm", text:"খাতা দেখুন", onclick:()=>enterView(o)}))); });
+        shareOwners.forEach(o=>{
+          const row = el("div", {class:"share-row"}, el("span", null, el("b", {text:o.name}), el("small", {text:o.parts.length ? "শুধু দেখতে পারবেন: " + partNames(o.parts) : "এখনও কোনো অংশ আপনাকে দেখানো হয়নি"})));
+          if(o.parts.length) row.append(el("button", {type:"button", class:"btn sm", text:"খাতা দেখুন", onclick:()=>enterView(o)}));
+          vl.append(row);
+        });
       }
       async function shareMakeCode(){
         const err = $("vw-err"); err.textContent = "";
@@ -10146,7 +10296,7 @@ body.viewing .hm-quick { display: none; }
         const code = normCode($("share-code").value), label = $("share-label").value.trim().replace(/\s+/g, " ").slice(0,30), me = authUser.rawUid;
         if(code.length < 8){ err.textContent = "দর্শক কোডটা পুরো লিখুন (৮ অক্ষর)।"; $("share-code").focus(); return; }
         const cur = shareMine || {viewers:[], info:{}};
-        if(cur.viewers.length >= SHARE_MAX){ err.textContent = "সর্বোচ্চ দুজনকে অনুমতি দেওয়া যায়। নতুন কাউকে দিতে আগে একজনের অনুমতি তুলে নিন।"; return; }
+        if(cur.viewers.length >= SHARE_MAX){ err.textContent = "তালিকা ভরে গেছে (" + bn(SHARE_MAX) + " জন)। নতুন কাউকে দিতে আগে একজনের অনুমতি তুলে নিন।"; return; }
         shareBusy = true; renderShare();
         try{
           const snap = await fbCtx.fs.getDoc(fbCtx.fs.doc(fbCtx.db, "viewerCodes", code));
@@ -10155,24 +10305,27 @@ body.viewing .hm-quick { display: none; }
           if(!d || typeof d.uid!=="string" || !d.uid) err.textContent = "এই কোডে কাউকে পাওয়া যায়নি। কোডটা আবার মিলিয়ে দেখুন।";
           else if(d.uid===me) err.textContent = "এটা আপনার নিজের কোড। যাঁকে দেখাতে চান, তাঁর কোড লিখুন।";
           else if(cur.viewers.includes(d.uid)) err.textContent = "এই ব্যক্তি আগে থেকেই আপনার তালিকায় আছেন।";
-          else sharePick = {uid:d.uid, name:String(d.name||"").slice(0,60), label};
+          else sharePick = {uid:d.uid, name:String(d.name||"").slice(0,60), label, parts:[]};
         }catch(e){ err.textContent = "কোড মিলিয়ে দেখা যায়নি। ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন।"; }
         finally{ shareBusy = false; renderShare(); }
       }
       async function shareAdd(){
         const P = sharePick, err = $("share-err"); if(!P || !shareOn() || shareBusy) return;
+        const pick = partPick(P.parts);
+        if(!pick.length){ err.textContent = "অন্তত একটা অংশে টিক দিন। সব দেখাতে চাইলে \"সব বাছুন\" চাপুন।"; return; }
         const me = authUser.rawUid; shareBusy = true; err.textContent = ""; renderShare();
         try{
           // the list is read again first, so a change made on another phone is not overwritten
           const fs = fbCtx.fs, ref = fs.doc(fbCtx.db, "shares", "fb_" + me), snap = await fs.getDoc(ref), cur = cleanShare(snap.exists() ? snap.data() : null);
           if(!authUser || authUser.rawUid!==me) return;
           if(cur.viewers.includes(P.uid)){ shareMine = cur; sharePick = null; return; }
-          if(cur.viewers.length >= SHARE_MAX){ shareMine = cur; sharePick = null; err.textContent = "সর্বোচ্চ দুজনকে অনুমতি দেওয়া যায়।"; return; }
-          const next = {viewers:[...cur.viewers, P.uid], info:{...cur.info, [P.uid]:{label:P.label, name:P.name, at:Date.now()}}, owner:{name:myName()}, at:Date.now()};
+          if(cur.viewers.length >= SHARE_MAX){ shareMine = cur; sharePick = null; err.textContent = "তালিকা ভরে গেছে (" + bn(SHARE_MAX) + " জন)।"; return; }
+          await syncParts(true, true);   // the copies a viewer reads are in place before anyone is let in
+          const next = {viewers:[...cur.viewers, P.uid], info:{...cur.info, [P.uid]:{label:P.label, name:P.name, at:Date.now()}}, parts:{...cur.parts, [P.uid]:pick}, owner:{name:myName()}, at:Date.now()};
           await fs.setDoc(ref, next);
           shareMine = cleanShare(next); sharePick = null; $("share-code").value = ""; $("share-label").value = "";
-          toast((P.label || P.name || "তিনি") + " এখন আপনার খাতা দেখতে পারবেন");
-        }catch(e){ err.textContent = "অনুমতি দেওয়া যায়নি। ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন।"; }
+          toast((P.label || P.name || "তিনি") + " এখন দেখতে পারবেন: " + partNames(pick));
+        }catch(e){ err.textContent = (e && e.code==="permission-denied") ? "নতুন নিয়ম এখনও চালু করা হয়নি, তাই এখন এটা করা যাচ্ছে না।" : "অনুমতি দেওয়া যায়নি। ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন।"; }
         finally{ shareBusy = false; renderShare(); }
       }
       async function shareRemove(uid){
@@ -10181,12 +10334,51 @@ body.viewing .hm-quick { display: none; }
         try{
           const fs = fbCtx.fs, ref = fs.doc(fbCtx.db, "shares", "fb_" + me), snap = await fs.getDoc(ref), cur = cleanShare(snap.exists() ? snap.data() : null);
           if(!authUser || authUser.rawUid!==me) return;
-          const viewers = cur.viewers.filter(u=>u!==uid), info = {}; viewers.forEach(u=>{ if(cur.info[u]) info[u] = cur.info[u]; });
-          if(viewers.length) await fs.setDoc(ref, {viewers, info, owner:{name:myName()}, at:Date.now()});
-          else await fs.deleteDoc(ref);
-          shareMine = {viewers, info}; toast("অনুমতি তুলে নেওয়া হয়েছে");
+          const viewers = cur.viewers.filter(u=>u!==uid), info = {}, parts = {}; viewers.forEach(u=>{ if(cur.info[u]) info[u] = cur.info[u]; parts[u] = cur.parts[u] || []; });
+          if(viewers.length) await fs.setDoc(ref, {viewers, info, parts, owner:{name:myName()}, at:Date.now()});
+          else {
+            await fs.deleteDoc(ref);
+            for(const k of PART_DOCS){ try{ await fs.deleteDoc(fs.doc(fbCtx.db, "users", authUser.uid, "parts", k)); }catch(_){} }
+            try{ localStorage.removeItem(partsKey()); }catch(_){}
+          }
+          shareMine = {viewers, info, parts}; toast("অনুমতি তুলে নেওয়া হয়েছে");
         }catch(e){ err.textContent = "অনুমতি তোলা যায়নি। ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন।"; }
         finally{ shareBusy = false; renderShare(); }
+      }
+      async function shareSaveParts(u){
+        const E = shareEd, err = $("share-err"); if(!E || E.uid!==u || !shareOn() || shareBusy) return;
+        const pick = partPick(E.parts);
+        if(!pick.length){ err.textContent = "অন্তত একটা অংশে টিক দিন। কিছুই দেখাতে না চাইলে অনুমতি তুলে নিন।"; return; }
+        const me = authUser.rawUid; shareBusy = true; err.textContent = ""; renderShare();
+        try{
+          const fs = fbCtx.fs, ref = fs.doc(fbCtx.db, "shares", "fb_" + me), snap = await fs.getDoc(ref), cur = cleanShare(snap.exists() ? snap.data() : null);
+          if(!authUser || authUser.rawUid!==me) return;
+          if(!cur.viewers.includes(u)){ shareMine = cur; shareEd = null; return; }
+          await syncParts(true, true);
+          const next = {viewers:cur.viewers, info:cur.info, parts:{...cur.parts, [u]:pick}, owner:{name:myName()}, at:Date.now()};
+          await fs.setDoc(ref, next);
+          shareMine = cleanShare(next); shareEd = null; toast("সেভ হয়েছে। এখন দেখতে পারবেন: " + partNames(pick));
+        }catch(e){ err.textContent = (e && e.code==="permission-denied") ? "নতুন নিয়ম এখনও চালু করা হয়নি, তাই এখন এটা করা যাচ্ছে না।" : "সেভ করা যায়নি। ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন।"; }
+        finally{ shareBusy = false; renderShare(); }
+      }
+      // ---- the viewer's side: which pages and which parts of the আয়-ব্যয় page are open to them ----
+      function fixCashMode(){
+        if(!viewAs) return; const has = (k)=>viewAs.parts.includes(k);
+        const ok = (m)=> m==="debts" ? has("debts") : m==="notes" ? has("notes") : has("cash");
+        if(!ok(cashMode)){ const m = ["daily", "debts", "notes"].find(ok); if(m) setCashMode(m); }
+      }
+      viewGate = (v)=>{
+        if(!viewAs) return true; const has = (k)=>viewAs.parts.includes(k);
+        if(v==="cash"){ const ok = has("cash") || has("debts") || has("notes"); if(ok) fixCashMode(); return ok; }
+        if(v==="holdings" || v==="tx" || v==="plan") return has("coins");
+        if(v==="assets") return has("assets");
+        if(v==="pl") return has("coins") || has("assets");
+        return true;
+      };
+      // the first page of a shared ledger: home when it has something to show, otherwise the one part that is shared
+      function viewLand(){
+        const has = (k)=> !!viewAs && viewAs.parts.includes(k);
+        setView((has("coins") || has("assets") || has("cash") || !viewAs || !viewAs.parts.length) ? "home" : "cash"); window.scrollTo(0, 0);
       }
       // back to the signed-in person's own scope; true if someone else's ledger was on screen
       function dropView(){
@@ -10208,7 +10400,7 @@ body.viewing .hm-quick { display: none; }
         try{ viewBook = localStorage.getItem("tk-book") || ""; }catch(_){ viewBook = ""; }
         CASH_BOOK = "b1";
         const who = "fb_" + o.rawUid, me = authUser.rawUid, fs = fbCtx.fs;
-        viewAs = {uid:who, rawUid:o.rawUid, name:String(o.name || "একজন")}; viewOnly = true; loading = true;
+        viewAs = {uid:who, rawUid:o.rawUid, name:String(o.name || "একজন"), parts:partPick(o.parts)}; viewOnly = true; loading = true;
         viewWait = setTimeout(()=>{ viewWait = null; if(viewAs && viewAs.uid===who && loading){ loading = false; render(); } }, 9000);
         loadAccount(true);
         // the owner can take the permission back at any moment: the list is watched while the ledger is open
@@ -10216,10 +10408,14 @@ body.viewing .hm-quick { display: none; }
           viewUnsub = fs.onSnapshot(fs.doc(fbCtx.db, "shares", who), (snap)=>{
             if(!viewAs || viewAs.uid!==who || snap.metadata.fromCache) return;
             const d = snap.exists() ? snap.data() : null;
-            if(!d || !Array.isArray(d.viewers) || !d.viewers.includes(me)) exitView("এই খাতা দেখার অনুমতি তুলে নেওয়া হয়েছে");
+            if(!d || !Array.isArray(d.viewers) || !d.viewers.includes(me)){ exitView("এই খাতা দেখার অনুমতি তুলে নেওয়া হয়েছে"); return; }
+            // the owner can also change, at any moment, which parts this person sees
+            const now = partPick((d.parts || {})[me]);
+            if(!now.length){ exitView("এই খাতার কোনো অংশ এখন আপনাকে দেখানো নেই"); return; }
+            if(now.join()!==viewAs.parts.join()){ viewAs.parts = now; loading = true; loadAccount(true); viewLand(); toast("আপনাকে দেখানো অংশ বদলেছে: " + partNames(now)); }
           }, ()=>{ if(viewAs && viewAs.uid===who) exitView("এই খাতা দেখার অনুমতি আর নেই"); });
         }catch(_){}
-        setView("home"); window.scrollTo(0, 0);
+        viewLand();
         toast(viewAs.name + "-এর খাতা খোলা হয়েছে · শুধু দেখা");
       }
       function exitView(msg){
@@ -10230,11 +10426,13 @@ body.viewing .hm-quick { display: none; }
         shareLoad(true);
       }
       function paintView(){
-        const b = $("vw-banner"); if(b){ b.hidden = !viewAs; if(viewAs) $("vw-banner-t").textContent = "আপনি এখন " + viewAs.name + "-এর খাতা দেখছেন।"; }
+        const b = $("vw-banner"), has = viewAs ? viewAs.parts : null;
+        if(b){ b.hidden = !viewAs; if(viewAs) $("vw-banner-t").textContent = "আপনি এখন " + viewAs.name + "-এর খাতা দেখছেন।" + (has.length && has.length < PART_OK.length ? " আপনাকে দেখানো অংশ: " + partNames(has) + "।" : ""); }
+        PART_OK.forEach(k=>document.body.classList.toggle("vw-no-" + k, !!has && !has.includes(k)));
         const n = $("vw-set-note"); if(n) n.hidden = !viewAs;
         renderShare();
       }
-      shareHooks = {refresh: ()=>{ if(!viewAs) shareLoad(false); }};
+      shareHooks = {refresh: ()=>{ if(!viewAs) shareLoad(false); }, sync: ()=>{ if(!viewAs && shareMine && shareMine.viewers.length) partsSoon(); }};
       $("share-find").addEventListener("click", shareFind);
       ["share-code","share-label"].forEach(id=>$(id).addEventListener("keydown", (e)=>{ if(e.key==="Enter"){ e.preventDefault(); shareFind(); } }));
       $("share-yes").addEventListener("click", shareAdd);
@@ -10696,7 +10894,7 @@ body.viewing .hm-quick { display: none; }
             const fb = fbCtx, fs = fb.fs, user = fb.auth.currentUser;
             if(fbLedgerUnsub){ try{ fbLedgerUnsub(); }catch(_){} fbLedgerUnsub = null; }
             if(alertsUnsub){ try{ alertsUnsub(); }catch(_){} alertsUnsub = null; }
-            for(const col of ["app", "cashDocs", "alerts", "photos"]){
+            for(const col of ["app", "cashDocs", "alerts", "photos", "parts"]){
               const snap = await fs.getDocs(fs.collection(fb.db, "users", uid, col));
               for(const d of snap.docs){ await fs.deleteDoc(d.ref); }
             }
