@@ -1605,6 +1605,9 @@ p.err:empty, p.help:empty, .ai-key-help:empty { display: none; }
 @media (min-width: 64.01rem) {
   /* the side column follows the page instead of leaving an empty strip under it */
   .grid > aside.col { position: sticky; top: calc(84px + var(--sat)); }
+  /* taller than the screen (the coin form): it scrolls inside itself, so its save button can always be reached.
+     The padding keeps the cards' shadows and focus rings from being cut at the scroll edge. */
+  .grid > aside.col { max-height: calc(100vh - 84px - var(--sat) - 8px); max-height: calc(100dvh - 84px - var(--sat) - 8px); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; padding: 6px 8px 14px; margin: -6px -8px -14px; }
   /* the daily entry form uses the full panel width: two fields per row */
   .cash-form { max-width: none; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--space-md); }
   .cash-form > .seg, .cash-form > .err, .cash-form > .backup-row, .cash-form > #c-wallet-fld { grid-column: 1 / -1; }
@@ -2071,6 +2074,9 @@ body.vw-no-notes #cash-modes [data-cmode="notes"],
 body.vw-no-cash.vw-no-debts.vw-no-notes :is(#tab-cash, .dock-btn[data-view="cash"]) { display: none; }
 /* long lists: a day far below the screen is laid out only when it scrolls near, so years of entries stay quick */
 #cash-days > .cash-day { content-visibility: auto; contain-intrinsic-size: auto 220px; }
+/* headings break into even lines, and a paragraph does not end on one lonely word (browsers that know how) */
+h1, h2, h3, .s-label { text-wrap: balance; }
+p, .help, .x-empty, .muted.sm { text-wrap: pretty; }
 </style>
 </head>
 <body>
