@@ -973,7 +973,7 @@ body.ai-open .ai-drawer { transform: none; visibility: visible; transition: tran
 .bn-date-wrap input[type="date"]::-webkit-datetime-edit, .bn-date-wrap input[type="time"]::-webkit-datetime-edit { color: transparent; }
 .bn-date-wrap input[type="date"]::-webkit-calendar-picker-indicator, .bn-date-wrap input[type="time"]::-webkit-calendar-picker-indicator { cursor: pointer; position: relative; z-index: 2; opacity: 0.78; }
 .bn-date-disp { position: absolute; inset: 0 34px 0 12px; display: flex; align-items: center; font: inherit; font-size: var(--text-md); color: var(--color-ink); pointer-events: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.bn-date-disp.empty { color: var(--color-muted); font-size: var(--text-sm); }
+.bn-date-disp.empty { color: var(--color-muted); font-size: var(--text-sm); padding: 0; text-align: start; white-space: nowrap; }
 .cash-auto { background: color-mix(in oklab, var(--color-accent-soft) 55%, var(--surface)); border-radius: var(--radius-inner); padding-inline: var(--space-sm); margin-bottom: var(--space-xs); border-bottom: 0; }
 .cash-auto-tag { display: inline-block; margin-left: 6px; padding: 1px 7px; border-radius: var(--radius-pill); background: var(--color-accent-soft); color: var(--color-accent-deep); font-size: 11px; font-weight: 600; }
 @media (max-width: 520px) {
@@ -2077,11 +2077,46 @@ body.vw-no-cash.vw-no-debts.vw-no-notes :is(#tab-cash, .dock-btn[data-view="cash
 /* headings break into even lines, and a paragraph does not end on one lonely word (browsers that know how) */
 h1, h2, h3, .s-label { text-wrap: balance; }
 p, .help, .x-empty, .muted.sm { text-wrap: pretty; }
+/* পাওনা-দেনা: ফেরতের তারিখ ও বার্তা · দৈনিক হিসাব: বিবরণ দেখে খাত · রিপোর্ট: কার্যকলাপ */
+.debt-n .debt-due, .ledger .lg-d .lg-due { color: var(--color-accent-deep); }
+.debt-n .debt-due.late, .debt-n .debt-due.today { color: var(--color-loss); }
+.debt-n .debt-due.late { font-weight: 700; }
+.lg-due-f { display: grid; gap: 2px; }
+.lg-due-f small { font-size: var(--text-xs); color: var(--color-muted); }
+.cash-form .d-cash-row { align-self: end; min-height: var(--control); }
+#debt-form .fld { align-content: start; }
+@media (max-width: 40rem) { #debt-form .row2:has(#d-due) { grid-template-columns: minmax(0, 1fr); } }
+.cash-auto.is-deficit { background: color-mix(in oklab, var(--color-loss) 11%, var(--surface)); }
+.cash-auto.is-deficit .cash-auto-tag { background: color-mix(in oklab, var(--color-loss) 16%, var(--surface)); color: var(--color-loss); }
+.msg-box { display: grid; gap: var(--space-xs); padding: var(--space-sm); margin: var(--space-xs) 0; border-radius: 14px; background: var(--color-tint); border: 1px solid var(--color-rule); min-width: 0; }
+.msg-box textarea, .x-card textarea.msg-ta { width: 100%; min-height: 8.5rem; resize: vertical; font: inherit; line-height: 1.6; padding: var(--space-xs) var(--space-sm); border-radius: 10px; border: 1px solid var(--color-rule); background: var(--color-paper); color: var(--color-ink); }
+a.btn { text-decoration: none; }
+.autocat { display: block; margin-top: 4px; font-size: var(--text-xs); color: var(--color-accent-deep); }
+.act-nav { display: flex; align-items: center; justify-content: space-between; gap: var(--space-sm); }
+/* a month stays a small square block on a wide screen too */
+.act-nav, .act-cal, .act-legend { width: 100%; max-width: 30rem; margin-inline: auto; }
+.act-cal { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
+.act-cal .act-h { font-size: var(--text-xs); color: var(--color-muted); text-align: center; }
+.act-d { display: grid; place-items: center; aspect-ratio: 1; min-height: 32px; border-radius: 10px; font-size: var(--text-sm); font-variant-numeric: tabular-nums; background: var(--color-tint); color: var(--color-ink-2); }
+.act-d.pad { background: none; }
+.act-d.l1, .act-legend .l1 { background: color-mix(in oklab, var(--color-accent) 28%, var(--color-tint)); }
+.act-d.l2, .act-legend .l2 { background: color-mix(in oklab, var(--color-accent) 52%, var(--color-tint)); }
+.act-d.l3, .act-legend .l3 { background: color-mix(in oklab, var(--color-accent) 76%, var(--color-tint)); }
+.act-d.l4, .act-legend .l4 { background: var(--color-accent); }
+.act-d.l3, .act-d.l4 { color: var(--color-accent-ink); }
+.act-d.today { outline: 2px solid var(--color-ink); outline-offset: 1px; }
+.act-d.future { opacity: .45; }
+.act-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: var(--text-xs); color: var(--color-muted); }
+.act-legend i { display: inline-block; width: 14px; height: 14px; border-radius: 4px; }
+.act-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr)); gap: var(--space-xs); }
+.act-stats > div { display: grid; gap: 2px; padding: var(--space-xs) var(--space-sm); border-radius: 12px; background: var(--color-tint); min-width: 0; }
+.act-stats b { font-size: var(--text-lg); font-weight: 400; font-variant-numeric: tabular-nums; }
+.act-stats small { font-size: var(--text-xs); color: var(--color-muted); }
 </style>
 </head>
 <body>
 
-<svg class="sprite" aria-hidden="true" focusable="false">
+<svg class="sprite" aria-hidden="true" focusable="false"><symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.9A8 8 0 1 1 21 12Z"/><path d="M8.5 11h7"/><path d="M8.5 14.5h4.5"/></symbol>
   <symbol id="i-basket" viewBox="0 0 24 24"><path d="M3.5 10h17l-1.8 8.4a2 2 0 0 1-2 1.6H7.3a2 2 0 0 1-2-1.6Z"/><path d="m8 10 3-6M16 10l-3-6"/><path d="M9.5 14v2.5M14.5 14v2.5"/></symbol><symbol id="i-food" viewBox="0 0 24 24"><path d="M4 10h13v4a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5Z"/><path d="M17 11h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M8 3.5c-.8 1 .8 2 0 3M12 3.5c-.8 1 .8 2 0 3"/><path d="M3.5 21.5h14"/></symbol><symbol id="i-bus" viewBox="0 0 24 24"><rect x="4.5" y="3" width="15" height="15" rx="3"/><path d="M4.5 11h15"/><path d="M8 21v-3M16 21v-3"/><path d="M8 14.5h.01M16 14.5h.01"/></symbol><symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 4.5 13.5H12L11 22l8.5-11.5H12Z"/></symbol><symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20.5S3.5 15.6 3.5 9.4A4.4 4.4 0 0 1 12 7.1a4.4 4.4 0 0 1 8.5 2.3c0 6.2-8.5 11.1-8.5 11.1Z"/></symbol><symbol id="i-cap" viewBox="0 0 24 24"><path d="m2.5 9 9.5-4.5L21.5 9 12 13.5Z"/><path d="M6.5 11.2V16c3.2 2.4 7.8 2.4 11 0v-4.8"/><path d="M21.5 9v5"/></symbol><symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M3 20a6 6 0 0 1 12 0"/><path d="M15.5 4.8a3.5 3.5 0 0 1 0 6.4"/><path d="M18 14.2a6 6 0 0 1 3 5.8"/></symbol><symbol id="i-bag" viewBox="0 0 24 24"><path d="M5.5 8h13l-1 12.5h-11Z"/><path d="M9 10V6.5a3 3 0 0 1 6 0V10"/></symbol><symbol id="i-tag" viewBox="0 0 24 24"><path d="M3.5 12.3V4.5a1 1 0 0 1 1-1h7.8l8.2 8.2a1 1 0 0 1 0 1.4l-6.6 6.6a1 1 0 0 1-1.4 0Z"/><path d="M8 8h.01"/></symbol><symbol id="i-briefcase" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7"/><path d="M3 12.5h18"/></symbol><symbol id="i-store" viewBox="0 0 24 24"><path d="M4.5 11v9h15v-9"/><path d="M3 9.5 5 4h14l2 5.5"/><path d="M3 9.5a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"/><path d="M10 20v-5h4v5"/></symbol><symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4.5"/><path d="m11.2 11.8 8.3-8.3"/><path d="m16.5 6.5 2.5 2.5"/><path d="m14 9 2 2"/></symbol><symbol id="i-trend" viewBox="0 0 24 24"><path d="m3 17 6-6 4 4 8-8"/><path d="M15 7h6v6"/></symbol>
   <symbol id="i-coins" viewBox="0 0 24 24"><circle cx="8" cy="8" r="6"/><path d="M18.09 10.37A6 6 0 1 1 10.34 18"/><path d="M7 6h1v4"/><path d="m16.71 13.88.7.71-2.82 2.82"/></symbol>
   <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M3 6h.01"/><path d="M3 12h.01"/><path d="M3 18h.01"/></symbol>
@@ -2246,7 +2281,7 @@ p, .help, .x-empty, .muted.sm { text-wrap: pretty; }
         <div class="cash-pane" id="cash-daily">
         <dl class="tally cash-tally">
           <div><dt>আয়</dt><dd class="v up" id="cash-in">০</dd><dd class="s" id="cash-in-sub"></dd></div>
-          <div><dt>ব্যয়</dt><dd class="v down" id="cash-out">০</dd></div>
+          <div><dt>ব্যয়</dt><dd class="v down" id="cash-out">০</dd><dd class="s" id="cash-out-sub"></dd></div>
           <div><dt>অবশিষ্ট</dt><dd class="v" id="cash-net">০</dd><dd class="s" id="cash-net-sub"></dd></div>
         </dl>
         <div class="quick-strip" id="quick-strip" hidden aria-label="কুইক এন্ট্রি"></div>
@@ -2265,7 +2300,7 @@ p, .help, .x-empty, .muted.sm { text-wrap: pretty; }
             <div class="fld"><label for="c-time">সময়</label><input id="c-time" type="time"></div>
           </div>
           <div class="fld" id="c-wallet-fld" hidden><label for="c-wallet">ওয়ালেট (ঐচ্ছিক)</label><select id="c-wallet"></select></div>
-          <div class="fld"><label for="c-note">বিবরণ (ঐচ্ছিক)</label><input id="c-note" placeholder="কাঁচাবাজার, অফিসের যাতায়াত, এই মাসের বেতন" autocomplete="off" maxlength="120"></div>
+          <div class="fld"><label for="c-note">বিবরণ (ঐচ্ছিক)</label><input id="c-note" placeholder="কাঁচাবাজার, অফিসের যাতায়াত, এই মাসের বেতন" autocomplete="off" maxlength="120"><small class="autocat" id="c-autocat" aria-live="polite" hidden></small></div>
           <div class="fld rc-fld"><span class="rc-lbl">রসিদ বা ছবি (ঐচ্ছিক)</span><div class="rc-slot" id="c-rc"></div></div>
           <p class="err" id="c-err" role="alert"></p>
           <div class="backup-row"><button class="btn" type="submit" id="c-submit">খাতায় লিখুন</button><button class="btn ghost" type="button" id="c-cancel" hidden>বাতিল</button><button class="btn ghost" type="button" id="c-save-quick" title="এই লেখাটা কুইক এন্ট্রি হিসেবে রাখুন">কুইক এন্ট্রি বানান</button></div>
@@ -2312,6 +2347,10 @@ p, .help, .x-empty, .muted.sm { text-wrap: pretty; }
             <div class="row2">
               <div class="fld"><label for="d-date">তারিখ</label><input id="d-date" type="date"></div>
               <div class="fld"><label for="d-phone">ফোন নম্বর (ঐচ্ছিক)</label><input id="d-phone" inputmode="tel" placeholder="০১৭১১-০০০০০০" autocomplete="off" maxlength="20"></div>
+            </div>
+            <div class="row2">
+              <div class="fld"><label for="d-due" id="d-due-l">কবে ফেরত পাবেন (ঐচ্ছিক)</label><input id="d-due" type="date"></div>
+              <div class="set-row d-cash-row"><span><b>দৈনিক আয়-ব্যয়েও লিখুন</b><small id="d-cash-help">দৈনিক হিসাবে ব্যয় হিসেবে উঠবে</small></span><label class="switch"><input type="checkbox" id="d-cash"><span aria-hidden="true"></span><span class="visually-hidden">দৈনিক আয়-ব্যয়েও লিখুন</span></label></div>
             </div>
             <div class="fld"><label for="d-note">বিবরণ (ঐচ্ছিক)</label><input id="d-note" placeholder="দোকানের জন্য ধার, প্রথম কিস্তি ফেরত" autocomplete="off" maxlength="120"></div>
             <div class="fld rc-fld"><span class="rc-lbl">রসিদ বা ছবি (ঐচ্ছিক)</span><div class="rc-slot" id="d-rc"></div></div>
@@ -2556,6 +2595,7 @@ p, .help, .x-empty, .muted.sm { text-wrap: pretty; }
           <div class="fld"><label for="set-bg">ব্যাকগ্রাউন্ড</label><select id="set-bg"><option value="">অরোরা (এখনকার)</option><option value="plain">সাদামাটা</option><option value="dawn">ভোরের আলো</option><option value="dusk">গোধূলি</option><option value="night">তারার রাত</option><option value="river">নদীর ঢেউ</option><option value="nakshi">নকশি নকশা</option><option value="paddy">সবুজ মাঠ</option></select></div>
           <div class="set-row"><span><b>মাসিক খরচের বার</b><small>দৈনিক হিসাবে আয়ের কত শতাংশ খরচ হলো তার দাগ</small></span><label class="switch"><input type="checkbox" id="set-pctbar"><span aria-hidden="true"></span><span class="visually-hidden">মাসিক খরচের বার</span></label></div>
           <div class="set-row"><span><b>সার্চবার দেখান</b><small>দৈনিক হিসাবের ওপরে খোঁজার ঘর রাখবে কি না</small></span><label class="switch"><input type="checkbox" id="set-search"><span aria-hidden="true"></span><span class="visually-hidden">সার্চবার দেখান</span></label></div>
+          <div class="set-row"><span><b>আয়-ব্যয়ের নিয়ম ও বার্তা</b><small>আগের মাসের অবশিষ্ট, বিবরণ দেখে খাত, পাওনা-দেনার তাগাদার বার্তা</small></span><button class="btn ghost sm" type="button" id="set-cashrules">খুলুন</button></div>
           <div class="set-row"><span><b>পিন লক</b><small id="set-pin-note">অ্যাপ খোলার সময় ৪ অঙ্কের পিন চাইবে, শুধু এই ডিভাইসে</small></span><button class="btn ghost sm" type="button" id="set-pin">পিন সেট করুন</button></div>
         </div>
         <div class="set-card set-pdf" id="set-pdf">
@@ -2630,7 +2670,7 @@ p, .help, .x-empty, .muted.sm { text-wrap: pretty; }
           <div class="fld"><label for="qc-cat">খাত</label><div class="cat-quick" id="qc-chips" role="group" aria-label="বেশি ব্যবহৃত খাত"></div><select id="qc-cat"></select></div>
           <div class="row2">
             <div class="fld"><label for="qc-date">তারিখ</label><input id="qc-date" type="date"></div>
-            <div class="fld"><label for="qc-note">বিবরণ (ঐচ্ছিক)</label><input id="qc-note" placeholder="বাজার, নাস্তা, বেতন…" autocomplete="off" maxlength="120" enterkeyhint="done"></div>
+            <div class="fld"><label for="qc-note">বিবরণ (ঐচ্ছিক)</label><input id="qc-note" placeholder="বাজার, নাস্তা, বেতন…" autocomplete="off" maxlength="120" enterkeyhint="done"><small class="autocat" id="qc-autocat" aria-live="polite" hidden></small></div>
           </div>
           <div class="fld" id="qc-wallet-fld" hidden><label for="qc-wallet">ওয়ালেট (ঐচ্ছিক)</label><select id="qc-wallet"></select></div>
           <div class="fld rc-fld"><span class="rc-lbl">রসিদ বা ছবি (ঐচ্ছিক)</span><div class="rc-slot" id="qc-rc"></div></div>
@@ -6555,12 +6595,12 @@ p, .help, .x-empty, .muted.sm { text-wrap: pretty; }
   // One db document per book per month: data/users/<id>/cash-<book>-<YYYY-MM>, holding that month's entries.
   // A month stays well under the 256 KiB document cap, and years of use stay far below the database's document cap.
   const CASH_CATS = {
-    out: [["bazar","বাজার"],["food","খাবার ও নাস্তা"],["travel","যাতায়াত"],["rent","বাসা ভাড়া"],["bills","বিল (বিদ্যুৎ, গ্যাস, নেট, ফোন)"],["health","চিকিৎসা"],["edu","পড়াশোনা"],["family","পরিবার"],["shopping","কেনাকাটা"],["loanpay","ঋণ বা কিস্তি পরিশোধ"],["gift_out","দান ও উপহার"],["other_out","অন্যান্য খরচ"]],
-    in:  [["salary","বেতন"],["business","ব্যবসা"],["rent_in","ভাড়া থেকে আয়"],["side","বাড়তি কাজ"],["gift_in","উপহার বা সহায়তা"],["invest_in","বিনিয়োগের লাভ"],["other_in","অন্যান্য আয়"]]
+    out: [["bazar","বাজার"],["food","খাবার ও নাস্তা"],["travel","যাতায়াত"],["rent","বাসা ভাড়া"],["bills","বিল (বিদ্যুৎ, গ্যাস, নেট, ফোন)"],["health","চিকিৎসা"],["edu","পড়াশোনা"],["family","পরিবার"],["shopping","কেনাকাটা"],["loanpay","ঋণ বা কিস্তি পরিশোধ"],["gift_out","দান ও উপহার"],["lend_out","পাওনা-দেনা (দিলাম)"],["other_out","অন্যান্য খরচ"]],
+    in:  [["salary","বেতন"],["business","ব্যবসা"],["rent_in","ভাড়া থেকে আয়"],["side","বাড়তি কাজ"],["gift_in","উপহার বা সহায়তা"],["invest_in","বিনিয়োগের লাভ"],["lend_in","পাওনা-দেনা (পেলাম)"],["other_in","অন্যান্য আয়"]]
   };
   const CASH_CAT_NAME = Object.fromEntries([...CASH_CATS.out, ...CASH_CATS.in]);
   const CAT_ICON = {bazar:"basket", food:"food", travel:"bus", rent:"home", bills:"bolt", health:"heart", edu:"cap", family:"users", shopping:"bag",
-    loanpay:"percent", gift_out:"gift", other_out:"tag", salary:"briefcase", business:"store", rent_in:"key", side:"spark", gift_in:"gift", invest_in:"trend", other_in:"coins"};
+    loanpay:"percent", gift_out:"gift", other_out:"tag", salary:"briefcase", business:"store", rent_in:"key", side:"spark", gift_in:"gift", invest_in:"trend", other_in:"coins", lend_out:"swap", lend_in:"swap"};
   function catAvatar(cat, type, icon){ const a = el("span",{class:"cat-av"+(type==="in" ? " in" : ""),"aria-hidden":"true"}); a.append(svgIcon(icon || CAT_ICON[cat] || "tag")); return a; }
   // the open খাতা (book) is remembered per device; "b1" is the first, always-present book
   let CASH_BOOK = (()=>{ try{ return localStorage.getItem("tk-book") || "b1"; }catch(_){ return "b1"; } })();
@@ -6613,13 +6653,19 @@ p, .help, .x-empty, .muted.sm { text-wrap: pretty; }
   function cashTotals(list){ let i = 0, o = 0; list.forEach(e=>{ if(e.type==="in") i += +e.amount; else o += +e.amount; }); return {in: cr2(i), out: cr2(o)}; }
   // entries moved to the trash carry `del` (when) and stay in their month for TRASH_DAYS, out of every total
   function validCashEntries(doc, withDeleted){ return (doc && Array.isArray(doc.entries)) ? doc.entries.filter(e=>e && (withDeleted || !e.del) && (e.type==="in"||e.type==="out") && +e.amount>0 && /^\d{4}-\d{2}-\d{2}$/.test(String(e.date))) : []; }
+  // আগের মাসের অবশিষ্ট (আরও → সেটিং): "" a surplus moves into the next month's income (the rule from the start),
+  // "both" a shortfall moves on too, into the next month's expense, "off" every month stands alone
+  function carryMode(){ const c = xData().carry; return c==="both" || c==="off" ? c : ""; }
   function calcCarryBefore(targetMonth, byMonth){
+    const mode = carryMode();
+    if(mode==="off") return { carry:0, src:"" };
     const months = Object.keys(byMonth).filter(m=>/^\d{4}-\d{2}$/.test(m) && m < targetMonth).sort();
     let carry = 0, src = "";
     for(const m of months){
       const t = cashTotals((byMonth[m]||[]).filter(e=>!e.del));
       const net = cr2(t.in + carry - t.out);
-      if(net > 0){ carry = net; if(t.in>0 || t.out>0) src = m; }
+      if(mode==="both"){ carry = net; if(!net) src = ""; else if(t.in>0 || t.out>0) src = m; }
+      else if(net > 0){ carry = net; if(t.in>0 || t.out>0) src = m; }
       else { carry = 0; src = ""; }
     }
     return { carry, src };
@@ -6655,14 +6701,17 @@ p, .help, .x-empty, .muted.sm { text-wrap: pretty; }
       if(m===cashMonth){ cashCarry = 0; cashCarrySrc = ""; renderCash(); }
     }
   }
-  function cashCarryAmount(){
+  // the carried amount: above zero a surplus (shown as income), below zero a shortfall (shown as expense)
+  function cashCarryRaw(){
     if(cashDemo()){
       const byMonth = {};
       DEMO_CASH.forEach(e=>{ const em = String(e.date||"").slice(0,7); if(/^\d{4}-\d{2}$/.test(em)) (byMonth[em] = byMonth[em] || []).push(e); });
       return calcCarryBefore(cashMonth, byMonth).carry;
     }
-    return cashCarry > 0 ? cashCarry : 0;
+    return +cashCarry || 0;
   }
+  function cashCarryAmount(){ const c = cashCarryRaw(); return c > 0 ? c : 0; }
+  function cashCarryDeficit(){ const c = cashCarryRaw(); return c < 0 ? cr2(-c) : 0; }
   function cashWarn(msg){ $("cash-warn").textContent = msg || ""; $("cash-warn").hidden = !msg; }
   function watchCash(){ cashMonthsCache = null;
     if(cashUnsub){ cashUnsub(); cashUnsub = null; }
@@ -6717,7 +6766,7 @@ p, .help, .x-empty, .muted.sm { text-wrap: pretty; }
     const type = isIn ? "in" : "out", keep = sel.value, cats = allCats(type), has = (k)=> !!k && cats.some(c=>c[0]===k);
     sel.replaceChildren(...catOptions(type));
     // a choice the person made stays; otherwise the list opens on the category used last time (remembered per account)
-    if(has(keep) && keep!==sel.dataset.auto) sel.value = keep;
+    if(has(keep) && (keep!==sel.dataset.auto || sel.dataset.noteAuto==="1")) sel.value = keep;
     else { const last = lastPick()[type], v = has(last) ? last : has(keep) ? keep : (cats[0] ? cats[0][0] : ""); sel.value = v; sel.dataset.auto = v; }
     if(sel.id==="c-cat") wireNewCat(sel, ()=>$("c-in").checked ? "in" : "out", (id)=>{ fillCashCats(); sel.value = id; });
     else if(sel.id==="qc-cat") wireNewCat(sel, ()=>$("qc-in").checked ? "in" : "out", (id)=>{ fillCashCats(); sel.value = id; });
@@ -6750,12 +6799,15 @@ p, .help, .x-empty, .muted.sm { text-wrap: pretty; }
     const box = $("qc-chips"), sel = $("qc-cat"); if(!box || !sel) return;
     box.replaceChildren(...topCats($("qc-in").checked ? "in" : "out").map(k=>{
       const b = el("button",{type:"button", class:"cat-chip", "aria-pressed":String(sel.value===k), text:catName(k).split(" (")[0]});
-      b.dataset.k = k; b.addEventListener("click", ()=>{ sel.value = k; syncCatChips(); }); return b;
+      b.dataset.k = k; b.addEventListener("click", ()=>{ sel.value = k; sel.dataset.noteAuto = ""; const h = $("qc-autocat"); if(h) h.hidden = true; syncCatChips(); }); return b;
     }));
     if(!sel.dataset.chips){ sel.dataset.chips = "1"; sel.addEventListener("change", syncCatChips); }
   }
   function resetCashFields(pfx, keepDate){
     $(pfx+"-amt").value = ""; $(pfx+"-note").value = ""; $(pfx+"-err").textContent = "";
+    const ah = $(pfx+"-autocat"); if(ah) ah.hidden = true;
+    // the next entry opens on this category as a suggestion, so a description can still change it
+    const cs = $(pfx+"-cat"); if(cs){ cs.dataset.noteAuto = ""; cs.dataset.auto = cs.value; }
     if(!keepDate || !$(pfx+"-date").value) $(pfx+"-date").value = todayStr();
     if($(pfx+"-time")) $(pfx+"-time").value = nowHM();
   }
@@ -6811,17 +6863,18 @@ p, .help, .x-empty, .muted.sm { text-wrap: pretty; }
     const q = String(F.q||"").trim().toLowerCase(), tf = F.type || "", cf = F.cat || "";
     const typed = all.filter(e=> !tf || e.type===tf);
     const list = typed.filter(e=> (!cf || e.cat===cf) && (!q || String(e.note||"").toLowerCase().includes(q) || catName(e.cat).toLowerCase().includes(q) || String(e.amount).includes(q)));
-    const T = cashTotals(list), carry = (per==="month" && !q && !tf && !cf) ? cashCarryAmount() : 0;
-    const totalIn = cr2(T.in + carry), net = cr2(totalIn - T.out);
+    const plainMonth = per==="month" && !q && !tf && !cf, T = cashTotals(list), carry = plainMonth ? cashCarryAmount() : 0, deficit = plainMonth ? cashCarryDeficit() : 0;
+    const totalIn = cr2(T.in + carry), totalOut = cr2(T.out + deficit), net = cr2(totalIn - totalOut);
     $("cash-in").textContent = moneyCur(totalIn, CASH_CUR);
     if($("cash-in-sub")) $("cash-in-sub").textContent = carry > 0 ? ("এই মাসে "+moneyCur(T.in, CASH_CUR)+" + আগের অবশিষ্ট "+moneyCur(carry, CASH_CUR)) : (per==="today" ? "আজ" : per==="all" ? "শুরু থেকে এখন পর্যন্ত" : per==="year" ? bn(cashRange.year)+" সালে" : per==="range" ? cashRangeLabel() : "");
-    $("cash-out").textContent = moneyCur(T.out, CASH_CUR);
+    $("cash-out").textContent = moneyCur(totalOut, CASH_CUR);
+    if($("cash-out-sub")) $("cash-out-sub").textContent = deficit > 0 ? ("এই মাসে "+moneyCur(T.out, CASH_CUR)+" + আগের ঘাটতি "+moneyCur(deficit, CASH_CUR)) : "";
     const n = $("cash-net"); n.textContent = (net>0 ? "+" : "") + moneyCur(net, CASH_CUR); n.className = "v " + (net>0 ? "up" : net<0 ? "down" : "");
-    $("cash-net-sub").textContent = totalIn>0 ? "আয়ের "+nf(0).format(Math.min(999, T.out/totalIn*100))+"% খরচ" : (T.out>0 ? "এই সময়ে কোনো আয় লেখা নেই" : "");
+    $("cash-net-sub").textContent = totalIn>0 ? "আয়ের "+nf(0).format(Math.min(999, totalOut/totalIn*100))+"% খরচ" : (totalOut>0 ? "এই সময়ে কোনো আয় লেখা নেই" : "");
     // the monthly spending bar (settings → মাসিক খরচের বার)
     const pb = $("cash-pct");
     if(pb){ const show = !!uiPrefs().pctbar && per==="month"; pb.hidden = !show;
-      if(show){ const p = totalIn>0 ? T.out/totalIn*100 : (T.out>0 ? 100 : 0); $("cash-pct-v").textContent = nf(0).format(p)+"%"; const f = $("cash-pct-fill"); f.style.width = Math.min(100, p)+"%"; f.classList.toggle("over", p>100); } }
+      if(show){ const p = totalIn>0 ? totalOut/totalIn*100 : (totalOut>0 ? 100 : 0); $("cash-pct-v").textContent = nf(0).format(p)+"%"; const f = $("cash-pct-fill"); f.style.width = Math.min(100, p)+"%"; f.classList.toggle("over", p>100); } }
     // category chips with counts, for the entries before the category filter
     const chips = $("cash-chips");
     if(chips){
@@ -6833,11 +6886,11 @@ p, .help, .x-empty, .muted.sm { text-wrap: pretty; }
     const qsum = $("qc-sum");
     if(qsum) qsum.hidden = cashDemo() && isLocalMode;
     if(qsum && !qsum.hidden){
-      const mT = cashTotals(cashDemo() ? DEMO_CASH.filter(e=>e.date.slice(0,7)===cashMonth) : cashEntries()), mc = cashCarryAmount(), mIn = cr2(mT.in + mc);
+      const mT = cashTotals(cashDemo() ? DEMO_CASH.filter(e=>e.date.slice(0,7)===cashMonth) : cashEntries()), mc = cashCarryAmount(), mIn = cr2(mT.in + mc), md = cashCarryDeficit(), mOut = cr2(mT.out + md);
       qsum.replaceChildren(
         el("span",{text: monthLabel(cashMonth)+":"}),
         el("span",{}, "আয় ", el("b",{class:"up", text: moneyCur(mIn, CASH_CUR)}), mc>0 ? el("small",{class:"muted", text:" (+আগের অবশিষ্ট)"}) : null),
-        el("span",{}, "ব্যয় ", el("b",{class:"down", text: moneyCur(mT.out, CASH_CUR)}))
+        el("span",{}, "ব্যয় ", el("b",{class:"down", text: moneyCur(mOut, CASH_CUR)}), md>0 ? el("small",{class:"muted", text:" (+আগের ঘাটতি)"}) : null)
       );
     }
     renderQuickStrip();
@@ -6846,7 +6899,7 @@ p, .help, .x-empty, .muted.sm { text-wrap: pretty; }
     renderHomeExtras(); syncScrollHints();
     const box = $("cash-days");
     if((cashLoading && !cashDoc && !["all","year","range"].includes(per)) || base===null){ box.replaceChildren(el("div",{class:"cash-day"}, el("span",{class:"skel",style:"width:40%"}), el("span",{class:"skel"}), el("span",{class:"skel"}))); return; }
-    if(!list.length && !(carry>0)){
+    if(!list.length && !(carry>0) && !(deficit>0)){
       const filtered = q || tf || cf;
       const msg = filtered ? "এই খোঁজ বা ফিল্টারে কোনো হিসাব পাওয়া যায়নি।" : per==="today" ? "আজ এখনও কিছু লেখা হয়নি।" : (per==="month" && cashMonth===todayStr().slice(0,7)) ? "এই মাসে এখনও কিছু লেখা হয়নি।" : "এই সময়ে কোনো আয় বা ব্যয় লেখা নেই।";
       box.replaceChildren(el("div",{class:"cash-empty"}, el("p",{text:msg}),
@@ -6857,7 +6910,13 @@ p, .help, .x-empty, .muted.sm { text-wrap: pretty; }
     const byDay = {};
     list.forEach(e=>{ (byDay[e.date] = byDay[e.date] || []).push(e); });
     const days = Object.keys(byDay).sort().reverse();
-    const carryCard = carry > 0 ? el("ul",{class:"cash-list"},
+    const carryCard = deficit > 0 ? el("ul",{class:"cash-list"},
+      el("li",{class:"cash-row cash-auto is-deficit"},
+        el("span",{class:"cash-t"}, catAvatar("", "out", "wallet"),
+          el("b",null, "আগের মাসের ঘাটতি", el("span",{class:"cash-auto-tag",text:"অটো যোগ"})),
+          el("small",{text:(cashCarrySrc ? monthLabel(cashCarrySrc) : monthLabel(shiftMonth(cashMonth,-1)))+"-এর ঘাটতি এই মাসের ব্যয়ে যোগ হয়েছে"})),
+        el("span",{class:"cash-amt down", text:"−"+moneyCur(deficit, CASH_CUR)}),
+        el("span",{class:"muted", style:"font-size:var(--text-xs)", text:"স্বয়ংক্রিয়"}))) : carry > 0 ? el("ul",{class:"cash-list"},
       el("li",{class:"cash-row cash-auto"},
         el("span",{class:"cash-t"}, catAvatar("", "in", "wallet"),
           el("b",null, "আগের মাসের অবশিষ্ট টাকা", el("span",{class:"cash-auto-tag",text:"অটো যোগ"})),
@@ -6876,7 +6935,7 @@ p, .help, .x-empty, .muted.sm { text-wrap: pretty; }
           const cat = catName(e.cat) || (e.type==="in" ? "আয়" : "খরচ");
           const title = String(e.note||"").trim() || cat;
           const w = e.wallet ? wallets.find(x=>x.id===e.wallet) : null;
-          const meta = [String(e.note||"").trim() ? cat : "", w ? w.name : "", e.rep ? "রিপিট" : "", timeLabel(e)].filter(Boolean).join(" · ");
+          const meta = [String(e.note||"").trim() ? cat : "", w ? w.name : "", e.rep ? "রিপিট" : "", e.debt ? "পাওনা-দেনা থেকে" : "", timeLabel(e)].filter(Boolean).join(" · ");
           const amt = el("span",{class:"cash-amt "+(e.type==="in" ? "up" : "down"), text:(e.type==="in" ? "+" : "−")+moneyCur(+e.amount, CASH_CUR)});
           let act;
           if(cashConfirm===e.id){
@@ -6957,6 +7016,48 @@ p, .help, .x-empty, .muted.sm { text-wrap: pretty; }
     toast(savedMsg);
   }
   $("c-in").addEventListener("change", fillCashCats); $("c-out").addEventListener("change", fillCashCats);
+  // ---- বিবরণ দেখে খাত: a description written before brings back the category it had then (আরও → সেটিং turns it off) ----
+  const normNote = (s)=> String(s||"").trim().replace(/\s+/g," ").toLowerCase();
+  // the older months are read once a session, the first time a description is typed, and kept here
+  // (the shared all-months cache is dropped after every save, this copy is not)
+  var noteCatPool = null, noteCatWarm = "";
+  function warmNoteCats(p){
+    if(uiPrefs().noautocat || noteCatWarm===CASH_BOOK) return;
+    noteCatWarm = CASH_BOOK; const have = allEntriesCached();
+    if(have){ noteCatPool = {book:CASH_BOOK, list:have}; return; }
+    loadCashMonths().then(r=>{ if(!r || r.book!==CASH_BOOK) return; noteCatPool = {book:r.book, list:[].concat(...Object.values(r.byMonth||{}))}; autoCatFor(p); }).catch(()=>{});
+  }
+  function noteCatGuess(type, note){
+    const q = normNote(note); if(q.length < 2) return "";
+    const ok = new Set(allCats(type).map(c=>c[0])), X = xData();
+    const older = allEntriesCached() || (noteCatPool && noteCatPool.book===CASH_BOOK ? noteCatPool.list : []);
+    const pool = [].concat(older, cashDemo() ? DEMO_CASH : validCashEntries(cashDoc), X.quick || [], X.repeats || []);
+    let best = "", bestTs = -1, pre = "", preTs = -1;
+    for(const e of pool){
+      if(!e || e.type!==type || !ok.has(e.cat)) continue;
+      const n = normNote(e.note); if(!n) continue;
+      const ts = +e.ts || 0;
+      if(n===q){ if(ts>=bestTs){ best = e.cat; bestTs = ts; } }
+      else if(q.length>=3 && n.startsWith(q) && ts>=preTs){ pre = e.cat; preTs = ts; }
+    }
+    return best || pre;
+  }
+  function autoCatFor(pfx){
+    const sel = $(pfx+"-cat"), note = $(pfx+"-note"), hint = $(pfx+"-autocat"); if(!sel || !note) return;
+    // turned off, an entry being edited, or a category the person picked themselves: leave it
+    if(uiPrefs().noautocat || (pfx==="c" && cashEditing) || sel.value!==sel.dataset.auto) return;
+    const k = noteCatGuess($(pfx+"-in").checked ? "in" : "out", note.value);
+    if(!k){ if(hint) hint.hidden = true; return; }
+    if(sel.value===k) return;
+    sel.value = k; sel.dataset.auto = k; sel.dataset.noteAuto = "1"; if(pfx==="qc") syncCatChips();
+    if(hint){ hint.textContent = "আগের লেখা দেখে খাত বেছে নেওয়া হলো: "+catName(k).split(" (")[0]; hint.hidden = false; }
+  }
+  ["c","qc"].forEach(p=>{
+    const n = $(p+"-note"), sel = $(p+"-cat"); if(!n || !sel) return;
+    let tm = 0; n.addEventListener("input", ()=>{ warmNoteCats(p); clearTimeout(tm); tm = setTimeout(()=>autoCatFor(p), 220); });
+    sel.addEventListener("change", ()=>{ sel.dataset.noteAuto = ""; const h = $(p+"-autocat"); if(h) h.hidden = true; });
+    [p+"-in", p+"-out"].forEach(id=>{ const r = $(id); if(r) r.addEventListener("change", ()=>setTimeout(()=>autoCatFor(p), 0)); });
+  });
   if($("qc-in")){
     $("qc-in").addEventListener("change", fillCashCats); $("qc-out").addEventListener("change", fillCashCats);
     $("qc-form").addEventListener("submit", (ev)=> handleCashSubmit("qc", false, ev));
@@ -6990,7 +7091,7 @@ p, .help, .x-empty, .muted.sm { text-wrap: pretty; }
   const DEMO_DEBTS = (()=>{
     const d = (n)=>{ const t = new Date(); t.setDate(t.getDate()-n); return t.getFullYear()+"-"+String(t.getMonth()+1).padStart(2,"0")+"-"+String(t.getDate()).padStart(2,"0"); };
     return {v:1, book:CASH_BOOK, cur:CASH_CUR, people:[
-      {id:"dp1", name:"উদাহরণ: রফিক ভাই", phone:"", lines:[{id:"dl1",dir:"gave",amount:20000,date:d(40),note:"দোকানের জন্য ধার",ts:1},{id:"dl2",dir:"got",amount:5000,date:d(10),note:"প্রথম কিস্তি ফেরত",ts:2}]},
+      {id:"dp1", name:"উদাহরণ: রফিক ভাই", phone:"", lines:[{id:"dl1",dir:"gave",amount:20000,date:d(40),note:"দোকানের জন্য ধার",ts:1},{id:"dl2",dir:"got",amount:5000,date:d(10),note:"প্রথম কিস্তি ফেরত",ts:2,due:d(-6)}]},
       {id:"dp2", name:"উদাহরণ: মামা", phone:"", lines:[{id:"dl3",dir:"got",amount:8000,date:d(15),note:"জরুরি দরকারে নিলাম",ts:3}]},
       {id:"dp3", name:"উদাহরণ: সুমি", phone:"", lines:[{id:"dl4",dir:"gave",amount:1500,date:d(30),note:"",ts:4},{id:"dl5",dir:"got",amount:1500,date:d(20),note:"পুরোটা ফেরত",ts:5}]}
     ]};
@@ -6999,6 +7100,16 @@ p, .help, .x-empty, .muted.sm { text-wrap: pretty; }
   function personLines(p){ return Array.isArray(p.lines) ? p.lines.filter(l=>l && (l.dir==="gave"||l.dir==="got") && +l.amount>0) : []; }
   function personBal(p){ return cr2(personLines(p).reduce((s,l)=> s + (l.dir==="gave" ? +l.amount : -l.amount), 0)); }
   function personLast(p){ return personLines(p).reduce((m,l)=> l.date>m ? l.date : m, ""); }
+  // ফেরতের তারিখ: the newest line that names one speaks for the whole open balance; a settled person has none
+  function personDue(p){
+    if(personBal(p)===0) return "";
+    const ls = personLines(p).slice().sort((x,y)=> x.date.localeCompare(y.date) || (x.ts||0)-(y.ts||0));
+    for(let i=ls.length-1;i>=0;i--){ const d = String(ls[i].due||""); if(/^\d{4}-\d{2}-\d{2}$/.test(d)) return d; }
+    return "";
+  }
+  function dueDays(d){ return Math.round((new Date(d+"T00:00:00") - new Date(todayStr()+"T00:00:00"))/864e5); }
+  function dueInfo(d){ const n = dueDays(d);
+    return n<0 ? {cls:"late", text:"ফেরতের তারিখ "+bn(-n)+" দিন পার হয়েছে"} : n===0 ? {cls:"today", text:"আজ ফেরতের দিন"} : {cls:"", text:"ফেরতের তারিখ "+fmtDate(d)+(n<=7 ? ", "+bn(n)+" দিন বাকি" : "")}; }
   const normName = (s)=> String(s||"").trim().replace(/\s+/g," ").toLowerCase();
   function watchDebts(){
     if(debtsUnsub){ debtsUnsub(); debtsUnsub = null; }
@@ -7042,7 +7153,9 @@ p, .help, .x-empty, .muted.sm { text-wrap: pretty; }
     if(cur && strip.clientWidth){ const left = cur.getBoundingClientRect().left - strip.getBoundingClientRect().left + strip.scrollLeft - (strip.clientWidth - cur.offsetWidth)/2; try{ strip.scrollTo({left: Math.max(0, left), behavior:smoothB()}); }catch(_){ strip.scrollLeft = Math.max(0, left); } }
     syncScrollHints();
   }
-  function syncDebtDir(){ $("d-dir-help").textContent = $("d-got").checked ? "ধার নিলে, বা কেউ আপনার দেওয়া টাকা ফেরত দিলে।" : "ধার দিলে, বা আপনি কারও কাছ থেকে নেওয়া টাকা শোধ করলে।"; }
+  function syncDebtDir(){ const got = $("d-got").checked; $("d-dir-help").textContent = got ? "ধার নিলে, বা কেউ আপনার দেওয়া টাকা ফেরত দিলে।" : "ধার দিলে, বা আপনি কারও কাছ থেকে নেওয়া টাকা শোধ করলে।";
+    if($("d-due-l")) $("d-due-l").textContent = got ? "কবে ফেরত দেবেন (ঐচ্ছিক)" : "কবে ফেরত পাবেন (ঐচ্ছিক)";
+    if($("d-cash-help")) $("d-cash-help").textContent = got ? "দৈনিক হিসাবে আয় হিসেবে উঠবে" : "দৈনিক হিসাবে ব্যয় হিসেবে উঠবে"; }
   function balText(b){ return b>0 ? "পাবো "+moneyCur(b, CASH_CUR) : b<0 ? "দিবো "+moneyCur(-b, CASH_CUR) : "হিসাব মিটে গেছে"; }
   // ---- one person's ledger: দিলাম / পেলাম columns with the running balance, oldest first, each line editable ----
   var debtEdit = null;
@@ -7053,15 +7166,17 @@ p, .help, .x-empty, .muted.sm { text-wrap: pretty; }
       const a = +l.amount; if(l.dir==="gave"){ run += a; gave += a; } else { run -= a; got += a; } run = cr2(run);
       const note = String(l.note||"").trim();
       if(debtEdit===l.id){
-        const amt = xinput({inputmode:"decimal", value:String(a), "aria-label":"টাকা"}), date = xinput({type:"date", value:l.date, "aria-label":"তারিখ"}), nt = xinput({value:note, maxlength:"120", placeholder:"বিবরণ", "aria-label":"বিবরণ"});
+        const amt = xinput({inputmode:"decimal", value:String(a), "aria-label":"টাকা"}), date = xinput({type:"date", value:l.date, "aria-label":"তারিখ"}), nt = xinput({value:note, maxlength:"120", placeholder:"বিবরণ", "aria-label":"বিবরণ"}), due = xinput({type:"date", value:l.due||"", "aria-label":"ফেরতের তারিখ (ঐচ্ছিক)"});
         const dir = xselect([["gave","আমি দিলাম"],["got","আমি পেলাম"]], l.dir); dir.setAttribute("aria-label","কে দিল");
         const err = el("small",{class:"err",role:"alert"});
         const save = ()=>{ const v = parseNum(amt.value); if(!(v>0)){ err.textContent = "টাকার পরিমাণ লিখুন।"; amt.focus(); return; } if(!/^\d{4}-\d{2}-\d{2}$/.test(date.value)){ err.textContent = "তারিখ বেছে নিন।"; return; }
-          const mut = (doc)=>{ const x = doc.people.find(y=>y && y.id===p.id); const ln = x && Array.isArray(x.lines) ? x.lines.find(y=>y && y.id===l.id) : null; if(ln){ ln.amount = cr2(v); ln.date = date.value; ln.note = nt.value.trim().slice(0,120); ln.dir = dir.value; } };
+          const dv = due.value; if(dv && (!/^\d{4}-\d{2}-\d{2}$/.test(dv) || dv < date.value)){ err.textContent = "ফেরতের তারিখ লেনদেনের তারিখের পরে হতে হবে।"; due.focus(); return; }
+          const mut = (doc)=>{ const x = doc.people.find(y=>y && y.id===p.id); const ln = x && Array.isArray(x.lines) ? x.lines.find(y=>y && y.id===l.id) : null; if(ln){ ln.amount = cr2(v); ln.date = date.value; ln.note = nt.value.trim().slice(0,120); ln.dir = dir.value; if(dv) ln.due = dv; else delete ln.due; } };
           debtEdit = null;
           if(cashDemo()){ mut(DEMO_DEBTS); renderDebts(); toast("উদাহরণে বদলানো হলো (সংরক্ষিত নয়)"); return; }
-          debtsWrite(mut).then(ok=>{ if(ok!==false) toast("লেখাটা আপডেট হয়েছে"); }); };
-        return el("tr",{class:"lg-edit"}, el("td",{colspan:"5"}, el("div",{class:"lg-form"}, dir, amt, date, nt, el("span",{class:"backup-row"}, el("button",{class:"btn sm",type:"button",onclick:save},"সংরক্ষণ"), el("button",{class:"btn ghost sm",type:"button",onclick:()=>{ debtEdit = null; renderDebts(); }},"বাতিল")), err)));
+          const nl = {...l, amount:cr2(v), date:date.value, note:nt.value.trim().slice(0,120), dir:dir.value};
+          debtsWrite(mut).then(ok=>{ if(ok===false) return; toast("লেখাটা আপডেট হয়েছে"); if(l.cash) debtCashSync(l, nl, p.name); }); };
+        return el("tr",{class:"lg-edit"}, el("td",{colspan:"5"}, el("div",{class:"lg-form"}, dir, amt, date, el("label",{class:"lg-due-f"}, el("small",{text:"ফেরতের তারিখ (ঐচ্ছিক)"}), due), nt, el("span",{class:"backup-row"}, el("button",{class:"btn sm",type:"button",onclick:save},"সংরক্ষণ"), el("button",{class:"btn ghost sm",type:"button",onclick:()=>{ debtEdit = null; renderDebts(); }},"বাতিল")), err)));
       }
       let act;
       if(debtConfirm===l.id) act = el("span",{class:"backup-row"},
@@ -7069,7 +7184,7 @@ p, .help, .x-empty, .muted.sm { text-wrap: pretty; }
         el("button",{class:"btn ghost sm",type:"button",text:"না",onclick:()=>{ debtConfirm = null; renderDebts(); }}));
       else act = el("span",{class:"lg-acts"}, rowMenuBtn("লেখা", [mi("pencil","এডিট করুন",()=>{ debtEdit = l.id; debtConfirm = null; renderDebts(); }), mi("trash","মুছুন", ()=>{ debtConfirm = l.id; debtEdit = null; renderDebts(); })]));
       return el("tr",null,
-        el("td",{class:"lg-d"}, el("span",{text: note || (l.dir==="gave" ? "আমি দিলাম" : "আমি পেলাম")}), el("small",{text:fmtDate(l.date)}),
+        el("td",{class:"lg-d"}, el("span",{text: note || (l.dir==="gave" ? "আমি দিলাম" : "আমি পেলাম")}), el("small",{text:fmtDate(l.date)+(l.cash ? " · আয়-ব্যয়েও লেখা" : "")}), l.due ? el("small",{class:"lg-due", text:"ফেরতের তারিখ "+fmtDate(l.due)}) : null,
           rcChip(l.photos, note || p.name, (ph)=>debtsWrite((doc)=>{ const x = doc.people.find(y=>y && y.id===p.id); const ln = x && Array.isArray(x.lines) ? x.lines.find(y=>y && y.id===l.id) : null; if(ln) ln.photos = (ln.photos||[]).filter(q=>q && q.id!==ph.id); }))),
         el("td",{class:"num down"+(l.dir==="gave" ? "" : " nil"), text: l.dir==="gave" ? moneyCur(a, CASH_CUR) : ""}),
         el("td",{class:"num up"+(l.dir==="got" ? "" : " nil"), text: l.dir==="got" ? moneyCur(a, CASH_CUR) : ""}),
@@ -7081,6 +7196,81 @@ p, .help, .x-empty, .muted.sm { text-wrap: pretty; }
       el("thead",null, el("tr",null, el("th",{scope:"col",text:"বিবরণ"}), el("th",{scope:"col",class:"num",text:"দিলাম"}), el("th",{scope:"col",class:"num",text:"পেলাম"}), el("th",{scope:"col",class:"num",text:"ব্যালান্স"}), el("th",{scope:"col"}, el("span",{class:"visually-hidden",text:"কাজ"})))),
       el("tbody",null, ...rows),
       el("tfoot",null, el("tr",null, el("th",{scope:"row",text:"মোট"}), el("td",{class:"num down",text:moneyCur(cr2(gave), CASH_CUR)}), el("td",{class:"num up",text:moneyCur(cr2(got), CASH_CUR)}), el("td",{class:"num lg-run "+(fin>0 ? "up" : fin<0 ? "down" : ""), text:balText(fin)}), el("td")))));
+  }
+  // ---- a পাওনা-দেনা line written into আয়-ব্যয় too ("দৈনিক আয়-ব্যয়েও লিখুন"): the entry keeps the line's id in `debt`, the line keeps the entry's id in `cash` ----
+  function debtCashNote(name, l){ const n = String(l.note||"").trim(); return ((l.dir==="gave" ? name+"-কে দিলাম" : name+"-এর কাছ থেকে পেলাম") + (n ? " · "+n : "")).slice(0,120); }
+  function debtCashSync(oldL, newL, name){
+    if(!oldL || !oldL.cash || (cashDemo() && !isLocalMode)) return;
+    const id = oldL.cash, oldM = String(oldL.date).slice(0,7), newM = String(newL.date).slice(0,7), oldNote = debtCashNote(name, oldL);
+    // the amount, the side and the date follow the line; a category or description changed by hand stays
+    const upd = (x)=>{ const t = newL.dir==="gave" ? "out" : "in"; if(x.type!==t || x.cat==="lend_out" || x.cat==="lend_in") x.cat = t==="out" ? "lend_out" : "lend_in"; x.type = t; x.amount = cr2(+newL.amount); x.date = newL.date; if(String(x.note||"")===oldNote) x.note = debtCashNote(name, newL); };
+    if(oldM===newM){ cashWrite(oldM, (doc)=>{ const x = doc.entries.find(y=>y && y.id===id); if(x) upd(x); }); return; }
+    let moved = null;
+    cashWrite(oldM, (doc)=>{ const i = doc.entries.findIndex(y=>y && y.id===id); if(i>=0){ moved = doc.entries[i]; doc.entries.splice(i, 1); } })
+      .then(ok=>{ if(ok===false || !moved) return; upd(moved); cashWrite(newM, (doc)=>{ if(!doc.entries.some(y=>y && y.id===id)) doc.entries.push(moved); }); });
+  }
+  // a deleted line takes its আয়-ব্যয় entry to the trash (kept TRASH_DAYS days); resolves to how many went
+  function debtCashTrash(lines){
+    if(cashDemo() && !isLocalMode) return Promise.resolve(0);
+    let hit = 0; const at = Date.now(), jobs = [];
+    (lines||[]).forEach(l=>{ if(!l || !l.cash || !/^\d{4}-\d{2}/.test(String(l.date||""))) return; const id = l.cash;
+      jobs.push(cashWrite(String(l.date).slice(0,7), (doc)=>{ const x = doc.entries.find(y=>y && y.id===id); if(x && !x.del){ x.del = at; hit++; } })); });
+    return Promise.all(jobs).then(()=>hit, ()=>hit);
+  }
+  // ---- পাওনা-দেনার বার্তা: a reminder, or word of the last line, opened in the phone's own SMS, WhatsApp or any app; the app sends nothing itself ----
+  const MSG_DEF = {
+    remind: "প্রিয় {নাম},\n{বাকি}।{ফেরত}\nসুবিধামতো সময়ে টাকাটা ফেরত দিলে উপকার হয়।\n{প্রেরক}",
+    txn: "প্রিয় {নাম},\n{তারিখ} তারিখে {লেনদেন}।\nএখন {বাকি}।\n{প্রেরক}"
+  };
+  var debtMsgOpen = null;   // {pid, kind, text} while one person's message box is open
+  const asciiDigits = (s)=> String(s||"").replace(/[০-৯]/g, (d)=> String("০১২৩৪৫৬৭৮৯".indexOf(d)));
+  function phoneDial(s){ const t = asciiDigits(s).replace(/[^\d+]/g,""); return t.charAt(0) + t.slice(1).replace(/\+/g,""); }
+  function phoneWa(s){ let t = asciiDigits(s).replace(/\D/g,""); if(/^0\d{10}$/.test(t)) t = "88"+t; return t.length>=8 ? t : ""; }
+  function debtMsgText(p, kind){
+    const X = xData(), M = (X.msg && typeof X.msg==="object") ? X.msg : {};
+    const tpl = String((kind==="remind" ? M.remind : M.txn) || MSG_DEF[kind] || MSG_DEF.txn);
+    const b = personBal(p), ls = personLines(p).slice().sort((x,y)=> x.date.localeCompare(y.date) || (x.ts||0)-(y.ts||0)), last = ls[ls.length-1], due = personDue(p);
+    const val = {
+      "নাম": p.name,
+      "বাকি": b>0 ? "আপনার কাছে আমার পাওনা "+moneyCur(b, CASH_CUR) : b<0 ? "আপনাকে আমার দিতে বাকি "+moneyCur(-b, CASH_CUR) : "আমাদের হিসাব মিটে গেছে",
+      "লেনদেন": last ? (last.dir==="gave" ? "আপনাকে "+moneyCur(+last.amount, CASH_CUR)+" দিলাম" : "আপনার কাছ থেকে "+moneyCur(+last.amount, CASH_CUR)+" পেলাম") : "",
+      "পরিমাণ": last ? moneyCur(+last.amount, CASH_CUR) : "",
+      "তারিখ": last ? fmtDate(last.date) : "",
+      "ফেরত": due ? " ফেরতের তারিখ "+fmtDate(due)+"।" : "",
+      "প্রেরক": String(M.from||"").trim()
+    };
+    return tpl.replace(/\{(নাম|বাকি|লেনদেন|পরিমাণ|তারিখ|ফেরত|প্রেরক)\}/g, (_, k)=> val[k]).replace(/[ \t]+\n/g, "\n").replace(/\n{3,}/g, "\n\n").trim();
+  }
+  async function copyText(t){
+    try{ await navigator.clipboard.writeText(t); return true; }
+    catch(_){ try{ const a = el("textarea",{style:"position:fixed;opacity:0;top:0;left:0"}); a.value = t; document.body.append(a); a.select(); const ok = document.execCommand("copy"); a.remove(); return !!ok; }catch(__){ return false; } }
+  }
+  function debtMsgBox(p){
+    const b = personBal(p), kinds = b>0 ? [["remind","ফেরতের তাগাদা"],["txn","শেষ লেনদেনের খবর"]] : [["txn","শেষ লেনদেনের খবর"]];
+    const st = debtMsgOpen; if(!kinds.some(k=>k[0]===st.kind)){ st.kind = kinds[0][0]; st.text = null; }
+    const ta = el("textarea",{rows:"6", maxlength:"700", "aria-label":"বার্তা"}); ta.value = st.text!=null ? st.text : debtMsgText(p, st.kind);
+    const dial = phoneDial(p.phone), wa = phoneWa(p.phone), body = ()=> ta.value.trim();
+    const sms = el("a",{class:"btn sm", href:"#"}, svgIcon("chat"), "SMS-এ পাঠান"), wapp = el("a",{class:"btn ghost sm", href:"#", target:"_blank", rel:"noopener"}, "হোয়াটসঅ্যাপ");
+    const sync = ()=>{ sms.href = "sms:"+dial+"?body="+encodeURIComponent(body()); wapp.href = "https://wa.me/"+wa+"?text="+encodeURIComponent(body()); };
+    ta.addEventListener("input", ()=>{ st.text = ta.value; sync(); }); sync();
+    return el("div",{class:"msg-box",role:"group","aria-label":p.name+"-কে বার্তা"},
+      kinds.length>1 ? xtabs(kinds, st.kind, (k)=>{ st.kind = k; st.text = null; renderDebts(); }) : el("b",{text:kinds[0][1]}),
+      ta,
+      el("p",{class:"help", text: dial ? "বোতাম চাপলে ফোনের মেসেজ বা হোয়াটসঅ্যাপ খুলবে, বার্তা লেখা থাকবে। দেখে নিয়ে আপনি নিজে পাঠাবেন।" : "এঁর ফোন নম্বর লেখা নেই। পাঠানোর সময় নম্বর বা চ্যাট বেছে নিন, অথবা কপি করে যেখানে খুশি পাঠান।"}),
+      el("div",{class:"backup-row"}, sms, wapp,
+        navigator.share ? el("button",{class:"btn ghost sm",type:"button",onclick:async ()=>{ try{ await navigator.share({text: body()}); }catch(_){} }}, "অন্য অ্যাপে") : null,
+        el("button",{class:"btn ghost sm",type:"button",onclick:async ()=>{ toast(await copyText(body()) ? "বার্তা কপি হয়েছে" : "কপি করা যায়নি"); }}, "কপি করুন"),
+        dial ? el("a",{class:"btn ghost sm", href:"tel:"+dial}, "কল করুন") : null),
+      el("div",{class:"backup-row"},
+        el("button",{class:"btn ghost sm",type:"button",onclick:()=>{ xState.more = "rules"; setCashMode("more"); }}, "বার্তার লেখা বদলান"),
+        el("button",{class:"btn ghost sm",type:"button",onclick:()=>{ debtMsgOpen = null; renderDebts(); }}, "বন্ধ করুন")));
+  }
+  function openDebtMsg(name, kind){
+    const p = (debtsData().people||[]).find(y=>y && normName(y.name)===normName(name));
+    if(!p){ toast("একটু পরে আবার চেষ্টা করুন"); return; }
+    if(view!=="cash") setView("cash"); if(cashMode!=="debts") setCashMode("debts");
+    debtOpen.add(p.id); debtMsgOpen = {pid:p.id, kind: kind || (personBal(p)>0 ? "remind" : "txn"), text:null}; renderDebts();
+    setTimeout(()=>{ const t = document.querySelector("#debt-b-"+p.id+" .msg-box textarea"); if(t) t.scrollIntoView({block:"center", behavior:smoothB()}); }, 60);
   }
   function renderDebts(){
     const D = debtsData(), people = D.people.filter(p=>p && typeof p.name==="string");
@@ -7107,9 +7297,10 @@ p, .help, .x-empty, .muted.sm { text-wrap: pretty; }
     const card = (p)=>{
       const b = personBal(p), isOpen = debtOpen.has(p.id), last = personLast(p);
       const meta = [String(p.phone||"").trim(), last ? "শেষ লেখা "+fmtDate(last) : ""].filter(Boolean).join(" · ");
+      const pd = personDue(p), di = pd ? dueInfo(pd) : null;
       const bodyId = "debt-b-"+p.id;
       const head = el("button",{class:"debt-h",type:"button","aria-expanded":String(isOpen),"aria-controls":bodyId,onclick:()=>{ if(debtOpen.has(p.id)) debtOpen.delete(p.id); else debtOpen.add(p.id); debtConfirm = null; renderDebts(); }},
-        el("span",{class:"debt-n"}, el("b",{text:p.name}), meta ? el("small",{text:meta}) : null),
+        el("span",{class:"debt-n"}, el("b",{text:p.name}), meta ? el("small",{text:meta}) : null, di ? el("small",{class:"debt-due"+(di.cls ? " "+di.cls : ""), text:di.text}) : null),
         el("span",{class:"debt-bal "+(b>0 ? "up" : b<0 ? "down" : ""), text:balText(b)}));
       const art = el("article",{class:"debt-p"+(b===0 ? " settled" : "")}, head);
       if(isOpen){
@@ -7121,7 +7312,9 @@ p, .help, .x-empty, .muted.sm { text-wrap: pretty; }
             ? el("span",{class:"backup-row"}, el("button",{class:"btn danger sm",type:"button",text:"হ্যাঁ, "+p.name+"-এর সব মুছুন",onclick:()=>deletePerson(p)}), el("button",{class:"btn ghost sm",type:"button",text:"না",onclick:()=>{ debtConfirm = null; renderDebts(); }}))
             : el("button",{class:"btn danger sm",type:"button",onclick:()=>{ debtConfirm = pid; renderDebts(); }}, svgIcon("trash"), "পুরো হিসাব মুছুন"));
         actions.insertBefore(el("button",{class:"btn ghost sm",type:"button",onclick:()=>openPdf("debt", {person:p.id, title:p.name+"-এর সাথে পাওনা-দেনা"})}, svgIcon("file"), "স্টেটমেন্ট PDF"), actions.children[1] || null);
-        art.append(el("div",{class:"debt-body",id:bodyId}, hist, actions));
+        const msgOn = !!(debtMsgOpen && debtMsgOpen.pid===p.id);
+        if(!viewOnly) actions.insertBefore(el("button",{class:"btn ghost sm",type:"button","aria-expanded":String(msgOn),onclick:()=>{ debtMsgOpen = msgOn ? null : {pid:p.id, kind: b>0 ? "remind" : "txn", text:null}; renderDebts(); }}, svgIcon("chat"), "বার্তা পাঠান"), actions.children[1] || null);
+        art.append(el("div",{class:"debt-body",id:bodyId}, hist, msgOn && !viewOnly ? debtMsgBox(p) : null, actions));
       }
       return art;
     };
@@ -7131,13 +7324,13 @@ p, .help, .x-empty, .muted.sm { text-wrap: pretty; }
     debtConfirm = null;
     const mut = (doc)=>{ const x = doc.people.find(y=>y && y.id===p.id); if(x && Array.isArray(x.lines)) x.lines = x.lines.filter(y=>y && y.id!==l.id); };
     if(cashDemo()){ mut(DEMO_DEBTS); renderDebts(); toast("উদাহরণ থেকে মোছা হলো (সংরক্ষিত নয়)"); return; }
-    debtsWrite(mut).then(ok=>{ if(ok!==false) toast("মুছে ফেলা হয়েছে"); });
+    debtsWrite(mut).then(ok=>{ if(ok===false) return; debtCashTrash([l]).then(n=>toast(n ? "মুছে ফেলা হয়েছে; আয়-ব্যয়ের লেখাটাও ট্র্যাশে গেছে" : "মুছে ফেলা হয়েছে")); });
   }
   function deletePerson(p){
-    debtConfirm = null; debtOpen.delete(p.id);
+    debtConfirm = null; debtOpen.delete(p.id); if(debtMsgOpen && debtMsgOpen.pid===p.id) debtMsgOpen = null;
     const mut = (doc)=>{ doc.people = doc.people.filter(y=>y && y.id!==p.id); };
     if(cashDemo()){ mut(DEMO_DEBTS); renderDebts(); toast("উদাহরণ থেকে মোছা হলো (সংরক্ষিত নয়)"); return; }
-    debtsWrite(mut).then(ok=>{ if(ok!==false) toast(p.name+"-এর হিসাব মুছে ফেলা হয়েছে"); });
+    debtsWrite(mut).then(ok=>{ if(ok===false) return; debtCashTrash(personLines(p)).then(n=>toast(p.name+"-এর হিসাব মুছে ফেলা হয়েছে"+(n ? "; আয়-ব্যয়ের "+bn(n)+"টি লেখা ট্র্যাশে গেছে" : ""))); });
   }
   $("cm-daily").addEventListener("change",()=>setCashMode("daily")); $("cm-debts").addEventListener("change",()=>setCashMode("debts"));
   $("d-gave").addEventListener("change", syncDebtDir); $("d-got").addEventListener("change", syncDebtDir);
@@ -7148,11 +7341,18 @@ p, .help, .x-empty, .muted.sm { text-wrap: pretty; }
     const err = $("d-err"); err.textContent = "";
     const name = $("d-name").value.trim().replace(/\s+/g," ").slice(0,60), amount = parseNum($("d-amt").value), date = $("d-date").value;
     const phone = $("d-phone").value.trim().slice(0,20), note = $("d-note").value.trim().slice(0,120), dir = $("d-got").checked ? "got" : "gave";
+    const due = $("d-due") ? $("d-due").value : "", toCash = !!($("d-cash") && $("d-cash").checked);
     if(!name){ err.textContent = "কার সাথে লেনদেন, তার নাম লিখুন।"; $("d-name").focus(); return; }
     if(!(amount>0) || amount>=1e12){ err.textContent = "টাকার পরিমাণ লিখুন, শূন্যের বেশি।"; $("d-amt").focus(); return; }
     if(!/^\d{4}-\d{2}-\d{2}$/.test(date)){ err.textContent = "তারিখ বেছে নিন।"; $("d-date").focus(); return; }
+    if(due && (!/^\d{4}-\d{2}-\d{2}$/.test(due) || due < date)){ err.textContent = "ফেরতের তারিখ লেনদেনের তারিখের পরে হতে হবে।"; $("d-due").focus(); return; }
     const line = {id:"l"+Date.now().toString(36)+Math.random().toString(36).slice(2,6), dir, amount:cr2(amount), date, note, ts:Date.now()};
+    if(due) line.due = due;
     const rc = await rcCollect("d", $("d-submit")); if(rc && rc.list.length) line.photos = rc.list;
+    if(!!uiPrefs().debtcash !== toCash) setUiPref("debtcash", toCash);
+    // the same money in the daily ledger as well: money given out is an expense, money received an income
+    const ce = (toCash && !(cashDemo() && !isLocalMode)) ? {id:"c"+Date.now().toString(36)+Math.random().toString(36).slice(2,6), type: dir==="gave" ? "out" : "in", amount: line.amount, cur: CASH_CUR, cat: dir==="gave" ? "lend_out" : "lend_in", note: debtCashNote(name, line), date, time: nowHM(), ts: Date.now(), debt: line.id} : null;
+    if(ce) line.cash = ce.id;
     let pid = null;
     const mut = (doc)=>{
       let p = doc.people.find(y=>y && normName(y.name)===normName(name));
@@ -7161,18 +7361,19 @@ p, .help, .x-empty, .muted.sm { text-wrap: pretty; }
       if(!Array.isArray(p.lines)) p.lines = [];
       p.lines.push(line); pid = p.id;
     };
-    const after = ()=>{ rcField("d"); if(pid) debtOpen.add(pid); $("d-amt").value = ""; $("d-note").value = ""; $("d-name").value = ""; $("d-phone").value = ""; $("d-q").value = ""; $("d-gave").checked = true; syncDebtDir(); renderDebts(); if(!isPhone()) $("d-name").focus({preventScroll:true}); };
-    const debtMsg = name + (dir==="got" ? "-এর কাছ থেকে পেলাম " : "-কে দিলাম ") + moneyCur(line.amount, CASH_CUR) + " · লেখা হলো";
+    const after = ()=>{ rcField("d"); if(pid) debtOpen.add(pid); $("d-amt").value = ""; $("d-note").value = ""; $("d-name").value = ""; $("d-phone").value = ""; $("d-q").value = ""; if($("d-due")) $("d-due").value = ""; $("d-gave").checked = true; syncDebtDir(); renderDebts(); if(!isPhone()) $("d-name").focus({preventScroll:true}); };
+    const debtMsg = name + (dir==="got" ? "-এর কাছ থেকে পেলাম " : "-কে দিলাম ") + moneyCur(line.amount, CASH_CUR) + " · লেখা হলো" + (ce ? ", আয়-ব্যয়েও" : "");
+    const msgAct = viewOnly ? undefined : {text:"বার্তা পাঠান", fn:()=>openDebtMsg(name, "txn")};
     if(cashDemo()){
       if(isLocalMode){
         markTouched();
-        debtsWrite(mut); after(); toast(debtMsg); return;
+        debtsWrite(mut); if(ce) addCashEntry(ce); after(); toast(debtMsg, msgAct); return;
       }
       mut(DEMO_DEBTS); after(); toast("উদাহরণে যোগ হলো (সংরক্ষিত নয়)"); return;
     }
-    debtsWrite(mut); after(); toast(debtMsg);
+    debtsWrite(mut); if(ce) addCashEntry(ce); after(); toast(debtMsg, msgAct);
   });
-  $("d-date").value = todayStr(); syncDebtDir(); renderDebts();
+  $("d-date").value = todayStr(); if($("d-cash")) $("d-cash").checked = !!uiPrefs().debtcash; syncDebtDir(); renderDebts();
 
   // ===================== আয়-ব্যয়: books, categories, budget, savings, wallets, reports, notes, tasks, repeat, quick entry, trash =====================
   // Everything here lives in one more per-user document, "cashx-v1":
@@ -7274,8 +7475,11 @@ p, .help, .x-empty, .muted.sm { text-wrap: pretty; }
     if(!cashCol){ cashxLoaded = true; xAfterLoad(); return; }
     cashxUnsub = cashCol.doc(CASHX_ID).onSnapshot((snap)=>{ cashxLoaded = true; cashx = snap.exists ? snap.data() : null; if(snap.exists) cashSeen(); xAfterLoad(); }, ()=>{ cashxLoaded = true; xAfterLoad(); });
   }
+  var carrySeen = "";
   function xAfterLoad(){
     const X = xData();
+    const cm = X.carry==="both" || X.carry==="off" ? X.carry : "";
+    if(cm!==carrySeen){ carrySeen = cm; refreshCashCarry(cashMonth); }
     if(!X.books.some(b=>b.id===CASH_BOOK)){ CASH_BOOK = "b1"; try{ localStorage.setItem("tk-book","b1"); }catch(_){} }
     refreshBookSelect(); fillCashCats(); fillWalletSelect(); runRepeats(); checkTasks(); if(typeof bellRefresh==="function") setTimeout(bellRefresh, 0);
     if(cashMode==="daily") renderCash(); else if(cashMode!=="debts") renderCashX();
@@ -7667,12 +7871,59 @@ p, .help, .x-empty, .muted.sm { text-wrap: pretty; }
   // ===== রিপোর্ট ও গ্রাফ: graph, the year at a glance, and downloads (CSV, PDF) =====
   function renderReports(){
     const box = $("cash-reports"); if(!box) return;
-    const tabs = xtabs([["graph","গ্রাফ"],["glance","এক নজরে"],["download","রিপোর্ট নামান"]], xState.rep, (k)=>{ xState.rep = k; renderReports(); });
+    const tabs = xtabs([["graph","গ্রাফ"],["glance","এক নজরে"],["activity","কার্যকলাপ"],["download","রিপোর্ট নামান"]], xState.rep, (k)=>{ xState.rep = k; renderReports(); });
     if(!allEntriesCached()){ box.replaceChildren(tabs, el("div",{class:"cash-day"}, el("span",{class:"skel",style:"width:40%"}), el("span",{class:"skel"}))); loadCashMonths().then(()=>{ if(cashMode==="reports") renderReports(); }); return; }
     const byMonth = cashMonthsCache.byMonth;
     if(xState.rep==="graph") box.replaceChildren(tabs, ...reportGraph(byMonth));
     else if(xState.rep==="glance") box.replaceChildren(tabs, ...reportGlance(byMonth));
+    else if(xState.rep==="activity") box.replaceChildren(tabs, ...reportActivity(byMonth));
     else box.replaceChildren(tabs, ...reportDownload(byMonth));
+  }
+  // ---- কার্যকলাপ: the days something was written, as a month calendar, with streaks and the days each part of the app was used ----
+  function reportActivity(byMonth){
+    const today = todayStr(), m = /^\d{4}-\d{2}$/.test(xState.actM||"") ? xState.actM : today.slice(0,7);
+    const ymd = (d)=> d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+    // the day it was written (its time stamp), or else the day it is for
+    const dayOf = (o)=>{ const ts = +o.ts; if(ts > 1e12) return ymd(new Date(ts)); const x = String(o.date||""); return /^\d{4}-\d{2}-\d{2}/.test(x) ? x.slice(0,10) : ""; };
+    const SECS = [["cash","আয়-ব্যয়"],["debts","পাওনা-দেনা"],["wallets","ওয়ালেট"],["coins","কয়েন"],["notes","নোট ও টাস্ক"]];
+    const hits = {}, add = (sec, o)=>{ if(!o) return; const d = dayOf(o); if(!d) return; const h = hits[d] = hits[d] || {}; h[sec] = (h[sec]||0) + 1; };
+    Object.values(byMonth).forEach(a=>(a||[]).forEach(e=>{ if(e && !e.rep && !e.debt) add("cash", e); }));
+    (debtsData().people||[]).forEach(p=>{ if(p) personLines(p).forEach(l=>add("debts", l)); });
+    const X = xData(); (X.transfers||[]).forEach(t=>add("wallets", t));
+    const Lg = isDemo() ? null : current(); ((Lg && Array.isArray(Lg.tx)) ? Lg.tx : []).forEach(t=>add("coins", t));
+    (X.notes||[]).forEach(n=>add("notes", n)); (X.tasks||[]).forEach(k=>add("notes", k));
+    const total = (d)=>{ const h = hits[d]; return h ? Object.values(h).reduce((a,v)=>a+v, 0) : 0; };
+    const next = (d)=>{ const x = new Date(d+"T00:00:00"); x.setDate(x.getDate()+1); return ymd(x); };
+    let best = 0, run = 0, prev = "";
+    Object.keys(hits).filter(d=>total(d)>0).sort().forEach(d=>{ run = (prev && d===next(prev)) ? run+1 : 1; if(run>best) best = run; prev = d; });
+    let cur = 0; { const x = new Date(today+"T00:00:00"); if(!total(today)) x.setDate(x.getDate()-1); while(cur<5000 && total(ymd(x))>0){ cur++; x.setDate(x.getDate()-1); } }
+    const Y = +m.slice(0,4), Mo = +m.slice(5,7), nDays = new Date(Y, Mo, 0).getDate(), lead = (new Date(Y, Mo-1, 1).getDay() + 1) % 7;
+    const cells = ["শনি","রবি","সোম","মঙ্গল","বুধ","বৃহঃ","শুক্র"].map(t=>el("span",{class:"act-h","aria-hidden":"true",text:t}));
+    for(let i=0;i<lead;i++) cells.push(el("span",{class:"act-d pad","aria-hidden":"true"}));
+    let active = 0, peak = "", peakN = 0; const secDays = {};
+    for(let d=1; d<=nDays; d++){
+      const ds = m+"-"+String(d).padStart(2,"0"), n = total(ds), lv = n===0 ? 0 : n<=2 ? 1 : n<=5 ? 2 : n<=10 ? 3 : 4;
+      if(n){ active++; if(n>peakN){ peakN = n; peak = ds; } Object.keys(hits[ds]).forEach(k=>{ secDays[k] = (secDays[k]||0) + 1; }); }
+      const lab = fmtDate(ds)+": "+(n ? bn(n)+"টি লেখা" : ds>today ? "এখনও আসেনি" : "কিছু লেখা হয়নি");
+      cells.push(el("span",{class:"act-d l"+lv+(ds===today ? " today" : "")+(ds>today ? " future" : ""), role:"listitem", title:lab, "aria-label":lab}, bn(d)));
+    }
+    const nowM = today.slice(0,7), elapsed = m < nowM ? nDays : m > nowM ? 0 : +today.slice(8,10);
+    const nextBtn = el("button",{class:"btn ghost icon sm",type:"button","aria-label":"পরের মাস",onclick:()=>{ xState.actM = shiftMonth(m,1); renderReports(); }}, svgIcon("right")); nextBtn.disabled = m >= nowM;
+    const stat = (v, t)=> el("div",null, el("b",{text:v}), el("small",{text:t}));
+    return [
+      el("div",{class:"x-card"},
+        el("div",{class:"act-nav"}, el("button",{class:"btn ghost icon sm",type:"button","aria-label":"আগের মাস",onclick:()=>{ xState.actM = shiftMonth(m,-1); renderReports(); }}, svgIcon("left")), el("b",{text:monthLabel(m)}), nextBtn),
+        el("div",{class:"act-cal",role:"list","aria-label":monthLabel(m)+"-এর কার্যকলাপ"}, ...cells),
+        el("div",{class:"act-legend","aria-hidden":"true"}, el("span",{text:"কম"}), ...[1,2,3,4].map(i=>el("i",{class:"l"+i})), el("span",{text:"বেশি"})),
+        el("div",{class:"act-stats"},
+          stat(bn(active)+" দিন", elapsed ? bn(elapsed)+" দিনের মধ্যে লেখা হয়েছে" : "এই মাসে লেখা হয়েছে"),
+          stat(bn(cur)+" দিন", "এখন টানা লেখা চলছে"),
+          stat(bn(best)+" দিন", "সবচেয়ে লম্বা টানা"),
+          stat(peak ? fmtDate(peak) : "—", peak ? "সবচেয়ে বেশি লেখা, "+bn(peakN)+"টি" : "এই মাসে কিছু লেখা হয়নি"))),
+      el("div",{class:"x-card"}, el("div",{class:"x-card-h"}, el("b",{text:"কোন কাজে কত দিন"}), el("span",{class:"x-sub",text:monthLabel(m)})),
+        el("div",{class:"x-bars"}, ...SECS.map(([k,t])=>{ const n = secDays[k]||0; return el("div",{class:"x-bar-row"}, el("span",{text:t}), xbar(nDays ? n/nDays*100 : 0), el("b",{text:bn(n)+" দিন"})); }))),
+      el("p",{class:"help", text:"যেদিন আয়-ব্যয়, পাওনা-দেনা, ওয়ালেট, কয়েন বা নোটে কিছু লিখেছেন, সেদিনের ঘর রঙিন; যত বেশি লেখা, রং তত গাঢ়। রিপিট থেকে নিজে যোগ হওয়া হিসাব গোনা হয় না। আয়-ব্যয় এই খাতার।"})
+    ];
   }
   function reportGraph(byMonth){
     const month = cashMonth, list = byMonth[month] || (month===cashMonth ? cashEntries() : []), T = cashTotals(list), type = xState.repType;
@@ -8751,10 +9002,43 @@ p, .help, .x-empty, .muted.sm { text-wrap: pretty; }
   }
 
   // ===== খাত, খাতা ও আরও: categories, books, repeat, quick entries, trash =====
+  // ---- আরও → সেটিং: how last month's balance moves on, the category guess, and the wording of পাওনা-দেনার বার্তা ----
+  function moreRules(X){
+    const M = (X.msg && typeof X.msg==="object") ? X.msg : {}, D = xState.msgDraft || {};
+    const carry = xselect([["","শুধু বাড়তি টাকা আয়ে যোগ হবে"],["both","বাড়তি আয়ে, ঘাটতি ব্যয়ে যোগ হবে"],["off","কিছুই যোগ হবে না"]], carryMode());
+    carry.addEventListener("change", ()=>{ const v = carry.value; xWrite(doc=>{ if(v) doc.carry = v; else delete doc.carry; }, "আগের মাসের অবশিষ্টের নিয়ম বদলানো হয়েছে"); });
+    const ac = el("input",{type:"checkbox"}); ac.checked = !uiPrefs().noautocat;
+    ac.addEventListener("change", ()=>{ setUiPref("noautocat", !ac.checked); toast(ac.checked ? "বিবরণ দেখে খাত বেছে নেওয়া চালু হলো" : "বিবরণ দেখে খাত বেছে নেওয়া বন্ধ হলো"); });
+    const sw = (input, label)=> el("label",{class:"switch"}, input, el("span",{"aria-hidden":"true"}), el("span",{class:"visually-hidden",text:label}));
+    const from = xinput({maxlength:"60", placeholder:"যেমন: করিম স্টোর, বা আপনার নাম"}); from.value = D.from!=null ? D.from : (M.from||"");
+    const ta = (v)=>{ const t = el("textarea",{rows:"5", maxlength:"700", class:"msg-ta"}); t.value = v; return t; };
+    const tr = ta(D.remind!=null ? D.remind : (M.remind || MSG_DEF.remind)), tt = ta(D.txn!=null ? D.txn : (M.txn || MSG_DEF.txn)), err = el("p",{class:"err",role:"alert"});
+    // what is typed here survives a redraw until it is saved
+    [from, tr, tt].forEach(i=>i.addEventListener("input", ()=>{ xState.msgDraft = {from:from.value, remind:tr.value, txn:tt.value}; }));
+    return [
+      el("div",{class:"x-card"}, el("div",{class:"x-card-h"}, el("b",{text:"হিসাবের নিয়ম"})),
+        xfld("আগের মাসের অবশিষ্ট টাকা", carry),
+        el("p",{class:"help",text:"মাস শেষে আয় থেকে খরচ বাদ দিয়ে যা থাকে (বাড়তি), বা খরচ বেশি হলে যা কম পড়ে (ঘাটতি), তা পরের মাসের হিসাবে কীভাবে আসবে। “কিছুই যোগ হবে না” বাছলে প্রতিটা মাস আলাদা থাকে। এটা সব ডিভাইসে একই থাকে।"}),
+        el("div",{class:"set-row"}, el("span",null, el("b",{text:"বিবরণ দেখে খাত বেছে নিন"}), el("small",{text:"আগে যে বিবরণ যে খাতে লিখেছেন, আবার লিখলে খাতটা নিজে থেকে বেছে নেবে (এই ডিভাইসে)"})), sw(ac, "বিবরণ দেখে খাত বেছে নিন"))),
+      el("form",{class:"x-card",novalidate:"",onsubmit:(ev)=>{ ev.preventDefault(); err.textContent = "";
+          const r = tr.value.trim(), t = tt.value.trim(), f = from.value.trim().slice(0,60);
+          if(!r || !t){ err.textContent = "বার্তা খালি রাখা যাবে না। শুরুর লেখা ফেরাতে নিচের বোতাম চাপুন।"; return; }
+          xState.msgDraft = null;
+          xWrite(doc=>{ const m2 = {}; if(f) m2.from = f; if(r!==MSG_DEF.remind) m2.remind = r.slice(0,700); if(t!==MSG_DEF.txn) m2.txn = t.slice(0,700); if(Object.keys(m2).length) doc.msg = m2; else delete doc.msg; }, "বার্তার লেখা সংরক্ষণ হয়েছে"); }},
+        el("div",{class:"x-card-h"}, el("b",{text:"পাওনা-দেনার বার্তা"})),
+        el("p",{class:"help",text:"পাওনা-দেনায় কারও হিসাব খুলে “বার্তা পাঠান” চাপলে এই লেখা থেকে বার্তা তৈরি হয়। SMS, হোয়াটসঅ্যাপ বা অন্য অ্যাপে আপনি নিজে পাঠাবেন; অ্যাপ নিজে থেকে কিছু পাঠায় না।"}),
+        xfld("বার্তার শেষে আপনার বা দোকানের নাম", from),
+        xfld("টাকা ফেরতের তাগাদা", tr, true), xfld("শেষ লেনদেনের খবর", tt, true),
+        el("p",{class:"help",text:"বন্ধনীর শব্দগুলো নিজে থেকে বদলে যায়: {নাম} যাঁকে পাঠাচ্ছেন, {বাকি} এখনকার পাওনা বা দেনা, {লেনদেন} শেষ লেনদেন, {পরিমাণ} শেষ লেনদেনের টাকা, {তারিখ} শেষ লেনদেনের তারিখ, {ফেরত} ফেরতের তারিখ, {প্রেরক} আপনার নাম।"}),
+        err,
+        el("div",{class:"backup-row"}, el("button",{class:"btn",type:"submit"},"সংরক্ষণ করুন"), xbtn("শুরুর লেখা বসান", ()=>{ tr.value = MSG_DEF.remind; tt.value = MSG_DEF.txn; xState.msgDraft = {from:from.value, remind:tr.value, txn:tt.value}; })))
+    ];
+  }
   function renderMore(){
     const box = $("cash-more"); if(!box) return;
-    const tabs = xtabs([["cats","খাত"],["books","খাতা"],["repeats","রিপিট"],["quick","কুইক এন্ট্রি"],["trash","ট্র্যাশ"]], xState.more, (k)=>{ xState.more = k; renderMore(); });
+    const tabs = xtabs([["cats","খাত"],["books","খাতা"],["repeats","রিপিট"],["quick","কুইক এন্ট্রি"],["rules","নিয়ম ও বার্তা"],["trash","ট্র্যাশ"]], xState.more, (k)=>{ xState.more = k; renderMore(); });
     const X = xData(), sec = xState.more;
+    if(sec==="rules"){ box.replaceChildren(tabs, ...moreRules(X)); return; }
     if(sec==="cats"){
       const hid = new Set(X.hidden), all = allEntriesCached();
       if(!all) loadCashMonths().then(()=>{ if(cashMode==="more" && xState.more==="cats") renderMore(); });
@@ -8871,6 +9155,7 @@ p, .help, .x-empty, .muted.sm { text-wrap: pretty; }
   $("set-accent").addEventListener("change",()=>setUiPref("accent", $("set-accent").value));
   $("set-bg").addEventListener("change",()=>setUiPref("bg", $("set-bg").value));
   $("set-pctbar").addEventListener("change",()=>{ setUiPref("pctbar", $("set-pctbar").checked); renderCash(); });
+  if($("set-cashrules")) $("set-cashrules").addEventListener("click", ()=>{ xState.more = "rules"; setView("cash"); setCashMode("more"); });
   $("set-search").addEventListener("change",()=>{ setUiPref("nosearch", !$("set-search").checked); if(!$("set-search").checked && cashFilter.q){ cashFilter.q = ""; $("cash-q").value = ""; renderCash(); } });
   applyUi(); refreshBookSelect(); fillCashCats();
 
@@ -8889,18 +9174,18 @@ p, .help, .x-empty, .muted.sm { text-wrap: pretty; }
     const nowM = todayStr().slice(0,7), today = todayStr(), demo = cashDemo(), example = demo && !isLocalMode;
     // a new account on the website or the app starts at zero; the examples with their tag are for the claude.ai preview only
     const list = example ? DEMO_CASH.filter(e=>e.date.slice(0,7)===cashMonth) : demo ? [] : validCashEntries(cashDoc);
-    const carry = (demo && isLocalMode) ? 0 : cashCarryAmount();
-    const T = cashTotals(list), tin = cr2(T.in + carry), net = cr2(tin - T.out), waiting = !demo && cashLoading && !cashDoc;
+    const carry = (demo && isLocalMode) ? 0 : cashCarryAmount(), deficit = (demo && isLocalMode) ? 0 : cashCarryDeficit();
+    const T = cashTotals(list), tin = cr2(T.in + carry), tout = cr2(T.out + deficit), net = cr2(tin - tout), waiting = !demo && cashLoading && !cashDoc;
     $("hm-month-h").textContent = cashMonth===nowM ? "এই মাসের হিসাব" : monthLabel(cashMonth)+"-এর হিসাব";
     $("hm-demo-tag").hidden = !example;
     const spent = cr2(list.filter(e=>e.type==="out" && e.date===today).reduce((s,e)=> s + (+e.amount), 0));
     $("hm-month-sub").textContent = cashMonth!==nowM ? "" : monthLabel(nowM) + (spent>0 ? " · আজ খরচ "+moneyCur(spent, CASH_CUR) : "");
     const din = $("hm-in"); din.textContent = waiting ? "…" : moneyCur(tin, CASH_CUR); din.previousElementSibling.textContent = carry>0 ? "আয় + আগের অবশিষ্ট" : "আয়";
-    $("hm-out").textContent = waiting ? "…" : moneyCur(T.out, CASH_CUR);
+    $("hm-out").textContent = waiting ? "…" : moneyCur(tout, CASH_CUR); $("hm-out").previousElementSibling.textContent = deficit>0 ? "ব্যয় + আগের ঘাটতি" : "ব্যয়";
     const dnet = $("hm-net"); dnet.textContent = waiting ? "…" : moneyCur(net, CASH_CUR); dnet.parentElement.classList.toggle("neg", net < 0);
     const sp = $("hm-spend"), has = tin>0; sp.hidden = !has || waiting;
     if(has){
-      const pc = T.out/tin*100, f = $("hm-spend-fill");
+      const pc = tout/tin*100, f = $("hm-spend-fill");
       $("hm-spend-v").textContent = nf(0).format(Math.min(999, pc))+"%";
       f.style.width = Math.min(100, pc)+"%"; f.classList.toggle("over", pc>100);
     }
@@ -9121,6 +9406,9 @@ p, .help, .x-empty, .muted.sm { text-wrap: pretty; }
       // nothing written today, in the evening
       const hr = new Date().getHours(); if(hr>=20 && cashMonth===m && !list.some(e=>e.date===t)) out.push({id:"nt-"+t, ic:"✍️", t:"আজ এখনও কিছু লেখা হয়নি", s:"আজকের আয়-ব্যয় লিখে রাখুন", when:now-240000, go:bellGo("cash","daily",()=>{ try{ focusCashForm(); }catch(_){} })});
     }
+    // পাওনা-দেনা: a return date that has come, or comes within two days
+    try{ (debtsData().people||[]).forEach(p=>{ if(!p || typeof p.name!=="string") return; const due = personDue(p); if(!due) return; const n = dueDays(due); if(n>2) return; const b = personBal(p);
+      out.push({id:"dd-"+p.id+"-"+due, ic: n<0 ? "⏰" : "📅", tone: n<=0 ? "down" : undefined, t: n<0 ? p.name+": ফেরতের তারিখ পার হয়েছে" : n===0 ? p.name+": আজ ফেরতের দিন" : p.name+": "+bn(n)+" দিন পর ফেরতের তারিখ", s:(b>0 ? "পাবো " : "দিবো ")+moneyCur(Math.abs(b), CASH_CUR)+" · "+fmtDate(due), when: now - (n<0 ? 20000 : 40000), go: bellGo("cash","debts",()=>{ debtOpen.add(p.id); renderDebts(); })}); }); }catch(_){}
     // পাওনা-দেনা summary, once a day
     try{ const D = debtsData(); let get = 0, give = 0, nG = 0, nV = 0; (D.people||[]).forEach(p=>{ const b = personBal(p); if(b>0){ get += b; nG++; } else if(b<0){ give -= b; nV++; } });
       if(nG || nV) out.push({id:"db-"+t, ic:"🤝", t:"পাওনা-দেনার সারসংক্ষেপ", s:[nG ? "পাবো "+moneyCur(cr2(get), CASH_CUR)+" ("+bn(nG)+" জন)" : "", nV ? "দিবো "+moneyCur(cr2(give), CASH_CUR)+" ("+bn(nV)+" জন)" : ""].filter(Boolean).join(" · "), when:new Date(t+"T09:00:00").getTime(), go:bellGo("cash","debts")}); }catch(_){}
@@ -9318,14 +9606,14 @@ p, .help, .x-empty, .muted.sm { text-wrap: pretty; }
       function buildAiContext(){
         const L = current(), R = compute(L, null), D = dispCur();
         const aList = assetList().map(a=>{ const st = assetStats(a); return {name:a.name, kind:KIND[a.kind]||a.kind, invested:Math.round(st.invested+st.expense), value:Math.round(st.value), income:Math.round(st.income), gain:Math.round(st.gain), sold:st.sold}; });
-        const cashList = cashEntries(), cashT = cashTotals(cashList), carry = cashCarryAmount(), totalCashIn = cr2(cashT.in + carry);
+        const cashList = cashEntries(), cashT = cashTotals(cashList), carry = cashCarryAmount(), shortfall = cashCarryDeficit(), totalCashIn = cr2(cashT.in + carry);
         const Ddata = debtsData(), people = (Ddata.people||[]).map(p=>({name:p.name, balance:personBal(p)}));
         return {
           currency: D, usdBdtRate: bdtPer("USDT") || 122, isDemoLedger: isDemo(),
           crypto: {totalValue: Math.round(R.total), totalCost: Math.round(R.cost), unrealized: Math.round(R.unreal), realized: Math.round(R.realized+R.income),
             holdings: R.rows.map(r=>({coin:r.coin, qty:r.qty, value:Math.round(r.value), cost:Math.round(r.cost), pnl:Math.round(r.unreal), sharePct:+r.share.toFixed(1)}))},
           otherAssets: aList,
-          monthlyCash: {month: cashMonth, income: totalCashIn, monthOwnIncome: cashT.in, carryoverIn: carry, expense: cashT.out, net: cr2(totalCashIn-cashT.out), entriesCount: cashList.length},
+          monthlyCash: {month: cashMonth, income: totalCashIn, monthOwnIncome: cashT.in, carryoverIn: carry, carryoverShortfall: shortfall, expense: cr2(cashT.out + shortfall), monthOwnExpense: cashT.out, net: cr2(totalCashIn-cashT.out-shortfall), entriesCount: cashList.length},
           debts: {receivableTotal: cr2(people.filter(p=>p.balance>0).reduce((s,p)=>s+p.balance,0)), payableTotal: cr2(people.filter(p=>p.balance<0).reduce((s,p)=>s-p.balance,0)), people},
           activeAlertsCount: alerts.filter(a=>a.status==="active").length
         };
