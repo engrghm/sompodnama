@@ -376,6 +376,7 @@ button, input, select { font: inherit; color: inherit; }
 .legend { display: flex; flex-wrap: wrap; gap: var(--space-xs) var(--space-lg); font-size: var(--text-sm); color: var(--color-ink-2); }
 .legend div { display: flex; align-items: center; gap: var(--space-xs); }
 .legend i { width: 10px; height: 10px; border-radius: var(--radius-pill); flex: none; }
+.legend .chip.sm { margin-inline-end: -2px; }
 .legend .num { color: var(--color-muted); }
 
 /* alarm strip: the open item, apricot */
@@ -620,6 +621,14 @@ form { display: grid; gap: var(--space-md); }
 .cash-t { display: grid; gap: var(--space-3xs); min-width: 0; }
 .cash-t b { font-weight: 400; overflow-wrap: anywhere; }
 .cash-t small { font-size: var(--text-xs); color: var(--color-muted); }
+/* each entry starts with its খাত's picture: income on green, spending on a quiet tint */
+.cash-t { grid-template-columns: auto minmax(0, 1fr); column-gap: var(--space-sm); align-items: center; }
+.cash-t > .cat-av { grid-row: 1 / span 2; }
+.cash-t > .cat-av:nth-last-child(2) { grid-row: 1; }
+.cash-t > b, .cash-t > small { grid-column: 2; }
+.cat-av { width: 38px; height: 38px; border-radius: 13px; display: grid; place-items: center; flex: none; background: var(--color-tint-2); color: var(--color-ink-2); }
+.cat-av .ic { width: 19px; height: 19px; stroke-width: 1.8; }
+.cat-av.in { background: color-mix(in oklab, var(--color-gain) 15%, transparent); color: var(--color-gain); }
 .cash-amt { font-variant-numeric: tabular-nums; white-space: nowrap; }
 .cash-row .btn.danger.sm { min-height: 32px; }
 .cash-empty { padding: var(--space-xl) var(--space-xs); text-align: center; color: var(--color-muted); }
@@ -2060,11 +2069,14 @@ body.vw-no-cash :is(#hm-month, #cash-modes [data-cmode="daily"], #cash-modes [da
 body.vw-no-debts :is(#cash-modes [data-cmode="debts"], #hm-debts),
 body.vw-no-notes #cash-modes [data-cmode="notes"],
 body.vw-no-cash.vw-no-debts.vw-no-notes :is(#tab-cash, .dock-btn[data-view="cash"]) { display: none; }
+/* long lists: a day far below the screen is laid out only when it scrolls near, so years of entries stay quick */
+#cash-days > .cash-day { content-visibility: auto; contain-intrinsic-size: auto 220px; }
 </style>
 </head>
 <body>
 
 <svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="i-basket" viewBox="0 0 24 24"><path d="M3.5 10h17l-1.8 8.4a2 2 0 0 1-2 1.6H7.3a2 2 0 0 1-2-1.6Z"/><path d="m8 10 3-6M16 10l-3-6"/><path d="M9.5 14v2.5M14.5 14v2.5"/></symbol><symbol id="i-food" viewBox="0 0 24 24"><path d="M4 10h13v4a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5Z"/><path d="M17 11h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M8 3.5c-.8 1 .8 2 0 3M12 3.5c-.8 1 .8 2 0 3"/><path d="M3.5 21.5h14"/></symbol><symbol id="i-bus" viewBox="0 0 24 24"><rect x="4.5" y="3" width="15" height="15" rx="3"/><path d="M4.5 11h15"/><path d="M8 21v-3M16 21v-3"/><path d="M8 14.5h.01M16 14.5h.01"/></symbol><symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 4.5 13.5H12L11 22l8.5-11.5H12Z"/></symbol><symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20.5S3.5 15.6 3.5 9.4A4.4 4.4 0 0 1 12 7.1a4.4 4.4 0 0 1 8.5 2.3c0 6.2-8.5 11.1-8.5 11.1Z"/></symbol><symbol id="i-cap" viewBox="0 0 24 24"><path d="m2.5 9 9.5-4.5L21.5 9 12 13.5Z"/><path d="M6.5 11.2V16c3.2 2.4 7.8 2.4 11 0v-4.8"/><path d="M21.5 9v5"/></symbol><symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M3 20a6 6 0 0 1 12 0"/><path d="M15.5 4.8a3.5 3.5 0 0 1 0 6.4"/><path d="M18 14.2a6 6 0 0 1 3 5.8"/></symbol><symbol id="i-bag" viewBox="0 0 24 24"><path d="M5.5 8h13l-1 12.5h-11Z"/><path d="M9 10V6.5a3 3 0 0 1 6 0V10"/></symbol><symbol id="i-tag" viewBox="0 0 24 24"><path d="M3.5 12.3V4.5a1 1 0 0 1 1-1h7.8l8.2 8.2a1 1 0 0 1 0 1.4l-6.6 6.6a1 1 0 0 1-1.4 0Z"/><path d="M8 8h.01"/></symbol><symbol id="i-briefcase" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7"/><path d="M3 12.5h18"/></symbol><symbol id="i-store" viewBox="0 0 24 24"><path d="M4.5 11v9h15v-9"/><path d="M3 9.5 5 4h14l2 5.5"/><path d="M3 9.5a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"/><path d="M10 20v-5h4v5"/></symbol><symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4.5"/><path d="m11.2 11.8 8.3-8.3"/><path d="m16.5 6.5 2.5 2.5"/><path d="m14 9 2 2"/></symbol><symbol id="i-trend" viewBox="0 0 24 24"><path d="m3 17 6-6 4 4 8-8"/><path d="M15 7h6v6"/></symbol>
   <symbol id="i-coins" viewBox="0 0 24 24"><circle cx="8" cy="8" r="6"/><path d="M18.09 10.37A6 6 0 1 1 10.34 18"/><path d="M7 6h1v4"/><path d="m16.71 13.88.7.71-2.82 2.82"/></symbol>
   <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M3 6h.01"/><path d="M3 12h.01"/><path d="M3 18h.01"/></symbol>
   <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></symbol>
@@ -2385,7 +2397,8 @@ body.vw-no-cash.vw-no-debts.vw-no-notes :is(#tab-cash, .dock-btn[data-view="cash
         <div class="chart-x" id="chart-x"></div>
         <div class="chart-foot"><span class="key"><i></i>মূল্য</span><span class="key"><i class="k-cost"></i>আপনার খরচ</span><span id="chart-note"></span></div>
       </section>
-      <section class="alloc" aria-label="কয়েন অনুযায়ী বণ্টন">
+      <section class="alloc glass panel" aria-labelledby="alloc-h">
+        <div class="panel-h"><h2 id="alloc-h">কয়েন অনুযায়ী বণ্টন</h2><span class="muted sm" id="alloc-sub"></span></div>
         <svg id="donut" viewBox="0 0 100 4" preserveAspectRatio="none" role="img" aria-label="কয়েন অনুযায়ী বণ্টনের বার"></svg>
         <div class="legend" id="legend"></div>
       </section>
@@ -3073,13 +3086,32 @@ body.vw-no-cash.vw-no-debts.vw-no-notes :is(#tab-cash, .dock-btn[data-view="cash
     imgSaveT = setTimeout(()=>{ try{ const ks = Object.keys(coinImgs); ks.slice(0, Math.max(0, ks.length-400)).forEach(k=>{ delete coinImgs[k]; }); localStorage.setItem(IMG_KEY, JSON.stringify(coinImgs)); }catch(_){} }, 400);
   }
   function noteCands(p){ if(!p) return; [p.selected, ...(Array.isArray(p.candidates) ? p.candidates : [])].forEach(c=>{ if(c && c.identity) noteImg(c.identity.id, c.image || c.thumb); }); }
+  // CoinGecko's own pictures for the coins the app knows by name, so they show before the price service answers
+  // (a newer address it gives later is remembered and tried first)
+  const CG_BASE = "https://coin-images.coingecko.com/coins/images/", CG_IMG = {
+    bitcoin:"1/bitcoin.png?1696501400",ethereum:"279/ethereum.png?1696501628",tether:"325/Tether.png?1696501661",
+    "usd-coin":"6319/USDC.png?1769615602",binancecoin:"825/bnb-icon2_2x.png?1696501970",solana:"4128/solana.png?1718769756",
+    ripple:"44/xrp-symbol-white-128.png?1696501442",cardano:"975/cardano.png?1696502090",dogecoin:"5/dogecoin.png?1696501409",
+    "the-open-network":"17980/Gram_Circular_Badge.png?1781524778",tron:"1094/photo_2026-04-13_09-59-16.png?1776048311",
+    polkadot:"12171/polkadot.jpg?1766533446",chainlink:"877/Chainlink_Logo_500.png?1760023405","matic-network":"4713/polygon.png?1698233745",
+    "polygon-ecosystem-token":"32440/pol.png?1759114181","avalanche-2":"12559/Avalanche_Circle_RedWhite_Trans.png?1696512369",
+    "shiba-inu":"11939/shiba.png?1696511800",litecoin:"2/litecoin.png?1696501400","bitcoin-cash":"780/bitcoin-cash-circle.png?1696501932",
+    stellar:"100/fmpFRHHQ_400x400.jpg?1735231350",cosmos:"1481/cosmos_hub.png?1696502525",near:"10365/near.jpg?1696510367",
+    aptos:"26455/Aptos-Network-Profile-Picture_%281%29.png?1788259511",arbitrum:"16547/arb.jpg?1721358242",optimism:"25244/Token.png?1774456081",
+    sui:"26375/sui-ocean-square.png?1727791290",pepe:"29850/pepe-token.jpeg?1696528776",uniswap:"12504/uniswap-logo.png?1720676669",
+    "ethereum-classic":"453/ethereum-classic-logo.png?1696501717",filecoin:"12817/filecoin.png?1696512609",dai:"9956/Badge_Dai.png?1696509996",
+    "hedera-hashgraph":"3688/hbar.png?1696504364"};
+  // a chip is 34 (or 22) CSS pixels: on a sharp screen (2x, 3x) the 50px picture looks soft, so take the 250px one
+  function logoSize(sm){ const dpr = Math.max(1, +window.devicePixelRatio || 1); return (sm ? 22 : 34) * dpr > 50 ? "large" : "small"; }
   function symHue(x){ let h = 0; for(let i=0;i<x.length;i++) h = (h*31 + x.charCodeAt(i)) >>> 0; return h % 12; }
   function coinLogo(sym, i, id, sm){
     sym = String(sym||"");
     const chip = el("span",{class:"chip"+(sm ? " sm" : ""),"data-s":sym.slice(0, sm ? 1 : 3),"aria-hidden":"true"});
     chip.style.setProperty("--chip", colorFor(i==null ? symHue(sym) : i));
     id = id || idFor(sym);
-    const srcs = [id && okImg(coinImgs[id]), /^[A-Z0-9]{1,12}$/.test(sym) ? BN_LOGO+sym+".png" : ""].filter(u=>u && !imgBad.has(u));
+    const size = logoSize(sm), sized = (u)=> u ? u.replace("/small/", "/"+size+"/") : "";
+    const known = id && Object.prototype.hasOwnProperty.call(CG_IMG, id) ? CG_BASE + CG_IMG[id].replace(/^(\d+)\//, "$1/small/") : "";
+    const srcs = [...new Set([sized(id && okImg(coinImgs[id])), sized(known), /^[A-Z0-9]{1,12}$/.test(sym) ? BN_LOGO+sym+".png" : ""])].filter(u=>u && !imgBad.has(u));
     if(!srcs.length) return chip;
     const im = el("img",{alt:"",decoding:"async",referrerpolicy:"no-referrer"}); let k = 0;
     const next = ()=>{ imgBad.add(srcs[k]); chip.classList.remove("has-img"); k++; if(k < srcs.length) im.src = srcs[k]; else im.remove(); };
@@ -3501,11 +3533,15 @@ body.vw-no-cash.vw-no-debts.vw-no-notes :is(#tab-cash, .dock-btn[data-view="cash
     return inp;
   }
   document.querySelectorAll('input[type="date"], input[type="time"]').forEach(enhanceBnPicker);
-  const nf = (d) => { const f = new Intl.NumberFormat("en-US",{minimumFractionDigits:d,maximumFractionDigits:d}); return {format:(x)=>bn(f.format(x))}; };
+  // number formatters are built once per style and reused: building one costs far more than using it,
+  // and a long ledger formats tens of thousands of numbers per screen
+  const NF_CACHE = new Map();
+  function nfmt(loc, min, max){ const k = loc+"|"+min+"|"+max; let f = NF_CACHE.get(k); if(!f){ f = new Intl.NumberFormat(loc, {minimumFractionDigits:min, maximumFractionDigits:max}); NF_CACHE.set(k, f); } return f; }
+  const nf = (d) => { const f = nfmt("en-US", d, d); return {format:(x)=>bn(f.format(x))}; };
   function moneyCur(v, c){
     const cd = CUR[okCur(c) || "BDT"]; const a = Math.abs(v);
     let d; if(a===0) d = cd.lakh ? 0 : (cd.d ?? 2); else if(a>=1) d = (cd.lakh && a>=100) ? 0 : (cd.d ?? 2); else d = Math.min(12, Math.ceil(-Math.log10(a)) + 3);
-    const f = new Intl.NumberFormat(cd.lakh ? "en-IN" : "en-US", {minimumFractionDigits:d, maximumFractionDigits:d});
+    const f = nfmt(cd.lakh ? "en-IN" : "en-US", d, d);
     return (v<0?"-":"") + cd.s + bn(f.format(a));
   }
   function money(n){ return moneyCur(n, dispCur()); }
@@ -3793,7 +3829,7 @@ body.vw-no-cash.vw-no-debts.vw-no-notes :is(#tab-cash, .dock-btn[data-view="cash
   function qtyFmt(n){
     const a = Math.abs(n);
     const d = a >= 1000 ? 2 : a >= 1 ? 4 : 8;
-    return bn(new Intl.NumberFormat("en-US",{maximumFractionDigits:d}).format(n));
+    return bn(nfmt("en-US", 0, d).format(n));
   }
   function pct(n){ return (n>0?"+":"") + nf(2).format(n) + "%"; }
   function parseNum(s){ if(s==null) return NaN; s = String(s).trim().replace(/[০-৯]/g,d=>String(BN.indexOf(d))).replace(/,/g,""); if(s==="") return NaN; return Number(s); }
@@ -3823,48 +3859,59 @@ body.vw-no-cash.vw-no-debts.vw-no-notes :is(#tab-cash, .dock-btn[data-view="cash
   // ---------- portfolio maths (average cost method) ----------
   function vkey(v){ const t = String(v||"").trim().toLowerCase(); return t || "~none"; }
   function vname(v){ const t = String(v||"").trim(); return t || "প্ল্যাটফর্ম ছাড়া"; }
-  function compute(L, vsel){
+  // snapDates (sorted day strings) also returns the holdings as they stood at the end of each of those days,
+  // from one pass over the trades: the value chart asks for 120 days, and a full pass per day stalled long ledgers
+  function compute(L, vsel, lite, snapDates){
     const D = dispCur(); const missing = new Set();
     const cvU = (v, c)=>{ const r = conv(v, c, D); if(r==null){ missing.add(c); return v; } return r; };
     const cvL = (v, c)=>{ const r = conv(v, c, D); if(r==null){ missing.add(c); return v; } return r; };
-    const all = [...L.tx].sort((a,b)=> (a.date<b.date?-1:a.date>b.date?1:(a.ts||0)-(b.ts||0)));
+    const lastSnap = snapDates && snapDates.length ? snapDates[snapDates.length-1] : null;
+    const src = lastSnap ? L.tx.filter(x=> typeof x.date==="string" && x.date<=lastSnap) : L.tx;
+    const all = [...src].sort((a,b)=> (a.date<b.date?-1:a.date>b.date?1:(a.ts||0)-(b.ts||0)));
     const pos = {}; const lastP = {}; const events = [];
     const P = (coin, v)=>{ const k = coin+"\u0001"+vkey(v); return pos[k] || (pos[k] = {coin, vk:vkey(v), venue:vname(v), qty:0, cost:0, realized:0, income:0, oversold:false}); };
     const out = (p, q)=>{ const moved = Math.min(q, p.qty); if(q > p.qty + 1e-12) p.oversold = true; const avg = p.qty>0 ? p.cost/p.qty : 0; p.qty -= moved; p.cost -= avg*moved; if(p.qty < 1e-12){ p.qty = 0; p.cost = 0; } return {moved, avg}; };
+    const inc = (p)=> vsel==null || p.vk===vsel;
+    const summarize = ()=>{
+      const agg = {}; let realized = 0, income = 0;
+      Object.values(pos).filter(inc).forEach(p=>{
+        realized += p.realized; income += p.income;
+        const a = agg[p.coin] || (agg[p.coin] = {coin:p.coin,qty:0,cost:0,realized:0,lastPrice:lastP[p.coin]||0,oversold:false,venues:[]});
+        a.qty += p.qty; a.cost += p.cost; a.realized += p.realized; a.oversold = a.oversold || p.oversold;
+        if(p.qty>0) a.venues.push(p.venue);
+      });
+      const rows = Object.values(agg).filter(p=>p.qty>0).map(p=>{
+        const pr = L.prices && L.prices[p.coin];
+        const lv = liveUsable(L) ? live[p.coin] : null;
+        const price = lv ? lv.price*usdFactor(L) : (pr && pr.p>0 ? cvL(pr.p, okCur(pr.cur) || legacyCur(L)) : p.lastPrice);
+        const value = p.qty*price;
+        return {...p, avg:p.cost/p.qty, price, isLive: !!lv, mkt: live[p.coin] || null, priceSet: !!lv || !!(pr && pr.p>0), priceAt: pr ? pr.at : 0, value, unreal:value-p.cost};
+      }).sort((a,b)=>b.value-a.value);
+      const total = rows.reduce((s,r)=>s+r.value,0);
+      const cost = rows.reduce((s,r)=>s+r.cost,0);
+      rows.forEach(r=> r.share = total>0 ? r.value/total*100 : 0);
+      return {rows, total, cost, realized, income};
+    };
+    const snaps = lastSnap ? {} : null; let si = 0;
     for(const t of all){
+      if(snaps) while(si < snapDates.length && t.date > snapDates[si]) snaps[snapDates[si++]] = summarize();
       const tc = txCur(t, L); const isSell = t.type==="sell";
       const fee = t.type==="transfer" ? (t.fee||0) : (isSell ? cvL(t.fee||0, tc) : cvU(t.fee||0, tc));
       const price = t.type==="transfer" ? 0 : (isSell ? cvL(t.price||0, tc) : cvU(t.price||0, tc));
       if((t.type==="buy"||t.type==="sell"||t.type==="income") && t.price>0) lastP[t.coin] = cvL(t.price, tc);
       if(t.type==="buy"){ const p = P(t.coin,t.venue); p.qty += t.qty; p.cost += t.qty*price + fee; }
       else if(t.type==="income"){ const p = P(t.coin,t.venue); p.qty += t.qty; p.cost += t.qty*price; p.income += t.qty*price;
-        if(t.qty*price>0) events.push({id:"ci:"+t.id, src:"coin", type:"income", date:t.date, title:t.coin+" রিওয়ার্ড বা আয়", sub:vname(t.venue), qty:t.qty, proceeds:t.qty*price, cost:0, pl:t.qty*price}); }
+        if(!lite && t.qty*price>0) events.push({id:"ci:"+t.id, src:"coin", type:"income", date:t.date, title:t.coin+" রিওয়ার্ড বা আয়", sub:vname(t.venue), qty:t.qty, proceeds:t.qty*price, cost:0, pl:t.qty*price}); }
       else if(t.type==="sell"){ const p = P(t.coin,t.venue); const {moved, avg} = out(p, t.qty); const pl = moved*price - fee - avg*moved; p.realized += pl;
-        events.push({id:"tx:"+t.id, src:"coin", type:"sell", date:t.date, title:t.coin+" বিক্রি", sub:vname(t.venue)+" · "+qtyFmt(moved)+" "+t.coin, qty:moved, proceeds:moved*price - fee, cost:avg*moved, pl}); }
+        if(!lite) events.push({id:"tx:"+t.id, src:"coin", type:"sell", date:t.date, title:t.coin+" বিক্রি", sub:vname(t.venue)+" · "+qtyFmt(moved)+" "+t.coin, qty:moved, proceeds:moved*price - fee, cost:avg*moved, pl}); }
       else if(t.type==="transfer"){
         const a = P(t.coin,t.venue), b = P(t.coin,t.toVenue);
         const {moved, avg} = out(a, t.qty);
         b.qty += Math.max(0, moved - fee); b.cost += avg*moved;
       }
     }
-    const inc = (p)=> vsel==null || p.vk===vsel;
-    const agg = {}; let realized = 0, income = 0;
-    Object.values(pos).filter(inc).forEach(p=>{
-      realized += p.realized; income += p.income;
-      const a = agg[p.coin] || (agg[p.coin] = {coin:p.coin,qty:0,cost:0,realized:0,lastPrice:lastP[p.coin]||0,oversold:false,venues:[]});
-      a.qty += p.qty; a.cost += p.cost; a.realized += p.realized; a.oversold = a.oversold || p.oversold;
-      if(p.qty>0) a.venues.push(p.venue);
-    });
-    const rows = Object.values(agg).filter(p=>p.qty>0).map(p=>{
-      const pr = L.prices && L.prices[p.coin];
-      const lv = liveUsable(L) ? live[p.coin] : null;
-      const price = lv ? lv.price*usdFactor(L) : (pr && pr.p>0 ? cvL(pr.p, okCur(pr.cur) || legacyCur(L)) : p.lastPrice);
-      const value = p.qty*price;
-      return {...p, avg:p.cost/p.qty, price, isLive: !!lv, mkt: live[p.coin] || null, priceSet: !!lv || !!(pr && pr.p>0), priceAt: pr ? pr.at : 0, value, unreal:value-p.cost};
-    }).sort((a,b)=>b.value-a.value);
-    const total = rows.reduce((s,r)=>s+r.value,0);
-    const cost = rows.reduce((s,r)=>s+r.cost,0);
-    rows.forEach(r=> r.share = total>0 ? r.value/total*100 : 0);
+    if(snaps){ while(si < snapDates.length) snaps[snapDates[si++]] = summarize(); return {snaps, missing:[...missing]}; }
+    const {rows, total, cost, realized, income} = summarize();
     const sorted = vsel==null ? all : all.filter(t=>vkey(t.venue)===vsel || (t.type==="transfer" && vkey(t.toVenue)===vsel));
     return {rows,total,cost,unreal:total-cost,realized,income,sorted,missing:[...missing],events};
   }
@@ -5034,10 +5081,15 @@ body.vw-no-cash.vw-no-debts.vw-no-notes :is(#tab-cash, .dock-btn[data-view="cash
 
   const TYPE_LABEL = {buy:"কেনা", sell:"বিক্রি", transfer:"ট্রান্সফার", income:"আয়"};
   const TYPE_PILL = {buy:"buy", sell:"sell", transfer:"xfer", income:"income"};
+  // a long list of coin trades shows the newest ones first and more on request: drawing thousands of rows
+  // on every price update made the whole app stall
+  const TX_PAGE = 200; let txShow = TX_PAGE, txFilterSig = "";
   function renderTx(R, demo){
     const tb = $("tx-body"); tb.replaceChildren();
     const tf = $("tx-type-f").value; const cf = $("tx-coin-f").value.trim().toUpperCase();
-    const list = [...R.sorted].reverse().filter(t=>(!tf || t.type===tf) && (!cf || t.coin.includes(cf)));
+    if(tf+"|"+cf !== txFilterSig){ txFilterSig = tf+"|"+cf; txShow = TX_PAGE; }
+    const listAll = [...R.sorted].reverse().filter(t=>(!tf || t.type===tf) && (!cf || t.coin.includes(cf)));
+    const list = listAll.slice(0, txShow);
     if(!list.length){ tb.append(el("tr",null, el("td",{colspan:"8",class:"empty"}, R.sorted.length ? "এই ছাঁকনিতে কোনো লেনদেন নেই।" : "কোনো লেনদেন নেই। ডান পাশের ফর্মে প্রথম লেনদেন যোগ করুন।"))); return; }
     for(const t of list){
       const fee = t.fee||0; const xfer = t.type==="transfer";
@@ -5062,6 +5114,12 @@ body.vw-no-cash.vw-no-debts.vw-no-notes :is(#tab-cash, .dock-btn[data-view="cash
         xfer ? el("td",{class:"muted"},"নেই") : el("td",null,moneyCur(t.price||0, txCur(t, current()))),
         xfer ? el("td",null, qtyFmt(fee)+" "+t.coin) : el("td",null,moneyCur(fee, txCur(t, current()))),
         xfer ? el("td",{class:"muted"},"নেই") : el("td",null,moneyCur(total, txCur(t, current()))), act));
+    }
+    if(listAll.length > list.length){
+      const more = Math.min(listAll.length - list.length, TX_PAGE*5);
+      tb.append(el("tr",{class:"tx-more"}, el("td",{colspan:"8",class:"empty"},
+        el("button",{class:"btn ghost sm",type:"button",onclick:()=>{ txShow += TX_PAGE*5; render(); }}, "আরও "+bn(more)+"টি লেনদেন দেখুন"),
+        el("span",{class:"muted",text:" মোট "+bn(listAll.length)+"টির মধ্যে "+bn(list.length)+"টি দেখানো হচ্ছে"}))));
     }
   }
   $("tx-type-f").addEventListener("change", render);
@@ -5128,9 +5186,10 @@ body.vw-no-cash.vw-no-debts.vw-no-notes :is(#tab-cash, .dock-btn[data-view="cash
       rc.setAttribute("width", String(Math.max(0, w - (x + w < 99.9 ? 0.4 : 0)))); rc.style.fill = colorFor(i);
       svg.append(rc); x += w;
       const sw = el("i"); sw.style.background = colorFor(i);
-      lg.append(el("div",null, sw, el("span",{text:r.coin}), el("span",{class:"num",text:nf(1).format(r.share)+"%"})));
+      lg.append(el("div",null, sw, coinLogo(r.coin, null, null, true), el("span",{text:r.coin}), el("span",{class:"num",text:nf(1).format(r.share)+"%"})));
     });
     if(!R.rows.length) lg.append(el("span",{class:"muted",text:"এখনও কোনো কয়েন নেই"}));
+    const sub = $("alloc-sub"); if(sub) sub.textContent = R.rows.length ? bn(R.rows.length)+"টি কয়েন" : "";
   }
 
   // ---------- value over time (CoinGecko history x your holdings on each day) ----------
@@ -5227,10 +5286,13 @@ body.vw-no-cash.vw-no-debts.vw-no-notes :is(#tab-cash, .dock-btn[data-view="cash
     }
     chartMsg(null);
     const n = 120, step = (win.t1-win.t0)/(n-1);
-    const byDate = {}, assetDay = {}; const pts = [];
+    const assetDay = {}; const pts = [];
+    // the coins held at the end of each charted day, from one pass over the trades
+    const days = []; for(let i=0;i<n;i++) days.push(localDate(win.t0 + i*step));
+    const snaps = cryptoOn ? compute(L, pVenue, true, [...new Set(days)].sort()).snaps : {};
     for(let i=0;i<n;i++){
       const t = win.t0 + i*step; const d = localDate(t);
-      const R = byDate[d] || (byDate[d] = compute({...L, tx: L.tx.filter(x=>x.date<=d)}, pVenue));
+      const R = snaps[d] || {rows:[], cost:0};
       let v = 0, c = 0;
       if(cryptoOn){
         // the last point is today: use the live price, so the line ends exactly at the figure shown above
@@ -6491,6 +6553,9 @@ body.vw-no-cash.vw-no-debts.vw-no-notes :is(#tab-cash, .dock-btn[data-view="cash
     in:  [["salary","বেতন"],["business","ব্যবসা"],["rent_in","ভাড়া থেকে আয়"],["side","বাড়তি কাজ"],["gift_in","উপহার বা সহায়তা"],["invest_in","বিনিয়োগের লাভ"],["other_in","অন্যান্য আয়"]]
   };
   const CASH_CAT_NAME = Object.fromEntries([...CASH_CATS.out, ...CASH_CATS.in]);
+  const CAT_ICON = {bazar:"basket", food:"food", travel:"bus", rent:"home", bills:"bolt", health:"heart", edu:"cap", family:"users", shopping:"bag",
+    loanpay:"percent", gift_out:"gift", other_out:"tag", salary:"briefcase", business:"store", rent_in:"key", side:"spark", gift_in:"gift", invest_in:"trend", other_in:"coins"};
+  function catAvatar(cat, type, icon){ const a = el("span",{class:"cat-av"+(type==="in" ? " in" : ""),"aria-hidden":"true"}); a.append(svgIcon(icon || CAT_ICON[cat] || "tag")); return a; }
   // the open খাতা (book) is remembered per device; "b1" is the first, always-present book
   let CASH_BOOK = (()=>{ try{ return localStorage.getItem("tk-book") || "b1"; }catch(_){ return "b1"; } })();
   const CASH_CUR = "BDT", CASH_MAX_BYTES = 240000, TRASH_DAYS = 30;
@@ -6788,7 +6853,7 @@ body.vw-no-cash.vw-no-debts.vw-no-notes :is(#tab-cash, .dock-btn[data-view="cash
     const days = Object.keys(byDay).sort().reverse();
     const carryCard = carry > 0 ? el("ul",{class:"cash-list"},
       el("li",{class:"cash-row cash-auto"},
-        el("span",{class:"cash-t"},
+        el("span",{class:"cash-t"}, catAvatar("", "in", "wallet"),
           el("b",null, "আগের মাসের অবশিষ্ট টাকা", el("span",{class:"cash-auto-tag",text:"অটো যোগ"})),
           el("small",{text:(cashCarrySrc ? monthLabel(cashCarrySrc) : monthLabel(shiftMonth(cashMonth,-1)))+"-এর অবশিষ্ট টাকা এই মাসের আয়ে যোগ হয়েছে"})),
         el("span",{class:"cash-amt up", text:"+"+moneyCur(carry, CASH_CUR)}),
@@ -6818,7 +6883,7 @@ body.vw-no-cash.vw-no-debts.vw-no-notes :is(#tab-cash, .dock-btn[data-view="cash
             (e.photos||[]).some(ph=>ph && ph.id) ? {icon:"eye", text:"ছবি দেখুন", fn:()=>openPhotoView(e.photos, null, title, null)} : null,
             {icon:"trash", text:"মুছুন", danger:true, fn:()=>deleteCash(e)}]);
           const chip = rcChip(e.photos, title, (ph)=>cashWrite(e.date.slice(0,7), (doc)=>{ const x = doc.entries.find(y=>y && y.id===e.id); if(x) x.photos = (x.photos||[]).filter(q=>q && q.id!==ph.id); }));
-          return el("li",{class:"cash-row"+(cashEditing && cashEditing.id===e.id ? " editing" : "")}, el("span",{class:"cash-t"}, el("b",{text:title}), meta ? el("small",{text:meta}) : null), chip, amt, act);
+          return el("li",{class:"cash-row"+(cashEditing && cashEditing.id===e.id ? " editing" : "")}, el("span",{class:"cash-t"}, catAvatar(e.cat, e.type), el("b",{text:title}), meta ? el("small",{text:meta}) : null), chip, amt, act);
         })));
     });
     if(per==="all" && days.length > shownDays.length) dayEls.push(el("p",{class:"help",text:"সবচেয়ে নতুন "+bn(shownDays.length)+" দিন দেখানো হচ্ছে। আগের হিসাব দেখতে মাস বেছে নিন বা খুঁজুন।"}));
@@ -7803,7 +7868,9 @@ body.vw-no-cash.vw-no-debts.vw-no-notes :is(#tab-cash, .dock-btn[data-view="cash
     try{ await Promise.all([document.fonts.load("12px Kalpurush"), document.fonts.load("12px Kalpurush", "টাকা ৳০১২")]); }catch(_){}
     const PAPER = {a4:[595.28,841.89], letter:[612,792], legal:[612,1008], a5:[419.53,595.28]};
     let [W,H] = PAPER[o.paper] || PAPER.a4; if(o.orient==="landscape") [W,H] = [H,W];
-    const S = preview ? 1.25 : 2.2, M = ({narrow:26, normal:40, wide:58})[o.margin] || 40, FS = ({sm:0.9, md:1, lg:1.13})[o.size] || 1;
+    // pages are drawn at about 216 dpi (sharp when zoomed or printed); a phone with little memory keeps about 160 dpi,
+    // since every page stays in memory until the page numbers are written
+    const S = preview ? 1.25 : ((+navigator.deviceMemory || 8) >= 4 ? 3 : 2.2), M = ({narrow:26, normal:40, wide:58})[o.margin] || 40, FS = ({sm:0.9, md:1, lg:1.13})[o.size] || 1;
     const T = Object.assign({ink:"#0f172a", ink2:"#334155", muted:"#64748b", rule:"#e2e8f0", zebra:"#f8fafc", card:"#f8fafc"}, PDF_THEMES[o.theme] || PDF_THEMES.emerald);
     const mono = o.theme==="mono"; T.gain = mono ? "#111827" : "#047857"; T.loss = mono ? "#111827" : "#be123c";
     const SER = mono ? ["#111827","#4b5563","#9ca3af","#d1d5db","#6b7280","#374151"] : [T.a, T.a2, T.a3, "#f59e0b", "#10b981", "#ef4444", "#8b5cf6", "#06b6d4", "#84cc16", "#f97316"];
