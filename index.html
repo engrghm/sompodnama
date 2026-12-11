@@ -2091,6 +2091,11 @@ p, .help, .x-empty, .muted.sm { text-wrap: pretty; }
 .msg-box { display: grid; gap: var(--space-xs); padding: var(--space-sm); margin: var(--space-xs) 0; border-radius: 14px; background: var(--color-tint); border: 1px solid var(--color-rule); min-width: 0; }
 .msg-box textarea, .x-card textarea.msg-ta { width: 100%; min-height: 8.5rem; resize: vertical; font: inherit; line-height: 1.6; padding: var(--space-xs) var(--space-sm); border-radius: 10px; border: 1px solid var(--color-rule); background: var(--color-paper); color: var(--color-ink); }
 a.btn { text-decoration: none; }
+.msg-when { display: grid; gap: var(--space-xs); padding-top: var(--space-sm); border-top: var(--rule-hair, 1px) dashed var(--color-rule); }
+.msg-when-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.5rem), 1fr)); gap: var(--space-xs) var(--space-sm); align-items: end; }
+.msg-when-on { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-xs) var(--space-sm); margin: 0; font-size: var(--text-sm); color: var(--color-accent-deep); }
+.debt-n .debt-rem { color: var(--color-accent-deep); }
+.debt-n .debt-rem.now { color: var(--color-loss); font-weight: 700; }
 .autocat { display: block; margin-top: 4px; font-size: var(--text-xs); color: var(--color-accent-deep); }
 .act-nav { display: flex; align-items: center; justify-content: space-between; gap: var(--space-sm); }
 /* a month stays a small square block on a wide screen too */
@@ -7245,6 +7250,110 @@ a.btn { text-decoration: none; }
     try{ await navigator.clipboard.writeText(t); return true; }
     catch(_){ try{ const a = el("textarea",{style:"position:fixed;opacity:0;top:0;left:0"}); a.value = t; document.body.append(a); a.select(); const ok = document.execCommand("copy"); a.remove(); return !!ok; }catch(__){ return false; } }
   }
+  // ---- তাগাদার সময়: a day and time kept on the person ({at:"YYYY-MM-DDTHH:MM", via:"sms"|"wa", done}).
+  // When it comes: an item in the bell, a message on screen if the app is open, and in the phone app a phone
+  // notification even when the app is closed. One tap opens SMS or WhatsApp with the reminder written; the
+  // person presses Send. Nothing is sent by the app itself. ----
+  function remindOf(p){ const r = p && p.remind; return r && typeof r==="object" && /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(String(r.at||"")) ? r : null; }
+  const remindMs = (r)=> new Date(r.at+":00").getTime();
+  const remindLabel = (r)=> fmtDate(r.at.slice(0,10))+", "+bnTimeStr(r.at.slice(11,16));
+  const viaName = (v)=> v==="wa" ? "হোয়াটসঅ্যাপ" : "SMS";
+  // an open reminder: set, not yet opened, and the person still owes money
+  function remindOpen(p){ const r = remindOf(p); return r && !r.done && personBal(p)>0 ? r : null; }
+  function debtMsgUrl(p, via, text){ return via==="wa" ? "https://wa.me/"+phoneWa(p.phone)+"?text="+encodeURIComponent(text) : "sms:"+phoneDial(p.phone)+"?body="+encodeURIComponent(text); }
+  // the phone app hands sms: and wa.me to the phone (Capacitor opens them outside); the website opens WhatsApp in a new tab
+  function openOut(url){ if(isNativeApp() || !/^https?:/.test(url)) location.href = url; else window.open(url, "_blank", "noopener"); }
+  function setRemind(p, at, via){
+    const pid = p.id; let ok = true;
+    if(cashDemo() && !isLocalMode){ const x = DEMO_DEBTS.people.find(y=>y.id===pid); if(x){ if(at) x.remind = {at, via}; else delete x.remind; } renderDebts(); return Promise.resolve(true); }
+    return debtsWrite((doc)=>{ const x = doc.people.find(y=>y && y.id===pid); if(!x){ ok = false; return; } if(at) x.remind = {at, via}; else delete x.remind; }).then(r=> r!==false && ok);
+  }
+  // opened from the bell, the on-screen message or the phone notification: show the message, open SMS / WhatsApp, mark it done
+  function openReminder(pid, launch){
+    const p = (debtsData().people||[]).find(y=>y && y.id===pid); if(!p){ toast("এই হিসাবটা পাওয়া গেল না"); return; }
+    const r = remindOf(p);
+    if(view!=="cash") setView("cash"); if(cashMode!=="debts") setCashMode("debts");
+    debtOpen.add(p.id); debtMsgOpen = {pid:p.id, kind: personBal(p)>0 ? "remind" : "txn", text:null}; renderDebts();
+    setTimeout(()=>{ const t = document.querySelector("#debt-b-"+p.id+" .msg-box textarea"); if(t) t.scrollIntoView({block:"center", behavior:smoothB()}); }, 60);
+    if(r && !r.done && !viewOnly){ const at = r.at;
+      if(!(cashDemo() && !isLocalMode)) debtsWrite((doc)=>{ const x = doc.people.find(y=>y && y.id===pid); if(x && x.remind && x.remind.at===at) x.remind.done = Date.now(); }); }
+    if(launch && r && personBal(p)>0) openOut(debtMsgUrl(p, r.via, debtMsgText(p, "remind")));
+  }
+  // while the app is open: a message on screen when a reminder's time comes (once per reminder and session)
+  const remindShown = new Set();
+  function checkReminders(){
+    if(viewOnly || document.hidden) return;
+    const now = Date.now(); let hit = false;
+    (debtsData().people||[]).forEach(p=>{ if(!p) return; const r = remindOpen(p); if(!r) return; const k = p.id+"|"+r.at; if(remindShown.has(k) || remindMs(r) > now) return;
+      remindShown.add(k); hit = true; toast(p.name+"-কে তাগাদা দেওয়ার সময় হয়েছে", {text: viaName(r.via)+"-এ পাঠান", fn:()=>openReminder(p.id, true)}); });
+    // the card's line and the bell change with it
+    if(hit){ renderDebts(); bellRefresh(); }
+  }
+  setInterval(checkReminders, 20000); document.addEventListener("visibilitychange", ()=>{ if(!document.hidden) setTimeout(checkReminders, 800); });
+  // ---- phone notifications (phone app only): what is on the list here is what the phone has waiting ----
+  function nativeLN(){ const C = window.Capacitor; return isNativeApp() && C.Plugins && C.Plugins.LocalNotifications ? C.Plugins.LocalNotifications : null; }
+  function remindNid(book, pid){ let h = 7; const k = book+"|"+pid; for(let i=0;i<k.length;i++) h = (h*31 + k.charCodeAt(i)) >>> 0; return 1000000000 + (h % 1000000000); }
+  var remindSig = "", remindSyncTm = 0;
+  function scheduleRemindSync(){ if(!nativeLN()) return; clearTimeout(remindSyncTm); remindSyncTm = setTimeout(syncRemindNotifs, 600); }
+  async function syncRemindNotifs(){
+    const LN = nativeLN(); if(!LN || !debtsLoaded) return;
+    const now = Date.now(), book = CASH_BOOK, want = [];
+    if(!viewOnly) (debtsData().people||[]).forEach(p=>{ if(!p || typeof p.name!=="string") return; const r = remindOpen(p); if(!r) return; const at = remindMs(r); if(!(at > now)) return;
+      want.push({id: remindNid(book, p.id), title: p.name+"-কে তাগাদা দেওয়ার সময়", body: "পাবো "+moneyCur(personBal(p), CASH_CUR)+" · চাপলে "+viaName(r.via)+" খুলবে, বার্তা লেখা থাকবে",
+        schedule: {at: new Date(at), allowWhileIdle: true}, isExactNotification: false, extra: {tk:"remind", book, pid: p.id, at: r.at}}); });
+    const sig = book+"#"+want.map(n=>n.id+"@"+n.extra.at+n.body).join(",");
+    if(sig===remindSig) return;
+    try{
+      if(want.length){ let perm = await LN.checkPermissions(); if(perm.display!=="granted") return; }
+      const pend = await LN.getPending();
+      const old = ((pend && pend.notifications) || []).filter(n=> n.extra ? (n.extra.tk==="remind" && n.extra.book===book) : n.id >= 1000000000);
+      if(old.length) await LN.cancel({notifications: old.map(n=>({id:n.id}))});
+      if(want.length) await LN.schedule({notifications: want});
+      remindSig = sig;
+    }catch(_){}
+  }
+  // a tap on the phone notification opens the app here (also after a cold start: the plugin keeps the tap until it is heard)
+  var remindTap = null;
+  function remindTapGo(tries){
+    const x = remindTap; if(!x) return;
+    if(!debtsLoaded || x.book!==CASH_BOOK || !(debtsData().people||[]).some(y=>y && y.id===x.pid)){ if(tries < 40) setTimeout(()=>remindTapGo(tries+1), 500); else { remindTap = null; toast("তাগাদার হিসাবটা খোলা যায়নি; পাওনা-দেনায় নাম খুঁজে বার্তা পাঠান"); } return; }
+    remindTap = null; openReminder(x.pid, true);
+  }
+  try{ const LN0 = nativeLN(); if(LN0) LN0.addListener("localNotificationActionPerformed", (a)=>{ const x = a && a.notification && a.notification.extra; if(x && x.tk==="remind"){ remindTap = x; remindTapGo(0); } }); }catch(_){}
+  // asked when a time is saved (a person's own tap), not before
+  async function remindAskPerm(){
+    const LN = nativeLN(); if(!LN) return true;
+    try{ let p = await LN.checkPermissions(); if(p.display!=="granted") p = await LN.requestPermissions(); return p.display==="granted"; }catch(_){ return false; }
+  }
+  function remindBox(p){
+    const r = remindOpen(p), D = new Date(Date.now()+864e5), pd = personDue(p);
+    const ymd = (d)=> d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+    // a first suggestion: the return date if it is still ahead, else tomorrow, at 10 in the morning
+    const at0 = r ? r.at : ((pd && pd > todayStr() ? pd : ymd(D)) + "T10:00");
+    const day = xinput({type:"date", value: at0.slice(0,10), min: todayStr(), "aria-label":"তাগাদার দিন"}), tm = xinput({type:"time", value: at0.slice(11,16), "aria-label":"তাগাদার সময়"});
+    const via = xselect([["sms","SMS"],["wa","হোয়াটসঅ্যাপ"]], r ? r.via : (uiPrefs().remindvia==="wa" ? "wa" : "sms"));
+    const err = el("p",{class:"err",role:"alert"});
+    const save = async ()=>{
+      err.textContent = "";
+      const at = day.value+"T"+tm.value;
+      if(!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(at)){ err.textContent = "দিন আর সময় দুটোই বেছে নিন।"; return; }
+      if(remindMs({at}) < Date.now()+60000){ err.textContent = "সামনের কোনো সময় বেছে নিন।"; tm.focus(); return; }
+      if(via.value==="wa" !== (uiPrefs().remindvia==="wa")) setUiPref("remindvia", via.value==="wa" ? "wa" : false);
+      const phoneOk = await remindAskPerm();
+      const ok = await setRemind(p, at, via.value); if(!ok) return;
+      toast(p.name+"-কে তাগাদার কথা মনে করাবে: "+remindLabel({at})+", "+viaName(via.value)+(phoneOk ? "" : " · ফোনের নোটিফিকেশন বন্ধ, অ্যাপ খুললে দেখাবে"));
+    };
+    // the Bangla date and time display wraps each input once it sits in its field
+    const whenRow = el("div",{class:"msg-when-row"}, xfld("কোন দিন", day), xfld("কখন", tm), xfld("কীভাবে পাঠাবেন", via), el("button",{class:"btn sm",type:"button",onclick:save}, r ? "সময় বদলান" : "সময় রাখুন"));
+    enhanceBnPicker(day); enhanceBnPicker(tm);
+    return el("div",{class:"msg-when"},
+      el("b",{text:"পরে মনে করিয়ে দিন"}),
+      el("p",{class:"help", text: isNativeApp() ? "বেছে নেওয়া সময়ে ফোনে নোটিফিকেশন আসবে, অ্যাপ বন্ধ থাকলেও। চাপলে "+(via.value==="wa" ? "হোয়াটসঅ্যাপ" : "SMS")+" খুলবে, বার্তা লেখা থাকবে; আপনি শুধু পাঠান চাপবেন। কয়েক মিনিট দেরি হতে পারে।" : "বেছে নেওয়া সময়ে নোটিফিকেশন (ঘণ্টা) আর পর্দায় বার্তা আসবে, অ্যাপ খোলা থাকলে। ফোনের অ্যাপে অ্যাপ বন্ধ থাকলেও ফোনে নোটিফিকেশন আসে। চাপলে SMS বা হোয়াটসঅ্যাপ খুলবে, বার্তা লেখা থাকবে।"}),
+      whenRow,
+      err,
+      r ? el("p",{class:"msg-when-on"}, svgIcon("bell"), el("span",{text:"ঠিক করা আছে: "+remindLabel(r)+", "+viaName(r.via)}),
+        el("button",{class:"btn ghost sm",type:"button",onclick:()=>{ setRemind(p, "", "").then(ok=>{ if(ok) toast("তাগাদার সময় বাতিল হলো"); }); }}, "বাতিল করুন")) : null);
+  }
   function debtMsgBox(p){
     const b = personBal(p), kinds = b>0 ? [["remind","ফেরতের তাগাদা"],["txn","শেষ লেনদেনের খবর"]] : [["txn","শেষ লেনদেনের খবর"]];
     const st = debtMsgOpen; if(!kinds.some(k=>k[0]===st.kind)){ st.kind = kinds[0][0]; st.text = null; }
@@ -7253,6 +7362,7 @@ a.btn { text-decoration: none; }
     const sms = el("a",{class:"btn sm", href:"#"}, svgIcon("chat"), "SMS-এ পাঠান"), wapp = el("a",{class:"btn ghost sm", href:"#", target:"_blank", rel:"noopener"}, "হোয়াটসঅ্যাপ");
     const sync = ()=>{ sms.href = "sms:"+dial+"?body="+encodeURIComponent(body()); wapp.href = "https://wa.me/"+wa+"?text="+encodeURIComponent(body()); };
     ta.addEventListener("input", ()=>{ st.text = ta.value; sync(); }); sync();
+    [sms, wapp].forEach(a=>a.addEventListener("click", (ev)=>{ if(isNativeApp()){ ev.preventDefault(); openOut(a.href); } }));
     return el("div",{class:"msg-box",role:"group","aria-label":p.name+"-কে বার্তা"},
       kinds.length>1 ? xtabs(kinds, st.kind, (k)=>{ st.kind = k; st.text = null; renderDebts(); }) : el("b",{text:kinds[0][1]}),
       ta,
@@ -7261,6 +7371,7 @@ a.btn { text-decoration: none; }
         navigator.share ? el("button",{class:"btn ghost sm",type:"button",onclick:async ()=>{ try{ await navigator.share({text: body()}); }catch(_){} }}, "অন্য অ্যাপে") : null,
         el("button",{class:"btn ghost sm",type:"button",onclick:async ()=>{ toast(await copyText(body()) ? "বার্তা কপি হয়েছে" : "কপি করা যায়নি"); }}, "কপি করুন"),
         dial ? el("a",{class:"btn ghost sm", href:"tel:"+dial}, "কল করুন") : null),
+      st.kind==="remind" && !viewOnly ? remindBox(p) : null,
       el("div",{class:"backup-row"},
         el("button",{class:"btn ghost sm",type:"button",onclick:()=>{ xState.more = "rules"; setCashMode("more"); }}, "বার্তার লেখা বদলান"),
         el("button",{class:"btn ghost sm",type:"button",onclick:()=>{ debtMsgOpen = null; renderDebts(); }}, "বন্ধ করুন")));
@@ -7273,6 +7384,7 @@ a.btn { text-decoration: none; }
     setTimeout(()=>{ const t = document.querySelector("#debt-b-"+p.id+" .msg-box textarea"); if(t) t.scrollIntoView({block:"center", behavior:smoothB()}); }, 60);
   }
   function renderDebts(){
+    scheduleRemindSync();
     const D = debtsData(), people = D.people.filter(p=>p && typeof p.name==="string");
     let get = 0, give = 0, nGet = 0, nGive = 0;
     people.forEach(p=>{ const b = personBal(p); if(b>0){ get += b; nGet++; } else if(b<0){ give += -b; nGive++; } });
@@ -7297,10 +7409,10 @@ a.btn { text-decoration: none; }
     const card = (p)=>{
       const b = personBal(p), isOpen = debtOpen.has(p.id), last = personLast(p);
       const meta = [String(p.phone||"").trim(), last ? "শেষ লেখা "+fmtDate(last) : ""].filter(Boolean).join(" · ");
-      const pd = personDue(p), di = pd ? dueInfo(pd) : null;
+      const pd = personDue(p), di = pd ? dueInfo(pd) : null, ro = remindOpen(p), roNow = ro && remindMs(ro) <= Date.now();
       const bodyId = "debt-b-"+p.id;
       const head = el("button",{class:"debt-h",type:"button","aria-expanded":String(isOpen),"aria-controls":bodyId,onclick:()=>{ if(debtOpen.has(p.id)) debtOpen.delete(p.id); else debtOpen.add(p.id); debtConfirm = null; renderDebts(); }},
-        el("span",{class:"debt-n"}, el("b",{text:p.name}), meta ? el("small",{text:meta}) : null, di ? el("small",{class:"debt-due"+(di.cls ? " "+di.cls : ""), text:di.text}) : null),
+        el("span",{class:"debt-n"}, el("b",{text:p.name}), meta ? el("small",{text:meta}) : null, di ? el("small",{class:"debt-due"+(di.cls ? " "+di.cls : ""), text:di.text}) : null, ro ? el("small",{class:"debt-rem"+(roNow ? " now" : ""), text: roNow ? "তাগাদা দেওয়ার সময় হয়েছে ("+viaName(ro.via)+")" : "তাগাদা: "+remindLabel(ro)+", "+viaName(ro.via)}) : null),
         el("span",{class:"debt-bal "+(b>0 ? "up" : b<0 ? "down" : ""), text:balText(b)}));
       const art = el("article",{class:"debt-p"+(b===0 ? " settled" : "")}, head);
       if(isOpen){
@@ -9409,6 +9521,9 @@ a.btn { text-decoration: none; }
     // পাওনা-দেনা: a return date that has come, or comes within two days
     try{ (debtsData().people||[]).forEach(p=>{ if(!p || typeof p.name!=="string") return; const due = personDue(p); if(!due) return; const n = dueDays(due); if(n>2) return; const b = personBal(p);
       out.push({id:"dd-"+p.id+"-"+due, ic: n<0 ? "⏰" : "📅", tone: n<=0 ? "down" : undefined, t: n<0 ? p.name+": ফেরতের তারিখ পার হয়েছে" : n===0 ? p.name+": আজ ফেরতের দিন" : p.name+": "+bn(n)+" দিন পর ফেরতের তারিখ", s:(b>0 ? "পাবো " : "দিবো ")+moneyCur(Math.abs(b), CASH_CUR)+" · "+fmtDate(due), when: now - (n<0 ? 20000 : 40000), go: bellGo("cash","debts",()=>{ debtOpen.add(p.id); renderDebts(); })}); }); }catch(_){}
+    // তাগাদার সময় এসেছে
+    try{ if(!viewOnly) (debtsData().people||[]).forEach(p=>{ if(!p || typeof p.name!=="string") return; const r = remindOpen(p); if(!r) return; const at = remindMs(r); if(at > now) return;
+      out.push({id:"rm-"+p.id+"-"+r.at, ic:"📨", tone:"down", t:p.name+"-কে তাগাদা দেওয়ার সময়", s:"পাবো "+moneyCur(personBal(p), CASH_CUR)+" · চাপলে "+viaName(r.via)+" খুলবে", when: at, go: ()=>openReminder(p.id, true)}); }); }catch(_){}
     // পাওনা-দেনা summary, once a day
     try{ const D = debtsData(); let get = 0, give = 0, nG = 0, nV = 0; (D.people||[]).forEach(p=>{ const b = personBal(p); if(b>0){ get += b; nG++; } else if(b<0){ give -= b; nV++; } });
       if(nG || nV) out.push({id:"db-"+t, ic:"🤝", t:"পাওনা-দেনার সারসংক্ষেপ", s:[nG ? "পাবো "+moneyCur(cr2(get), CASH_CUR)+" ("+bn(nG)+" জন)" : "", nV ? "দিবো "+moneyCur(cr2(give), CASH_CUR)+" ("+bn(nV)+" জন)" : ""].filter(Boolean).join(" · "), when:new Date(t+"T09:00:00").getTime(), go:bellGo("cash","debts")}); }catch(_){}

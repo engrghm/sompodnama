@@ -11,6 +11,10 @@
     "SystemBars": {
       "initialViewportFitValueHint": "cover"
     },
+    "LocalNotifications": {
+      "smallIcon": "ic_stat_tk",
+      "iconColor": "#0B7D5B"
+    },
     "FirebaseAuthentication": {
       "skipNativeAuth": true,
       "providers": [
