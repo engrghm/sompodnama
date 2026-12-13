@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- হোম স্ক্রিন উইজেট, ছোট মাপ (এক সারি বা সরু): এই মাসের অবশিষ্ট, পাশে আয় (+) আর ব্যয় (−) লেখার গোল বোতাম -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@android:id/background"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/tk_w_bg"
+    android:clipToOutline="true"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:paddingStart="12dp"
+    android:paddingTop="4dp"
+    android:paddingEnd="8dp"
+    android:paddingBottom="4dp">
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/tk_net_label"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:text="@string/tk_w_net"
+            android:textColor="@color/tk_w_muted"
+            android:textSize="10sp" />
+
+        <TextView
+            android:id="@+id/tk_net"
+            android:layout_width="match_parent"
+            android:layout_height="24dp"
+            android:autoSizeMaxTextSize="18sp"
+            android:autoSizeMinTextSize="10sp"
+            android:autoSizeStepGranularity="1sp"
+            android:autoSizeTextType="uniform"
+            android:gravity="center_vertical"
+            android:maxLines="1"
+            android:text="@string/tk_w_zero"
+            android:textColor="@color/tk_w_net"
+            android:textSize="18sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/tk_net_neg"
+            android:layout_width="match_parent"
+            android:layout_height="24dp"
+            android:autoSizeMaxTextSize="18sp"
+            android:autoSizeMinTextSize="10sp"
+            android:autoSizeStepGranularity="1sp"
+            android:autoSizeTextType="uniform"
+            android:gravity="center_vertical"
+            android:maxLines="1"
+            android:text="@string/tk_w_zero"
+            android:textColor="@color/tk_w_out"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            android:visibility="gone" />
+    </LinearLayout>
+
+        <TextView
+            android:id="@+id/tk_add_in"
+            android:layout_width="38dp"
+        android:layout_height="38dp"
+            android:layout_marginStart="6dp"
+            android:background="@drawable/tk_w_btn_in"
+            android:contentDescription="@string/tk_w_add_in_desc"
+            android:gravity="center"
+            android:maxLines="1"
+            android:textSize="20sp"
+            android:text="@string/tk_w_plus"
+            android:textColor="@color/tk_w_in"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/tk_add_out"
+            android:layout_width="38dp"
+        android:layout_height="38dp"
+            android:layout_marginStart="6dp"
+            android:background="@drawable/tk_w_btn_out"
+            android:contentDescription="@string/tk_w_add_out_desc"
+            android:gravity="center"
+            android:maxLines="1"
+            android:textSize="20sp"
+            android:text="@string/tk_w_minus"
+            android:textColor="@color/tk_w_out"
+            android:textStyle="bold" />
+</LinearLayout>

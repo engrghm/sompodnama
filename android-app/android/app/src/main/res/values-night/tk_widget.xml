@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- হোম স্ক্রিন উইজেট: ফোন অন্ধকার মোডে থাকলে এই রং -->
+<resources>
+    <color name="tk_w_bg">#101622</color>
+    <color name="tk_w_brand">#40D8A0</color>
+    <color name="tk_w_muted">#98A3AF</color>
+    <color name="tk_w_in">#40D8A0</color>
+    <color name="tk_w_out">#FB817F</color>
+    <color name="tk_w_net">#73B0EE</color>
+    <color name="tk_w_in_bg">#1B3437</color>
+    <color name="tk_w_out_bg">#352932</color>
+    <color name="tk_w_net_bg">#1C283A</color>
+    <color name="tk_w_ripple">#33FFFFFF</color>
+</resources>

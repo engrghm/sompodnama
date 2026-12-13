@@ -26,6 +26,19 @@
 
         </activity>
 
+        <!-- হোম স্ক্রিন উইজেট: এই মাসের আয়, ব্যয়, অবশিষ্ট আর আয়/ব্যয় লেখার বোতাম (TkWidgetProvider) -->
+        <receiver
+            android:name=".TkWidgetProvider"
+            android:exported="false"
+            android:label="@string/tk_w_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/tk_widget_info" />
+        </receiver>
+
         <provider
             android:name="androidx.core.content.FileProvider"
             android:authorities="${applicationId}.fileprovider"
@@ -43,6 +56,8 @@
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <uses-permission android:name="android.permission.CAMERA" />
+    <!-- the fingerprint lock (Android 9 and later): the phone's own fingerprint check; granted at install, no question asked -->
+    <uses-permission android:name="android.permission.USE_BIOMETRIC" />
     <!-- তাগাদার নোটিফিকেশন সাধারণ সময়ের অ্যালার্মে আসে (কয়েক মিনিট এদিক-ওদিক হতে পারে); নির্দিষ্ট-সময়ের অ্যালার্মের অনুমতি লাগে না -->
     <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" tools:node="remove" />
 </manifest>

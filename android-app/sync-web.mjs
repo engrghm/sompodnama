@@ -16,4 +16,8 @@ for (const file of ["index.html", "manifest.webmanifest", "sw.js"]) {
 if (existsSync(resolve(root, "icons"))) {
   cpSync(resolve(root, "icons"), resolve(www, "icons"), { recursive: true });
 }
+// Firebase's own code travels inside the app, so a signed-in person can open it with no internet
+if (existsSync(resolve(root, "vendor"))) {
+  cpSync(resolve(root, "vendor"), resolve(www, "vendor"), { recursive: true });
+}
 console.log("Synced web assets to", www);

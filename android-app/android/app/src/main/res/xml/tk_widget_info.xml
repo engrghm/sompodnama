@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- হোম স্ক্রিন উইজেটের পরিচয়: শুরুতে ৪×২ ঘর, ছোট করে ২×১ পর্যন্ত (তিন মাপের নকশা: TkWidgetProvider.draw);
+     নিজে থেকে বারবার হালনাগাদ নেই, অ্যাপ নতুন হিসাব পাঠালে আর মাঝরাতের পরে একবার আঁকা হয় -->
+<appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
+    android:description="@string/tk_w_desc"
+    android:initialLayout="@layout/tk_widget"
+    android:minWidth="250dp"
+    android:minHeight="110dp"
+    android:minResizeWidth="110dp"
+    android:minResizeHeight="50dp"
+    android:previewLayout="@layout/tk_widget"
+    android:previewImage="@mipmap/ic_launcher"
+    android:resizeMode="horizontal|vertical"
+    android:targetCellWidth="4"
+    android:targetCellHeight="2"
+    android:updatePeriodMillis="0"
+    android:widgetCategory="home_screen" />

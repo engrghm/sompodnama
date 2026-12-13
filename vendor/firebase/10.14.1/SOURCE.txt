@@ -1,0 +1,15 @@
+Firebase JavaScript SDK 10.14.1 (Apache License 2.0, Google LLC), the same three files the app used to
+load from https://www.gstatic.com/firebasejs/10.14.1/ on every start. They are kept here so a signed-in
+person can open the app with no internet.
+
+Only change: in firebase-auth.js and firebase-firestore.js the import of
+"https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js" points to "./firebase-app.js" instead, so all
+three load from this folder. firebase-app.js is unchanged.
+
+SHA-256 of the files as downloaded from gstatic.com on 2026-12-12:
+19f05d67deadb1a1fba077c18611c3c9b2fdd5b4ebbd0a5e391498925ebae23e  firebase-app.js
+b51687c5729f9516e2e65cf3b4735a5a4d4bc707c7754221cc53cb9fd799c21a  firebase-auth.js
+39bd17897082983e072d4b99caa2ca2f2fbf9eac644bc613ff93cf59a9646b46  firebase-firestore.js
+
+To move to another version: download the three files of that version into a new folder named after it,
+make the same one-line change, and change FB_VER in index.html.

@@ -1,0 +1,3 @@
+# The Firebase files in vendor/ are kept byte for byte as downloaded (their sha256 is in vendor/firebase/*/SOURCE.txt),
+# so git must not change their line endings.
+vendor/** -text

@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- হোম স্ক্রিন উইজেট: রং (অ্যাপের হোম পাতার মতো: আয় সবুজ, ব্যয় লাল, অবশিষ্ট নীল), মাপ আর লেখা -->
+<resources>
+    <color name="tk_w_bg">#FFFFFF</color>
+    <color name="tk_w_brand">#00734E</color>
+    <color name="tk_w_muted">#555F6B</color>
+    <color name="tk_w_in">#006B44</color>
+    <color name="tk_w_out">#B7262E</color>
+    <color name="tk_w_net">#116BB5</color>
+    <color name="tk_w_in_bg">#E6F0EB</color>
+    <color name="tk_w_out_bg">#FBEAE9</color>
+    <color name="tk_w_net_bg">#EDF3FA</color>
+    <color name="tk_w_ripple">#26000000</color>
+
+    <dimen name="tk_w_radius">20dp</dimen>
+
+    <string name="tk_w_label">এই মাসের হিসাব</string>
+    <string name="tk_w_desc">এই মাসের আয়, ব্যয় আর অবশিষ্ট; এক চাপে আয় বা ব্যয় লেখা</string>
+    <string name="tk_w_this_month">এই মাস</string>
+    <string name="tk_w_in">আয়</string>
+    <string name="tk_w_out">ব্যয়</string>
+    <string name="tk_w_net">অবশিষ্ট</string>
+    <string name="tk_w_net_of">অবশিষ্ট · %1$s</string>
+    <string name="tk_w_zero">৳০</string>
+    <string name="tk_w_dash">—</string>
+    <string name="tk_w_hidden">৳ ••••</string>
+    <string name="tk_w_add_in">+ আয়</string>
+    <string name="tk_w_add_out">− ব্যয়</string>
+    <string name="tk_w_plus">+</string>
+    <string name="tk_w_minus">−</string>
+    <string name="tk_w_add_in_desc">আয় লিখুন</string>
+    <string name="tk_w_add_out_desc">ব্যয় লিখুন</string>
+    <string name="tk_w_today">আজ খরচ %1$s</string>
+    <string name="tk_w_open">খাতা খুললে এখানে এই মাসের হিসাব আসবে</string>
+    <string name="tk_w_new_month">নতুন মাস: খাতা খুললে এই মাসের হিসাব আসবে</string>
+    <string name="tk_w_hid_pin">পিন লক চালু, তাই অঙ্ক লুকানো</string>
+    <string name="tk_w_hid_privacy">প্রাইভেসি মোড চালু, তাই অঙ্ক লুকানো</string>
+</resources>

@@ -611,6 +611,8 @@ form { display: grid; gap: var(--space-md); }
 .month-sw .btn.icon { border-radius: var(--radius-pill); }
 .seg input#c-in:checked + span { color: var(--color-gain); } .seg input#c-out:checked + span { color: var(--color-loss); }
 .cash-form { max-width: 720px; }
+/* "কপি করুন" fills the long form: this line says so until the copy is written or put away */
+.cash-copy-note { grid-column: 1 / -1; margin: 0; padding: 8px var(--space-sm); border-radius: var(--radius-inner); background: var(--surface); box-shadow: inset 3px 0 0 var(--color-gain), 0 0 0 1px var(--color-rule); font-size: var(--text-sm); color: var(--color-ink-2); }
 .cash-days { display: grid; gap: var(--space-lg); }
 .cash-day { display: grid; gap: var(--space-2xs); }
 .cash-day-h { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-sm); flex-wrap: wrap; padding-bottom: var(--space-2xs); border-bottom: var(--rule-hair) solid var(--color-rule); font-size: var(--text-sm); color: var(--color-ink-2); }
@@ -834,7 +836,7 @@ textarea.x-ta:focus { outline-color: var(--color-focus); }
 /* privacy mode: every money figure blurred until the setting is off */
 body.privacy .v, body.privacy .big, body.privacy .cash-amt, body.privacy .debt-bal, body.privacy .debt-amt, body.privacy .mix-it b, body.privacy .perf-val, body.privacy td, body.privacy .x-money, body.privacy .chart-y, body.privacy .quick-chip small { filter: blur(7px); }
 /* PIN lock */
-.pin-lock { position: fixed; inset: 0; z-index: calc(var(--z-toast) + 10); display: grid; place-items: center; padding: var(--space-lg); background: var(--color-paper); background-image: var(--grain); }
+.pin-lock { position: fixed; inset: 0; z-index: calc(var(--z-toast) + 10); display: grid; place-items: center; padding: var(--space-lg); background: var(--color-paper); background-image: var(--grain); overflow-y: auto; }
 .pin-box { display: grid; justify-items: center; gap: var(--space-md); width: min(100%, 320px); text-align: center; }
 .pin-mark { width: 56px; height: 56px; border-radius: 16px; }
 .pin-dots { display: flex; gap: var(--space-md); }
@@ -846,6 +848,7 @@ body.privacy .v, body.privacy .big, body.privacy .cash-amt, body.privacy .debt-b
 .pin-pad button { height: 64px; border: 0; border-radius: var(--radius-card); background: var(--surface); box-shadow: inset 0 1px 0 var(--glint), 0 0 0 1px var(--color-rule), 0 2px 0 var(--color-rule); color: var(--color-ink); font-size: var(--text-xl); cursor: pointer; }
 .pin-pad button[data-k="x"], .pin-pad button[data-k="del"] { font-size: var(--text-sm); color: var(--color-ink-2); }
 .pin-pad button:active { transform: translateY(2px); }
+.pin-bio { margin-top: var(--space-xs); }
 @media (prefers-reduced-motion: reduce) { .pin-dots.shake { animation: none; } }
 /* printable report: hidden on screen, the only thing printed */
 .print-area { display: none; }
@@ -956,6 +959,15 @@ body.ai-open .ai-drawer { transform: none; visibility: visible; transition: tran
 .auth-cloud ol { margin: 0; padding-left: 18px; display: grid; gap: 2px; line-height: 1.45; }
 .auth-cloud textarea { min-height: 76px; font-family: monospace; font-size: 12px; resize: vertical; }
 .auth-stack { display: grid; gap: var(--space-md); }
+/* a signed-in account's cloud state: a mark on the account button, a line in the account panel */
+#auth-btn { position: relative; }
+.net-mark { position: absolute; top: 2px; inset-inline-end: 2px; width: 10px; height: 10px; border-radius: var(--radius-pill); background: var(--color-muted); box-shadow: 0 0 0 2px var(--color-paper); pointer-events: none; }
+.net-mark.wait { background: var(--color-accent-2); }
+.sync-box { display: flex; align-items: center; gap: var(--space-sm); padding: var(--space-sm) var(--space-md); border-radius: var(--radius-inner); border: var(--rule-hair) solid var(--color-rule); }
+.sync-box-t { display: grid; gap: 2px; min-width: 0; flex: 1; }
+.sync-box-t b { font-size: var(--text-sm); }
+.sync-box-t small { font-size: var(--text-xs); color: var(--color-ink-2); }
+.sync-box .btn { flex: none; }
 .auth-stack[hidden], .count[hidden] { display: none; }
 .auth-set-btn { width: 100%; justify-content: space-between; min-height: 44px; padding-inline: var(--space-md); }
 .auth-set-l { display: inline-flex; align-items: center; gap: 8px; }
@@ -2069,7 +2081,7 @@ body.vw-no-coins :is(#tab-holdings, #tab-tx, #tab-plan, .dock-btn[data-view="hol
 body.vw-no-assets :is(#tab-assets, .dock-btn[data-view="assets"]),
 body.vw-no-coins.vw-no-assets :is(#view-home .statement, #view-home .home-grid, #hm-invest, .more-it[data-go="pl"]),
 body.vw-no-cash :is(#hm-month, #cash-modes [data-cmode="daily"], #cash-modes [data-cmode="budget"], #cash-modes [data-cmode="savings"], #cash-modes [data-cmode="wallets"], #cash-modes [data-cmode="reports"], #cash-modes [data-cmode="more"]),
-body.vw-no-debts :is(#cash-modes [data-cmode="debts"], #hm-debts),
+body.vw-no-debts :is(#cash-modes [data-cmode="debts"], #cash-modes [data-cmode="loans"], .more-it[data-go="loans"], #hm-debts),
 body.vw-no-notes #cash-modes [data-cmode="notes"],
 body.vw-no-cash.vw-no-debts.vw-no-notes :is(#tab-cash, .dock-btn[data-view="cash"]) { display: none; }
 /* long lists: a day far below the screen is laid out only when it scrolls near, so years of entries stay quick */
@@ -2086,6 +2098,44 @@ p, .help, .x-empty, .muted.sm { text-wrap: pretty; }
 .cash-form .d-cash-row { align-self: end; min-height: var(--control); }
 #debt-form .fld { align-content: start; }
 @media (max-width: 40rem) { #debt-form .row2:has(#d-due) { grid-template-columns: minmax(0, 1fr); } }
+/* লোন ও কিস্তি: the new-loan form, the cards with their installment schedule */
+.ln-add-row { display: flex; flex-wrap: wrap; gap: var(--space-xs); }
+.loan-form { max-width: 760px; }
+.loan-form .fld { align-content: start; }
+.loan-form .ln-sw .set-row { min-height: var(--control); }
+/* the two rows with long choices go one under the other when two side by side would cut the words */
+.loan-form .row2.ln-wide2 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); }
+@media (max-width: 40rem) { .loan-form .ln-sw { grid-template-columns: minmax(0, 1fr); } }
+.ln-preview { margin: 0; padding: var(--space-sm) var(--space-md); border-radius: var(--radius-inner); background: color-mix(in oklab, var(--color-accent) 7%, var(--surface)); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--color-accent) 22%, var(--color-rule)); font-size: var(--text-sm); line-height: 1.7; }
+.ln-preview b { font-weight: 700; font-variant-numeric: tabular-nums; }
+.ln-kind { display: inline-block; margin-inline-start: var(--space-2xs); padding: 0 8px; border-radius: 999px; font-size: var(--text-xs); line-height: 1.8; vertical-align: 1px; background: color-mix(in oklab, var(--color-loss) 10%, var(--surface)); color: var(--color-loss); }
+.ln-kind.gave { background: color-mix(in oklab, var(--color-gain) 10%, var(--surface)); color: var(--color-gain); }
+.ln-kind.done { background: var(--color-tint-2); color: var(--color-muted); }
+.ln-prog { display: grid; gap: var(--space-2xs); }
+.ln-prog-t { display: flex; justify-content: space-between; gap: var(--space-sm); flex-wrap: wrap; font-size: var(--text-sm); }
+.ln-prog-t b { font-weight: 400; font-variant-numeric: tabular-nums; }
+.ln-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.5rem), 1fr)); gap: var(--space-xs) var(--space-sm); margin: 0; }
+.ln-facts div { display: grid; gap: 1px; min-width: 0; }
+.ln-facts dt { font-size: var(--text-xs); color: var(--color-muted); }
+.ln-facts dd { margin: 0; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.ln-mini { display: grid; gap: var(--space-sm); padding: var(--space-sm) var(--space-md); border-radius: var(--radius-inner); background: var(--color-paper-2); box-shadow: inset 0 0 0 1px var(--color-rule); }
+.ln-mini b.ln-mini-h { font-weight: 700; }
+.ledger.ln-sched { min-width: 0; }
+.ledger.ln-sched th, .ledger.ln-sched td { padding: 7px 6px; }
+@media (max-width: 30rem) { .ln-sched .ln-bal { display: none; } }
+.ln-sched .ln-stk { display: inline-grid; justify-items: end; gap: 2px; }
+.ln-sched .ln-stk small { font-size: var(--text-xs); color: var(--color-muted); }
+.ln-sched .ln-k { display: grid; gap: 1px; }
+.ln-sched .ln-k small, .ln-sched .ln-a small { font-size: var(--text-xs); color: var(--color-muted); }
+.ln-sched .ln-a { display: grid; gap: 1px; justify-items: end; }
+.ln-sched tr.paid .ln-k b, .ln-sched tr.paid .ln-a span { color: var(--color-muted); }
+.ln-sched tr.late .ln-k b, .ln-sched tr.late .ln-k small { color: var(--color-loss); }
+.ln-sched tr.next td { background: color-mix(in oklab, var(--color-accent) 7%, transparent); }
+.ln-sched .ln-st { text-align: right; white-space: nowrap; width: 1%; }
+.ln-sched .ln-ok { display: inline-flex; align-items: center; gap: 4px; color: var(--color-gain); font-size: var(--text-xs); }
+.ln-sched .ln-shut { color: var(--color-muted); font-size: var(--text-xs); }
+.ln-sched-more { justify-self: start; }
+body.privacy .ln-facts dd, body.privacy .ln-preview b, body.privacy .ln-prog-t b { filter: blur(7px); }
 .cash-auto.is-deficit { background: color-mix(in oklab, var(--color-loss) 11%, var(--surface)); }
 .cash-auto.is-deficit .cash-auto-tag { background: color-mix(in oklab, var(--color-loss) 16%, var(--surface)); color: var(--color-loss); }
 .msg-box { display: grid; gap: var(--space-xs); padding: var(--space-sm); margin: var(--space-xs) 0; border-radius: 14px; background: var(--color-tint); border: 1px solid var(--color-rule); min-width: 0; }
@@ -2153,12 +2203,12 @@ a.btn { text-decoration: none; }
   <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h10"/></symbol>
   <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
   <symbol id="i-user" viewBox="0 0 24 24"><path d="M20 21a8 8 0 0 0-16 0"/><circle cx="12" cy="7" r="4"/></symbol>
-  <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></symbol><symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-finger" viewBox="0 0 24 24"><path d="M5.2 8.6A7.5 7.5 0 0 1 19 9.4"/><path d="M4.6 13.5c.3-1 .4-2 .4-3"/><path d="M7.6 19.6A12 12 0 0 0 9 14v-2a3 3 0 0 1 6 0v1.6"/><path d="M12 12.2V14c0 2.6-.6 5-1.8 7"/><path d="M14.8 17.2c-.2 1.3-.6 2.6-1.2 3.8"/><path d="M18.9 12.6c0 2.2-.3 4.3-.9 6.2"/></symbol><symbol id="i-copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="12" height="12" rx="2.2"/><path d="M15.5 5.5V5A1.5 1.5 0 0 0 14 3.5H5A1.5 1.5 0 0 0 3.5 5v9A1.5 1.5 0 0 0 5 15.5h.5"/></symbol><symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></symbol><symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></symbol>
 </svg>
 <header class="topbar">
   <div class="bar-in">
     <div class="brand"><span class="coin-mark" aria-hidden="true"><svg class="logo-mark" viewBox="0 0 32 32" focusable="false"><path class="lm-shadow" d="M4 23.6c4-1.7 8-1.4 12 .9 4-2.3 8-2.6 12-.9"/><path class="lm-page" d="M4.5 9.2c3.8-1.6 7.6-1.3 11.5.9v14.2c-3.9-2.2-7.7-2.5-11.5-.9z"/><path class="lm-page" d="M27.5 9.2c-3.8-1.6-7.6-1.3-11.5.9v14.2c3.9-2.2 7.7-2.5 11.5-.9z"/><path class="lm-line" d="M7.2 13.3c2.1-.6 4.2-.4 6.3.5M7.2 16.6c2.1-.6 4.2-.4 6.3.5M7.2 19.9c2.1-.6 4.2-.4 6.3.5"/><path class="lm-spine" d="M16 10.1v14.2"/><text class="lm-taka" x="21.9" y="21.2" text-anchor="middle">৳</text></svg></span><span class="brand-t"><span class="wordmark">টাকার খাতা</span><small class="tagline">আয়, ব্যয়, পাওনা আর সম্পদ, এক জায়গায়</small></span></div>
-    <div class="bar-r"><button class="btn ghost sm bell-btn" type="button" id="bell-btn" aria-label="নোটিফিকেশন" title="নোটিফিকেশন" aria-haspopup="dialog" aria-expanded="false" aria-controls="bell-pop"><svg class="ic" aria-hidden="true"><use href="#i-bell"/></svg><span class="bell-n" id="bell-n" hidden>০</span></button><button class="btn ghost sm" type="button" id="pdf-btn" data-pdf="" aria-label="PDF রিপোর্ট বানান" title="PDF রিপোর্ট বানান"><svg class="ic" aria-hidden="true"><use href="#i-file"/></svg><span>PDF</span></button><button class="btn ghost sm" type="button" id="ai-btn" aria-label="এআই সহকারী" title="এআই সহকারী" aria-pressed="false" aria-controls="ai-drawer"><svg class="ic" aria-hidden="true"><use href="#i-spark"/></svg><span>এআই সহকারী</span></button><button class="btn ghost sm" type="button" id="auth-btn" aria-haspopup="dialog" aria-controls="auth-modal"><span class="auth-av" id="auth-btn-av" hidden></span><svg class="ic" id="auth-btn-ic" aria-hidden="true"><use href="#i-user"/></svg><span id="auth-btn-lbl">লগইন</span><span class="count" id="auth-btn-cnt" hidden></span></button><button class="btn ghost icon" type="button" id="set-btn" aria-label="সেটিংস ও অ্যালার্ম" title="সেটিংস ও অ্যালার্ম" aria-pressed="false" hidden><svg class="ic" aria-hidden="true"><use href="#i-gear"/></svg><span class="count" id="alert-count" hidden></span></button>
+    <div class="bar-r"><button class="btn ghost sm bell-btn" type="button" id="bell-btn" aria-label="নোটিফিকেশন" title="নোটিফিকেশন" aria-haspopup="dialog" aria-expanded="false" aria-controls="bell-pop"><svg class="ic" aria-hidden="true"><use href="#i-bell"/></svg><span class="bell-n" id="bell-n" hidden>০</span></button><button class="btn ghost sm" type="button" id="pdf-btn" data-pdf="" aria-label="PDF রিপোর্ট বানান" title="PDF রিপোর্ট বানান"><svg class="ic" aria-hidden="true"><use href="#i-file"/></svg><span>PDF</span></button><button class="btn ghost sm" type="button" id="ai-btn" aria-label="এআই সহকারী" title="এআই সহকারী" aria-pressed="false" aria-controls="ai-drawer"><svg class="ic" aria-hidden="true"><use href="#i-spark"/></svg><span>এআই সহকারী</span></button><button class="btn ghost sm" type="button" id="auth-btn" aria-haspopup="dialog" aria-controls="auth-modal"><span class="auth-av" id="auth-btn-av" hidden></span><svg class="ic" id="auth-btn-ic" aria-hidden="true"><use href="#i-user"/></svg><span id="auth-btn-lbl">লগইন</span><span class="count" id="auth-btn-cnt" hidden></span><span class="net-mark" id="net-mark" hidden></span></button><button class="btn ghost icon" type="button" id="set-btn" aria-label="সেটিংস ও অ্যালার্ম" title="সেটিংস ও অ্যালার্ম" aria-pressed="false" hidden><svg class="ic" aria-hidden="true"><use href="#i-gear"/></svg><span class="count" id="alert-count" hidden></span></button>
     <div class="who" id="who" role="status" hidden><span class="dot wait" id="sync-dot" aria-hidden="true"></span><span id="who-name">সংযোগ হচ্ছে…</span></div></div>
   </div>
 </header>
@@ -2273,6 +2323,7 @@ a.btn { text-decoration: none; }
         <div class="cash-modes" role="tablist" aria-label="আয়-ব্যয়ের অংশ" id="cash-modes">
           <button type="button" role="tab" data-cmode="daily" aria-selected="true">দৈনিক হিসাব</button>
           <button type="button" role="tab" data-cmode="debts" aria-selected="false">পাওনা-দেনা</button>
+          <button type="button" role="tab" data-cmode="loans" aria-selected="false">লোন ও কিস্তি</button>
           <button type="button" role="tab" data-cmode="budget" aria-selected="false">বাজেট</button>
           <button type="button" role="tab" data-cmode="savings" aria-selected="false">সঞ্চয়</button>
           <button type="button" role="tab" data-cmode="wallets" aria-selected="false">ওয়ালেট</button>
@@ -2292,6 +2343,7 @@ a.btn { text-decoration: none; }
         <div class="quick-strip" id="quick-strip" hidden aria-label="কুইক এন্ট্রি"></div>
         <div class="cash-add-row" id="cash-add-row"><button type="button" class="btn" id="cash-add-btn"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg>নতুন আয় বা ব্যয়</button><button type="button" class="btn ghost" id="cash-form-toggle" aria-expanded="false" aria-controls="cash-form">বিস্তারিত ফর্ম</button></div>
         <form id="cash-form" class="as-form cash-form" novalidate aria-label="নতুন আয় বা ব্যয়">
+          <p class="cash-copy-note" id="c-copy" role="status" hidden></p>
           <div class="seg" role="radiogroup" aria-label="আয় না ব্যয়">
             <label><input type="radio" name="ctype" id="c-out" value="out" checked><span>ব্যয়</span></label>
             <label><input type="radio" name="ctype" id="c-in" value="in"><span>আয়</span></label>
@@ -2364,6 +2416,54 @@ a.btn { text-decoration: none; }
           </form>
           <div class="fld debt-search"><label for="d-q">নাম বা ফোন নম্বর দিয়ে খুঁজুন</label><input id="d-q" type="search" autocomplete="off"></div>
           <div class="debt-list" id="debt-list" aria-live="polite"></div>
+        </div>
+        <div class="cash-pane" id="cash-loans" hidden>
+          <dl class="tally cash-tally">
+            <div><dt>শোধ বাকি</dt><dd class="v down" id="ln-owe">০</dd><dd class="s" id="ln-owe-sub"></dd></div>
+            <div><dt>পাওনা বাকি</dt><dd class="v up" id="ln-get">০</dd><dd class="s" id="ln-get-sub"></dd></div>
+            <div><dt id="ln-mon-l">এই মাসের কিস্তি</dt><dd class="v" id="ln-mon">০</dd><dd class="s" id="ln-mon-sub"></dd></div>
+          </dl>
+          <div class="ln-add-row"><button type="button" class="btn" id="ln-add"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg>নতুন লোন যোগ করুন</button></div>
+          <form id="loan-form" class="as-form loan-form" novalidate aria-labelledby="ln-form-h" hidden>
+            <h3 id="ln-form-h">নতুন লোন</h3>
+            <div class="seg" role="radiogroup" aria-label="লোন কোন দিকে" id="ln-dir-seg">
+              <label><input type="radio" name="lndir" id="ln-took" value="took" checked><span>আমি ঋণ নিয়েছি</span></label>
+              <label><input type="radio" name="lndir" id="ln-gave" value="gave"><span>আমি ঋণ দিয়েছি</span></label>
+            </div>
+            <p class="help" id="ln-dir-help"></p>
+            <div class="row2">
+              <div class="fld"><label for="ln-name" id="ln-name-l">কোথা থেকে নিলেন</label><input id="ln-name" placeholder="যেমন: ব্র্যাক ব্যাংক" autocomplete="off" maxlength="60"></div>
+              <div class="fld"><label for="ln-amt">ঋণের টাকা</label><input id="ln-amt" inputmode="decimal" placeholder="১,০০,০০০" autocomplete="off"></div>
+            </div>
+            <div class="row2">
+              <div class="fld"><label for="ln-start" id="ln-start-l">ঋণ নেওয়ার তারিখ</label><input id="ln-start" type="date"></div>
+              <div class="fld"><label for="ln-phone">ফোন নম্বর (ঐচ্ছিক)</label><input id="ln-phone" inputmode="tel" placeholder="০১৭১১-০০০০০০" autocomplete="off" maxlength="20"></div>
+            </div>
+            <div class="row2">
+              <div class="fld"><label for="ln-freq">কিস্তি কতদিন পরপর</label><select id="ln-freq"><option value="month">মাসে একবার</option><option value="week">সপ্তাহে একবার</option></select></div>
+              <div class="fld"><label for="ln-n">মোট কিস্তি কয়টি</label><input id="ln-n" inputmode="numeric" placeholder="১২" autocomplete="off" maxlength="4"></div>
+            </div>
+            <div class="row2 ln-wide2">
+              <div class="fld"><label for="ln-first">প্রথম কিস্তির তারিখ</label><input id="ln-first" type="date"></div>
+              <div class="fld"><label for="ln-mode">কিস্তির টাকা কীভাবে ঠিক হবে</label><select id="ln-mode"><option value="rate">সুদের হার দিয়ে হিসাব করুন</option><option value="fixed">কিস্তির টাকা আমি জানি</option></select></div>
+            </div>
+            <div class="row2 ln-wide2" id="ln-rate-row">
+              <div class="fld"><label for="ln-rate">সুদের হার (বছরে কত %)</label><input id="ln-rate" inputmode="decimal" placeholder="১২" autocomplete="off" maxlength="6"></div>
+              <div class="fld"><label for="ln-method">সুদের ধরন</label><select id="ln-method"><option value="reducing">ক্রমহ্রাসমান (ব্যাংকের মতো)</option><option value="flat">ফ্ল্যাট (সমিতি বা এনজিওর মতো)</option></select></div>
+            </div>
+            <div class="row2" id="ln-inst-row" hidden>
+              <div class="fld"><label for="ln-inst">প্রতি কিস্তির টাকা</label><input id="ln-inst" inputmode="decimal" placeholder="৮,৮৮৫" autocomplete="off"></div>
+            </div>
+            <p class="ln-preview" id="ln-preview" aria-live="polite" hidden></p>
+            <div class="row2 ln-sw">
+              <div class="set-row" id="ln-cash-row"><span><b>দৈনিক আয়-ব্যয়েও লিখুন</b><small id="ln-cash-help"></small></span><label class="switch"><input type="checkbox" id="ln-cash"><span aria-hidden="true"></span><span class="visually-hidden">ঋণের টাকা দৈনিক আয়-ব্যয়েও লিখুন</span></label></div>
+              <div class="set-row"><span><b>কিস্তির আগে মনে করিয়ে দিন</b><small>আগের দিন সন্ধ্যায় আর কিস্তির দিন সকালে</small></span><label class="switch"><input type="checkbox" id="ln-remind" checked><span aria-hidden="true"></span><span class="visually-hidden">কিস্তির আগে মনে করিয়ে দিন</span></label></div>
+            </div>
+            <div class="fld"><label for="ln-note">বিবরণ (ঐচ্ছিক)</label><input id="ln-note" placeholder="যেমন: দোকানের মালামাল কেনা" autocomplete="off" maxlength="120"></div>
+            <p class="err" id="ln-err" role="alert"></p>
+            <div class="backup-row"><button class="btn" type="submit" id="ln-submit">লোন যোগ করুন</button><button class="btn ghost" type="button" id="ln-cancel">বাতিল</button></div>
+          </form>
+          <div class="debt-list loan-list" id="loan-list" aria-live="polite"></div>
         </div>
         <div class="cash-pane" id="cash-budget" hidden></div>
         <div class="cash-pane" id="cash-savings" hidden></div>
@@ -2602,6 +2702,8 @@ a.btn { text-decoration: none; }
           <div class="set-row"><span><b>সার্চবার দেখান</b><small>দৈনিক হিসাবের ওপরে খোঁজার ঘর রাখবে কি না</small></span><label class="switch"><input type="checkbox" id="set-search"><span aria-hidden="true"></span><span class="visually-hidden">সার্চবার দেখান</span></label></div>
           <div class="set-row"><span><b>আয়-ব্যয়ের নিয়ম ও বার্তা</b><small>আগের মাসের অবশিষ্ট, বিবরণ দেখে খাত, পাওনা-দেনার তাগাদার বার্তা</small></span><button class="btn ghost sm" type="button" id="set-cashrules">খুলুন</button></div>
           <div class="set-row"><span><b>পিন লক</b><small id="set-pin-note">অ্যাপ খোলার সময় ৪ অঙ্কের পিন চাইবে, শুধু এই ডিভাইসে</small></span><button class="btn ghost sm" type="button" id="set-pin">পিন সেট করুন</button></div>
+          <div class="set-row" id="set-bio-row" hidden><span><b>ফিঙ্গারপ্রিন্ট লক</b><small id="set-bio-note">অ্যাপ খুলতে পিনের বদলে আঙুলের ছাপ</small></span><button class="btn ghost sm" type="button" id="set-bio">চালু করুন</button></div>
+          <div class="set-row" id="set-widget-row" hidden><span><b>হোম স্ক্রিন উইজেট</b><small id="set-widget-note">ফোনের হোম স্ক্রিনে এই মাসের আয়, ব্যয়, অবশিষ্ট দেখাবে, সেখান থেকেই আয় বা ব্যয় লেখা যাবে</small></span><button class="btn ghost sm" type="button" id="set-widget">যোগ করুন</button></div>
         </div>
         <div class="set-card set-pdf" id="set-pdf">
           <h3><svg class="ic" aria-hidden="true"><use href="#i-file"/></svg>PDF রিপোর্ট</h3>
@@ -2779,6 +2881,7 @@ a.btn { text-decoration: none; }
     <button type="button" class="more-it" data-go="tx"><svg class="ic" aria-hidden="true"><use href="#i-list"/></svg><span><b>কয়েনের লেনদেন</b><small>কেনা, বিক্রি আর ট্রান্সফারের তালিকা</small></span></button>
     <button type="button" class="more-it" data-go="plan"><svg class="ic" aria-hidden="true"><use href="#i-target"/></svg><span><b>লক্ষ্য ও ব্যালান্স</b><small>কোন কয়েনে কত রাখবেন, লাভের লক্ষ্য</small></span></button>
     <button type="button" class="more-it" data-go="pl"><svg class="ic" aria-hidden="true"><use href="#i-percent"/></svg><span><b>লাভ-ক্ষতির খাতা</b><small>বিক্রি, ভাড়া আর মুনাফার হিস্ট্রি</small></span></button>
+    <button type="button" class="more-it" data-go="loans"><svg class="ic" aria-hidden="true"><use href="#i-building"/></svg><span><b>লোন ও কিস্তি</b><small>ব্যাংক, সমিতি বা কারও ঋণ আর কিস্তির সূচি</small></span></button>
     <p class="more-sec">কাজের জিনিস</p>
     <button type="button" class="more-it" data-go="pdf"><svg class="ic" aria-hidden="true"><use href="#i-file"/></svg><span><b>PDF রিপোর্ট</b><small>যেকোনো হিসাবের ছাপার মতো রিপোর্ট</small></span></button>
     <button type="button" class="more-it" data-go="ai"><svg class="ic" aria-hidden="true"><use href="#i-spark"/></svg><span><b>এআই সহকারী</b><small>নিজের হিসাব নিয়ে প্রশ্ন করুন</small></span></button>
@@ -2945,6 +3048,7 @@ a.btn { text-decoration: none; }
       </div>
     </div>
     <p class="muted" id="auth-prof-note" style="margin:0;font-size:var(--text-xs)">আপনার সব লেনদেন, আয়-ব্যয়, পাওনা-দেনা ও সম্পদ এই অ্যাকাউন্টের অধীনে আলাদাভাবে সংরক্ষিত হচ্ছে।</p>
+    <div class="sync-box" id="sync-box" role="status" hidden><span class="dot" id="sync-box-dot" aria-hidden="true"></span><span class="sync-box-t"><b id="sync-box-h"></b><small id="sync-box-s"></small></span><button type="button" class="btn ghost sm" id="acct-sync-now" hidden>এখনই মেলান</button></div>
     <button type="button" class="btn ghost auth-set-btn" id="auth-plan-btn" hidden>
       <span class="auth-set-l"><svg class="ic" aria-hidden="true"><use href="#i-spark"/></svg><span>প্যাকেজ ও পেমেন্ট</span></span>
       <span class="count" id="auth-plan-tag" hidden></span>
@@ -3000,6 +3104,7 @@ a.btn { text-decoration: none; }
       <button type="button" data-k="7">৭</button><button type="button" data-k="8">৮</button><button type="button" data-k="9">৯</button>
       <button type="button" data-k="x" id="pin-cancel" aria-label="বাতিল">বাতিল</button><button type="button" data-k="0">০</button><button type="button" data-k="del" aria-label="শেষ অঙ্ক মুছুন">মুছুন</button>
     </div>
+    <button class="btn ghost pin-bio" type="button" id="pin-bio" hidden><svg class="ic" aria-hidden="true"><use href="#i-finger"/></svg><span id="pin-bio-t">আঙুলের ছাপ দিয়ে খুলুন</span></button>
   </div>
 </div>
 <div class="print-area" id="print-area" aria-hidden="true"></div>
@@ -6533,7 +6638,7 @@ a.btn { text-decoration: none; }
   $("dock-add").addEventListener("click",()=>{
     if(view==="assets"){ openAssetForm(null); return; }
     if(COIN_VIEWS.has(view)){ setSheet(true); return; }
-    if(view==="cash" && cashMode==="debts"){ focusCashForm(); return; }
+    if(view==="cash" && (cashMode==="debts" || cashMode==="loans")){ focusCashForm(); return; }
     setQcSheet(true);
   });
   // ---- quick income / expense: a sheet on phones (the + button, the home buttons, the cash page), the side card on wide screens ----
@@ -6573,6 +6678,7 @@ a.btn { text-decoration: none; }
     setMore(false);
     const top = (id)=>{ const n = $(id); if(n){ const y = n.getBoundingClientRect().top + window.scrollY - 80; window.scrollTo({top: Math.max(0, y), behavior:smoothB()}); } };
     if(k==="tx" || k==="plan" || k==="pl"){ setView(k); top("view-"+k); }
+    else if(k==="loans"){ if(view!=="cash") setView("cash"); setCashMode("loans"); top("view-cash"); }
     else if(k==="settings"){ if(view!=="settings") setView("settings"); top("view-settings"); }
     else if(k==="backup"){ if(view!=="settings") setView("settings"); if(view==="settings") setTimeout(()=>{ const c = document.querySelector("#view-settings .set-bk"); if(c) c.scrollIntoView({block:"start", behavior:smoothB()}); }, 80); }
     else if(k==="pdf") $("pdf-btn").click();
@@ -6811,6 +6917,8 @@ a.btn { text-decoration: none; }
   function resetCashFields(pfx, keepDate){
     $(pfx+"-amt").value = ""; $(pfx+"-note").value = ""; $(pfx+"-err").textContent = "";
     const ah = $(pfx+"-autocat"); if(ah) ah.hidden = true;
+    const cp = $(pfx+"-copy"); if(cp) cp.hidden = true;
+    if(pfx==="c" && !cashEditing && $("c-cancel")) $("c-cancel").hidden = true;
     // the next entry opens on this category as a suggestion, so a description can still change it
     const cs = $(pfx+"-cat"); if(cs){ cs.dataset.noteAuto = ""; cs.dataset.auto = cs.value; }
     if(!keepDate || !$(pfx+"-date").value) $(pfx+"-date").value = todayStr();
@@ -6821,6 +6929,7 @@ a.btn { text-decoration: none; }
     if($("qc-form")) resetCashFields("qc", keepDate);
   }
   function focusCashForm(){
+    if(cashMode==="loans"){ openLoanForm(null); return; }
     if(cashMode==="debts"){ const f = $("debt-form"); const y = f.getBoundingClientRect().top + window.scrollY - 96; window.scrollTo({top: Math.max(0, y), behavior:smoothB()}); setTimeout(()=>$("d-name").focus({preventScroll:true}), 250); return; }
     setCashFormOpen(true);
     const row = $("cash-add-row"), f = (isPhone() && row && row.offsetParent) ? row : $("cash-form"); const y = f.getBoundingClientRect().top + window.scrollY - 96;
@@ -6940,7 +7049,7 @@ a.btn { text-decoration: none; }
           const cat = catName(e.cat) || (e.type==="in" ? "আয়" : "খরচ");
           const title = String(e.note||"").trim() || cat;
           const w = e.wallet ? wallets.find(x=>x.id===e.wallet) : null;
-          const meta = [String(e.note||"").trim() ? cat : "", w ? w.name : "", e.rep ? "রিপিট" : "", e.debt ? "পাওনা-দেনা থেকে" : "", timeLabel(e)].filter(Boolean).join(" · ");
+          const meta = [String(e.note||"").trim() ? cat : "", w ? w.name : "", e.rep ? "রিপিট" : "", e.debt ? "পাওনা-দেনা থেকে" : "", e.loan ? "লোন থেকে" : "", timeLabel(e)].filter(Boolean).join(" · ");
           const amt = el("span",{class:"cash-amt "+(e.type==="in" ? "up" : "down"), text:(e.type==="in" ? "+" : "−")+moneyCur(+e.amount, CASH_CUR)});
           let act;
           if(cashConfirm===e.id){
@@ -6949,6 +7058,8 @@ a.btn { text-decoration: none; }
               el("button",{class:"btn ghost sm",type:"button",text:"না",onclick:()=>{ cashConfirm = null; renderCash(); }}));
           } else act = rowMenuBtn(title, [
             {icon:"pencil", text:"এডিট করুন", fn:()=>startCashEdit(e)},
+            // a copy of a line written by পাওনা-দেনা or a loan would move only the daily ledger, not the person or the loan
+            (e.debt || e.loan) ? null : {icon:"copy", text:"কপি করুন", fn:()=>startCashCopy(e, title)},
             assetStore ? {icon:"image", text:"ছবি যোগ করুন", fn:()=>addCashPhotos(e, title)} : null,
             (e.photos||[]).some(ph=>ph && ph.id) ? {icon:"eye", text:"ছবি দেখুন", fn:()=>openPhotoView(e.photos, null, title, null)} : null,
             {icon:"trash", text:"মুছুন", danger:true, fn:()=>deleteCash(e)}]);
@@ -6999,7 +7110,7 @@ a.btn { text-decoration: none; }
     // editing an existing entry: keep its id; if its date moved to another month, write the new month first
     if(pfx==="c" && cashEditing && !(cashDemo() && !isLocalMode)){
       const old = cashEditing, oldM = old.date.slice(0,7);
-      e.id = old.id; e.ts = old.ts || e.ts; if(old.rep) e.rep = old.rep;
+      e.id = old.id; e.ts = old.ts || e.ts; if(old.rep) e.rep = old.rep; if(old.debt) e.debt = old.debt; if(old.loan) e.loan = old.loan;
       endCashEdit();
       if(oldM === m) cashWrite(m, (doc)=>{ const i = doc.entries.findIndex(x=>x && x.id===e.id); if(i>=0) doc.entries[i] = e; else doc.entries.push(e); });
       else { cashWrite(m, (doc)=>{ doc.entries.push(e); }); cashWrite(oldM, (doc)=>{ doc.entries = doc.entries.filter(x=>x && x.id!==e.id); }); if(m!==cashMonth){ cashMonth = m; watchCash(); } }
@@ -7074,7 +7185,7 @@ a.btn { text-decoration: none; }
       if(cashMode!=="daily") setCashMode("daily");
       if(amt || note){
         $("c-out").checked = $("qc-out").checked; $("c-in").checked = $("qc-in").checked; fillCashCats();
-        $("c-cat").value = $("qc-cat").value; $("c-amt").value = amt; $("c-note").value = note; if($("qc-date").value) $("c-date").value = $("qc-date").value;
+        $("c-cat").value = $("qc-cat").value; $("c-amt").value = amt; $("c-note").value = note; if($("qc-date").value) $("c-date").value = $("qc-date").value; $("c-copy").hidden = true;
         $("qc-amt").value = ""; $("qc-note").value = "";
       }
       focusCashForm();
@@ -7091,15 +7202,19 @@ a.btn { text-decoration: none; }
   // One db document per book: data/users/<id>/debts-<book>. Each person keeps a list of lines;
   // "gave" is money that left you for them, "got" is money that came to you from them.
   // Balance = gave − got: above zero they owe you (পাবো), below zero you owe them (দিবো).
-  const DEBTS_ID = "debts-"+CASH_BOOK;
-  var cashMode = "daily", debtsDoc = null, debtsLoaded = false, debtsUnsub = null, debtConfirm = null; const debtOpen = new Set();
+  // the open book's document, looked up each time: the book can change while the page stays open (another book
+  // picked, someone's shared ledger, a saved book that no longer exists), and reading and writing must follow it
+  function debtsId(){ return "debts-"+CASH_BOOK; }
+  var cashMode = "daily", debtsDoc = null, debtsLoaded = false, debtsUnsub = null, debtConfirm = null, debtsWatchN = 0; const debtOpen = new Set();
   const DEMO_DEBTS = (()=>{
     const d = (n)=>{ const t = new Date(); t.setDate(t.getDate()-n); return t.getFullYear()+"-"+String(t.getMonth()+1).padStart(2,"0")+"-"+String(t.getDate()).padStart(2,"0"); };
     return {v:1, book:CASH_BOOK, cur:CASH_CUR, people:[
       {id:"dp1", name:"উদাহরণ: রফিক ভাই", phone:"", lines:[{id:"dl1",dir:"gave",amount:20000,date:d(40),note:"দোকানের জন্য ধার",ts:1},{id:"dl2",dir:"got",amount:5000,date:d(10),note:"প্রথম কিস্তি ফেরত",ts:2,due:d(-6)}]},
       {id:"dp2", name:"উদাহরণ: মামা", phone:"", lines:[{id:"dl3",dir:"got",amount:8000,date:d(15),note:"জরুরি দরকারে নিলাম",ts:3}]},
       {id:"dp3", name:"উদাহরণ: সুমি", phone:"", lines:[{id:"dl4",dir:"gave",amount:1500,date:d(30),note:"",ts:4},{id:"dl5",dir:"got",amount:1500,date:d(20),note:"পুরোটা ফেরত",ts:5}]}
-    ]};
+    ], loans: (()=>{ const ls = d(100), lf = loanDue({first:ls, freq:"month"}, 1);
+      return [{id:"dln1", dir:"took", name:"উদাহরণ: ব্যাংক লোন", phone:"", principal:100000, start:ls, freq:"month", n:12, first:lf, mode:"rate", rate:12, method:"reducing", note:"দোকানের মালামাল কেনার জন্য", remind:false,
+        paid:[1,2,3].map(k=>({n:k, on:loanDue({first:lf, freq:"month"}, k-1), amount:8885})), ts:6}]; })()};
   })();
   function debtsData(){ return cashDemo() ? DEMO_DEBTS : (debtsDoc && Array.isArray(debtsDoc.people) ? debtsDoc : {people:[]}); }
   function personLines(p){ return Array.isArray(p.lines) ? p.lines.filter(l=>l && (l.dir==="gave"||l.dir==="got") && +l.amount>0) : []; }
@@ -7118,14 +7233,16 @@ a.btn { text-decoration: none; }
   const normName = (s)=> String(s||"").trim().replace(/\s+/g," ").toLowerCase();
   function watchDebts(){
     if(debtsUnsub){ debtsUnsub(); debtsUnsub = null; }
+    // another account or another book: nothing of the one before may stay on screen or be written over
+    debtsDoc = null; debtsLoaded = false; const my = ++debtsWatchN;
     if(!cashCol){ renderDebts(); return; }
-    debtsUnsub = cashCol.doc(DEBTS_ID).onSnapshot((snap)=>{ debtsLoaded = true; debtsDoc = snap.exists ? snap.data() : null; if(snap.exists) cashSeen(); renderDebts(); },
-      ()=>{ debtsLoaded = true; if(cashMode==="debts") cashWarn("পাওনা-দেনার হিসাব আনা যায়নি। পেজটা আবার খুলুন।"); renderDebts(); });
+    debtsUnsub = cashCol.doc(debtsId()).onSnapshot((snap)=>{ if(my!==debtsWatchN) return; debtsLoaded = true; debtsDoc = snap.exists ? snap.data() : null; if(snap.exists) cashSeen(); renderDebts(); },
+      ()=>{ if(my!==debtsWatchN) return; debtsLoaded = true; if(cashMode==="debts") cashWarn("পাওনা-দেনার হিসাব আনা যায়নি। পেজটা আবার খুলুন।"); renderDebts(); });
   }
   function debtsWrite(mut){
     if(!guardWrite()) return Promise.resolve(false);
     const job = cashQ.then(async ()=>{
-      const ref = cashCol.doc(DEBTS_ID);
+      const ref = cashCol.doc(debtsId());
       let cur; if(debtsLoaded) cur = debtsDoc; else { const s = await ref.get(); cur = s.exists ? s.data() : null; }
       const next = cur ? JSON.parse(JSON.stringify(cur)) : {v:1, book:CASH_BOOK, cur:CASH_CUR, people:[]};
       if(!Array.isArray(next.people)) next.people = [];
@@ -7137,14 +7254,14 @@ a.btn { text-decoration: none; }
     }).catch(async (e)=>{
       const c = e && e.code;
       toast(c==="too_big" ? "পাওনা-দেনার খাতা ভরে গেছে, পুরনো মিটে যাওয়া হিসাব মুছুন" : c==="quota_exceeded" ? "জায়গা শেষ, লেখা সংরক্ষণ হয়নি" : c==="invalid_argument" ? "এখানে আপনার সংরক্ষণের অনুমতি নেই" : "সংরক্ষণ হয়নি, আবার চেষ্টা করুন");
-      try{ const s = await cashCol.doc(DEBTS_ID).get(); debtsDoc = s.exists ? s.data() : null; renderDebts(); }catch(_){}
+      try{ const s = await cashCol.doc(debtsId()).get(); debtsDoc = s.exists ? s.data() : null; renderDebts(); }catch(_){}
       return false;
     });
     cashQ = job.then(()=>{}, ()=>{});
     return job;
   }
   function setCashMode(m){
-    const MODES = {daily:"দৈনিক আয়-ব্যয়", debts:"পাওনা-দেনা", budget:"বাজেট", savings:"সঞ্চয়ের খাত", wallets:"ওয়ালেট", reports:"রিপোর্ট ও গ্রাফ", notes:"নোট ও টাস্ক", more:"খাত, খাতা ও আরও"};
+    const MODES = {daily:"দৈনিক আয়-ব্যয়", debts:"পাওনা-দেনা", loans:"লোন ও কিস্তি", budget:"বাজেট", savings:"সঞ্চয়ের খাত", wallets:"ওয়ালেট", reports:"রিপোর্ট ও গ্রাফ", notes:"নোট ও টাস্ক", more:"খাত, খাতা ও আরও"};
     if(!MODES[m]) m = "daily";
     cashMode = m; $("cm-daily").checked = m==="daily"; $("cm-debts").checked = m==="debts";
     Object.keys(MODES).forEach(k=>{ const p = $("cash-"+k); if(p) p.hidden = k!==m; });
@@ -7319,7 +7436,8 @@ a.btn { text-decoration: none; }
     if(!debtsLoaded || x.book!==CASH_BOOK || !(debtsData().people||[]).some(y=>y && y.id===x.pid)){ if(tries < 40) setTimeout(()=>remindTapGo(tries+1), 500); else { remindTap = null; toast("তাগাদার হিসাবটা খোলা যায়নি; পাওনা-দেনায় নাম খুঁজে বার্তা পাঠান"); } return; }
     remindTap = null; openReminder(x.pid, true);
   }
-  try{ const LN0 = nativeLN(); if(LN0) LN0.addListener("localNotificationActionPerformed", (a)=>{ const x = a && a.notification && a.notification.extra; if(x && x.tk==="remind"){ remindTap = x; remindTapGo(0); } }); }catch(_){}
+  // one listener for every kind of tap: when a tap starts the app, Android gives it only to the first listener
+  try{ const LN0 = nativeLN(); if(LN0) LN0.addListener("localNotificationActionPerformed", (a)=>{ const x = a && a.notification && a.notification.extra; if(x && x.tk==="remind"){ remindTap = x; remindTapGo(0); } else if(x && x.tk==="loan"){ loanTap = x; loanTapGo(0); } }); }catch(_){}
   // asked when a time is saved (a person's own tap), not before
   async function remindAskPerm(){
     const LN = nativeLN(); if(!LN) return true;
@@ -7384,7 +7502,7 @@ a.btn { text-decoration: none; }
     setTimeout(()=>{ const t = document.querySelector("#debt-b-"+p.id+" .msg-box textarea"); if(t) t.scrollIntoView({block:"center", behavior:smoothB()}); }, 60);
   }
   function renderDebts(){
-    scheduleRemindSync();
+    scheduleRemindSync(); scheduleLoanSync();
     const D = debtsData(), people = D.people.filter(p=>p && typeof p.name==="string");
     let get = 0, give = 0, nGet = 0, nGive = 0;
     people.forEach(p=>{ const b = personBal(p); if(b>0){ get += b; nGet++; } else if(b<0){ give += -b; nGive++; } });
@@ -7395,6 +7513,7 @@ a.btn { text-decoration: none; }
     $("dt-net-sub").textContent = people.length ? "মোট "+bn(people.length)+" জন" : "";
     $("d-names").replaceChildren(...people.map(p=>el("option",{value:p.name})));
     renderHomeExtras();
+    if(cashMode==="loans") renderLoans();
     if(cashMode!=="debts") return;
     $("cash-demo-tag").hidden = !cashDemo();
     const box = $("debt-list");
@@ -7486,6 +7605,430 @@ a.btn { text-decoration: none; }
     debtsWrite(mut); if(ce) addCashEntry(ce); after(); toast(debtMsg, msgAct);
   });
   $("d-date").value = todayStr(); if($("d-cash")) $("d-cash").checked = !!uiPrefs().debtcash; syncDebtDir(); renderDebts();
+
+  // ===================== লোন ও কিস্তি: a loan paid back (or received back) in installments =====================
+  // Kept in the পাওনা-দেনা document of the book (debts-<book>), in an optional list `loans`, so it saves, syncs
+  // and is shared (with the পাওনা-দেনা part) exactly like the rest of that document. Older app versions keep the list untouched.
+  // A loan: {id, dir:"took"|"gave", name, phone, principal, start, freq:"month"|"week", n, first,
+  //   mode:"rate"|"fixed", rate (% a year), method:"reducing"|"flat", inst (an installment the person knows),
+  //   note, remind, cash (id of the আয়-ব্যয় entry for the loan money), cashD (its date),
+  //   paid:[{n, on, amount, cash?}], settle:{on, amount, cash?} (the rest paid at once), ts}
+  // The schedule itself is never stored: it is worked out from these numbers each time it is needed.
+  // State is `var`: renderDebts runs at start-up before this block and must find it undefined, not in the TDZ.
+  var loanUi = {open:null, pay:null, settle:null, del:null, all:null}, loanEdit = null, loanFirstTouched = false, loanSig = "", loanSyncTm = 0, loanTap = null;
+  var LOAN_MAX_N = 600;
+  function loanOk(L){ return !!(L && typeof L.name==="string" && +L.principal>0 && /^\d{4}-\d{2}-\d{2}$/.test(String(L.first||""))); }
+  function loansData(){ const d = debtsData(); return (Array.isArray(d.loans) ? d.loans : []).filter(loanOk); }
+  function loanExample(){ return cashDemo() && !isLocalMode; }
+  function ymdU(t){ return t.getUTCFullYear()+"-"+String(t.getUTCMonth()+1).padStart(2,"0")+"-"+String(t.getUTCDate()).padStart(2,"0"); }
+  // the k-th installment (0 = the first): the same day every month (a 31st becomes the month's last day), or every 7 days
+  function loanDue(L, k){
+    const [Y,M,D] = String(L.first).split("-").map(Number);
+    if(L.freq==="week") return ymdU(new Date(Date.UTC(Y, M-1, D + 7*k)));
+    const last = new Date(Date.UTC(Y, M+k, 0)).getUTCDate();
+    return ymdU(new Date(Date.UTC(Y, M-1+k, Math.min(D, last))));
+  }
+  // the schedule: each installment's date and amount, the principal and the interest in it, and the principal left after it.
+  // Installments are whole taka; the last one takes up what rounding left over.
+  //  reducing (banks): interest each time on the principal still owed, equal installments (EMI)
+  //  flat (samity, NGO): interest on the full loan for the whole term, spread evenly
+  //  fixed: the person knows the installment; whatever it pays above the loan is the interest
+  function loanPlan(L){
+    const P = cr2(+L.principal||0), n = Math.max(1, Math.min(600, Math.round(+L.n||1))), per = L.freq==="week" ? 52 : 12, rows = [];
+    let bal = P;
+    const push = (k, amount, prin)=>{ prin = cr2(Math.max(0, Math.min(prin, bal, k===n-1 ? Infinity : amount))); amount = cr2(amount); rows.push({n:k+1, due:loanDue(L, k), amount, prin, int:cr2(amount - prin), bal:cr2(bal - prin)}); bal = cr2(bal - prin); };
+    if(L.mode==="fixed"){
+      const a = cr2(+L.inst||0), pp = cr2(P/n);
+      for(let k=0;k<n;k++) push(k, a, k===n-1 ? bal : pp);
+    } else {
+      const rate = Math.max(0, +L.rate||0);
+      if(L.method==="flat" || rate===0){
+        const total = cr2(P + P*rate/100*n/per); let a = Math.round(total/n); if(a*(n-1) >= total) a = cr2(total/n);
+        const pp = cr2(P/n);
+        for(let k=0;k<n;k++){ const last = k===n-1; push(k, last ? cr2(total - a*(n-1)) : a, last ? bal : pp); }
+      } else {
+        const r = rate/100/per, f = Math.pow(1+r, n), exact = P*r*f/(f-1), a = exact >= 100 ? Math.round(exact) : cr2(exact);
+        for(let k=0;k<n;k++){ const i = cr2(bal*r); if(k===n-1) push(k, cr2(bal + i), bal); else { const pr = Math.min(cr2(a - i), bal); push(k, cr2(pr + i), pr); } }
+      }
+    }
+    const total = cr2(rows.reduce((s,x)=>s+x.amount, 0));
+    return {P, n, rows, total, interest: cr2(total - P), inst: rows[0].amount, lastAmt: rows[n-1].amount, end: rows[n-1].due};
+  }
+  // where a loan stands: which installments are written as paid, what is left, the next one and the late ones
+  function loanState(L){
+    const plan = loanPlan(L), paid = new Map();
+    (Array.isArray(L.paid) ? L.paid : []).forEach(p=>{ if(p && +p.n>=1 && +p.n<=plan.n && +p.amount>=0) paid.set(+p.n, p); });
+    const settled = !!(L.settle && /^\d{4}-\d{2}-\d{2}$/.test(String(L.settle.on||"")));
+    let paidAmt = 0; paid.forEach(p=>{ paidAmt += +p.amount||0; }); if(settled) paidAmt += +L.settle.amount||0;
+    const open = settled ? [] : plan.rows.filter(r=>!paid.has(r.n)), t = todayStr();
+    return {plan, paid, settled, done: !open.length, open, next: open[0] || null, late: open.filter(r=>r.due < t),
+      left: cr2(open.reduce((s,r)=>s+r.amount, 0)), prinLeft: cr2(open.reduce((s,r)=>s+r.prin, 0)), paidAmt: cr2(paidAmt)};
+  }
+  function loanHow(L){
+    if(L.mode==="fixed") return "কিস্তির টাকা নিজে দেওয়া";
+    const r = +L.rate||0; if(!(r>0)) return "সুদ ছাড়া";
+    return bn(String(cr2(r)))+"% "+(L.method==="flat" ? "ফ্ল্যাট" : "ক্রমহ্রাসমান")+" সুদ";
+  }
+  // a date in this year without the year, others with it
+  function loanDay(d){ return String(d).slice(0,4)===todayStr().slice(0,4) ? bnDateObj(new Date(d+"T00:00:00"),{noYear:true}) : fmtDate(d); }
+  function loanDueInfo(d){ const n = dueDays(d);
+    return n<0 ? {cls:"late", text:"কিস্তির তারিখ "+bn(-n)+" দিন পার হয়েছে"} : n===0 ? {cls:"today", text:"আজ কিস্তির দিন"} : {cls:"", text:"পরের কিস্তি "+fmtDate(d)+(n<=7 ? ", "+bn(n)+" দিন বাকি" : "")}; }
+  // every change goes through the পাওনা-দেনা document's own write queue; the claude.ai examples change on screen only
+  function loanWrite(mut){
+    if(!guardWrite()) return Promise.resolve(false);
+    if(cashDemo()){
+      if(!isLocalMode){ if(!Array.isArray(DEMO_DEBTS.loans)) DEMO_DEBTS.loans = []; mut(DEMO_DEBTS); renderDebts(); toast("উদাহরণে বদল হলো (সংরক্ষিত নয়)"); return Promise.resolve("demo"); }
+      markTouched();
+    }
+    return debtsWrite((doc)=>{ if(!Array.isArray(doc.loans)) doc.loans = []; mut(doc); }).then(ok=> ok!==false);
+  }
+  // the same money in the daily ledger ("দৈনিক আয়-ব্যয়েও লিখুন"): the entry keeps the loan's id in `loan`
+  function loanCashEntry(L, kind, amount, date, n){
+    const took = L.dir!=="gave", inFlow = kind==="start" ? took : !took, N = loanPlan(L).n;
+    const what = kind==="start" ? (took ? L.name+"-এর কাছ থেকে ঋণ নিলাম" : L.name+"-কে ঋণ দিলাম")
+      : kind==="settle" ? (took ? L.name+"-এর ঋণের বাকিটা একবারে শোধ" : L.name+"-এর কাছ থেকে ঋণের বাকিটা একবারে পেলাম")
+      : (took ? L.name+"-এর কিস্তি " : L.name+"-এর কাছ থেকে কিস্তি ")+bn(n)+"/"+bn(N);
+    return {id:"c"+Date.now().toString(36)+Math.random().toString(36).slice(2,6), type: inFlow ? "in" : "out", amount: cr2(amount), cur: CASH_CUR,
+      cat: kind==="start" ? (took ? "lend_in" : "lend_out") : (took ? "loanpay" : "lend_in"), note: what.slice(0,120), date, time: nowHM(), ts: Date.now(), loan: L.id};
+  }
+  function loanFind(doc, id){ return (doc.loans||[]).find(y=>y && y.id===id); }
+  function loanPay(L, n, on, amount, toCash){
+    const ce = (toCash && !loanExample()) ? loanCashEntry(L, "pay", amount, on, n) : null, rec = {n, on, amount: cr2(amount)};
+    if(ce) rec.cash = ce.id;
+    if((uiPrefs().loancash!=="off") !== !!toCash) setUiPref("loancash", toCash ? false : "off");
+    loanUi.pay = null; loanUi.open = L.id;
+    return loanWrite(doc=>{ const x = loanFind(doc, L.id); if(!x) return; x.paid = (Array.isArray(x.paid) ? x.paid : []).filter(p=>p && +p.n!==n); x.paid.push(rec); x.paid.sort((a,b)=>a.n-b.n); })
+      .then(ok=>{ if(ok!==true) return; if(ce) addCashEntry(ce);
+        toast((L.dir==="gave" ? "কিস্তি পেলাম: " : "কিস্তি দিলাম: ")+L.name+", "+bn(n)+"/"+bn(loanPlan(L).n)+" · "+moneyCur(rec.amount, CASH_CUR)+(ce ? " · আয়-ব্যয়েও লেখা হলো" : "")); });
+  }
+  function loanUnpay(L, n){
+    const p = (Array.isArray(L.paid) ? L.paid : []).find(x=>x && +x.n===n); if(!p) return;
+    loanWrite(doc=>{ const x = loanFind(doc, L.id); if(x && Array.isArray(x.paid)) x.paid = x.paid.filter(q=>q && +q.n!==n); })
+      .then(ok=>{ if(ok!==true) return; debtCashTrash(p.cash ? [{cash:p.cash, date:p.on}] : []).then(k=>toast("কিস্তি "+bn(n)+" আবার বাকির তালিকায়"+(k ? "; আয়-ব্যয়ের লেখাটা ট্র্যাশে গেছে" : ""))); });
+  }
+  function loanSettle(L, on, amount, toCash){
+    const ce = (toCash && amount>0 && !loanExample()) ? loanCashEntry(L, "settle", amount, on) : null, s = {on, amount: cr2(amount)};
+    if(ce) s.cash = ce.id;
+    loanUi.settle = null;
+    loanWrite(doc=>{ const x = loanFind(doc, L.id); if(x) x.settle = s; })
+      .then(ok=>{ if(ok!==true) return; if(ce) addCashEntry(ce); toast(L.name+": লোন পুরো শোধ হয়েছে বলে লেখা হলো"+(ce ? " · আয়-ব্যয়েও" : "")); });
+  }
+  function loanUnsettle(L){
+    const s = L.settle; if(!s) return;
+    loanWrite(doc=>{ const x = loanFind(doc, L.id); if(x) delete x.settle; })
+      .then(ok=>{ if(ok!==true) return; debtCashTrash(s.cash ? [{cash:s.cash, date:s.on}] : []).then(k=>toast("একবারে শোধের লেখা ফিরিয়ে নেওয়া হলো"+(k ? "; আয়-ব্যয়ের লেখাটা ট্র্যাশে গেছে" : ""))); });
+  }
+  function loanDelete(L){
+    loanUi.del = null; if(loanUi.open===L.id) loanUi.open = null;
+    const links = [L.cash ? {cash:L.cash, date:L.cashD || L.start} : null, ...(Array.isArray(L.paid) ? L.paid : []).map(p=>p && p.cash ? {cash:p.cash, date:p.on} : null), L.settle && L.settle.cash ? {cash:L.settle.cash, date:L.settle.on} : null].filter(Boolean);
+    loanWrite(doc=>{ doc.loans = doc.loans.filter(y=>y && y.id!==L.id); })
+      .then(ok=>{ if(ok!==true) return; debtCashTrash(links).then(k=>toast(L.name+"-এর লোন মুছে ফেলা হয়েছে"+(k ? "; আয়-ব্যয়ের "+bn(k)+"টি লেখা ট্র্যাশে গেছে" : ""))); });
+  }
+
+  // ---- the new-loan form (the same form edits a loan) ----
+  function loanFormRead(){
+    const gave = $("ln-gave").checked, mode = $("ln-mode").value==="fixed" ? "fixed" : "rate";
+    return {dir: gave ? "gave" : "took", name: $("ln-name").value.trim().replace(/\s+/g," ").slice(0,60), phone: $("ln-phone").value.trim().slice(0,20),
+      principal: parseNum($("ln-amt").value), start: $("ln-start").value, freq: $("ln-freq").value==="week" ? "week" : "month",
+      n: parseNum($("ln-n").value), first: $("ln-first").value, mode, rate: parseNum($("ln-rate").value), method: $("ln-method").value==="flat" ? "flat" : "reducing",
+      inst: parseNum($("ln-inst").value), note: $("ln-note").value.trim().slice(0,120), remind: $("ln-remind").checked};
+  }
+  // what is wrong with the numbers, in words, with the field to go to; null when they make a loan
+  function loanFormCheck(v, full){
+    const ymd = /^\d{4}-\d{2}-\d{2}$/;
+    if(full && !v.name) return [v.dir==="gave" ? "কাকে ঋণ দিলেন, তার নাম লিখুন।" : "কোথা থেকে ঋণ নিলেন (ব্যাংক, সমিতি বা মানুষের নাম), লিখুন।", "ln-name"];
+    if(!(v.principal>0) || v.principal>=1e12) return ["ঋণের টাকার পরিমাণ লিখুন, শূন্যের বেশি।", "ln-amt"];
+    if(full && !ymd.test(v.start)) return ["ঋণের তারিখ বেছে নিন।", "ln-start"];
+    if(!(v.n>=1) || v.n>LOAN_MAX_N || Math.round(v.n)!==v.n) return ["মোট কিস্তি কয়টি, লিখুন: ১ থেকে "+bn(LOAN_MAX_N)+"-এর মধ্যে একটা পূর্ণ সংখ্যা।", "ln-n"];
+    if(!ymd.test(v.first)) return ["প্রথম কিস্তির তারিখ বেছে নিন।", "ln-first"];
+    if(ymd.test(v.start) && v.first < v.start) return ["প্রথম কিস্তির তারিখ ঋণের তারিখের আগে হতে পারে না।", "ln-first"];
+    if(v.principal < v.n) return ["ঋণের টাকা কিস্তির সংখ্যার চেয়ে কম; ঠিক আছে কি না দেখুন।", "ln-amt"];
+    if(v.mode==="fixed"){
+      if(!(v.inst>0) || v.inst>=1e12) return ["প্রতি কিস্তির টাকা লিখুন।", "ln-inst"];
+      if(cr2(v.inst*v.n) < cr2(v.principal)) return ["কিস্তিগুলো মিলিয়ে ঋণের টাকার চেয়ে কম হয় ("+moneyCur(cr2(v.inst*v.n), CASH_CUR)+")। কিস্তির টাকা বা সংখ্যা ঠিক করুন।", "ln-inst"];
+    } else if(!(v.rate>=0) || v.rate>100 || String($("ln-rate").value).trim()==="") return ["সুদের হার লিখুন: বছরে কত শতাংশ (সুদ না থাকলে ০)।", "ln-rate"];
+    return null;
+  }
+  function loanPreview(){
+    const box = $("ln-preview"); if(!box) return;
+    const v = loanFormRead(), bad = loanFormCheck(v, false);
+    if(bad){ box.hidden = true; box.replaceChildren(); return; }
+    const plan = loanPlan(v), gave = v.dir==="gave";
+    box.hidden = false;
+    box.replaceChildren(
+      "প্রতি কিস্তি ", el("b",{text:moneyCur(plan.inst, CASH_CUR)}), plan.lastAmt!==plan.inst ? " (শেষটা "+moneyCur(plan.lastAmt, CASH_CUR)+")" : "",
+      " · মোট সুদ ", el("b",{text:moneyCur(plan.interest, CASH_CUR)}),
+      gave ? " · মোট ফেরত পাবেন " : " · মোট শোধ করবেন ", el("b",{text:moneyCur(plan.total, CASH_CUR)}),
+      " · শেষ কিস্তি ", el("b",{text:fmtDate(plan.end)}));
+  }
+  function syncLoanForm(){
+    const gave = $("ln-gave").checked, fixed = $("ln-mode").value==="fixed";
+    $("ln-dir-help").textContent = gave ? "কাউকে টাকা ধার দিয়েছেন, তিনি কিস্তিতে ফেরত দেবেন।" : "ব্যাংক, সমিতি, এনজিও বা কারও কাছ থেকে নেওয়া ঋণ, যা কিস্তিতে শোধ করছেন।";
+    $("ln-name-l").textContent = gave ? "কাকে দিলেন" : "কোথা থেকে নিলেন";
+    $("ln-name").placeholder = gave ? "নাম লিখুন" : "যেমন: ব্র্যাক ব্যাংক";
+    $("ln-start-l").textContent = gave ? "ঋণ দেওয়ার তারিখ" : "ঋণ নেওয়ার তারিখ";
+    $("ln-cash-help").textContent = gave ? "ঋণের টাকা ব্যয় হিসেবে উঠবে, ঋণের তারিখে" : "ঋণের টাকা আয় হিসেবে উঠবে, ঋণের তারিখে";
+    $("ln-rate-row").hidden = fixed; $("ln-inst-row").hidden = !fixed;
+    loanPreview();
+  }
+  // the first installment follows the loan date (one month or one week later) until it is picked by hand
+  function loanAutoFirst(){
+    const s = $("ln-start").value; if(loanFirstTouched || !/^\d{4}-\d{2}-\d{2}$/.test(s)) return;
+    $("ln-first").value = loanDue({first:s, freq: $("ln-freq").value==="week" ? "week" : "month"}, 1);
+  }
+  function openLoanForm(L){
+    if(viewOnly){ toast(VIEW_MSG); return; }
+    if(view!=="cash") setView("cash"); if(cashMode!=="loans") setCashMode("loans");
+    const f = $("loan-form"), set = (id, v)=>{ $(id).value = v==null ? "" : String(v); }, wasEdit = loanEdit!==null;
+    loanEdit = L ? L.id : null; $("ln-err").textContent = "";
+    $("ln-form-h").textContent = L ? "লোন সম্পাদনা: "+L.name : "নতুন লোন";
+    $("ln-submit").textContent = L ? "সংরক্ষণ করুন" : "লোন যোগ করুন";
+    $("ln-cash-row").hidden = !!L; $("ln-dir-seg").hidden = !!L;
+    if(L){
+      $("ln-gave").checked = L.dir==="gave"; $("ln-took").checked = L.dir!=="gave";
+      set("ln-name", L.name); set("ln-phone", L.phone); set("ln-amt", L.principal); set("ln-start", L.start); set("ln-freq", L.freq==="week" ? "week" : "month");
+      set("ln-n", L.n); set("ln-first", L.first); set("ln-mode", L.mode==="fixed" ? "fixed" : "rate"); set("ln-rate", L.mode==="fixed" ? "" : (L.rate||0)); set("ln-method", L.method==="flat" ? "flat" : "reducing");
+      set("ln-inst", L.mode==="fixed" ? L.inst : ""); set("ln-note", L.note); $("ln-remind").checked = L.remind!==false; loanFirstTouched = true;
+    } else if(f.hidden || wasEdit){
+      $("ln-took").checked = true; $("ln-gave").checked = false;
+      ["ln-name","ln-phone","ln-amt","ln-n","ln-rate","ln-inst","ln-note"].forEach(id=>set(id, ""));
+      set("ln-start", todayStr()); set("ln-freq", "month"); set("ln-mode", "rate"); set("ln-method", "reducing");
+      $("ln-remind").checked = true; $("ln-cash").checked = !!uiPrefs().loanstart; loanFirstTouched = false; loanAutoFirst();
+    }
+    f.hidden = false; $("ln-add").parentElement.hidden = true; syncLoanForm();
+    const y = f.getBoundingClientRect().top + window.scrollY - 96; window.scrollTo({top: Math.max(0, y), behavior:smoothB()});
+    setTimeout(()=>$(L ? "ln-amt" : "ln-name").focus({preventScroll:true}), 250);
+  }
+  function closeLoanForm(quiet){
+    $("loan-form").hidden = true; $("ln-add").parentElement.hidden = !!viewOnly; $("ln-err").textContent = "";
+    const was = loanEdit; loanEdit = null;
+    if(!quiet){ const c = was && document.getElementById("ln-c-"+was); (c ? c.querySelector(".debt-h") : $("ln-add")).focus({preventScroll:true}); }
+  }
+  $("ln-add").addEventListener("click", ()=>openLoanForm(null));
+  $("ln-cancel").addEventListener("click", ()=>closeLoanForm(false));
+  $("ln-took").addEventListener("change", syncLoanForm); $("ln-gave").addEventListener("change", syncLoanForm);
+  $("ln-mode").addEventListener("change", syncLoanForm);
+  $("ln-freq").addEventListener("change", ()=>{ loanAutoFirst(); loanPreview(); });
+  $("ln-start").addEventListener("change", ()=>{ loanAutoFirst(); loanPreview(); });
+  $("ln-first").addEventListener("change", ()=>{ loanFirstTouched = true; loanPreview(); });
+  ["ln-amt","ln-n","ln-rate","ln-inst"].forEach(id=>$(id).addEventListener("input", loanPreview));
+  $("ln-method").addEventListener("change", loanPreview);
+  $("loan-form").addEventListener("keydown", (e)=>{ if(e.key==="Escape"){ e.preventDefault(); closeLoanForm(false); } });
+  $("loan-form").addEventListener("submit", async (ev)=>{
+    ev.preventDefault();
+    if(!guardWrite()) return;
+    const err = $("ln-err"); err.textContent = "";
+    const v = loanFormRead(), bad = loanFormCheck(v, true);
+    if(bad){ err.textContent = bad[0]; $(bad[1]).focus(); return; }
+    const old = loanEdit ? loansData().find(x=>x.id===loanEdit) : null;
+    if(loanEdit && !old){ err.textContent = "লোনটা আর খুঁজে পাওয়া যাচ্ছে না; পাতাটা আবার খুলুন।"; return; }
+    const maxPaid = old ? Math.max(0, ...(Array.isArray(old.paid) ? old.paid : []).map(p=>+(p && p.n)||0)) : 0;
+    if(old && v.n < maxPaid){ err.textContent = bn(maxPaid)+" নম্বর কিস্তি পর্যন্ত লেখা হয়ে গেছে, তাই মোট কিস্তি এর কম হতে পারে না।"; $("ln-n").focus(); return; }
+    const fields = {name:v.name, phone:v.phone, principal:cr2(v.principal), start:v.start, freq:v.freq, n:Math.round(v.n), first:v.first, mode:v.mode, note:v.note, remind:v.remind};
+    if(v.mode==="fixed"){ fields.inst = cr2(v.inst); } else { fields.rate = cr2(v.rate); fields.method = v.method; }
+    if(v.remind && !loanExample()) remindAskPerm();
+    if(old){
+      loanUi.open = old.id;
+      const ok = await loanWrite(doc=>{ const x = loanFind(doc, old.id); if(!x) return; Object.assign(x, fields); if(v.mode==="fixed"){ delete x.rate; delete x.method; } else delete x.inst; });
+      if(ok===false) return;
+      closeLoanForm(true); renderLoans(); if(ok===true) toast(v.name+": লোনের হিসাব বদলানো হলো");
+      return;
+    }
+    const toCash = $("ln-cash").checked; if(!!uiPrefs().loanstart !== toCash) setUiPref("loanstart", toCash);
+    const L = Object.assign({id:"ln"+Date.now().toString(36)+Math.random().toString(36).slice(2,6), dir:v.dir}, fields, {paid:[], ts:Date.now()});
+    const ce = (toCash && !loanExample()) ? loanCashEntry(L, "start", L.principal, L.start) : null;
+    if(ce){ L.cash = ce.id; L.cashD = L.start; }
+    loanUi.open = L.id; loanUi.pay = loanUi.settle = loanUi.del = null;
+    const ok = await loanWrite(doc=>{ doc.loans.push(L); });
+    if(ok===false) return;
+    if(ok===true && ce) addCashEntry(ce);
+    closeLoanForm(true); renderLoans();
+    if(ok===true) toast(L.name+": লোন যোগ হলো, প্রতি কিস্তি "+moneyCur(loanPlan(L).inst, CASH_CUR)+(ce ? " · আয়-ব্যয়েও লেখা হলো" : ""));
+    setTimeout(()=>{ const c = document.getElementById("ln-c-"+L.id); if(c) c.scrollIntoView({block:"start", behavior:smoothB()}); }, 80);
+  });
+
+  // ---- the loans pane ----
+  function renderLoans(){
+    if(cashMode!=="loans") return;
+    const box = $("loan-list"); if(!box) return;
+    $("cash-demo-tag").hidden = !cashDemo();
+    const ro = viewOnly; if(ro && !$("loan-form").hidden) closeLoanForm(true);
+    $("ln-add").parentElement.hidden = ro || !$("loan-form").hidden;
+    if(!cashDemo() && !debtsLoaded){ box.replaceChildren(el("div",{class:"cash-day"}, el("span",{class:"skel",style:"width:40%"}), el("span",{class:"skel"}))); return; }
+    const S = loansData().map(L=>({L, st: loanState(L)})), t = todayStr(), m = t.slice(0,7);
+    let owe = 0, get = 0, nOwe = 0, nGet = 0, mon = 0, late = 0;
+    S.forEach(({L, st})=>{ if(st.done) return; if(L.dir==="gave"){ get += st.left; nGet++; } else { owe += st.left; nOwe++; } });
+    // this month's installments: what I pay when I have a loan running, else what comes to me
+    const side = nOwe || !nGet ? "took" : "gave";
+    let nextD = "";
+    S.forEach(({L, st})=>{ if(st.done || (L.dir==="gave" ? "gave" : "took")!==side) return; st.open.forEach(r=>{ if(r.due.slice(0,7) <= m){ mon += r.amount; if(r.due < t) late++; } });
+      if(st.next && (!nextD || st.next.due < nextD)) nextD = st.next.due; });
+    $("ln-owe").textContent = moneyCur(cr2(owe), CASH_CUR); $("ln-owe-sub").textContent = nOwe ? bn(nOwe)+"টি লোন" : "";
+    $("ln-get").textContent = moneyCur(cr2(get), CASH_CUR); $("ln-get-sub").textContent = nGet ? bn(nGet)+"টি লোন" : "";
+    $("ln-mon-l").textContent = side==="gave" ? "এই মাসে কিস্তি পাবো" : "এই মাসে কিস্তি দেবো";
+    const mv = $("ln-mon"); mv.textContent = moneyCur(cr2(mon), CASH_CUR); mv.className = "v"+(mon>0 ? (side==="gave" ? " up" : " down") : "");
+    $("ln-mon-sub").textContent = late ? bn(late)+"টির তারিখ পার হয়েছে" : mon>0 ? "এখনও বাকি" : nextD ? "পরের কিস্তি "+loanDay(nextD) : "";
+    if(!S.length){ box.replaceChildren(el("p",{class:"cash-empty", text: ro ? "এই খাতায় কোনো লোন লেখা নেই।" : "এখনও কোনো লোন লেখা হয়নি। ব্যাংক, সমিতি বা কারও কাছ থেকে ঋণ নিলে, বা কাউকে কিস্তিতে ফেরতের শর্তে টাকা দিলে, উপরের বোতাম চেপে লিখে রাখুন। কিস্তির সূচি অ্যাপ নিজেই বানাবে, আর কিস্তির আগে মনে করিয়ে দেবে।"})); return; }
+    const open = S.filter(x=>!x.st.done).sort((a,b)=> a.st.next.due.localeCompare(b.st.next.due));
+    const done = S.filter(x=>x.st.done).sort((a,b)=> String(b.L.start).localeCompare(String(a.L.start)));
+    box.replaceChildren(...open.map(x=>loanCard(x.L, x.st)), ...(done.length ? [el("p",{class:"debt-sec",text:"শোধ হয়ে যাওয়া লোন"}), ...done.map(x=>loanCard(x.L, x.st))] : []));
+  }
+  function loanCard(L, st){
+    const took = L.dir!=="gave", isOpen = loanUi.open===L.id, plan = st.plan, bodyId = "ln-b-"+L.id, ro = viewOnly, nx = st.next, di = nx ? loanDueInfo(nx.due) : null;
+    const meta = [took ? "নিয়েছি" : "দিয়েছি", st.settled ? "একবারে শোধ, "+fmtDate(L.settle.on) : st.done ? "সব কিস্তি শেষ" : "কিস্তি "+bn(st.paid.size)+"/"+bn(plan.n)+(took ? " দেওয়া" : " পাওয়া"), String(L.phone||"").trim()].filter(Boolean).join(" · ");
+    const head = el("button",{class:"debt-h",type:"button","aria-expanded":String(isOpen),"aria-controls":bodyId,onclick:()=>{ loanUi.open = isOpen ? null : L.id; loanUi.pay = loanUi.settle = loanUi.del = null; renderLoans(); }},
+      el("span",{class:"debt-n"}, el("b",{text:L.name}), el("small",{text:meta}),
+        di ? el("small",{class:"debt-due"+(di.cls ? " "+di.cls : ""), text: di.text+" · "+moneyCur(nx.amount, CASH_CUR)+(st.late.length>1 ? " · মোট "+bn(st.late.length)+"টি বাকি পড়েছে" : "")}) : null),
+      el("span",{class:"debt-bal"+(st.done ? "" : took ? " down" : " up")}, st.done ? "শোধ হয়ে গেছে" : moneyCur(st.left, CASH_CUR), st.done ? null : el("small",{text: took ? "শোধ বাকি" : "পাওনা বাকি"})));
+    const art = el("article",{class:"debt-p loan-p"+(st.done ? " settled" : ""), id:"ln-c-"+L.id}, head);
+    if(!isOpen) return art;
+    const pct = plan.total>0 ? (st.settled ? 100 : Math.max(0, Math.min(100, (plan.total - st.left)/plan.total*100))) : 100;
+    const fact = (l, v)=> el("div",null, el("dt",{text:l}), el("dd",{text:v}));
+    const facts = el("dl",{class:"ln-facts"},
+      fact("ঋণের টাকা", moneyCur(plan.P, CASH_CUR)),
+      fact("প্রতি কিস্তি", moneyCur(plan.inst, CASH_CUR)+(plan.lastAmt!==plan.inst ? " (শেষটা "+moneyCur(plan.lastAmt, CASH_CUR)+")" : "")),
+      fact("মোট সুদ", moneyCur(plan.interest, CASH_CUR)),
+      fact(took ? "মোট শোধ" : "মোট ফেরত", moneyCur(plan.total, CASH_CUR)),
+      fact("কিস্তি", (L.freq==="week" ? "সাপ্তাহিক" : "মাসিক")+", "+bn(plan.n)+"টি · "+loanHow(L)),
+      fact("ঋণের তারিখ → শেষ কিস্তি", fmtDate(L.start)+" → "+fmtDate(plan.end)));
+    const prog = el("div",{class:"ln-prog"},
+      el("div",{class:"ln-prog-t"}, el("span",null, took ? "শোধ করেছি " : "ফেরত পেয়েছি ", el("b",{text:moneyCur(st.paidAmt, CASH_CUR)})), el("span",{class:"x-sub", text: nf(0).format(pct)+"%"})), xbar(pct));
+    const acts = el("div",{class:"backup-row"});
+    if(!ro){
+      if(nx) acts.append(el("button",{class:"btn sm",type:"button",onclick:()=>{ loanUi.pay = {id:L.id, n:nx.n}; loanUi.settle = loanUi.del = null; renderLoans(); loanFocus("#ln-pay-"+L.id+" input"); }}, svgIcon("check"), took ? "কিস্তি দিলাম" : "কিস্তি পেলাম"));
+      acts.append(el("button",{class:"btn ghost sm",type:"button",onclick:()=>openPdf("loan", {loan:L.id, title:L.name+": কিস্তির সূচি"})}, svgIcon("file"), "সূচির PDF"));
+      acts.append(rowMenuBtn(L.name, [
+        mi("pencil","লোনের হিসাব বদলান", ()=>openLoanForm(L)),
+        st.settled ? mi("refresh","একবারে শোধের লেখা ফিরিয়ে নিন", ()=>loanUnsettle(L)) : nx ? mi("coins", took ? "বাকিটা একবারে শোধ করলাম" : "বাকিটা একবারে পেলাম", ()=>{ loanUi.settle = {id:L.id}; loanUi.pay = loanUi.del = null; renderLoans(); loanFocus("#ln-set-"+L.id+" input"); }) : null,
+        mi("trash","লোন মুছুন", ()=>{ loanUi.del = L.id; loanUi.pay = loanUi.settle = null; renderLoans(); loanFocus("#ln-del-"+L.id+" button"); })]));
+    }
+    const delBox = (!ro && loanUi.del===L.id) ? el("div",{class:"ln-mini", id:"ln-del-"+L.id, role:"group", "aria-label":"লোন মুছবেন?"},
+      el("b",{class:"ln-mini-h", text:L.name+"-এর লোনটা মুছবেন?"}),
+      el("p",{class:"help", text:"কিস্তির হিসাবসহ পুরো লোন মুছে যাবে। এই লোন থেকে দৈনিক আয়-ব্যয়ে যা লেখা হয়েছিল, সেগুলো ট্র্যাশে যাবে, "+bn(TRASH_DAYS)+" দিনের মধ্যে ফেরত আনা যায়।"}),
+      el("div",{class:"backup-row"}, el("button",{class:"btn danger sm",type:"button",text:"হ্যাঁ, মুছুন",onclick:()=>loanDelete(L)}), el("button",{class:"btn ghost sm",type:"button",text:"না",onclick:()=>{ loanUi.del = null; renderLoans(); }}))) : null;
+    const payBox = (!ro && loanUi.pay && loanUi.pay.id===L.id && !st.done) ? loanPayBox(L, st) : null;
+    const setBox = (!ro && loanUi.settle && loanUi.settle.id===L.id && !st.done) ? loanSettleBox(L, st) : null;
+    art.append(el("div",{class:"debt-body",id:bodyId}, facts, prog, String(L.note||"").trim() ? el("p",{class:"help", text:L.note}) : null, payBox, setBox, delBox, loanSchedule(L, st), acts));
+    return art;
+  }
+  function loanFocus(sel){ setTimeout(()=>{ const n = document.querySelector(sel); if(n){ n.focus({preventScroll:true}); n.scrollIntoView({block:"center", behavior:smoothB()}); } }, 60); }
+  // a small on/off switch for the mini forms
+  function loanSwitch(on, label, help){
+    const inp = el("input",{type:"checkbox"}); inp.checked = !!on;
+    return {inp, row: el("div",{class:"set-row"}, el("span",null, el("b",{text:label}), help ? el("small",{text:help}) : null), el("label",{class:"switch"}, inp, el("span",{"aria-hidden":"true"}), el("span",{class:"visually-hidden", text:label})))};
+  }
+  function loanPayBox(L, st){
+    const took = L.dir!=="gave", P = loanUi.pay, rows = st.open, cur = rows.find(r=>r.n===P.n) || rows[0];
+    const pick = xselect(rows.slice(0, 120).map(r=>[String(r.n), "কিস্তি "+bn(r.n)+" · "+fmtDate(r.due)+" · "+moneyCur(r.amount, CASH_CUR)]), String(cur.n));
+    const date = xinput({type:"date", value: P.on || todayStr()}), amt = xinput({inputmode:"decimal", value: P.amount!=null ? P.amount : String(cur.amount)});
+    const sw = loanSwitch(P.cash!=null ? P.cash : uiPrefs().loancash!=="off", "দৈনিক আয়-ব্যয়েও লিখুন", took ? "ব্যয় হিসেবে উঠবে, খাত: ঋণ বা কিস্তি পরিশোধ" : "আয় হিসেবে উঠবে, খাত: পাওনা-দেনা (পেলাম)");
+    const err = el("p",{class:"err",role:"alert"});
+    pick.addEventListener("change", ()=>{ P.n = +pick.value; const r = rows.find(x=>x.n===P.n); if(r && !P.amtHand){ amt.value = String(r.amount); P.amount = null; } });
+    date.addEventListener("input", ()=>{ P.on = date.value; }); amt.addEventListener("input", ()=>{ P.amount = amt.value; P.amtHand = true; }); sw.inp.addEventListener("change", ()=>{ P.cash = sw.inp.checked; });
+    const f = el("form",{class:"ln-mini", id:"ln-pay-"+L.id, novalidate:"", "aria-label": took ? "কিস্তি দিলাম" : "কিস্তি পেলাম", onsubmit:(ev)=>{ ev.preventDefault();
+        const v = parseNum(amt.value), d = date.value;
+        if(!(v>0) || v>=1e12){ err.textContent = "টাকার পরিমাণ লিখুন, শূন্যের বেশি।"; amt.focus(); return; }
+        if(!/^\d{4}-\d{2}-\d{2}$/.test(d)){ err.textContent = "তারিখ বেছে নিন।"; date.focus(); return; }
+        loanPay(L, +pick.value, d, v, sw.inp.checked); }},
+      el("b",{class:"ln-mini-h", text: took ? "কিস্তি দিলাম" : "কিস্তি পেলাম"}),
+      el("div",{class:"x-grid"}, xfld("কোন কিস্তি", pick), xfld(took ? "কবে দিলেন" : "কবে পেলেন", date), xfld("টাকা", amt)),
+      sw.row, err,
+      el("div",{class:"backup-row"}, el("button",{class:"btn sm",type:"submit",text:"লিখুন"}), el("button",{class:"btn ghost sm",type:"button",text:"বাতিল",onclick:()=>{ loanUi.pay = null; renderLoans(); }})));
+    enhanceBnPicker(date);
+    return f;
+  }
+  function loanSettleBox(L, st){
+    const took = L.dir!=="gave", S0 = loanUi.settle;
+    const date = xinput({type:"date", value: S0.on || todayStr()}), amt = xinput({inputmode:"decimal", value: S0.amount!=null ? S0.amount : String(st.prinLeft)});
+    const sw = loanSwitch(S0.cash!=null ? S0.cash : uiPrefs().loancash!=="off", "দৈনিক আয়-ব্যয়েও লিখুন", took ? "ব্যয় হিসেবে উঠবে, খাত: ঋণ বা কিস্তি পরিশোধ" : "আয় হিসেবে উঠবে, খাত: পাওনা-দেনা (পেলাম)");
+    const err = el("p",{class:"err",role:"alert"});
+    date.addEventListener("input", ()=>{ S0.on = date.value; }); amt.addEventListener("input", ()=>{ S0.amount = amt.value; }); sw.inp.addEventListener("change", ()=>{ S0.cash = sw.inp.checked; });
+    const f = el("form",{class:"ln-mini", id:"ln-set-"+L.id, novalidate:"", "aria-label": took ? "বাকিটা একবারে শোধ" : "বাকিটা একবারে পেলাম", onsubmit:(ev)=>{ ev.preventDefault();
+        const raw = String(amt.value).trim(), v = parseNum(raw), d = date.value;
+        if(!raw || !(v>=0) || v>=1e12){ err.textContent = "টাকার পরিমাণ লিখুন।"; amt.focus(); return; }
+        if(!/^\d{4}-\d{2}-\d{2}$/.test(d)){ err.textContent = "তারিখ বেছে নিন।"; date.focus(); return; }
+        loanSettle(L, d, v, sw.inp.checked); }},
+      el("b",{class:"ln-mini-h", text: took ? "বাকিটা একবারে শোধ করলাম" : "বাকিটা একবারে পেলাম"}),
+      el("p",{class:"help", text:"বাকি আসল "+moneyCur(st.prinLeft, CASH_CUR)+" ধরে দেওয়া আছে। "+(took ? "ব্যাংক বা সমিতি আসলে যত টাকা নিল" : "আসলে যত টাকা পেলেন")+", সেটাই লিখুন। বাকি "+bn(st.open.length)+"টি কিস্তি বন্ধ হয়ে যাবে।"}),
+      el("div",{class:"x-grid"}, xfld(took ? "কবে শোধ করলেন" : "কবে পেলেন", date), xfld("টাকা", amt)),
+      sw.row, err,
+      el("div",{class:"backup-row"}, el("button",{class:"btn sm",type:"submit",text: took ? "শোধ লিখুন" : "লিখুন"}), el("button",{class:"btn ghost sm",type:"button",text:"বাতিল",onclick:()=>{ loanUi.settle = null; renderLoans(); }})));
+    enhanceBnPicker(date);
+    return f;
+  }
+  // the installment schedule: long ones show the part around today first
+  function loanSchedule(L, st){
+    const took = L.dir!=="gave", ro = viewOnly, t = todayStr(), rows = st.plan.rows, all = loanUi.all===L.id || rows.length <= 14;
+    let shown = rows;
+    // the rows around the next installment; for a loan settled at once, around where it was settled
+    if(!all){ let i = st.next ? rows.findIndex(r=>r.n===st.next.n) : st.settled ? rows.findIndex(r=>!st.paid.has(r.n)) : rows.length-1; if(i < 0) i = rows.length-1;
+      const a = Math.max(0, Math.min(i-2, rows.length-12)); shown = rows.slice(a, a+12); }
+    const tr = (r)=>{
+      const p = st.paid.get(r.n), isNext = !!(st.next && st.next.n===r.n), late = !p && !st.settled && r.due < t;
+      let s;
+      if(p) s = el("span",{class:"ln-stk"}, el("span",{class:"ln-ok"}, svgIcon("check"), took ? "দেওয়া" : "পাওয়া"), el("small",{text: loanDay(p.on)+(cr2(+p.amount)!==r.amount ? " · "+moneyCur(+p.amount, CASH_CUR) : "")}),
+        ro ? null : el("button",{class:"btn ghost sm",type:"button","aria-label":"কিস্তি "+bn(r.n)+"-এর লেখা বাতিল",onclick:()=>loanUnpay(L, r.n)}, "বাতিল"));
+      else if(st.settled) s = el("span",{class:"ln-shut", text:"একবারে শোধে বন্ধ"});
+      else if(ro) s = el("span",{class:late ? "ln-shut down" : "ln-shut", text: late ? "তারিখ পার" : "বাকি"});
+      else s = el("button",{class:"btn ghost sm",type:"button","aria-label":(took ? "কিস্তি দিলাম: " : "কিস্তি পেলাম: ")+bn(r.n),onclick:()=>{ loanUi.pay = {id:L.id, n:r.n}; loanUi.settle = loanUi.del = null; renderLoans(); loanFocus("#ln-pay-"+L.id+" input"); }}, took ? "দিলাম" : "পেলাম");
+      return el("tr",{class:[p ? "paid" : "", late ? "late" : "", isNext ? "next" : ""].filter(Boolean).join(" ")},
+        el("td",null, el("span",{class:"ln-k"}, el("b",{text:"কিস্তি "+bn(r.n)}), el("small",{text:loanDay(r.due)}))),
+        el("td",{class:"num"}, el("span",{class:"ln-a"}, el("span",{text:moneyCur(r.amount, CASH_CUR)}), el("small",{text:"আসল "+moneyCur(r.prin, CASH_CUR)}), el("small",{text:"সুদ "+moneyCur(r.int, CASH_CUR)}))),
+        el("td",{class:"num ln-bal"}, moneyCur(r.bal, CASH_CUR)),
+        el("td",{class:"ln-st"}, s));
+    };
+    const wrap = el("div",{class:"x-sec"},
+      el("div",{class:"tbl-wrap lg-wrap"}, el("table",{class:"ledger ln-sched"},
+        el("caption",{class:"visually-hidden", text:L.name+": কিস্তির সূচি"}),
+        el("thead",null, el("tr",null, el("th",{scope:"col",text:"কিস্তি"}), el("th",{scope:"col",class:"num",text:"টাকা"}), el("th",{scope:"col",class:"num ln-bal",text:"বাকি আসল"}), el("th",{scope:"col",class:"ln-st",text:"অবস্থা"}))),
+        el("tbody",null, ...shown.map(tr)))));
+    if(rows.length > 14) wrap.append(el("button",{class:"btn ghost sm ln-sched-more",type:"button","aria-expanded":String(all),onclick:()=>{ loanUi.all = all ? null : L.id; renderLoans(); }}, all ? "কাছের কিস্তিগুলো দেখান" : "পুরো সূচি দেখান ("+bn(rows.length)+"টি কিস্তি)"));
+    return wrap;
+  }
+
+  // ---- phone notifications for installments (phone app only): the next two of each running loan,
+  // the evening before at 7 pm and the day itself at 9 am ----
+  function loanNid(book, id, n, k){ let h = 11; const s = book+"|"+id+"|"+n+"|"+k; for(let i=0;i<s.length;i++) h = (h*31 + s.charCodeAt(i)) >>> 0; return 200000000 + (h % 700000000); }
+  function scheduleLoanSync(){ if(!nativeLN()) return; clearTimeout(loanSyncTm); loanSyncTm = setTimeout(syncLoanNotifs, 700); }
+  async function syncLoanNotifs(){
+    const LN = nativeLN(); if(!LN || !debtsLoaded) return;
+    const now = Date.now(), book = CASH_BOOK, want = [];
+    if(!viewOnly && !cashDemo()) loansData().forEach(L=>{
+      if(L.remind===false) return; const st = loanState(L), took = L.dir!=="gave";
+      st.open.slice(0, 2).forEach(r=>{
+        const [Y,M,D] = r.due.split("-").map(Number), eve = new Date(Y, M-1, D-1, 19, 0, 0), day = new Date(Y, M-1, D, 9, 0, 0), amt = moneyCur(r.amount, CASH_CUR);
+        const body = "কিস্তি "+bn(r.n)+"/"+bn(st.plan.n)+" · "+amt+" · চাপলে লোনের পাতা খুলবে";
+        if(+eve > now) want.push({id: loanNid(book, L.id, r.n, "e"), title: took ? "কাল "+L.name+"-এর কিস্তি দেওয়ার দিন" : "কাল "+L.name+"-এর কাছ থেকে কিস্তি পাওয়ার দিন", body,
+          schedule: {at: eve, allowWhileIdle: true}, isExactNotification: false, extra: {tk:"loan", book, id: L.id, n: r.n}});
+        if(+day > now) want.push({id: loanNid(book, L.id, r.n, "d"), title: took ? "আজ "+L.name+"-এর কিস্তি দেওয়ার দিন" : "আজ "+L.name+"-এর কাছ থেকে কিস্তি পাওয়ার দিন", body,
+          schedule: {at: day, allowWhileIdle: true}, isExactNotification: false, extra: {tk:"loan", book, id: L.id, n: r.n}});
+      });
+    });
+    const sig = book+"#"+want.map(n=>n.id+"@"+(+n.schedule.at)+n.title+n.body).join(",");
+    if(sig===loanSig) return;
+    try{
+      if(want.length){ const perm = await LN.checkPermissions(); if(perm.display!=="granted") return; }
+      const pend = await LN.getPending();
+      const old = ((pend && pend.notifications) || []).filter(n=> n.extra && n.extra.tk==="loan" && n.extra.book===book);
+      if(old.length) await LN.cancel({notifications: old.map(n=>({id:n.id}))});
+      if(want.length) await LN.schedule({notifications: want});
+      loanSig = sig;
+    }catch(_){}
+  }
+  // a tap on one opens that loan (also after a cold start, once the পাওনা-দেনা document has come)
+  function loanTapGo(tries){
+    const x = loanTap; if(!x) return;
+    if(!debtsLoaded || x.book!==CASH_BOOK || !loansData().some(L=>L.id===x.id)){ if(tries < 40) setTimeout(()=>loanTapGo(tries+1), 500); else { loanTap = null; toast("লোনটা খোলা যায়নি; লোন ও কিস্তির পাতায় খুঁজে দেখুন"); } return; }
+    loanTap = null; loanUi.open = x.id; loanUi.pay = loanUi.settle = loanUi.del = null;
+    setView("cash"); setCashMode("loans");
+    setTimeout(()=>{ const c = document.getElementById("ln-c-"+x.id); if(c) c.scrollIntoView({block:"start", behavior:smoothB()}); }, 80);
+  }
+  // a tap on a loan notification comes through the তাগাদা listener above (one listener for all taps)
+  syncLoanForm();
+  // the local test pages (localhost / 127.0.0.1 with a port: not the phone app, which is https://localhost) reach the loan arithmetic and data through this
+  if(/^(localhost|127\.0\.0\.1)$/.test(location.hostname) && location.port) window.__tkLoan = {plan: loanPlan, state: loanState, due: loanDue, list: loansData, ui: ()=>loanUi,
+    entries: async (m)=>{ const s = await cashCol.doc(cashDocId(m)).get(); return s.exists ? (s.data().entries||[]) : []; },
+    pdf: ()=>pdfO, openPdf: (k, x)=>openPdf(k, x), bell: ()=>bellRefresh(), remindSync: ()=>{ remindSig = "x"; return syncRemindNotifs(); }};
 
   // ===================== আয়-ব্যয়: books, categories, budget, savings, wallets, reports, notes, tasks, repeat, quick entry, trash =====================
   // Everything here lives in one more per-user document, "cashx-v1":
@@ -7592,7 +8135,9 @@ a.btn { text-decoration: none; }
     const X = xData();
     const cm = X.carry==="both" || X.carry==="off" ? X.carry : "";
     if(cm!==carrySeen){ carrySeen = cm; refreshCashCarry(cashMonth); }
-    if(!X.books.some(b=>b.id===CASH_BOOK)){ CASH_BOOK = "b1"; try{ localStorage.setItem("tk-book","b1"); }catch(_){} }
+    // the saved book is not in this account (deleted, or left by another account on this device): back to the first one,
+    // and the records and পাওনা-দেনা on screen follow it
+    if(!X.books.some(b=>b.id===CASH_BOOK)){ const was = CASH_BOOK; CASH_BOOK = "b1"; try{ localStorage.setItem("tk-book","b1"); }catch(_){} if(was!=="b1"){ watchCash(); watchDebts(); } }
     refreshBookSelect(); fillCashCats(); fillWalletSelect(); runRepeats(); checkTasks(); if(typeof bellRefresh==="function") setTimeout(bellRefresh, 0);
     if(cashMode==="daily") renderCash(); else if(cashMode!=="debts") renderCashX();
     renderHomeExtras();
@@ -7654,7 +8199,7 @@ a.btn { text-decoration: none; }
   }
   // ---- editing ----
   function startCashEdit(e){
-    cashEditing = e;
+    cashEditing = e; $("c-copy").hidden = true;
     if(cashMode!=="daily") setCashMode("daily");
     $("c-in").checked = e.type==="in"; $("c-out").checked = e.type!=="in"; fillCashCats();
     $("c-cat").value = e.cat; $("c-amt").value = String(e.amount); $("c-date").value = e.date; $("c-time").value = e.time || ""; $("c-note").value = e.note || "";
@@ -7665,6 +8210,28 @@ a.btn { text-decoration: none; }
     renderCash(); focusCashForm();
   }
   function endCashEdit(){ if(cashEditing) rcField("c"); cashEditing = null; $("c-submit").textContent = "খাতায় লিখুন"; $("c-cancel").hidden = true; }
+  // ---- copy: the long form filled like this entry, dated today; saving writes a new entry and leaves this one as it is ----
+  // (a receipt photo and the repeat mark stay with the original)
+  function startCashCopy(e, title){
+    if(viewBlock()) return;
+    if(cashEditing) endCashEdit();   // so the copy can never be saved over an entry that was being edited
+    if(cashMode!=="daily") setCashMode("daily");
+    $("c-in").checked = e.type==="in"; $("c-out").checked = e.type!=="in"; fillCashCats();
+    const has = (sel, v)=> !!sel && !!v && [...sel.options].some(o=>o.value===v);
+    const cs = $("c-cat"); if(has(cs, e.cat)) cs.value = e.cat;
+    cs.dataset.auto = ""; cs.dataset.noteAuto = "";   // the copied category stays, whatever the description brings to mind
+    $("c-amt").value = String(e.amount); $("c-note").value = e.note || ""; $("c-date").value = todayStr(); $("c-time").value = nowHM();
+    $("c-err").textContent = ""; const ah = $("c-autocat"); if(ah) ah.hidden = true;
+    const ws = $("c-wallet"); if(ws) ws.value = has(ws, e.wallet) ? e.wallet : "";
+    rcField("c");
+    const name = String(title||"").length > 40 ? String(title).slice(0, 39)+"…" : String(title||"");
+    const pics = (e.photos||[]).some(ph=>ph && ph.id);
+    $("c-copy").textContent = "কপি: \""+name+"\"-এর মতোই ভরা আছে, তারিখ আজকের"+(pics ? ", রসিদের ছবি ছাড়া" : "")+"। দরকার হলে বদলে নিন, তারপর \"খাতায় লিখুন\"।";
+    $("c-copy").hidden = false; $("c-cancel").hidden = false;
+    // the note makes the form taller above the list: on the next frame the browser moves the page to keep the list
+    // where it was, which would stop a smooth scroll started now (wide screens stayed on the list); so it starts after that
+    renderCash(); requestAnimationFrame(()=>requestAnimationFrame(focusCashForm));
+  }
   // ---- one tap on the home page: the saved quick entries first, then what is written most often ----
   const quickKey = (q)=> [q.type, q.cat, String(q.note||"").trim(), cr2(+q.amount)].join("|");
   var quickPrev = null;   // last month's entries, read once, so the chips are not empty on the first days of a month
@@ -7834,6 +8401,7 @@ a.btn { text-decoration: none; }
     const m = cashMode;
     if(m==="budget") renderBudget(); else if(m==="savings") renderSavings(); else if(m==="wallets") renderWallets();
     else if(m==="reports") renderReports(); else if(m==="notes") renderNotes(); else if(m==="more") renderMore();
+    else if(m==="loans") renderLoans();
   }
 
   // ===== বাজেট: a monthly limit per expense category, a fixed amount or a share of the month's income =====
@@ -8143,6 +8711,7 @@ a.btn { text-decoration: none; }
     ["monthly","মাসওয়ারি হিসাব","প্রতি মাসের আয়, ব্যয়, অবশিষ্ট"],
     ["cash","দৈনিক হিসাবের তালিকা","প্রতিটা আয় ও ব্যয়ের লাইন"],
     ["debts","পাওনা-দেনা","কার কাছে কত পাবো, কাকে কত দেবো"],
+    ["loans","লোন ও কিস্তি","কোন লোনে কত শোধ হলো, কত বাকি, পরের কিস্তি"],
     ["budget","বাজেট","খাতের সীমা আর খরচ"],
     ["savings","সঞ্চয়","খাত, লক্ষ্য আর জমা"],
     ["wallets","ওয়ালেট","কোথায় কত টাকা আছে"],
@@ -8150,11 +8719,12 @@ a.btn { text-decoration: none; }
     ["notes","নোট ও টাস্ক","আপনার লেখা নোট আর কাজের তালিকা"]
   ];
   const PDF_PRESETS = [
-    ["full","পূর্ণ রিপোর্ট", {secs:["cover","summary","portfolio","coins","assets","cashsum","cats","monthly","cash","debts","budget","savings","wallets"]}],
+    ["full","পূর্ণ রিপোর্ট", {secs:["cover","summary","portfolio","coins","assets","cashsum","cats","monthly","cash","debts","loans","budget","savings","wallets"]}],
     ["cash","মাসিক আয়-ব্যয়", {secs:["cashsum","cats","cash"], period:"month"}],
     ["year","বার্ষিক হিসাব", {secs:["cover","cashsum","monthly","cats","budget","savings"], period:"year"}],
     ["port","পোর্টফোলিও", {secs:["summary","portfolio","coins","assets","targets"]}],
     ["debt","পাওনা-দেনার স্টেটমেন্ট", {secs:["debts"], period:"all"}],
+    ["loan","লোনের কিস্তির সূচি", {secs:["loans"], period:"all"}],
     ["tx","লেনদেনের খতিয়ান", {secs:["tx","cash"], period:"month"}]
   ];
   const PDF_THEMES = {
@@ -8169,7 +8739,7 @@ a.btn { text-decoration: none; }
   function pdfDefaults(){
     const R = (xData && xData().report) || {};
     return {preset:"full", order: PDF_SECTIONS.map(s=>s[0]), on: Object.fromEntries(PDF_SECTIONS.map(s=>[s[0], PDF_PRESETS[0][2].secs.includes(s[0])])),
-      period:"month", from:"", to:"", book:"", type:"", cat:"", person:"", opening:true,
+      period:"month", from:"", to:"", book:"", type:"", cat:"", person:"", loan:"", opening:true,
       title:"আর্থিক রিপোর্ট", subtitle:"", idOn:true, name:R.name||"", idLine:R.subtitle||"", phone:R.phone||"", email:R.email||"", address:R.address||"",
       footer:"", sign:false, signer:R.signer||"", designation:R.designation||"", note:"",
       paper:"a4", orient:"portrait", margin:"normal", size:"md", colTime:true, colWallet:true, colNote:true, colBal:true,
@@ -8490,6 +9060,27 @@ a.btn { text-decoration: none; }
           bals.sort((a,b)=>Math.abs(b.b)-Math.abs(a.b)).map(({p,b})=>{ const ls = personLines(p); return [{t:p.name, s:p.phone||""}, CM(cr2(ls.filter(l=>l.dir==="gave").reduce((s,l)=>s+(+l.amount),0))), CM(cr2(ls.filter(l=>l.dir==="got").reduce((s,l)=>s+(+l.amount),0))),
             {t: b>0 ? "পাবো "+CM(b) : b<0 ? "দেবো "+CM(-b) : "মিটে গেছে", c: b>0 ? "up" : b<0 ? "down" : "mute"}, personLast(p) ? fmtDate(personLast(p)) : ""]; }), {empty:"কোনো পাওনা-দেনা লেখা নেই।"});
       },
+      loans(){
+        const all = (data.debts && Array.isArray(data.debts.loans) ? data.debts.loans : []).filter(loanOk), one = o.loan ? all.find(L=>L.id===o.loan) : null, t = todayStr();
+        if(one){ const st = loanState(one), took = one.dir!=="gave", pl = st.plan;
+          h2("কিস্তির সূচি: "+one.name, [took ? "আমি ঋণ নিয়েছি" : "আমি ঋণ দিয়েছি", one.phone || ""].filter(Boolean).join(" · "));
+          cards([{l:"ঋণের টাকা", v:CM(pl.P), s:"ঋণের তারিখ "+fmtDate(one.start)}, {l:"প্রতি কিস্তি", v:CM(pl.inst), s: pl.lastAmt!==pl.inst ? "শেষটা "+CM(pl.lastAmt) : (one.freq==="week" ? "সাপ্তাহিক" : "মাসিক")+", "+bn(pl.n)+"টি"},
+            {l:"মোট সুদ", v:CM(pl.interest), s:loanHow(one)}, {l: took ? "শোধ বাকি" : "পাওনা বাকি", v:CM(st.left), t: took ? "down" : "up", hi:true, s: st.done ? "শোধ হয়ে গেছে" : "পরের কিস্তি "+fmtDate(st.next.due)}], 4);
+          table([{l:"কিস্তি",w:0.55},{l:"তারিখ",w:1},{l:"টাকা",w:0.95,al:"right"},{l:"আসল",w:0.95,al:"right"},{l:"সুদ",w:0.85,al:"right"},{l:"বাকি আসল",w:1,al:"right"},{l:"অবস্থা",w:1.3,al:"right"}],
+            [...pl.rows.map(r=>{ const p = st.paid.get(r.n); return [bn(r.n), fmtDate(r.due), CM(r.amount), CM(r.prin), CM(r.int), CM(r.bal),
+              p ? {t:(took ? "দেওয়া " : "পাওয়া ")+fmtDate(p.on), c:"up", s: cr2(+p.amount)!==r.amount ? CM(+p.amount) : ""} : st.settled ? {t:"একবারে শোধে বন্ধ", c:"mute"} : r.due < t ? {t:"তারিখ পার", c:"down"} : {t:"বাকি", c:"mute"}]; }),
+             {sum:true, cells:["মোট", "", CM(pl.total), CM(pl.P), CM(pl.interest), "", st.done ? "শোধ হয়ে গেছে" : "বাকি "+CM(st.left)]}]);
+          if(st.settled) para((took ? "বাকিটা একবারে শোধ: " : "বাকিটা একবারে পাওয়া: ")+fmtDate(one.settle.on)+", "+CM(+one.settle.amount||0)+"।");
+          if(String(one.note||"").trim()) para(one.note);
+          return; }
+        const rows = all.map(L=>({L, st:loanState(L)})), owe = cr2(rows.filter(x=>x.L.dir!=="gave").reduce((a,x)=>a+x.st.left, 0)), get = cr2(rows.filter(x=>x.L.dir==="gave").reduce((a,x)=>a+x.st.left, 0));
+        h2("লোন ও কিস্তি", bn(all.length)+"টি লোন");
+        cards([{l:"শোধ বাকি (নেওয়া ঋণ)", v:CM(owe), t:"down"}, {l:"পাওনা বাকি (দেওয়া ঋণ)", v:CM(get), t:"up"}, {l:"বাকি কিস্তি", v:bn(rows.reduce((a,x)=>a+x.st.open.length, 0))+"টি", hi:true}], 3);
+        table([{l:"কার সাথে",w:1.5,wrap:true},{l:"ঋণ",w:0.95,al:"right"},{l:"কিস্তি",w:1,al:"right"},{l:"দেওয়া/পাওয়া",w:1,al:"right"},{l:"বাকি",w:1.05,al:"right"},{l:"পরের কিস্তি",w:1,al:"right"}],
+          rows.sort((a,b)=> (a.st.done?1:0)-(b.st.done?1:0) || (a.st.next ? a.st.next.due : "").localeCompare(b.st.next ? b.st.next.due : "")).map(({L, st})=>{ const took = L.dir!=="gave";
+            return [{t:L.name, s:(took ? "নিয়েছি" : "দিয়েছি")+" · "+loanHow(L)}, CM(st.plan.P), {t:CM(st.plan.inst), s:bn(st.paid.size)+"/"+bn(st.plan.n)+"টি"}, CM(st.paidAmt),
+              st.done ? {t:"শোধ হয়ে গেছে", c:"mute"} : {t:CM(st.left), c: took ? "down" : "up"}, st.next ? {t:fmtDate(st.next.due), c: st.next.due < t ? "down" : null} : "—"]; }), {empty:"কোনো লোন লেখা নেই।"});
+      },
       budget(){
         const m = data.rg.month || todayStr().slice(0,7), list = data.by[m] || [], T = cashTotals(list), spent = {};
         list.filter(e=>e.type==="out").forEach(e=>{ spent[e.cat] = (spent[e.cat]||0) + (+e.amount); });
@@ -8532,7 +9123,9 @@ a.btn { text-decoration: none; }
         if(!N.length && !K.length) para("কোনো নোট বা টাস্ক নেই।");
       }
     };
-    const list = o.order.filter(k=>o.on[k]);
+    let list = o.order.filter(k=>o.on[k]);
+    // লোন ও কিস্তি comes only when the book has a loan, unless it is the one part asked for
+    if(list.length > 1 && !(data.debts && Array.isArray(data.debts.loans) && data.debts.loans.some(loanOk))) list = list.filter(k=>k!=="loans");
     const body = list.filter(k=>k!=="cover");
     if(list.includes("cover")){ cover(body); runAll = true; newPage(); } else { newPage(); bigHeader(); }
     body.forEach(k=>{ secPages.push([k, pages.length]); try{ SEC[k](); }catch(err){ console.warn("pdf section", k, err); para("এই অংশটা বানানো গেল না।"); } });
@@ -8599,14 +9192,14 @@ a.btn { text-decoration: none; }
   function pdfFileName(o){ const base = (o.file || o.title || "takar-khata-report").trim().replace(/[\\/:*?"<>|]+/g,"-").slice(0,80) || "report"; return (/\.pdf$/i.test(base) ? base : base+"-"+todayStr()+".pdf"); }
   function openPdf(preset, extra){
     if(!guardWrite()) return;
-    pdfO = pdfPrefs(); if(preset) pdfApplyPreset(preset); if(extra) Object.assign(pdfO, extra);
+    pdfO = pdfPrefs(); pdfO.loan = ""; if(preset) pdfApplyPreset(preset); if(extra) Object.assign(pdfO, extra);
     const R = xData().report || {}; [["name","name"],["idLine","subtitle"],["phone","phone"],["email","email"],["address","address"],["signer","signer"],["designation","designation"]].forEach(([k,r])=>{ if(!pdfO[k] && R[r]) pdfO[k] = R[r]; });
     $("pdf-modal").hidden = false; $("pdf-scrim").hidden = false; document.body.classList.add("pdf-open");
     pdfUi(); pdfPreview(true);
     setTimeout(()=>{ const c = $("pdf-close"); if(c) c.focus(); }, 50);
   }
   function closePdf(){ $("pdf-modal").hidden = true; $("pdf-scrim").hidden = true; document.body.classList.remove("pdf-open"); }
-  function pdfApplyPreset(k){ const p = PDF_PRESETS.find(x=>x[0]===k); if(!p) return; pdfO.preset = k; PDF_SECTIONS.forEach(([s])=>{ pdfO.on[s] = p[2].secs.includes(s); }); if(p[2].period) pdfO.period = p[2].period; if(k==="debt") pdfO.title = "পাওনা-দেনার স্টেটমেন্ট"; else if(k==="cash") pdfO.title = "আয়-ব্যয়ের হিসাব"; else if(k==="year") pdfO.title = "বার্ষিক আর্থিক রিপোর্ট"; else if(k==="port") pdfO.title = "পোর্টফোলিও রিপোর্ট"; else if(k==="tx") pdfO.title = "লেনদেনের খতিয়ান"; else pdfO.title = "আর্থিক রিপোর্ট"; }
+  function pdfApplyPreset(k){ const p = PDF_PRESETS.find(x=>x[0]===k); if(!p) return; pdfO.preset = k; PDF_SECTIONS.forEach(([s])=>{ pdfO.on[s] = p[2].secs.includes(s); }); if(p[2].period) pdfO.period = p[2].period; if(k==="debt") pdfO.title = "পাওনা-দেনার স্টেটমেন্ট"; else if(k==="loan") pdfO.title = "লোন ও কিস্তির হিসাব"; else if(k==="cash") pdfO.title = "আয়-ব্যয়ের হিসাব"; else if(k==="year") pdfO.title = "বার্ষিক আর্থিক রিপোর্ট"; else if(k==="port") pdfO.title = "পোর্টফোলিও রিপোর্ট"; else if(k==="tx") pdfO.title = "লেনদেনের খতিয়ান"; else pdfO.title = "আর্থিক রিপোর্ট"; }
   function pdfChanged(rebuild){ pdfO.preset = pdfO.preset || ""; pdfStore(pdfO); if(rebuild) pdfUi(); clearTimeout(pdfTimer); pdfTimer = setTimeout(()=>pdfPreview(), 350); }
   async function pdfPreview(first){
     const box = $("pdf-pages"), st = $("pdf-status"); if(!box) return; const my = ++pdfBusy;
@@ -8670,7 +9263,7 @@ a.btn { text-decoration: none; }
           (()=>{ const b = el("button",{type:"button",class:"pdf-mv","aria-label":s[1]+" উপরে নিন",onclick:()=>mv(-1)}, "↑"); b.disabled = i===0; return b; })(), (()=>{ const b = el("button",{type:"button",class:"pdf-mv","aria-label":s[1]+" নিচে নিন",onclick:()=>mv(1)}, "↓"); b.disabled = i===o.order.length-1; return b; })()); })),
       el("div",{class:"pdf-row"}, el("button",{type:"button",class:"btn ghost sm",text:"সব বেছে নিন",onclick:()=>{ PDF_SECTIONS.forEach(([k])=>o.on[k]=true); o.preset=""; pdfChanged(true); }}), el("button",{type:"button",class:"btn ghost sm",text:"সব বাদ",onclick:()=>{ PDF_SECTIONS.forEach(([k])=>o.on[k]=false); o.preset=""; pdfChanged(true); }})));
     // time and filters
-    const books = (xData().books||[]).map(b=>[b.id, b.name]); const people = (debtsData().people||[]).map(p=>[p.id, p.name]);
+    const books = (xData().books||[]).map(b=>[b.id, b.name]); const people = (debtsData().people||[]).map(p=>[p.id, p.name]); const loanList = loansData().map(L=>[L.id, L.name]);
     const time = grp("time","সময় ও ফিল্টার", pdfRange(o).label,
       chips("period", [["today","আজ"],["month",monthLabel((typeof cashMonth==="string" && cashMonth) || todayStr().slice(0,7))],["last","গত মাস"],["year","এই বছর"],["12m","গত ১২ মাস"],["all","সব সময়"],["custom","নিজে বাছুন"]]),
       o.period==="custom" ? el("div",{class:"pdf-grid2"}, fld("শুরুর তারিখ", inp("from",{type:"date"})), fld("শেষ তারিখ", inp("to",{type:"date"}))) : null,
@@ -8678,7 +9271,8 @@ a.btn { text-decoration: none; }
         books.length>1 ? fld("খাতা", sel("book", [["","এখনকার খাতা"], ...books])) : null,
         fld("আয়/ব্যয়", sel("type", [["","আয় ও ব্যয় দুটোই"],["in","শুধু আয়"],["out","শুধু ব্যয়"]])),
         fld("খাত", sel("cat", [["","সব খাত"], ...allCats("out").map(([k,t])=>[k,"ব্যয়: "+t]), ...allCats("in").map(([k,t])=>[k,"আয়: "+t])])),
-        people.length ? fld("পাওনা-দেনা", sel("person", [["","সবার তালিকা"], ...people.map(([k,t])=>[k,"শুধু "+t+" (স্টেটমেন্ট)"])])) : null),
+        people.length ? fld("পাওনা-দেনা", sel("person", [["","সবার তালিকা"], ...people.map(([k,t])=>[k,"শুধু "+t+" (স্টেটমেন্ট)"])])) : null,
+        loanList.length ? fld("লোন ও কিস্তি", sel("loan", [["","সব লোনের তালিকা"], ...loanList.map(([k,t])=>[k,"শুধু "+t+" (কিস্তির সূচি)"])])) : null),
       tog("opening","আগের জের যোগ করুন","শুরুর তারিখের আগের অবশিষ্ট টাকা প্রথম লাইনে"));
     // titles and identity
     const idt = grp("id","শিরোনাম ও পরিচয়","নাম, ঠিকানা, স্বাক্ষর",
@@ -9262,7 +9856,7 @@ a.btn { text-decoration: none; }
   // the month switcher also drives the budget pane
   ["cash-prev","cash-next"].forEach(id=>$(id).addEventListener("click",()=>{ if(cashMode==="budget") setTimeout(renderBudget, 0); }));
   // settings
-  $("set-privacy").addEventListener("change",()=>setUiPref("privacy", $("set-privacy").checked));
+  $("set-privacy").addEventListener("change",()=>{ setUiPref("privacy", $("set-privacy").checked); renderHomeExtras(); widgetNote(); });
   $("set-theme").addEventListener("change",()=>setUiPref("theme", $("set-theme").value));
   $("set-accent").addEventListener("change",()=>setUiPref("accent", $("set-accent").value));
   $("set-bg").addEventListener("change",()=>setUiPref("bg", $("set-bg").value));
@@ -9281,7 +9875,7 @@ a.btn { text-decoration: none; }
   try{ const hm = /^#add-(in|out)$/.exec(location.hash); if(hm){ pendingAdd = hm[1]; history.replaceState(null, "", location.pathname + location.search); } }catch(_){}
   function renderHomeExtras(){
     if(!hmReady || !$("hm-month")) return;
-    if(pendingAdd && cashCol && !viewOnly && !document.body.classList.contains("gated")){ const k = pendingAdd; pendingAdd = null; setTimeout(()=>setQcSheet(true, k), 150); }
+    if(pendingAdd && cashCol && !viewOnly && !document.body.classList.contains("gated") && $("pin-lock").hidden){ const k = pendingAdd; pendingAdd = null; setTimeout(()=>{ if(!$("pin-lock").hidden){ pendingAdd = k; return; } setQcSheet(true, k); }, 150); }
     renderHomeQuick();
     const nowM = todayStr().slice(0,7), today = todayStr(), demo = cashDemo(), example = demo && !isLocalMode;
     // a new account on the website or the app starts at zero; the examples with their tag are for the claude.ai preview only
@@ -9292,6 +9886,12 @@ a.btn { text-decoration: none; }
     $("hm-demo-tag").hidden = !example;
     const spent = cr2(list.filter(e=>e.type==="out" && e.date===today).reduce((s,e)=> s + (+e.amount), 0));
     $("hm-month-sub").textContent = cashMonth!==nowM ? "" : monthLabel(nowM) + (spent>0 ? " · আজ খরচ "+moneyCur(spent, CASH_CUR) : "");
+    if(widgetWho && cashMonth===nowM && cashCol && !waiting && !cashProbing && !example && !viewOnly && !document.body.classList.contains("gated")){
+      const bk = xData().books || [], b = bk.length>1 ? bk.find(x=>x.id===CASH_BOOK) : null, why = widgetHideWhy();
+      const top = {ym: nowM, month: monthLabel(nowM), book: b ? String(b.name||"") : ""};
+      widgetPush(why ? {...top, hide: true, why} : {...top, in: moneyCur(tin, CASH_CUR), out: moneyCur(tout, CASH_CUR), net: moneyCur(net, CASH_CUR), neg: net < 0,
+        inLabel: carry>0 ? "আয় + আগের" : "আয়", outLabel: deficit>0 ? "ব্যয় + আগের" : "ব্যয়", day: today, dayOut: spent>0 ? moneyCur(spent, CASH_CUR) : ""});
+    }
     const din = $("hm-in"); din.textContent = waiting ? "…" : moneyCur(tin, CASH_CUR); din.previousElementSibling.textContent = carry>0 ? "আয় + আগের অবশিষ্ট" : "আয়";
     $("hm-out").textContent = waiting ? "…" : moneyCur(tout, CASH_CUR); $("hm-out").previousElementSibling.textContent = deficit>0 ? "ব্যয় + আগের ঘাটতি" : "ব্যয়";
     const dnet = $("hm-net"); dnet.textContent = waiting ? "…" : moneyCur(net, CASH_CUR); dnet.parentElement.classList.toggle("neg", net < 0);
@@ -9320,6 +9920,14 @@ a.btn { text-decoration: none; }
     const goDebts = ()=>{ setView("cash"); setCashMode("debts"); window.scrollTo({top:0, behavior:smoothB()}); };
     if(get>0) chips.push(el("button",{type:"button",class:"hm-chip get",onclick:goDebts}, "পাবো", el("b",{text:moneyCur(cr2(get), CASH_CUR)})));
     if(give>0) chips.push(el("button",{type:"button",class:"hm-chip give",onclick:goDebts}, "দিবো", el("b",{text:moneyCur(cr2(give), CASH_CUR)})));
+    // লোন ও কিস্তি: the nearest installment to pay (and to get), or how much is late, one tap from the loans page
+    try{ if(!(demo && isLocalMode)){ const goLoans = ()=>{ setView("cash"); setCashMode("loans"); window.scrollTo({top:0, behavior:smoothB()}); };
+      const day = (x)=> x.slice(0,4)===today.slice(0,4) ? bnDateObj(new Date(x+"T00:00:00"),{noYear:true}) : fmtDate(x);
+      ["took","gave"].forEach(side=>{ let next = null, lateN = 0, lateAmt = 0;
+        loansData().forEach(L=>{ if((L.dir==="gave" ? "gave" : "took")!==side) return; const st = loanState(L); if(st.done) return; lateN += st.late.length; st.late.forEach(r=>{ lateAmt += r.amount; }); if(!next || st.next.due < next.due) next = st.next; });
+        if(!next) return; const g = side==="gave";
+        chips.push(el("button",{type:"button",class:"hm-chip "+(g ? "get" : "give"),onclick:goLoans}, lateN ? (g ? "কিস্তি পাওয়া বাকি, " : "কিস্তি দেওয়া বাকি, ")+bn(lateN)+"টি" : (g ? "কিস্তি পাবো " : "পরের কিস্তি ")+day(next.due), el("b",{text:moneyCur(lateN ? cr2(lateAmt) : next.amount, CASH_CUR)})));
+      }); } }catch(_){}
     const real = !isDemo() || myAssets().length>0;
     if(real && typeof hmWorth==="number") chips.push(el("button",{type:"button",class:"hm-chip",onclick:()=>{ const s = document.querySelector("#view-home .statement"); if(s) s.scrollIntoView({behavior:smoothB(), block:"start"}); }}, $("s-label").textContent, el("b",{text:money(hmWorth)})));
     const cb = $("hm-debts"); cb.hidden = !chips.length; cb.replaceChildren(...chips);
@@ -9354,6 +9962,53 @@ a.btn { text-decoration: none; }
       }));
     }
   }
+  // ===== home screen widget (the phone app only) =====
+  // The page works out this month's figures (the ones the home page shows) and hands them to the widget, which only
+  // draws what it is given. While the PIN lock or privacy mode is on, no amount goes to the home screen at all.
+  function tkWidget(){ const C = window.Capacitor; return isNativeApp() && C && C.Plugins && C.Plugins.TkWidget ? C.Plugins.TkWidget : null; }
+  // widgetWho: the signed-in person (set before their ledger loads), so nothing is sent while the sign-in screen is coming up
+  var widgetLast = "", widgetOff = false, widgetWho = "";
+  function widgetHideWhy(){ let pin = false; try{ pin = !!localStorage.getItem("tk-pin-v1"); }catch(_){} return pin ? "pin" : document.body.classList.contains("privacy") ? "privacy" : ""; }
+  function widgetPush(d){
+    const W = tkWidget(); if(!W || widgetOff) return;
+    const s = JSON.stringify(d); if(s===widgetLast) return; widgetLast = s;
+    Promise.resolve().then(()=>W.update(d)).catch(err=>{ widgetLast = ""; if(/not implemented/i.test(String(err && (err.code || err.message) || ""))) widgetOff = true; });
+  }
+  // signing out (or deleting the account) takes this account's figures off the home screen
+  function widgetClear(){ const W = tkWidget(); widgetLast = ""; if(W && !widgetOff) Promise.resolve().then(()=>W.clear()).catch(()=>{}); }
+  async function widgetNote(){
+    const W = tkWidget(), row = $("set-widget-row"); if(!row) return;
+    row.hidden = !W || widgetOff; if(row.hidden) return;
+    let n = 0; try{ const r = await W.info(); n = +(r && r.widgets) || 0; }catch(_){}
+    const hid = widgetHideWhy();
+    $("set-widget-note").textContent = (n ? "হোম স্ক্রিনে "+bn(n)+"টা উইজেট আছে। " : "ফোনের হোম স্ক্রিনে এই মাসের আয়, ব্যয়, অবশিষ্ট দেখাবে, সেখান থেকেই আয় বা ব্যয় লেখা যাবে। ")
+      + (hid ? (hid==="pin" ? "পিন লক" : "প্রাইভেসি মোড")+" চালু, তাই উইজেটে টাকার অঙ্ক লুকানো থাকবে।" : "পিন লক বা প্রাইভেসি মোড চালু করলে উইজেটে টাকার অঙ্ক লুকানো থাকবে।");
+    $("set-widget").textContent = n ? "আরেকটা যোগ করুন" : "যোগ করুন";
+  }
+  $("set-widget").addEventListener("click", async ()=>{
+    const W = tkWidget(); if(!W) return;
+    let asked = false; try{ const r = await W.pin(); asked = !!(r && r.asked); }catch(_){}
+    toast(asked ? "ফোন জানতে চাইবে উইজেটটা হোম স্ক্রিনে বসাবে কি না। হ্যাঁ চাপলেই বসে যাবে" : "হোম স্ক্রিনের ফাঁকা জায়গায় আঙুল চেপে ধরে রাখুন, তারপর \"উইজেট\" বেছে নিয়ে \"টাকার খাতা\" খুঁজে টেনে আনুন");
+  });
+  document.addEventListener("visibilitychange", ()=>{ if(!document.hidden) widgetNote(); });
+  widgetNote();
+  // "+ আয়" / "− ব্যয়" on the widget: the form opens as soon as the ledger is open (and after the PIN, if it asks)
+  (()=>{
+    const W = tkWidget(); if(!W || typeof W.addListener!=="function") return;
+    const take = (k)=>{
+      if(viewOnly){ toast("এখন অন্যের খাতা দেখছেন। নিজের খাতায় ফিরে আয় বা ব্যয় লিখুন"); return; }
+      pendingAdd = k; renderHomeExtras();
+    };
+    try{
+      Promise.resolve(W.addListener("widget", (d)=>{
+        const k = d && d.kind; if(k!=="in" && k!=="out") return;
+        // coming back to the app may bring the PIN lock first (on the same "visible" moment), so wait for it
+        const go = ()=> setTimeout(()=>take(k), 250);
+        if(!document.hidden) go();
+        else { const f = ()=>{ if(document.hidden) return; document.removeEventListener("visibilitychange", f); go(); }; document.addEventListener("visibilitychange", f); }
+      })).catch(()=>{});
+    }catch(_){}
+  })();
   $("hm-add-out").addEventListener("click", ()=>openCashEntry("out"));
   $("hm-add-in").addEventListener("click", ()=>openCashEntry("in"));
   $("hm-month-more").addEventListener("click", ()=>{ setView("cash"); if(cashMode!=="daily") setCashMode("daily"); window.scrollTo({top:0, behavior:smoothB()}); });
@@ -9521,6 +10176,11 @@ a.btn { text-decoration: none; }
     // পাওনা-দেনা: a return date that has come, or comes within two days
     try{ (debtsData().people||[]).forEach(p=>{ if(!p || typeof p.name!=="string") return; const due = personDue(p); if(!due) return; const n = dueDays(due); if(n>2) return; const b = personBal(p);
       out.push({id:"dd-"+p.id+"-"+due, ic: n<0 ? "⏰" : "📅", tone: n<=0 ? "down" : undefined, t: n<0 ? p.name+": ফেরতের তারিখ পার হয়েছে" : n===0 ? p.name+": আজ ফেরতের দিন" : p.name+": "+bn(n)+" দিন পর ফেরতের তারিখ", s:(b>0 ? "পাবো " : "দিবো ")+moneyCur(Math.abs(b), CASH_CUR)+" · "+fmtDate(due), when: now - (n<0 ? 20000 : 40000), go: bellGo("cash","debts",()=>{ debtOpen.add(p.id); renderDebts(); })}); }); }catch(_){}
+    // লোন ও কিস্তি: an installment day that has passed, is today, or comes within two days
+    try{ loansData().forEach(L=>{ const st = loanState(L); if(st.done) return; const took = L.dir!=="gave", lateN = st.late.length, r = lateN ? st.late[0] : st.next, n = dueDays(r.due); if(n>2) return;
+      out.push({id:"ln-"+L.id+"-"+r.n, ic: n<0 ? "⏰" : "📅", tone: n<=0 ? "down" : undefined, t: n<0 ? L.name+": কিস্তির তারিখ পার হয়েছে" : n===0 ? L.name+": আজ কিস্তির দিন" : L.name+": "+bn(n)+" দিন পর কিস্তি",
+        s:(took ? "দেবো " : "পাবো ")+moneyCur(lateN>1 ? cr2(st.late.reduce((a,x)=>a+x.amount, 0)) : r.amount, CASH_CUR)+" · "+(lateN>1 ? bn(lateN)+"টি কিস্তি বাকি" : "কিস্তি "+bn(r.n)+"/"+bn(st.plan.n)+" · "+fmtDate(r.due)),
+        when: now - (n<0 ? 20000 : 40000), go: bellGo("cash","loans",()=>{ loanUi.open = L.id; loanUi.pay = loanUi.settle = loanUi.del = null; renderLoans(); })}); }); }catch(_){}
     // তাগাদার সময় এসেছে
     try{ if(!viewOnly) (debtsData().people||[]).forEach(p=>{ if(!p || typeof p.name!=="string") return; const r = remindOpen(p); if(!r) return; const at = remindMs(r); if(at > now) return;
       out.push({id:"rm-"+p.id+"-"+r.at, ic:"📨", tone:"down", t:p.name+"-কে তাগাদা দেওয়ার সময়", s:"পাবো "+moneyCur(personBal(p), CASH_CUR)+" · চাপলে "+viaName(r.via)+" খুলবে", when: at, go: ()=>openReminder(p.id, true)}); }); }catch(_){}
@@ -9567,28 +10227,132 @@ a.btn { text-decoration: none; }
   const pinHashStored = ()=>{ try{ return localStorage.getItem(PIN_KEY) || ""; }catch(_){ return ""; } };
   async function pinHash(pin){ const data = new TextEncoder().encode("takar-khata-pin:"+pin); const h = await crypto.subtle.digest("SHA-256", data); return [...new Uint8Array(h)].map(b=>b.toString(16).padStart(2,"0")).join(""); }
   var pinFlow = null, pinBuf = "", pinHiddenAt = 0;
+
+  // ===== fingerprint lock (Android app only): the phone's own fingerprint check (the TkBio plugin, Android 9 and later)
+  // opens the PIN lock instead of the PIN. It needs the PIN, which stays the way in when the finger is not read.
+  // Kept on this device only, like the PIN: localStorage "tk-bio-v1" = "1". Nothing about the finger is kept by the app.
+  const BIO_KEY = "tk-bio-v1";
+  var bioBusy = false, bioAuto = false;
+  const bioPlug = ()=>{ const C = window.Capacitor; return isNativeApp() && C && C.Plugins && C.Plugins.TkBio ? C.Plugins.TkBio : null; };
+  const bioOn = ()=>{ try{ return localStorage.getItem(BIO_KEY)==="1"; }catch(_){ return false; } };
+  const bioReady = ()=>!!bioPlug() && bioOn() && !!pinHashStored();
+  function bioSet(on){ try{ if(on) localStorage.setItem(BIO_KEY, "1"); else localStorage.removeItem(BIO_KEY); }catch(_){} }
+  async function bioCheck(){ const B = bioPlug(); if(!B) return null; try{ const r = await B.info(); return r && typeof r==="object" ? r : null; }catch(_){ return null; } }
+  // one check at a time; resolves {ok} or {ok:false, reason} ("busy" when one is already on screen)
+  async function bioVerify(o){
+    const B = bioPlug(); if(!B) return {ok:false, reason:"none"};
+    if(bioBusy) return {ok:false, reason:"busy"};
+    bioBusy = true;
+    try{ const r = await B.verify(o); return r && typeof r==="object" ? r : {ok:false, reason:"error"}; }
+    catch(_){ return {ok:false, reason:"error"}; }
+    finally{ bioBusy = false; }
+  }
+  function bioStop(){ const B = bioPlug(); if(bioBusy && B && B.cancel){ try{ Promise.resolve(B.cancel()).catch(()=>{}); }catch(_){} } }
+  // what the PIN screen says when the finger could not open it ("cancel" and "pin" were the person's own choice: nothing)
+  const BIO_SAY = {
+    lockout: "আঙুলের ছাপ অনেকবার মেলেনি। একটু পরে আবার চেষ্টা করুন, এখন পিন দিন",
+    lockout_permanent: "অনেকবার না মেলায় ফোন আঙুলের ছাপ আপাতত বন্ধ রেখেছে। ফোনের নিজের লক একবার খুললে আবার চলবে, এখন পিন দিন",
+    not_enrolled: "ফোনে কোনো আঙুলের ছাপ রাখা নেই, পিন দিন",
+    no_hardware: "এই ফোনে আঙুলের ছাপ নেওয়া যায় না, পিন দিন",
+    unavailable: "আঙুলের ছাপ এখন নেওয়া যাচ্ছে না, পিন দিন",
+    update: "ফোনের নিরাপত্তা আপডেট বাকি, তাই আঙুলের ছাপ চলছে না; পিন দিন",
+    timeout: "সময় পেরিয়ে গেছে। আবার আঙুলের ছাপ দিন, অথবা পিন",
+    old_android: "এই ফোনে আঙুলের ছাপে খোলা যায় না, পিন দিন",
+    error: "আঙুলের ছাপ নেওয়া গেল না, পিন দিন"
+  };
+  // asks for the finger on the PIN screen: by itself when the app opens (auto), or from the button
+  async function bioAsk(auto){
+    const f = pinFlow;
+    if(!f || (f.mode!=="unlock" && f.mode!=="off") || !bioReady()) return;
+    if(auto && (!bioAuto || document.hidden || pinBuf)) return;
+    bioAuto = false;
+    const r = await bioVerify(f.mode==="off" ? {title:"পিন লক বন্ধ করুন", subtitle:"আঙুলের ছাপ দিন", cancel:"পিন দিন"} : {title:"টাকার খাতা খুলুন", subtitle:"আঙুলের ছাপ দিন", cancel:"পিন দিন"});
+    if(pinFlow !== f) return;
+    if(r.ok){ pinPass(); return; }
+    if(r.reason==="system" && f.mode==="unlock"){
+      // the check was taken off the screen (the app went to the background, or was still starting): ask again once it is in front
+      bioAuto = true; f.bioTries = (f.bioTries || 0) + 1;
+      if(!document.hidden && f.bioTries < 3) setTimeout(()=>bioAsk(true), 700);
+      return;
+    }
+    const say = BIO_SAY[r.reason]; if(say) $("pin-msg").textContent = say;
+  }
+  // settings → "চালু করুন": a PIN first (if there is none), then one finger to be sure it works and is the owner's
+  async function bioTurnOn(){
+    if(!bioPlug()) return;
+    const inf = await bioCheck();
+    if(!inf || !inf.available){ bioNote(); toast(inf && inf.reason==="not_enrolled" ? "ফোনে আগে আঙুলের ছাপ যোগ করুন" : "এই ফোনে এখন আঙুলের ছাপ নেওয়া যাচ্ছে না"); return; }
+    if(!pinHashStored()){
+      if(!window.crypto || !crypto.subtle){ toast("এই ফোনে পিন লক চলে না"); return; }
+      pinShow("set"); pinFlow.then = "bio";
+      $("pin-msg").textContent = "আগে ৪ অঙ্কের একটা পিন বেছে নিন: আঙুলের ছাপ না মিললে এটা দিয়েই খুলবে";
+      return;
+    }
+    const r = await bioVerify({title:"ফিঙ্গারপ্রিন্ট লক চালু করুন", subtitle:"মিলিয়ে নিতে একবার আঙুলের ছাপ দিন", cancel:"বাতিল"});
+    if(r.ok){ bioSet(true); toast("ফিঙ্গারপ্রিন্ট লক চালু হয়েছে: অ্যাপ খুললে আঙুলের ছাপ চাইবে, না মিললে পিন"); }
+    else if(r.reason==="lockout" || r.reason==="lockout_permanent") toast("আঙুলের ছাপ অনেকবার মেলেনি; একটু পরে আবার চেষ্টা করুন");
+    else if(r.reason==="not_enrolled") toast("ফোনে আগে আঙুলের ছাপ যোগ করুন");
+    else if(!["cancel","pin","busy","system"].includes(r.reason)) toast("আঙুলের ছাপ নেওয়া গেল না, তাই চালু হয়নি");
+    bioNote();
+  }
+  // the settings row: shown in the phone app when the phone has a fingerprint reader (or it is already on)
+  async function bioNote(){
+    const row = $("set-bio-row"); if(!row) return;
+    if(!bioPlug()){ row.hidden = true; return; }
+    const inf = await bioCheck(), pinOn = !!pinHashStored(), on = bioOn() && pinOn;
+    if(!inf || (inf.reason==="no_hardware" && !on)){ row.hidden = true; return; }
+    let txt, act = "";
+    if(on){ txt = inf.available ? "চালু আছে: অ্যাপ খুললে আঙুলের ছাপ চাইবে, না মিললে পিন" : "চালু আছে, তবে ফোনে এখন আঙুলের ছাপ নেওয়া যাচ্ছে না, তাই পিন চাইবে"; act = "off"; }
+    else if(inf.available){ txt = pinOn ? "অ্যাপ খুলতে পিনের বদলে আঙুলের ছাপ; ছাপ না মিললে পিন দিয়েই খুলবে" : "অ্যাপ খুলতে আঙুলের ছাপ। আগে একটা পিন বেছে নিতে হবে: ছাপ না মিললে সেটা দিয়ে খুলবে"; act = "on"; }
+    else if(inf.reason==="not_enrolled"){ txt = "ফোনে এখনো কোনো আঙুলের ছাপ রাখা নেই। ফোনের সেটিংসে ছাপ যোগ করে এখানে চালু করুন"; act = "enroll"; }
+    else if(inf.reason==="old_android") txt = "এই ফোনের Android পুরনো (৯-এর আগের), তাই আঙুলের ছাপে খোলা যাবে না; পিন লক চলবে";
+    else if(inf.reason==="update") txt = "ফোনের নিরাপত্তা আপডেট বাকি, তাই এখন আঙুলের ছাপ চলবে না";
+    else txt = "ফোনের আঙুলের ছাপ এখন পাওয়া যাচ্ছে না";
+    row.hidden = false; $("set-bio-note").textContent = txt;
+    const b = $("set-bio"); b.hidden = !act; b.dataset.act = act; b.textContent = act==="off" ? "বন্ধ করুন" : act==="enroll" ? "ছাপ যোগ করুন" : "চালু করুন";
+  }
+
   function pinShow(mode){
     pinFlow = {mode, first:""}; pinBuf = ""; pinPaint();
     $("pin-h").textContent = mode==="unlock" ? "পিন দিন" : mode==="off" ? "এখনকার পিন দিন" : "নতুন পিন দিন";
     $("pin-msg").textContent = mode==="unlock" ? "টাকার খাতা খুলতে আপনার ৪ অঙ্কের পিন দিন" : mode==="off" ? "পিন লক বন্ধ করতে এখনকার পিন দিন" : "৪ অঙ্কের একটা পিন বেছে নিন";
+    const bio = (mode==="unlock" || mode==="off") && bioReady();
+    $("pin-bio").hidden = !bio;
+    if(bio){
+      $("pin-bio-t").textContent = mode==="off" ? "আঙুলের ছাপ দিয়ে বন্ধ করুন" : "আঙুলের ছাপ দিয়ে খুলুন";
+      $("pin-msg").textContent = mode==="off" ? "পিন লক বন্ধ করতে আঙুলের ছাপ বা এখনকার পিন দিন" : "আঙুলের ছাপ দিন, অথবা ৪ অঙ্কের পিন";
+    }
     $("pin-cancel").style.visibility = mode==="unlock" ? "hidden" : "visible";
     const mk = document.querySelector(".pin-mark"), logo = document.querySelector(".topbar .coin-mark");
     if(mk && logo && !mk.firstChild) mk.innerHTML = logo.innerHTML;
     $("pin-lock").hidden = false;
+    // opening the app asks for the finger by itself; turning the PIN off waits for the button
+    bioAuto = bio && mode==="unlock";
+    if(bioAuto) setTimeout(()=>bioAsk(true), 350);
+  }
+  // the PIN (or the finger) was right: open; for "off", the PIN lock goes, and the fingerprint lock with it
+  function pinPass(){
+    const f = pinFlow; if(!f) return;
+    if(f.mode==="off"){ const hadBio = bioOn(); try{ localStorage.removeItem(PIN_KEY); }catch(_){} bioSet(false); toast(hadBio ? "পিন লক আর ফিঙ্গারপ্রিন্ট লক বন্ধ হয়েছে" : "পিন লক বন্ধ হয়েছে"); syncPinBtn(); }
+    bioStop(); bioAuto = false;
+    $("pin-lock").hidden = true; pinFlow = null; renderHomeExtras(); widgetNote();
   }
   function pinPaint(){ [...$("pin-dots").children].forEach((d,i)=>d.classList.toggle("on", i < pinBuf.length)); }
   function pinShake(msg){ const d = $("pin-dots"); d.classList.remove("shake"); void d.offsetWidth; d.classList.add("shake"); if(msg) $("pin-msg").textContent = msg; pinBuf = ""; setTimeout(pinPaint, 200); }
   async function pinDone(){
     const f = pinFlow, pin = pinBuf;
+    if(!f || pin.length < 4) return;
     if(f.mode==="unlock" || f.mode==="off"){
-      if(await pinHash(pin) !== pinHashStored()){ pinShake("পিন মেলেনি, আবার দিন"); return; }
-      if(f.mode==="off"){ try{ localStorage.removeItem(PIN_KEY); }catch(_){} toast("পিন লক বন্ধ হয়েছে"); syncPinBtn(); }
-      $("pin-lock").hidden = true; pinFlow = null; return;
+      const ok = await pinHash(pin) === pinHashStored();
+      if(pinFlow !== f) return;
+      if(!ok){ pinShake("পিন মেলেনি, আবার দিন"); return; }
+      pinPass(); return;
     }
     if(!f.first){ f.first = pin; pinBuf = ""; pinPaint(); $("pin-h").textContent = "পিনটা আবার দিন"; $("pin-msg").textContent = "মিলিয়ে নিতে একই পিন আবার দিন"; return; }
     if(f.first !== pin){ f.first = ""; $("pin-h").textContent = "নতুন পিন দিন"; pinShake("দুটো পিন মেলেনি, আবার শুরু করুন"); return; }
     try{ localStorage.setItem(PIN_KEY, await pinHash(pin)); }catch(_){ toast("এই ডিভাইসে পিন রাখা গেল না"); }
-    $("pin-lock").hidden = true; pinFlow = null; toast("পিন লক চালু হয়েছে"); syncPinBtn();
+    $("pin-lock").hidden = true; pinFlow = null; toast("পিন লক চালু হয়েছে"); syncPinBtn(); renderHomeExtras(); widgetNote();
+    if(f.then==="bio") setTimeout(bioTurnOn, 500);
   }
   function pinKey(k){
     if(!pinFlow) return;
@@ -9596,11 +10360,20 @@ a.btn { text-decoration: none; }
     if(k==="del"){ pinBuf = pinBuf.slice(0,-1); pinPaint(); return; }
     if(/^\d$/.test(k) && pinBuf.length < 4){ pinBuf += k; pinPaint(); if(pinBuf.length===4) setTimeout(pinDone, 120); }
   }
-  function syncPinBtn(){ const on = !!pinHashStored(); $("set-pin").textContent = on ? "পিন বন্ধ করুন" : "পিন সেট করুন"; $("set-pin-note").textContent = on ? "চালু আছে: অ্যাপ খোলার সময় পিন চাইবে" : "অ্যাপ খোলার সময় ৪ অঙ্কের পিন চাইবে, শুধু এই ডিভাইসে"; }
+  function syncPinBtn(){ const on = !!pinHashStored(); $("set-pin").textContent = on ? "পিন বন্ধ করুন" : "পিন সেট করুন"; $("set-pin-note").textContent = on ? "চালু আছে: অ্যাপ খোলার সময় পিন চাইবে" : "অ্যাপ খোলার সময় ৪ অঙ্কের পিন চাইবে, শুধু এই ডিভাইসে"; bioNote(); }
   $("pin-pad").addEventListener("click",(ev)=>{ const b = ev.target.closest("button[data-k]"); if(b) pinKey(b.dataset.k); });
   document.addEventListener("keydown",(ev)=>{ if($("pin-lock").hidden) return; if(/^\d$/.test(ev.key)) pinKey(ev.key); else if(ev.key==="Backspace") pinKey("del"); else if(ev.key==="Escape") pinKey("x"); });
   $("set-pin").addEventListener("click",()=>{ if(!window.crypto || !crypto.subtle){ toast("এই ব্রাউজারে পিন লক চলে না"); return; } pinShow(pinHashStored() ? "off" : "set"); });
   document.addEventListener("visibilitychange",()=>{ if(document.hidden) pinHiddenAt = Date.now(); else if(pinHashStored() && pinHiddenAt && Date.now()-pinHiddenAt > 120000 && $("pin-lock").hidden) pinShow("unlock"); });
+  // back in front with the PIN screen still up after the finger check was taken away: ask again; and the row may have changed (a finger added in the phone's settings)
+  document.addEventListener("visibilitychange",()=>{ if(document.hidden) return; bioNote(); if(bioAuto && !$("pin-lock").hidden) setTimeout(()=>bioAsk(true), 350); });
+  $("pin-bio").addEventListener("click",()=>bioAsk(false));
+  $("set-bio").addEventListener("click", async ()=>{
+    const act = $("set-bio").dataset.act;
+    if(act==="off"){ bioSet(false); toast("ফিঙ্গারপ্রিন্ট লক বন্ধ হয়েছে: এখন থেকে শুধু পিন চাইবে"); bioNote(); }
+    else if(act==="enroll"){ const B = bioPlug(); let r = null; try{ r = B ? await B.enroll() : null; }catch(_){} if(!r || !r.opened) toast("ফোনের সেটিংস → নিরাপত্তা থেকে আঙুলের ছাপ যোগ করুন, তারপর এখানে চালু করুন"); }
+    else if(act==="on") bioTurnOn();
+  });
   syncPinBtn();
   if(pinHashStored() && window.crypto && crypto.subtle) pinShow("unlock");
 
@@ -9955,6 +10728,209 @@ a.btn { text-decoration: none; }
         }
         throw {code:"too_large"};
       }
+      // ----- a signed-in account keeps working with no internet; the cloud catches up later -----
+      // This device keeps its own copy of each document (the localStorage copies the app always kept). A change goes there
+      // at once and the document is listed as "not in the cloud yet"; it is sent when there is internet. Meanwhile another
+      // phone may have changed the same document, so before sending, the two are put together item by item (entries, people,
+      // loans, trades are matched by their id): nothing written elsewhere is lost, and where both changed the same item this
+      // device's version wins. Price alarms and receipt photos wait in the same list. Viewers of a shared ledger never write.
+      // where this device's copy lives, in the person's own words: a phone (the app, or a phone's browser) or a computer
+      const hereOn = ()=> (isNativeApp() || (window.matchMedia && matchMedia("(pointer: coarse)").matches)) ? "এই ফোনে" : "এই কম্পিউটারে";
+      const syncSame = (a, b)=>{
+        if(a===b) return true;
+        if(!a || !b || typeof a!=="object" || typeof b!=="object" || Array.isArray(a)!==Array.isArray(b)) return false;
+        if(Array.isArray(a)){ if(a.length!==b.length) return false; for(let i=0; i<a.length; i++) if(!syncSame(a[i], b[i])) return false; return true; }
+        const ka = Object.keys(a); if(ka.length!==Object.keys(b).length) return false;
+        for(const k of ka) if(!Object.prototype.hasOwnProperty.call(b, k) || !syncSame(a[k], b[k])) return false;
+        return true;
+      };
+      // a list is merged item by item only when every item carries its own unique id (or installment number)
+      const syncListKey = (...lists)=>{
+        for(const f of ["id", "n"]){
+          if(lists.every(a=> a==null || (Array.isArray(a) && a.every(x=> x && typeof x==="object" && !Array.isArray(x) && (typeof x[f]==="string" || typeof x[f]==="number")) && new Set(a.map(x=>x[f])).size===a.length))) return f;
+        }
+        return "";
+      };
+      // b: the version both sides last shared (null when not known), l: this device's, s: the cloud's
+      const syncMerge = (b, l, s)=>{
+        if(syncSame(l, b)) return s;
+        if(syncSame(s, b) || syncSame(l, s)) return l;
+        const isObj = (v)=> !!v && typeof v==="object" && !Array.isArray(v);
+        if(isObj(l) && isObj(s)){
+          const bo = isObj(b) ? b : {}, out = {};
+          for(const k of new Set([...Object.keys(l), ...Object.keys(s), ...Object.keys(bo)])){ const v = syncMerge(bo[k], l[k], s[k]); if(v!==undefined) out[k] = v; }
+          return out;
+        }
+        if(Array.isArray(l) && Array.isArray(s)){
+          const f = syncListKey(Array.isArray(b) ? b : null, l, s);
+          if(f){
+            const bm = new Map((Array.isArray(b) ? b : []).map(x=>[x[f], x])), sm = new Map(s.map(x=>[x[f], x])), lm = new Map(l.map(x=>[x[f], x])), out = [];
+            l.forEach(x=>{ const v = syncMerge(bm.get(x[f]), x, sm.get(x[f])); if(v!==undefined) out.push(v); });
+            s.forEach(x=>{ if(!lm.has(x[f])){ const v = syncMerge(bm.get(x[f]), undefined, x); if(v!==undefined) out.push(v); } });
+            return out;
+          }
+        }
+        return l;
+      };
+      // an answer that does not come in time counts as no answer (the device's own copy is used instead)
+      const syncWait = (p, ms)=> Promise.race([p, new Promise((_, rej)=>setTimeout(()=>rej({code:"timeout"}), ms || 6000))]);
+      // receipt photos waiting for the cloud stay in this browser's photo store until it has them
+      const photoKeep = (row)=> openPhotoDb().then(db=> new Promise((res, rej)=>{ const tx = db.transaction("photos", "readwrite"); tx.objectStore("photos").put(row); tx.oncomplete = ()=>res(); tx.onerror = ()=>rej(tx.error); }));
+      const photoRow = (id)=> openPhotoDb().then(db=> new Promise((res)=>{ const r = db.transaction("photos", "readonly").objectStore("photos").get(id); r.onsuccess = ()=>res(r.result || null); r.onerror = ()=>res(null); })).catch(()=>null);
+      const photoDrop = (id)=>{ openPhotoDb().then(db=>{ db.transaction("photos", "readwrite").objectStore("photos").delete(id); }).catch(()=>{}); };
+      const sync = (()=>{
+        let ctx = null, q = {}, timer = 0, busy = 0, again = false, runN = 0, wait = 0, netDown = false, failAt = 0, owed = false, offToast = 0, onUi = ()=>{};
+        const subs = new Map(), flying = new Map();
+        const mergeDoc = (k)=> k==="L" || k.startsWith("c:");
+        const qKey = ()=> ctx.pfx + "sync-q", baseKey = (k)=> ctx.pfx + "sync-base-" + k, atKey = ()=> ctx.pfx + "sync-at";
+        const localKey = (k)=> ctx.pfx + (k==="L" ? "ledger-v1" : "doc-" + k.slice(2));
+        const refOf = (c, k)=> k==="L" ? c.fs.doc(c.db, "users", c.uid, "app", "ledger") : c.fs.doc(c.db, "users", c.uid, k[0]==="c" ? "cashDocs" : k[0]==="a" ? "alerts" : "photos", k.slice(2));
+        const readJson = (key)=>{ try{ const s = localStorage.getItem(key); return s ? JSON.parse(s) : null; }catch(_){ return null; } };
+        const ui = ()=>{ try{ onUi(); }catch(_){} };
+        const save = ()=>{ if(ctx){ try{ if(Object.keys(q).length) localStorage.setItem(qKey(), JSON.stringify(q)); else localStorage.removeItem(qKey()); }catch(_){} } ui(); };
+        const pending = ()=> Object.keys(q).length > 0;
+        const drop = (k)=>{ delete q[k]; try{ localStorage.removeItem(baseKey(k)); }catch(_){} };
+        // refusals that waiting will not cure: no permission, a value the cloud will not take (too big), a deleted alarm
+        const hard = (e)=> !!e && ["permission-denied", "invalid-argument", "out-of-range", "not-found"].includes(e.code);
+        // the coin ledger is always used with its empty fields filled in; compare it the same way on both sides
+        const norm = (k, d)=> (k==="L" && d && typeof d==="object") ? {...emptyLedger(), ...d} : d;
+        const fixDoc = (k, d)=>{ if(d && /^c:cash-/.test(k) && Array.isArray(d.entries)) d.totals = cashTotals(d.entries.filter(x=>x && !x.del)); return d; };
+        function wentOff(){
+          if(ctx && pending()) owed = true;
+          if(ctx && Date.now() - offToast > 600000 && document.visibilityState!=="hidden"){ offToast = Date.now(); toast("ইন্টারনেট নেই। যা লিখবেন " + hereOn() + " থাকবে, ইন্টারনেট এলে ক্লাউডে যাবে"); }
+          ui();
+        }
+        // merged: what another device wrote meanwhile was put together with this device's changes (one note says both)
+        function reached(merged){
+          netDown = false;
+          if(owed && !pending()){ owed = false; toast(merged ? "ইন্টারনেট ফিরেছে, সব বদল ক্লাউডে গেছে। অন্য ফোন বা কম্পিউটারের বদলও মিলিয়ে নেওয়া হলো" : "ইন্টারনেট ফিরেছে, সব বদল ক্লাউডে মিলে গেছে"); }
+          else if(merged) toast("অন্য ফোন বা কম্পিউটারের বদলও মিলিয়ে নেওয়া হলো");
+          ui();
+        }
+        function bind(c){
+          subs.clear();
+          if(ctx && c && ctx.uid===c.uid && ctx.db===c.db){ kick(0); return; }
+          clearTimeout(timer); timer = 0; flying.clear(); busy = 0; again = false; wait = 0; netDown = false; failAt = 0; owed = false;
+          ctx = c || null; q = {};
+          if(ctx){
+            const v = readJson(qKey()); if(v && typeof v==="object" && !Array.isArray(v)) q = v;
+            Object.keys(q).forEach(k=>{ if(!mergeDoc(k)) send(k); });   // alarms and photos from an earlier visit go out again
+            kick(0);
+            if(navigator.onLine===false) wentOff();
+          }
+          ui();
+        }
+        function mark(k, before){
+          if(!ctx) return;
+          if(!q[k]){ try{ localStorage.setItem(baseKey(k), before==null ? "null" : before); }catch(_){ try{ localStorage.removeItem(baseKey(k)); }catch(_){} } }
+          q[k] = {n: ((q[k] && q[k].n) || 0) + 1, t: Date.now()};
+          if(navigator.onLine===false || netDown) owed = true;
+          save(); kick(500);
+        }
+        function put(k, op, d){
+          if(!ctx) return;
+          const e = q[k], n = ((e && e.n) || 0) + 1;
+          // several changes to one alarm before it reached the cloud travel as one
+          if(op==="upd" && e && (e.op==="set" || e.op==="upd")) q[k] = {n, t: e.t, op: e.op, d: {...e.d, ...d}};
+          else q[k] = {n, t: Date.now(), op, ...(d!==undefined ? {d} : {})};
+          if(navigator.onLine===false || netDown) owed = true;
+          save(); send(k);
+        }
+        // alarms and photos: one write each, which the cloud library keeps until there is internet
+        function send(k){
+          const e = q[k]; if(!ctx || !e || flying.get(k)===e.n) return;
+          const c = ctx, n = e.n, r = refOf(c, k); flying.set(k, n);
+          const job = e.op==="del" ? c.fs.deleteDoc(r) : e.op==="upd" ? c.fs.updateDoc(r, e.d)
+            : k[0]==="p" ? photoRow(k.slice(2)).then(row=> row && typeof row.data==="string" ? c.fs.setDoc(r, {data: row.data, at: row.at || e.t}) : null)
+            : c.fs.setDoc(r, e.d);
+          job.then(()=>{
+            if(ctx!==c) return; if(flying.get(k)===n) flying.delete(k);
+            if(q[k] && q[k].n===n){ delete q[k]; if(k[0]==="p" && e.op!=="del") photoDrop(k.slice(2)); save(); }
+            reached();
+          }, (err)=>{
+            if(ctx!==c) return; if(flying.get(k)===n) flying.delete(k);
+            if(hard(err)){ if(q[k] && q[k].n===n){ delete q[k]; save(); } }
+            else { netDown = true; ui(); setTimeout(()=>{ if(ctx===c) send(k); }, 30000); }
+          });
+        }
+        function kick(ms){ if(!ctx) return; clearTimeout(timer); timer = setTimeout(run, ms || 0); }
+        // a document: read the cloud's copy, put the two together, write the result, all in one step (a transaction)
+        async function pushOne(c, k){
+          const n = q[k].n, mine = norm(k, readJson(localKey(k)));
+          if(!mine){ drop(k); return false; }
+          let base = null; try{ base = norm(k, JSON.parse(localStorage.getItem(baseKey(k)) || "null")); }catch(_){}
+          let out = mine;
+          await c.fs.runTransaction(c.db, async (tx)=>{
+            const snap = await tx.get(refOf(c, k)), theirs = snap.exists() ? norm(k, snap.data()) : null;
+            out = (!theirs || syncSame(theirs, base)) ? mine : fixDoc(k, syncMerge(base, mine, theirs));
+            tx.set(refOf(c, k), out);
+          }, {maxAttempts: 3});
+          if(ctx!==c) return false;
+          const brought = !syncSame(out, mine);
+          if(q[k] && q[k].n===n){
+            drop(k);
+            if(brought){ try{ localStorage.setItem(localKey(k), JSON.stringify(out)); }catch(_){} (subs.get(k) || []).forEach(fn=>{ try{ fn(JSON.parse(JSON.stringify(out))); }catch(_){} }); }
+          } else {
+            // changed again while this was on its way: next time the newer copy goes on top of what went up now
+            try{ localStorage.setItem(baseKey(k), JSON.stringify(mine)); }catch(_){}
+          }
+          try{ localStorage.setItem(atKey(), String(Date.now())); }catch(_){}
+          save();
+          return brought;
+        }
+        async function run(){
+          timer = 0;
+          if(!ctx) return;
+          if(busy){ again = true; return; }   // asked again while a round is on its way: one more round right after it
+          const keys = Object.keys(q).filter(mergeDoc);
+          if(!keys.length) return;
+          if(navigator.onLine===false){ wentOff(); return; }   // the "online" event starts it again
+          const c = ctx, me = ++runN; let brought = false, failed = null;
+          busy = me; ui();
+          try{
+            for(const k of keys){
+              if(ctx!==c) return;
+              if(!q[k]) continue;
+              try{ if(await pushOne(c, k)) brought = true; }
+              catch(e){ if(ctx!==c) return; if(hard(e)){ drop(k); save(); toast("একটা বদল ক্লাউডে রাখা গেল না (অনুমতি নেই, বা লেখা খুব বড়)"); } else { failed = e; break; } }
+            }
+          }finally{ if(busy===me) busy = 0; }
+          if(ctx!==c) return;
+          const soon = again; again = false;
+          if(failed){ netDown = true; failAt = Date.now(); wait = Math.min(wait + 1, 6); wentOff(); kick(soon ? 1500 : Math.min(300000, 4000 * Math.pow(2, wait))); return; }
+          wait = 0;
+          reached(brought);
+          if(shareHooks && shareHooks.sync) shareHooks.sync();
+          if(Object.keys(q).some(mergeDoc) && !timer) kick(300);   // more changes came in meanwhile
+        }
+        addEventListener("online", ()=>{ if(!ctx) return; netDown = false; wait = 0; ui(); kick(0); Object.keys(q).forEach(k=>{ if(!mergeDoc(k)) send(k); }); });
+        addEventListener("offline", ()=>{ if(ctx) wentOff(); });
+        document.addEventListener("visibilitychange", ()=>{ if(ctx && document.visibilityState==="visible" && Object.keys(q).some(mergeDoc) && !busy) kick(0); });
+        return {
+          bind, mark, put,
+          on: ()=> !!ctx,
+          dirty: (k)=> !!(ctx && q[k]),
+          count: ()=> Object.values(q).reduce((s, e)=> s + (e.n || 1), 0),
+          state: ()=> !ctx ? "off" : (navigator.onLine===false || (netDown && pending())) ? "offline" : pending() ? (busy ? "busy" : "wait") : "ok",
+          at: ()=>{ try{ return ctx ? (+localStorage.getItem(atKey()) || 0) : 0; }catch(_){ return 0; } },
+          // "try now" in the account panel
+          now: ()=>{ if(!ctx) return; wait = 0; netDown = false; kick(0); Object.keys(q).forEach(k=>{ if(!mergeDoc(k)){ flying.delete(k); send(k); } }); ui(); },
+          // a document's watcher hears when a merge brought in what another device wrote
+          sub: (k, fn)=>{ if(!subs.has(k)) subs.set(k, new Set()); subs.get(k).add(fn); return ()=>{ const x = subs.get(k); if(x) x.delete(fn); }; },
+          // any answer straight from the cloud means the internet is there
+          alive: (fromCache)=>{ if(!ctx || fromCache) return; if(netDown){ netDown = false; ui(); } if(!busy && Object.keys(q).some(mergeDoc) && Date.now() - failAt > 15000) kick(0); },
+          // the alarm list as this device has it: the cloud's list with the changes still on their way
+          alerts: (list)=>{
+            if(!ctx) return list;
+            const m = new Map(list.map(a=>[a.id, a]));
+            Object.keys(q).forEach(k=>{ if(k[0]!=="a") return; const id = k.slice(2), e = q[k];
+              if(e.op==="del") m.delete(id); else if(e.op==="set") m.set(id, {...e.d, id}); else if(m.has(id)) m.set(id, {...m.get(id), ...e.d}); });
+            return [...m.values()];
+          },
+          ui: (fn)=>{ onUi = fn; },
+          photoRow
+        };
+      })();
       assetStore = {
         upload: async (blob, meta)=>{
           if(viewAs) throw { code: "view_only" };
@@ -9962,7 +10938,9 @@ a.btn { text-decoration: none; }
           const fb = cloudPhotos();
           if(fb){
             const data = await fitForCloud(blob);
-            await fb.fs.setDoc(fb.fs.doc(fb.db, "users", authUser.uid, "photos", id), {data, at: Date.now()});
+            // kept on this device first, so a receipt can be added with no internet; it goes up with the other changes
+            await photoKeep({id, data, at: Date.now(), up: authUser.uid});
+            sync.put("p:" + id, "set");
             return { id };
           }
           const db = await openPhotoDb();
@@ -9976,13 +10954,15 @@ a.btn { text-decoration: none; }
         getUrl: async (id)=>{
           const fb = cloudPhotos();
           if(fb){
-            try{ const snap = await fb.fs.getDoc(fb.fs.doc(fb.db, "users", dataUid(), "photos", id)); const d = snap.exists() ? snap.data() : null; if(d && typeof d.data==="string" && d.data.startsWith("data:image/")) return d.data; }catch(_){}
+            // a photo that has not reached the cloud yet is still on this device
+            if(!viewAs && sync.dirty("p:" + id)){ const row = await sync.photoRow(id); if(row && typeof row.data==="string") return row.data; }
+            try{ const snap = await syncWait(fb.fs.getDoc(fb.fs.doc(fb.db, "users", dataUid(), "photos", id)), 12000); const d = snap.exists() ? snap.data() : null; if(d && typeof d.data==="string" && d.data.startsWith("data:image/")) return d.data; }catch(_){}
           }
           const db = await openPhotoDb();
           return new Promise((res)=>{
             const tx = db.transaction("photos", "readonly");
             const r = tx.objectStore("photos").get(id);
-            r.onsuccess = ()=>{ const row = r.result; res(row && row.blob ? URL.createObjectURL(row.blob) : null); };
+            r.onsuccess = ()=>{ const row = r.result; res(row && row.blob ? URL.createObjectURL(row.blob) : row && typeof row.data==="string" ? row.data : null); };
             r.onerror = ()=>res(null);
           });
         },
@@ -9990,7 +10970,7 @@ a.btn { text-decoration: none; }
           if(viewAs) return;
           if(localPhotoUrls.has(id)){ const u = localPhotoUrls.get(id); if(u.startsWith("blob:")) URL.revokeObjectURL(u); localPhotoUrls.delete(id); }
           const fb = cloudPhotos();
-          if(fb){ try{ await fb.fs.deleteDoc(fb.fs.doc(fb.db, "users", authUser.uid, "photos", id)); }catch(_){} }
+          if(fb) sync.put("p:" + id, "del");   // the cloud's copy goes when there is internet; this device's copy goes below
           const db = await openPhotoDb();
           await new Promise((res)=>{
             const tx = db.transaction("photos", "readwrite");
@@ -10166,6 +11146,7 @@ a.btn { text-decoration: none; }
       // Email sign-up/login use it too (Firebase Email/Password), so a reset link can be emailed and
       // the same account works on every phone. Old browser-only email accounts move over on their next login.
       const readGoogleCfg = ()=> readFbCfg() || (TK_FIREBASE_CFG.apiKey ? TK_FIREBASE_CFG : null);
+      const FB_VER = "10.14.1";   // the folder vendor/firebase/<this> holds the same version (see SOURCE.txt there)
       const normEmail = (e)=> String(e||"").trim().toLowerCase();
       const validEmail = (e)=> /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e);
       const randHex = (n=12)=>{ const b = new Uint8Array(n); if(window.crypto && crypto.getRandomValues) crypto.getRandomValues(b); else for(let i=0;i<n;i++) b[i]=Math.floor(Math.random()*256); return [...b].map(x=>x.toString(16).padStart(2,"0")).join(""); };
@@ -10263,16 +11244,17 @@ a.btn { text-decoration: none; }
         const fs = useCloud ? fbCtx.fs : null;
         const fdb = useCloud ? fbCtx.db : null;
         const uid = dataUid(), ro = !!viewAs;   // ro: someone else's ledger is on screen, every write below refuses
+        // the signed-in person's own account keeps sending its waiting changes, also while they look at someone else's ledger
+        sync.bind(useCloud ? {fs, db: fdb, uid: authUser.uid, pfx: "tk-u-" + authUser.uid + "-"} : null);
+        const mine = useCloud && !ro;   // the person's own documents: written on this device first, then sent (see sync)
 
         docRef = {
           set: async (body)=>{
             if(ro) throw { code: "view_only" };
+            const before = mine ? localStorage.getItem(ledgerKey()) : null;
             try{ localStorage.setItem(ledgerKey(), JSON.stringify(body)); }
             catch(_){ throw { code: "quota_exceeded" }; }
-            if(useCloud){
-              try{ await fs.setDoc(fs.doc(fdb, "users", uid, "app", "ledger"), body); if(shareHooks && shareHooks.sync) shareHooks.sync(); }
-              catch(_){ toast("ক্লাউডে সংরক্ষণ যায়নি (Firestore নিয়ম দেখুন); ব্রাউজারে সেভ হয়েছে"); }
-            }
+            if(mine) sync.mark("L", before);   // goes to the cloud when there is internet (see sync)
           }
         };
 
@@ -10344,67 +11326,96 @@ a.btn { text-decoration: none; }
                 await Promise.all(jobs); return out;
               }
               try{
-                const snap = await fs.getDocs(fs.collection(fdb, "users", uid, "cashDocs"));
+                const snap = await syncWait(fs.getDocs(fs.collection(fdb, "users", uid, "cashDocs")));
                 const pfx = "cash-" + book + "-";
                 snap.docs.forEach(d=>{
-                  if(!d.id.startsWith(pfx)) return;
+                  if(!d.id.startsWith(pfx) || sync.dirty("c:" + d.id)) return;   // a month changed here and not sent yet: this device's copy stays
                   const m = d.id.slice(pfx.length);
                   if(/^\d{4}-\d{2}$/.test(m)) out[m] = validCashEntries(d.data());
                 });
               }catch(_){}
               return out;
             },
-            doc: (id)=> roDoc(id) || ({
-              get: async ()=>{
-                try{
-                  const snap = await fs.getDoc(fs.doc(fdb, "users", uid, "cashDocs", id));
-                  if(snap.exists()){ const d = snap.data(); try{ localStorage.setItem(docKey(id), JSON.stringify(d)); }catch(_){} return {exists:true, data:()=>d, metadata:{fromCache:false}}; }
-                }catch(_){}
-                return makeLocalDoc(docKey(id)).get();
-              },
-              set: async (data)=>{
-                if(ro) throw { code: "view_only" };
-                await makeLocalDoc(docKey(id)).set(data);
-                try{ await fs.setDoc(fs.doc(fdb, "users", uid, "cashDocs", id), data); }catch(_){}
-              },
-              onSnapshot: (cb)=>{
-                const ref = fs.doc(fdb, "users", uid, "cashDocs", id);
-                let unsub = ()=>{};
-                try{
-                  unsub = fs.onSnapshot(ref, (snap)=>{
-                    if(snap.exists()){
-                      const d = snap.data();
-                      try{ localStorage.setItem(docKey(id), JSON.stringify(d)); }catch(_){}
-                      cb({exists:true, data:()=>d, metadata:{fromCache:snap.metadata.fromCache}});
-                    } else cb({exists:false, metadata:{fromCache:snap.metadata.fromCache}});
-                  }, ()=>{ makeLocalDoc(docKey(id)).onSnapshot(cb); });
-                }catch(_){ return makeLocalDoc(docKey(id)).onSnapshot(cb); }
-                return unsub;
-              }
-            })
+            doc: (id)=> roDoc(id) || (()=>{
+              const k = "c:" + id, ref = fs.doc(fdb, "users", uid, "cashDocs", id);
+              const here = (fromCache)=>{ try{ const s = localStorage.getItem(docKey(id)); if(s){ const d = JSON.parse(s); return {exists:true, data:()=>d, metadata:{fromCache}}; } }catch(_){} return null; };
+              return {
+                get: async ()=>{
+                  if(mine && sync.dirty(k)) return here(true) || {exists:false, metadata:{fromCache:true}};   // this device's copy is newer than the cloud's
+                  try{
+                    const snap = await (mine ? syncWait(fs.getDoc(ref)) : fs.getDoc(ref));
+                    if(snap.exists()){ const d = snap.data(); if(!(mine && sync.dirty(k))){ try{ localStorage.setItem(docKey(id), JSON.stringify(d)); }catch(_){} } return {exists:true, data:()=>d, metadata:{fromCache:!!snap.metadata.fromCache}}; }
+                  }catch(_){}
+                  // no answer from the cloud: this device's copy, marked as such
+                  return here(true) || {exists:false, metadata:{fromCache:true}};
+                },
+                set: async (data)=>{
+                  if(ro) throw { code: "view_only" };
+                  const before = localStorage.getItem(docKey(id));
+                  await makeLocalDoc(docKey(id)).set(data);
+                  if(mine) sync.mark(k, before);   // goes to the cloud when there is internet (see sync)
+                },
+                onSnapshot: (cb)=>{
+                  let live = true, unsub = ()=>{};
+                  const give = (x)=>{ if(live) cb(x); };
+                  // this device's copy is on screen straight away; the cloud's answer follows when there is internet
+                  const first = here(true); if(first) give(first);
+                  const unsubMerge = mine ? sync.sub(k, (d)=> give({exists:true, data:()=>d, metadata:{fromCache:false}})) : ()=>{};
+                  try{
+                    unsub = fs.onSnapshot(ref, (snap)=>{
+                      const fc = snap.metadata.fromCache;
+                      if(mine) sync.alive(fc);
+                      if(mine && sync.dirty(k)){ const l = here(fc); if(l) give(l); return; }   // a change made here is still on its way: it stays on screen
+                      if(snap.exists()){
+                        const d = snap.data();
+                        try{ localStorage.setItem(docKey(id), JSON.stringify(d)); }catch(_){}
+                        give({exists:true, data:()=>d, metadata:{fromCache:fc}});
+                      } else if(fc) give(here(true) || {exists:false, metadata:{fromCache:true}});   // no internet: never an empty page in place of what this device holds
+                      else give({exists:false, metadata:{fromCache:false}});
+                    }, ()=>{ if(live) makeLocalDoc(docKey(id)).onSnapshot(give); });
+                  }catch(_){ unsubMerge(); return makeLocalDoc(docKey(id)).onSnapshot(cb); }
+                  return ()=>{ live = false; unsubMerge(); try{ unsub(); }catch(_){} };
+                }
+              };
+            })()
           };
+          const alertsHere = ()=>{ try{ const v = JSON.parse(localStorage.getItem(alertsKey()) || "[]"); return Array.isArray(v) ? v : []; }catch(_){ return []; } };
+          const alertsSet = (fn)=>{ try{ localStorage.setItem(alertsKey(), JSON.stringify(fn(alertsHere()))); }catch(_){} };
           alertsRef = {
             onSnapshot: (cb)=>{
               let unsub = ()=>{};
+              const give = (list)=> cb({ docs: list.map(a=>({id:a.id, data:()=>a})) });
+              if(mine) give(sync.alerts(alertsHere()));   // this device's list at once, the cloud's when there is internet
               try{
                 unsub = fs.onSnapshot(fs.collection(fdb, "users", uid, "alerts"), (snap)=>{
-                  const docs = snap.docs.map(d=>({id:d.id, data:()=>d.data()}));
-                  try{ localStorage.setItem(alertsKey(), JSON.stringify(docs.map(x=>({id:x.id, ...x.data()})))); }catch(_){}
-                  cb({ docs });
+                  if(mine) sync.alive(snap.metadata.fromCache);
+                  // no answer from the cloud yet: what the library holds in memory may be only part of the list
+                  if(snap.metadata.fromCache){ give(mine ? sync.alerts(alertsHere()) : alertsHere()); return; }
+                  const got = snap.docs.map(d=>({id:d.id, ...d.data()})), list = mine ? sync.alerts(got) : got;
+                  try{ localStorage.setItem(alertsKey(), JSON.stringify(list)); }catch(_){}
+                  give(list);
                 }, ()=> localAlertsRef().onSnapshot(cb));
               }catch(_){ return localAlertsRef().onSnapshot(cb); }
               return unsub;
             },
-            add: async (doc)=>{ if(ro) throw { code: "view_only" }; await fs.addDoc(fs.collection(fdb, "users", uid, "alerts"), doc); },
+            add: async (doc)=>{
+              if(ro) throw { code: "view_only" };
+              const id = fs.doc(fs.collection(fdb, "users", uid, "alerts")).id;   // made on this device, no internet needed
+              alertsSet((l)=>[...l.filter(a=>a.id!==id), {...doc, id}]);
+              sync.put("a:" + id, "set", doc);
+            },
             doc: (id)=>({
-              update: async (patch)=>{ if(ro) throw { code: "view_only" }; await fs.updateDoc(fs.doc(fdb, "users", uid, "alerts", id), patch); },
-              delete: async ()=>{ if(ro) throw { code: "view_only" }; await fs.deleteDoc(fs.doc(fdb, "users", uid, "alerts", id)); }
+              update: async (patch)=>{ if(ro) throw { code: "view_only" }; alertsSet((l)=> l.map(a=> a.id===id ? {...a, ...patch} : a)); sync.put("a:" + id, "upd", patch); },
+              delete: async ()=>{ if(ro) throw { code: "view_only" }; alertsSet((l)=> l.filter(a=>a.id!==id)); sync.put("a:" + id, "del"); }
             })
           };
           if(ro) fbLedgerUnsub = watchParts();
           else try{
+            // a merge that brought in trades written on another device puts the result on screen
+            sync.sub("L", (d)=>{ if(viewAs) return; ledger = {...emptyLedger(), ...d}; render(); });
             fbLedgerUnsub = fs.onSnapshot(fs.doc(fdb, "users", uid, "app", "ledger"), (snap)=>{
-              if(snap.metadata.hasPendingWrites) return;
+              sync.alive(snap.metadata.fromCache);
+              if(snap.metadata.hasPendingWrites || sync.dirty("L")) return;   // a change made here is still on its way
               const waited = ro && loading; if(waited) loading = false;   // a shared ledger shows its "loading" rows until this first answer
               if(snap.exists()){
                 const d = snap.data();
@@ -10428,11 +11439,10 @@ a.btn { text-decoration: none; }
         if(!cfg) return null;
         const key = JSON.stringify(cfg);
         if(fbCtx && fbCtx.key === key) return fbCtx;
-        const [appMod, authMod, fsMod] = await Promise.all([
-          import("https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js"),
-          import("https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js"),
-          import("https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js")
-        ]);
+        // Firebase's own code sits beside the page (inside the phone app too), so a signed-in person can open the app with
+        // no internet. Google's copy is used only when that one cannot be read; all three always come from the same place.
+        const fbFrom = (base)=> Promise.all(["firebase-app", "firebase-auth", "firebase-firestore"].map(p=>import(base + p + ".js")));
+        const [appMod, authMod, fsMod] = await fbFrom("./vendor/firebase/" + FB_VER + "/").catch(()=> fbFrom("https://www.gstatic.com/firebasejs/" + FB_VER + "/"));
         const appName = "takar-khata-" + (await hashSecret(key)).slice(0, 8);
         const existing = appMod.getApps().find(a=>a.name===appName);
         const app = existing || appMod.initializeApp(cfg, appName);
@@ -10477,6 +11487,7 @@ a.btn { text-decoration: none; }
         entUnsub = fs.onSnapshot(ref, async (snap)=>{
           if(entFor!==rid) return;
           if(!snap.exists()){
+            if(snap.metadata.fromCache) return;   // only the server can say there is no plan record yet (no internet: wait)
             if(tried) return; tried = true;
             const email = String(authUser.email||"").toLowerCase() || String(authUser.phone||"");
             try{
@@ -10568,6 +11579,7 @@ a.btn { text-decoration: none; }
       };
       function applyActiveUser(user){
         authUser = user || null;
+        widgetWho = authUser ? String(authUser.uid || "?") : "";
         dropView();
         loadAccount(false);
         shareLoad(true);
@@ -10989,6 +12001,35 @@ a.btn { text-decoration: none; }
         img.src = src;
         if(avOk.has(src)) box.replaceChildren(img);
       }
+      // a signed-in account's cloud state: a mark on the account button, a line in the account panel
+      function drawSync(){
+        try{
+          const st = sync.state(), n = sync.count(), mark = $("net-mark"), box = $("sync-box"), ab = $("auth-btn");
+          const tag = st==="offline" ? "অফলাইন" : (st==="wait" || st==="busy") ? "ক্লাউডে মেলানো বাকি" : "";
+          if(mark){ mark.hidden = !tag; mark.className = "net-mark" + (st==="offline" ? "" : " wait"); }
+          if(ab){ if(tag){ ab.setAttribute("aria-label", ($("auth-btn-lbl").textContent || "অ্যাকাউন্ট") + " · " + tag); ab.title = "অ্যাকাউন্ট · " + tag; } else { ab.removeAttribute("aria-label"); ab.removeAttribute("title"); } }
+          if(!box) return;
+          box.hidden = st==="off";
+          if(st==="off") return;
+          const many = bn(n) + "টা বদল", at = sync.at();
+          let h, sub, dot = "ok", btn = false;
+          if(st==="offline"){
+            dot = "";
+            h = n ? many + " এখনও ক্লাউডে যায়নি" : "ইন্টারনেট নেই";
+            sub = n ? "সব " + hereOn() + " রাখা আছে। ইন্টারনেট এলে নিজে থেকে যাবে।" : "খাতা চলছে " + hereOn() + " রাখা কপি দিয়ে। যা লিখবেন এখানে থাকবে, ইন্টারনেট এলে ক্লাউডে যাবে।";
+            btn = n > 0 && navigator.onLine!==false;
+          } else if(st==="busy"){ dot = "wait"; h = "মেলানো হচ্ছে…"; sub = many + " ক্লাউডে যাচ্ছে"; }
+          else if(st==="wait"){ dot = "wait"; h = many + " ক্লাউডে যাওয়ার অপেক্ষায়"; sub = "একটু পরে নিজে থেকে যাবে।"; btn = true; }
+          else { h = "সব বদল ক্লাউডে আছে"; sub = at ? "শেষ পাঠানো: " + syncWhen(at) : "ইন্টারনেট না থাকলেও খাতা চলবে, বদল পরে মিলবে।"; }
+          $("sync-box-dot").className = "dot " + dot;
+          $("sync-box-h").textContent = h; $("sync-box-s").textContent = sub;
+          $("acct-sync-now").hidden = !btn;
+        }catch(_){}
+      }
+      sync.ui(drawSync);
+      // tests on this computer only (a page opened from localhost with a port; the phone app has none)
+      if(/^(localhost|127\.0\.0\.1)$/.test(location.hostname) && location.port) window.__tkSync = {state: ()=>sync.state(), count: ()=>sync.count(), merge: syncMerge, same: syncSame, now: ()=>sync.now(),
+        photo: async (dataUrl)=>{ const b = await (await fetch(dataUrl)).blob(); return (await assetStore.upload(b, {type: b.type})).id; }, photoUrl: (id)=> assetStore.getUrl(id), photoDel: (id)=> assetStore.delete(id)};
       function syncAuthUi(){
         const btnAv = $("auth-btn-av"), btnIc = $("auth-btn-ic"), btnLbl = $("auth-btn-lbl");
         if(authUser){
@@ -11009,7 +12050,7 @@ a.btn { text-decoration: none; }
           $("auth-prof-note").textContent = authUser.isAdmin
             ? "অ্যাডমিন হিসেবে আপনি নিচ থেকে গুগল লগইন/ক্লাউড সিঙ্ক সেটআপ এবং নিজস্ব হিসাব ও সেটিংস পরিচালনা করতে পারবেন।"
             : authUser.mode==="firebase"
-            ? "আপনার খাতা গুগল/ফায়ারবেস ক্লাউড এবং এই ব্রাউজার দুই জায়গাতেই সংরক্ষিত হচ্ছে।"
+            ? "আপনার খাতা গুগল/ফায়ারবেস ক্লাউড এবং " + (isNativeApp() ? "এই ফোন" : "এই ব্রাউজার") + " দুই জায়গাতেই সংরক্ষিত হচ্ছে।"
             : "আপনার লেনদেন, আয়-ব্যয়, পাওনা-দেনা ও সম্পদ শুধু এই ইমেইল অ্যাকাউন্টের অধীনে ব্রাউজারে আলাদাভাবে সংরক্ষিত হচ্ছে।";
         }
         const hasFb = !!readGoogleCfg();
@@ -11026,6 +12067,7 @@ a.btn { text-decoration: none; }
         if($("auth-fb-cfg")){
           $("auth-fb-cfg").value = (isAdm && cfg) ? JSON.stringify(cfg, null, 2) : "";
         }
+        drawSync();
       }
       function setAuthMode(m){
         authMode = m === "signup" ? "signup" : "login";
@@ -11383,7 +12425,14 @@ a.btn { text-decoration: none; }
         toast("নতুন পাসওয়ার্ড সংরক্ষিত হয়েছে, এখন লগইন করুন");
       });
 
-      $("auth-logout-btn").addEventListener("click", async ()=>{
+      $("acct-sync-now").addEventListener("click", ()=>{ sync.now(); toast("মেলানোর চেষ্টা চলছে"); });
+      $("auth-logout-btn").addEventListener("click", ()=>{
+        // changes still waiting for the cloud stay on this phone and go up at the next sign-in here, but say so first
+        const n = sync.count();
+        if(n){ toast(bn(n) + "টা বদল এখনও ক্লাউডে যায়নি। এখন বের হলে এগুলো " + hereOn() + " থাকবে, আবার এখানে এই অ্যাকাউন্টে ঢুকলে যাবে।", {text:"তবুও বের হন", fn: signOutNow}); return; }
+        signOutNow();
+      });
+      async function signOutNow(){
         if(fbCtx && fbCtx.auth && fbCtx.auth.currentUser){
           try{ await fbCtx.authMod.signOut(fbCtx.auth); }catch(_){}
         }
@@ -11393,11 +12442,12 @@ a.btn { text-decoration: none; }
         }
         dropView();         // back to the signed-in person's own scope first, so the next line wipes their own keys
         syncForgetKeys();   // exchange API keys do not stay on a device after its owner signs out
+        widgetClear();      // and this account's figures leave the home screen widget
         writeSession(null);
         applyActiveUser(null);
         setAuthOpen(false);
         toast("সাইন আউট সম্পন্ন — গেস্ট খাতায় ফিরেছেন");
-      });
+      }
 
       // ---- delete the signed-in account and everything it saved (Play Store rule: deletion inside the app) ----
       $("auth-del-go").addEventListener("click", async ()=>{
@@ -11444,6 +12494,8 @@ a.btn { text-decoration: none; }
           } else {
             writeUsers(readUsers().filter(u=>u.uid !== uid));
           }
+          sync.bind(null);   // nothing of this account may be sent, or written back to this device, after this
+          widgetClear();
           Object.keys(localStorage).filter(k=>k.includes(uid)).forEach(k=>{ try{ localStorage.removeItem(k); }catch(_){} });
           if(phIds.size){
             try{
@@ -11509,6 +12561,7 @@ a.btn { text-decoration: none; }
       $("local-reset-no").addEventListener("click",()=>{ $("local-reset-confirm").hidden = true; });
       $("local-reset-yes").addEventListener("click", async ()=>{
         const pfx = userPrefix();
+        sync.bind(null);   // changes still waiting for the cloud are cleared with the rest of this device's copy
         try{
           Object.keys(localStorage).forEach(k=>{ if(k.startsWith(pfx)) localStorage.removeItem(k); });
           if(!authUser && window.indexedDB) indexedDB.deleteDatabase("TakarKhataPhotosDB");
