@@ -26,11 +26,17 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
-    env:
-      APP_VERSION_CODE: ${{ github.run_number }}
-      APP_VERSION_NAME: 1.0.${{ github.run_number }}
     steps:
       - uses: actions/checkout@v4
+
+      # The version is the run number plus 3. After release 1.0.32, test builds made on a computer went up to
+      # versionCode 35, and Android refuses an update whose number is lower than the installed one.
+      # From here on, a test build made on a computer takes the latest release's number.
+      - name: Version number
+        run: |
+          N=$(( ${{ github.run_number }} + 3 ))
+          echo "APP_VERSION_CODE=$N" >> "$GITHUB_ENV"
+          echo "APP_VERSION_NAME=1.0.$N" >> "$GITHUB_ENV"
 
       - uses: actions/setup-node@v4
         with:
