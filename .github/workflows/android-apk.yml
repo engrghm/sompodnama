@@ -1,4 +1,4 @@
-# Builds the টাকার খাতা Android app (Capacitor) and publishes the APK as a GitHub Release.
+# Builds the টাকার বই Android app (Capacitor) and publishes the APK as a GitHub Release.
 # Runs on every push to main that touches the app, and by hand from the Actions tab.
 # Also builds the signed .aab bundle that goes to Google Play.
 # Pushes to the play-store branch build too, but only main publishes a release.
@@ -82,32 +82,35 @@ jobs:
 
       - name: Name the files
         run: |
-          cp android-app/android/app/build/outputs/apk/release/app-release.apk takar-khata-${{ env.APP_VERSION_NAME }}.apk
-          cp android-app/android/app/build/outputs/bundle/release/app-release.aab takar-khata-${{ env.APP_VERSION_NAME }}.aab
+          cp android-app/android/app/build/outputs/apk/release/app-release.apk takar-boi-${{ env.APP_VERSION_NAME }}.apk
+          cp android-app/android/app/build/outputs/bundle/release/app-release.aab takar-boi-${{ env.APP_VERSION_NAME }}.aab
+          # the same APK under a name that never changes, so a website can link to releases/latest/download/takar-boi.apk
+          cp android-app/android/app/build/outputs/apk/release/app-release.apk takar-boi.apk
 
       - uses: actions/upload-artifact@v4
         with:
-          name: takar-khata-apk
-          path: takar-khata-*.apk
+          name: takar-boi-apk
+          path: takar-boi-*.apk
 
       # Upload this .aab to Google Play Console (Test and release -> Create new release).
       - uses: actions/upload-artifact@v4
         with:
-          name: takar-khata-play-bundle
-          path: takar-khata-*.aab
+          name: takar-boi-play-bundle
+          path: takar-boi-*.aab
 
       - name: Publish a release with the APK
         if: github.ref == 'refs/heads/main'
         uses: softprops/action-gh-release@v2
         with:
           tag_name: apk-${{ env.APP_VERSION_NAME }}
-          name: টাকার খাতা অ্যান্ড্রয়েড অ্যাপ ${{ env.APP_VERSION_NAME }}
+          name: টাকার বই অ্যান্ড্রয়েড অ্যাপ ${{ env.APP_VERSION_NAME }}
           make_latest: true
           files: |
-            takar-khata-*.apk
-            takar-khata-*.aab
+            takar-boi-*.apk
+            takar-boi-*.aab
+            takar-boi.apk
           body: |
-            টাকার খাতার অ্যান্ড্রয়েড অ্যাপ, `main`-এর ${{ github.sha }} থেকে বানানো।
+            টাকার বইয়ের অ্যান্ড্রয়েড অ্যাপ, `main`-এর ${{ github.sha }} থেকে বানানো।
 
             ইনস্টল: নিচের `.apk` ফাইলটা ফোনে নামিয়ে খুলুন। প্রথমবার ফোন "অজানা উৎস থেকে ইনস্টল"-এর অনুমতি চাইবে।
-            নতুন ভার্সন আগেরটার ওপরেই ইনস্টল হয়, খাতার হিসাব থেকে যায়।
+            নতুন ভার্সন আগেরটার ওপরেই ইনস্টল হয়, আগের সব হিসাব থেকে যায়।

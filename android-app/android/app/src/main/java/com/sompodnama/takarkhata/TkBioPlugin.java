@@ -67,7 +67,7 @@ public class TkBioPlugin extends Plugin {
      */
     @PluginMethod
     public void verify(PluginCall call) {
-        String title = call.getString("title", "টাকার খাতা");
+        String title = call.getString("title", "টাকার বই");
         String subtitle = call.getString("subtitle", "");
         String cancel = call.getString("cancel", "বাতিল");
         Activity act = getActivity();

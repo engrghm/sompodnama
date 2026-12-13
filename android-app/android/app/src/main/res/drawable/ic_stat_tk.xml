@@ -1,14 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- টাকার খাতা: the small white open-book mark in the phone's status bar (notifications) -->
+<!-- টাকার বই: the small white mark in the phone's status bar (notifications): a ৳ coin over an open book; made by tools/make-icons.mjs -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
     android:width="24dp"
     android:height="24dp"
     android:viewportWidth="24"
     android:viewportHeight="24">
-    <path
-        android:fillColor="#FFFFFFFF"
-        android:pathData="M3,5.5C3,4.67 3.67,4 4.5,4H10c1.1,0 2,0.9 2,2v14c0,-0.83 -0.67,-1.5 -1.5,-1.5H4.5C3.67,18.5 3,17.83 3,17V5.5z" />
-    <path
-        android:fillColor="#FFFFFFFF"
-        android:pathData="M21,5.5C21,4.67 20.33,4 19.5,4H14c-1.1,0 -2,0.9 -2,2v14c0,-0.83 0.67,-1.5 1.5,-1.5h6c0.83,0 1.5,-0.67 1.5,-1.5V5.5z" />
+    <group android:translateX="-1.200" android:translateY="-0.736" android:scaleX="0.05156" android:scaleY="0.05156">
+        <path android:strokeColor="#FFFFFFFF" android:strokeWidth="24" android:pathData="M154,180 A102,102 0 1,1 358,180 A102,102 0 1,1 154,180 Z" />
+        <group android:translateX="189.7" android:translateY="112.4" android:scaleX="1.3" android:scaleY="1.3">
+            <path android:strokeColor="#FFFFFFFF" android:strokeWidth="13" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="M26 21  A8 8 0 0 1 42 21  L42 72  A20 20 0 1 0 47.9 57.9  M18 38  L84 38" />
+        </group>
+        <group android:translateY="-14">
+            <path android:fillColor="#FFFFFFFF" android:pathData="M256,330C212,300 150,296 92,318L92,430C150,408 212,412 256,442Z" />
+            <path android:fillColor="#FFFFFFFF" android:pathData="M256,330C300,300 362,296 420,318L420,430C362,408 300,412 256,442Z" />
+        </group>
+    </group>
 </vector>

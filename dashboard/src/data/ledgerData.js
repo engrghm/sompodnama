@@ -240,7 +240,7 @@ export function formatBDT(value) {
 export function parseTakarKhataBackup(raw) {
   const ledger = raw?.app === 'coin-khata' && raw?.ledger ? raw.ledger : raw;
   if (!ledger || (!Array.isArray(ledger.tx) && !Array.isArray(ledger.assets))) {
-    throw new Error('Invalid Takar Khata / Sompodnama JSON backup structure.');
+    throw new Error('Invalid Takar Boi / Sompodnama JSON backup structure.');
   }
 
   const rate = Number(ledger.rates?.USDT || ledger.rates?.USD || ledger.fx || 122);
@@ -280,7 +280,7 @@ export function parseTakarKhataBackup(raw) {
         pnl: currentValue - invested,
         riskScore: coin === 'USDT' || coin === 'USDC' ? 10 : 45,
         status: 'Verified',
-        notes: `Imported ${info.qty.toFixed(4)} ${coin} from Takar Khata backup.`,
+        notes: `Imported ${info.qty.toFixed(4)} ${coin} from Takar Boi backup.`,
       });
     });
   }

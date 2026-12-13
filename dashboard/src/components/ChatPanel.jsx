@@ -47,7 +47,7 @@ export default function ChatPanel({ isOpen, onClose, contextText, pendingPrompt,
     {
       role: 'model',
       content:
-        'Hi! Ask me anything about your **Takar Khata** portfolio, monthly cashflow (`আয়-ব্যয়`), receivables (`পাওনা-দেনা`), or BigQuery analytics.',
+        'Hi! Ask me anything about your **Takar Boi** portfolio, monthly cashflow (`আয়-ব্যয়`), receivables (`পাওনা-দেনা`), or BigQuery analytics.',
       suggestions: STARTER_SUGGESTIONS,
     },
   ]);
@@ -216,7 +216,7 @@ export default function ChatPanel({ isOpen, onClose, contextText, pendingPrompt,
               <span>
                 {backendStatus?.mode === 'bigquery'
                   ? 'BigQuery Connected'
-                  : 'Local Takar Khata Analytics'}
+                  : 'Local Takar Boi Analytics'}
               </span>
             </div>
           </div>

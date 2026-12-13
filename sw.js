@@ -1,4 +1,4 @@
-const CACHE = "takar-khata-v1";
+const CACHE = "takar-boi-v2";
 const PRECACHE = [
   "./",
   "./index.html",

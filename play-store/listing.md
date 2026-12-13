@@ -1,4 +1,4 @@
-# টাকার খাতা: Play Store-এর লেখা
+# টাকার বই: Play Store-এর লেখা
 
 Play Console → **Grow users → Store presence → Main store listing**-এ এগুলো কপি করে বসান।
 মূল ভাষা **বাংলা (bn-BD)**। চাইলে **Add translation → English (en-US)** দিয়ে নিচের ইংরেজিটাও যোগ করুন।
@@ -7,7 +7,7 @@ Play Console → **Grow users → Store presence → Main store listing**-এ �
 
 **App name** (৩০ অক্ষরের মধ্যে)
 ```
-টাকার খাতা: আয়-ব্যয় ও সম্পদ
+টাকার বই: আয়-ব্যয় ও সম্পদ
 ```
 
 **Short description** (৮০ অক্ষরের মধ্যে)
@@ -17,7 +17,7 @@ Play Console → **Grow users → Store presence → Main store listing**-এ �
 
 **Full description** (৪০০০ অক্ষরের মধ্যে)
 ```
-টাকার খাতা আপনার ব্যক্তিগত হিসাবের খাতা। প্রতিদিনের আয়-ব্যয় থেকে শুরু করে কে কত টাকা পাবে, কাকে কত দিতে হবে, মাসের বাজেট, সঞ্চয়, ক্রিপ্টো কয়েন আর জমি, ফ্ল্যাট, এফডিআর, সঞ্চয়পত্রের মতো সম্পদ, সব এক জায়গায়, পুরোপুরি বাংলায়।
+টাকার বই আপনার ব্যক্তিগত হিসাবের খাতা। প্রতিদিনের আয়-ব্যয় থেকে শুরু করে কে কত টাকা পাবে, কাকে কত দিতে হবে, মাসের বাজেট, সঞ্চয়, ক্রিপ্টো কয়েন আর জমি, ফ্ল্যাট, এফডিআর, সঞ্চয়পত্রের মতো সম্পদ, সব এক জায়গায়, পুরোপুরি বাংলায়।
 
 দৈনিক আয়-ব্যয়
 • কয়েক সেকেন্ডে আয় বা খরচ লিখুন, খাত বেছে নিন
@@ -58,14 +58,14 @@ Play Console → **Grow users → Store presence → Main store listing**-এ �
 • প্রথম ১ মাস সব সুবিধা ফ্রি, তারপর ৩ মাস ৳৯০ থেকে প্যাকেজ
 • অ্যাপের ভেতর থেকেই অ্যাকাউন্ট আর সব হিসাব মুছে ফেলা যায়
 
-টাকার খাতা কোনো ব্যাংক বা আর্থিক প্রতিষ্ঠান নয়। এটা টাকা রাখে না, লেনদেন করে না, কয়েন কেনাবেচা করে না। শুধু আপনার নিজের হিসাব গুছিয়ে রাখে।
+টাকার বই কোনো ব্যাংক বা আর্থিক প্রতিষ্ঠান নয়। এটা টাকা রাখে না, লেনদেন করে না, কয়েন কেনাবেচা করে না। শুধু আপনার নিজের হিসাব গুছিয়ে রাখে।
 ```
 
 ## English (en-US)
 
 **App name**
 ```
-Takar Khata: Money Ledger
+Takar Boi: Money Ledger
 ```
 
 **Short description**
@@ -75,7 +75,7 @@ Income, expenses, debts, budgets, crypto and property in one private ledger
 
 **Full description**
 ```
-Takar Khata is a personal money ledger in Bangla. Keep daily income and expenses, money you lent or borrowed, monthly budgets, savings goals, crypto coins and assets like land, flats, fixed deposits and savings certificates, all in one place.
+Takar Boi is a personal money ledger in Bangla. Keep daily income and expenses, money you lent or borrowed, monthly budgets, savings goals, crypto coins and assets like land, flats, fixed deposits and savings certificates, all in one place.
 
 Daily income and expenses
 • Add an entry in seconds and pick a category
@@ -116,7 +116,7 @@ Your data stays yours
 • First month free with every feature, then plans from ৳90 for 3 months
 • Delete your account and all data from inside the app
 
-Takar Khata is not a bank or financial institution. It does not hold money, move money or trade coins. It only keeps your own records.
+Takar Boi is not a bank or financial institution. It does not hold money, move money or trade coins. It only keeps your own records.
 ```
 
 ## অন্যান্য ঘর

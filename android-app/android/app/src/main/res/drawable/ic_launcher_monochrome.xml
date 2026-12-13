@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- টাকার বই: one-colour launcher icon for phones that tint icons to the wallpaper (Android 13+); made by tools/make-icons.mjs -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <group android:translateX="20.520" android:translateY="21.697" android:scaleX="0.13078" android:scaleY="0.13078">
+        <path android:strokeColor="#FF000000" android:strokeWidth="24" android:pathData="M154,180 A102,102 0 1,1 358,180 A102,102 0 1,1 154,180 Z" />
+        <group android:translateX="189.7" android:translateY="112.4" android:scaleX="1.3" android:scaleY="1.3">
+            <path android:strokeColor="#FF000000" android:strokeWidth="13" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="M26 21  A8 8 0 0 1 42 21  L42 72  A20 20 0 1 0 47.9 57.9  M18 38  L84 38" />
+        </group>
+        <group android:translateY="-14">
+            <path android:fillColor="#FF000000" android:pathData="M256,330C212,300 150,296 92,318L92,430C150,408 212,412 256,442Z" />
+            <path android:fillColor="#FF000000" android:pathData="M256,330C300,300 362,296 420,318L420,430C362,408 300,412 256,442Z" />
+        </group>
+    </group>
+</vector>

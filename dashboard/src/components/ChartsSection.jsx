@@ -193,7 +193,7 @@ export default function ChartsSection({ selectedCategory, onSelectCategory }) {
               Portfolio Worth vs. Invested Capital
             </h2>
             <p className="text-xs text-zinc-500 dark:text-zinc-400">
-              6-month growth trajectory across all Takar Khata asset classes
+              6-month growth trajectory across all Takar Boi asset classes
             </p>
           </div>
         </div>

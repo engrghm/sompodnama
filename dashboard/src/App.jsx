@@ -86,7 +86,7 @@ function DashboardShell() {
           <div className="space-y-1">
             <div className="flex items-center gap-2.5">
               <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-zinc-950 dark:text-zinc-50">
-                Takar Khata Analytics
+                Takar Boi Analytics
               </h1>
               <span
                 className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-medium border ${
@@ -108,7 +108,7 @@ function DashboardShell() {
               </span>
             </div>
             <p className="text-xs sm:text-sm text-zinc-500 dark:text-zinc-400">
-              টাকার খাতা — Portfolio, Income/Expense &amp; Receivables Interactive Data App
+              টাকার বই — Portfolio, Income/Expense &amp; Receivables Interactive Data App
             </p>
           </div>
 
@@ -134,7 +134,7 @@ function DashboardShell() {
                 resetSampleData();
                 setSelectedCategory('All');
                 setSelectedRecordId(null);
-                setBannerMsg({ type: 'info', text: 'Restored sample Takar Khata dataset.' });
+                setBannerMsg({ type: 'info', text: 'Restored sample Takar Boi dataset.' });
               }}
               className="inline-flex items-center gap-1.5 bg-white dark:bg-[#262626] hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-200 border border-zinc-200 dark:border-zinc-700 rounded-[8px] px-3 py-2 text-xs font-medium transition-colors shadow-sm cursor-pointer"
             >

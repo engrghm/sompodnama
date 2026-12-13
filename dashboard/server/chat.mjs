@@ -40,7 +40,7 @@ async function streamLocalAnalytics(res, message, history, snapshot) {
   const q = message.toLowerCase();
 
   const thoughts = [
-    'Parsing natural language intent against Takar Khata schema...',
+    'Parsing natural language intent against Takar Boi schema...',
     `Scanning ${records.length} ledger records and ${monthly.length} monthly cashflow buckets...`,
     'Aggregating category totals, net P&L, and pending receivables...',
   ];
@@ -98,7 +98,7 @@ async function streamLocalAnalytics(res, message, history, snapshot) {
       .map((a) => `| ${a.name} | ${a.category} | ${fmtBDT(a.currentValue)} | ${a.pnl >= 0 ? '+' : ''}${fmtBDT(a.pnl)} |`)
       .join('\n');
     const turnNote = history?.length > 1 ? `\n\n> Follow-up context applied (${history.length} prior turns).` : '';
-    markdown = `### Takar Khata Executive Summary\n\n- **Total Portfolio Worth:** ${fmtBDT(kpis.netWorth || 0)}\n- **Total Invested Capital:** ${fmtBDT(kpis.totalInvested || 0)}\n- **Total Profit / Loss:** ${kpis.totalPnl >= 0 ? '+' : ''}${fmtBDT(kpis.totalPnl || 0)} (${Number(kpis.pnlPct || 0).toFixed(1)}%)\n- **Monthly Net Cashflow:** ${fmtBDT(kpis.netCashflow || 0)}\n\n### Top Performing Assets\n\n| Asset | Category | Current Value | Net P&L |\n| :--- | :--- | :--- | :--- |\n${rows}${turnNote}`;
+    markdown = `### Takar Boi Executive Summary\n\n- **Total Portfolio Worth:** ${fmtBDT(kpis.netWorth || 0)}\n- **Total Invested Capital:** ${fmtBDT(kpis.totalInvested || 0)}\n- **Total Profit / Loss:** ${kpis.totalPnl >= 0 ? '+' : ''}${fmtBDT(kpis.totalPnl || 0)} (${Number(kpis.pnlPct || 0).toFixed(1)}%)\n- **Monthly Net Cashflow:** ${fmtBDT(kpis.netCashflow || 0)}\n\n### Top Performing Assets\n\n| Asset | Category | Current Value | Net P&L |\n| :--- | :--- | :--- | :--- |\n${rows}${turnNote}`;
     suggestions = [
       'Analyze my monthly income vs expense cashflow',
       'What is my total crypto exposure?',
@@ -176,7 +176,7 @@ app.post('/api/chat', async (req, res) => {
       messages: formattedHistory,
       inlineContext: {
         systemInstruction:
-          'You are a financial and portfolio analytics assistant for Takar Khata. Write SQL against BigQuery to answer user questions accurately.',
+          'You are a financial and portfolio analytics assistant for Takar Boi. Write SQL against BigQuery to answer user questions accurately.',
         datasourceReferences: {
           bq: {
             tableReferences: [

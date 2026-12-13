@@ -2,7 +2,7 @@
   "name": "takar-khata-android",
   "version": "1.0.0",
   "private": true,
-  "description": "টাকার খাতা — অ্যান্ড্রয়েড মোবাইল অ্যাপ (Capacitor)",
+  "description": "টাকার বই — অ্যান্ড্রয়েড মোবাইল অ্যাপ (Capacitor)",
   "scripts": {
     "sync": "node sync-web.mjs && npx cap sync android",
     "open": "npx cap open android"

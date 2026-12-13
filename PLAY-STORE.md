@@ -1,4 +1,4 @@
-# টাকার খাতা Play Store-এ তোলা: ধাপে ধাপে
+# টাকার বই Play Store-এ তোলা: ধাপে ধাপে
 
 অ্যাপের দিকের কাজ তৈরি:
 - Android 16 (API 36) টার্গেট করা হয়েছে, Capacitor 8-এ তোলা হয়েছে।
@@ -20,7 +20,7 @@
 
 ## ধাপ ২: অ্যাপ তৈরি
 **Create app**-এ এগুলো দিন:
-- App name: `টাকার খাতা: আয়-ব্যয় ও সম্পদ`
+- App name: `টাকার বই: আয়-ব্যয় ও সম্পদ`
 - Default language: **Bengali – bn-BD**
 - App or game: **App**
 - Free or paid: **Free**
@@ -60,7 +60,7 @@
 **Grow users → Store presence → Main store listing**। কী কোথায় বসাতে হবে, তা [play-store/listing.md](play-store/listing.md)-এ লেখা আছে: নাম, ছোট ও বড় বর্ণনা, আইকন, ফিচার গ্রাফিক, ৬টা স্ক্রিনশট, Category **Finance**, যোগাযোগের ইমেইল।
 
 ## ধাপ ৫: প্রথম `.aab` ফাইল আপলোড (Closed testing)
-1. `main`-এ পুশ হলে GitHub-এর **Actions → Android APK** নিজে থেকে চলবে। শেষ হলে **Releases**-এ `takar-khata-1.0.N.aab` পাবেন। Actions-এর রানের নিচে `takar-khata-play-bundle` নামেও থাকে।
+1. `main`-এ পুশ হলে GitHub-এর **Actions → Android APK** নিজে থেকে চলবে। শেষ হলে **Releases**-এ `takar-boi-1.0.N.aab` পাবেন। Actions-এর রানের নিচে `takar-boi-play-bundle` নামেও থাকে।
 2. Play Console → **Test and release → Testing → Closed testing → Create track** (বা আগে থেকে থাকা "Alpha") → **Create new release**।
 3. **Play App Signing** জিজ্ঞেস করলে **Use Google-generated key** (ডিফল্ট) রাখুন। আমাদের নিজের কী তখন "upload key" হয়ে যায়। এই কী `android-app/signing/`-এ আছে আর GitHub Secrets-এ রাখা আছে। কখনো হারাবেন না, কাউকে দেবেন না।
 4. `.aab` ফাইল আপলোড করুন, Release notes-এ লিখুন যেমন "প্রথম সংস্করণ"।
@@ -83,7 +83,7 @@ Play নিজের কী দিয়ে অ্যাপ আবার সা�
 
 1. **Firestore নিয়ম:** Firebase Console → Firestore Database → **Rules**-এ রিপোর [firestore.rules](firestore.rules)-এর পুরো লেখা বসিয়ে **Publish**।
 2. **ইমেইল ও মোবাইল নম্বরের লগইন চালু করুন:** Firebase Console → **Authentication → Sign-in method → Add new provider → Email/Password** → **Enable** → Save। ("Email link" চালু করার দরকার নেই।) মোবাইল নম্বরের অ্যাকাউন্টও এটা দিয়েই চলে, SMS লাগে না। এটা চালু না করা পর্যন্ত নতুন ইমেইল বা নম্বরের অ্যাকাউন্ট আগের মতো শুধু ফোনে খোলে।
-   - **পাসওয়ার্ড রিসেটের ইমেইল:** Authentication → **Templates → Password reset**-এ চাইলে ভাষা বাংলা আর প্রেরকের নাম "টাকার খাতা" করে দিন।
+   - **পাসওয়ার্ড রিসেটের ইমেইল:** Authentication → **Templates → Password reset**-এ চাইলে ভাষা বাংলা আর প্রেরকের নাম "টাকার বই" করে দিন।
    - **নম্বরের পাসওয়ার্ড ভুলে গেলে:** রিসেট লিংক যায় না। Authentication → Users-এ নম্বরটা `p8801XXXXXXXXX@phone…` রূপে দেখবেন। ব্যবহারকারী ব্যাকআপ রাখলে সেই অ্যাকাউন্ট মুছে দিন, তিনি নতুন করে খুলে ব্যাকআপ ফিরিয়ে আনবেন।
 3. **নিজেকে অ্যাডমিন করুন:** অ্যাপে গুগল দিয়ে লগইন করুন। Firebase Console → **Authentication → Users**-এ আপনার ইমেইলের পাশের **User UID** কপি করুন। Firestore Database → **Start collection** → নাম `config` → Document ID `admins` → field `uids`, ধরন **array**, তার ভেতরে আপনার UID (string)। এরপর অ্যাপের প্রোফাইল → **প্যাকেজ ও পেমেন্ট**-এ বিকাশ/নগদের অপেক্ষমাণ অনুরোধ দেখবেন, "চালু করুন" চাপলে সেই ব্যবহারকারীর প্যাকেজ চালু হবে।
 4. **বিকাশ ও নগদ নম্বর:** `index.html`-এ `PAY_VIA`-তে বসানো আছে (বিকাশ 01713623276, নগদ 01813623276)। বদলাতে চাইলে Claude-কে বলুন। ওয়েবসাইট আর অ্যান্ড্রয়েড অ্যাপ, দুই জায়গাতেই বিকাশ/নগদের ঘর দেখায়।
@@ -117,6 +117,6 @@ Play নিজের কী দিয়ে অ্যাপ আবার সা�
 
 ## মনে রাখবেন
 - **যোগাযোগের ইমেইল:** `privacy.html`, `terms.html`, `delete-account.html` আর `listing.md`-এ engr.ghm@gmail.com বসানো আছে। বদলাতে চাইলে Claude-কে বলুন। এই ইমেইল স্টোরে সবাই দেখবে।
-- **নাম:** "টাকার খাতা" নামে অন্য অ্যাপ বা ট্রেডমার্ক আছে কিনা Play Store-এ খুঁজে দেখুন। বেশি টাকা খরচের আগে আইনজীবীর পরামর্শ নিন। শর্তাবলির পাতাটাও একবার আইনজীবীকে দেখিয়ে নেওয়া ভালো।
+- **নাম:** "টাকার বই" নামে অন্য অ্যাপ বা ট্রেডমার্ক আছে কিনা Play Store-এ খুঁজে দেখুন। বেশি টাকা খরচের আগে আইনজীবীর পরামর্শ নিন। শর্তাবলির পাতাটাও একবার আইনজীবীকে দেখিয়ে নেওয়া ভালো।
 - **ছবি তোলার অনুমতি:** অ্যাপ শুধু ক্যামেরা আর ইন্টারনেটের অনুমতি চায়। মাইক্রোফোনের অনুমতি সরিয়ে দেওয়া হয়েছে।
 - **নতুন বিল্ড ফোনে দেখে নিন:** Android 15/16-এ অ্যাপ এখন পুরো স্ক্রিন জুড়ে আঁকে। প্রথম `.aab` বা APK ফোনে চালিয়ে দেখুন উপরের স্ট্যাটাস বার আর নিচের বোতামের সাথে কিছু ঢেকে যাচ্ছে কিনা।
