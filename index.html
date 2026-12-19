@@ -478,8 +478,16 @@ form { display: grid; gap: var(--space-md); }
 .calc small:empty { display: none; }
 .affix { position: relative; }
 .affix input { padding-right: 56px; }
+/* the coin form knows its unit signs: keep only the room the sign needs (৳ is one letter, a coin up to eight),
+   so a long price like ১,২০,০০,০০০ still shows whole in the narrow side column */
+#tx-form .affix input { padding-right: calc(var(--space-sm) + var(--space-xs) + min(48px, var(--u, 4.5) * 0.5rem)); }
 .unit { position: absolute; right: var(--space-sm); top: 50%; transform: translateY(-50%); max-width: 48px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: var(--text-xs); color: var(--color-muted); pointer-events: none; }
 .unit:empty { display: none; }
+/* the line under the coin price: where the number came from, and the one button that lets you change it */
+.px-bar { display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-2xs) var(--space-xs); margin-top: calc(var(--space-2xs) - var(--space-md)); font-size: var(--text-xs); color: var(--color-muted); }
+.px-bar .dot:not(.ok):not(.wait) { display: none; }
+.px-note { flex: 1 1 11rem; min-width: 0; overflow-wrap: anywhere; }
+.px-bar .btn { flex: none; margin-left: auto; }
 .types { gap: var(--space-xs); padding: 0; background: transparent; }
 .types span { justify-content: flex-start; gap: var(--space-xs); min-height: 44px; padding: 0 var(--space-sm); border-radius: var(--radius-inner); background: var(--color-tint); box-shadow: inset 0 0 0 1px var(--color-row); color: var(--color-ink-2); }
 .types .ic { width: 18px; height: 18px; flex: none; }
@@ -2851,8 +2859,9 @@ a.btn { text-decoration: none; }
           </div>
           <div class="row2">
             <div class="fld"><label for="f-qty">পরিমাণ</label><div class="affix"><input id="f-qty" inputmode="decimal" placeholder="০.০৫" required><span class="unit" id="u-qty" aria-hidden="true"></span></div></div>
-            <div class="fld" id="fw-price"><label for="f-price" id="l-price">প্রতি কয়েনের দাম</label><div class="affix"><input id="f-price" inputmode="decimal" placeholder="৬১,৬০০" required><span class="unit" id="u-price" aria-hidden="true"></span></div></div>
+            <div class="fld" id="fw-price"><label for="f-price" id="l-price">প্রতি কয়েনের দাম</label><div class="affix"><input id="f-price" inputmode="decimal" placeholder="৬১,৬০০" required aria-describedby="f-px-note"><span class="unit" id="u-price" aria-hidden="true"></span></div></div>
           </div>
+          <div class="px-bar" id="f-px" hidden><span class="dot" id="f-px-dot" aria-hidden="true"></span><span class="px-note" id="f-px-note"></span><button class="btn ghost sm" type="button" id="f-px-btn" hidden><svg class="ic" aria-hidden="true"><use id="f-px-ic" href="#i-pencil"/></svg><span id="f-px-btxt">দাম বদলান</span></button></div>
           <div class="row2">
             <div class="fld" id="fw-tcur"><label for="f-tcur">দাম কোন মুদ্রায়</label><select id="f-tcur"></select></div>
             <div class="fld" id="fw-fee"><label for="f-fee" id="l-fee">ফি</label><div class="affix"><input id="f-fee" inputmode="decimal" placeholder="০"><span class="unit" id="u-fee" aria-hidden="true"></span></div></div>
@@ -3542,7 +3551,7 @@ a.btn { text-decoration: none; }
     input.addEventListener("blur",()=>setTimeout(close,150));
   }
   let txPick = null, alPick = null;
-  attachPicker($("f-coin"), $("f-coin-list"), (c)=>{ txPick = c; });
+  attachPicker($("f-coin"), $("f-coin-list"), (c)=>{ txPick = c; if(c) pxCoinPicked(); });
   attachPicker($("al-coin"), $("al-coin-list"), (c)=>{ alPick = c; updateAlNow(); });
 
   // ---------- alarms & reminders ----------
@@ -5131,6 +5140,7 @@ a.btn { text-decoration: none; }
     renderHoldings(R, demo); renderTx(R, demo); renderPlan(R, L, demo); if(view==="pl") renderPL(); renderDonut(R); renderAlerts(); renderPerf(); renderAssets(); renderDrive();
     syncLive(); maybeAutoDrive(); checkGoals();
     renderHomeExtras();
+    if(pxReady) pxApply();   // a new dollar rate or form currency shows in the coin price at once
   }
 
   function renderStatement(R){
@@ -6385,7 +6395,7 @@ a.btn { text-decoration: none; }
     $("l-venue").textContent = xfer ? "কোথা থেকে" : "প্ল্যাটফর্ম";
     $("l-fee").textContent = xfer ? "নেটওয়ার্ক ফি (কয়েনে)" : "ফি";
     $("l-price").textContent = t==="income" ? "পাওয়ার দিনের দাম (না জানলে ০)" : "প্রতি কয়েনের দাম";
-    updateTotal();
+    updateTotal(); pxSync();
   }
   $("f-coin").addEventListener("input",()=>updateTotal());
   function updateTotal(){
@@ -6403,12 +6413,132 @@ a.btn { text-decoration: none; }
     if(t==="transfer") $("f-total-sub").textContent = "";
     const cs = (CUR[$("f-tcur").value] || {}).s || ""; const unitCoin = coin.slice(0,8);
     $("u-qty").textContent = unitCoin; $("u-price").textContent = cs.trim(); $("u-fee").textContent = t==="transfer" ? unitCoin : cs.trim();
+    [["f-qty","u-qty"],["f-price","u-price"],["f-fee","u-fee"]].forEach(([i,u])=>$(i).style.setProperty("--u", String($(u).textContent.length)));
     $("tx-form").dataset.type = t;
     const S = {buy:"কেনা যোগ করুন", sell:"বিক্রি যোগ করুন", transfer:"ট্রান্সফার যোগ করুন", income:"আয় যোগ করুন"};
     $("f-submit").textContent = editingId ? "পরিবর্তন সংরক্ষণ করুন" : S[t];
   }
   ["f-qty","f-price","f-fee","f-coin"].forEach(id=>$(id).addEventListener("input",updateTotal));
   document.querySelectorAll('input[name="type"]').forEach(r=>r.addEventListener("change",syncTypeFields));
+  // ---- live price in the coin form ----
+  // A new buy, sell or reward gets today's live price per coin by itself (CoinGecko, or Binance while CoinGecko is busy),
+  // turned into the form's currency with the same rates the rest of the app uses, and kept fresh every minute while the
+  // form is on screen. "দাম বদলান" hands the number to the person (typing in the box does the same); "লাইভ দাম বসান"
+  // goes back to live. A date other than today gets no live price unless asked for. Nothing new is stored: the trade
+  // keeps only the number in its price, exactly as before.
+  let pxMode = "live", pxForce = false, pxLive = null, pxErr = "", pxBusy = false, pxBusySym = "", pxSeq = 0, pxT = null;
+  const pxIds = {};
+  const pxSym = () => $("f-coin").value.trim().toUpperCase().replace(/[^A-Z0-9.\-]/g,"").slice(0,12);
+  const pxDateOk = () => pxForce || $("f-date").value === today();
+  function pxConv(usd, tc){ if(tc==="USD" || tc==="USDT") return usd; const v = conv(usd, "USD", tc); return v>0 ? v : null; }
+  // the number for the box: the same decimals the app shows for that currency, grouped the same way, no symbol
+  function pxStr(v, tc){
+    const cd = CUR[okCur(tc) || "BDT"], a = Math.abs(v);
+    const d = a>=1 ? ((cd.lakh && a>=100) ? 0 : (cd.d ?? 2)) : Math.min(12, Math.ceil(-Math.log10(a)) + 3);
+    return bn(nfmt(cd.lakh ? "en-IN" : "en-US", 0, d).format(a));
+  }
+  function pxRate(tc){ const cd = CUR[tc]; return cd.s + bn(nfmt(cd.lakh ? "en-IN" : "en-US", 0, 2).format(pxConv(1, tc))); }
+  function pxUsd(v){ const a = Math.abs(v); return "$" + bn(nfmt("en-US", 0, a>=1 ? 2 : Math.min(12, Math.ceil(-Math.log10(a)) + 3)).format(a)); }
+  const PX_PH = $("f-price").placeholder;   // the example number, shown only while the price is the person's to give
+  function pxShown(){ return isPhone() ? document.body.classList.contains("sheet-open") : $("f-price").offsetParent !== null; }
+  async function pxIdFor(sym){
+    if(txPick && txPick.symbol===sym && txPick.id) return txPick.id;
+    const known = idFor(sym); if(known) return known;
+    if(Object.prototype.hasOwnProperty.call(pxIds, sym)) return pxIds[sym];
+    const r = await mcp.callTool(CG,"search-coingecko",{query:sym,type:"coin"},{cache:{staleTime:600000,gcTime:3600000}});
+    noteCands(r && r.payload);
+    return (pxIds[sym] = pickId(r && r.payload, sym));
+  }
+  async function pxRefresh(){
+    clearTimeout(pxT);
+    const seq = ++pxSeq, sym = pxSym();
+    if(curType()==="transfer" || !sym){ pxBusy = false; pxApply(); return; }
+    if(!mcp){ pxBusy = false; pxErr = "off"; pxApply(); return; }
+    pxBusy = true; pxBusySym = sym; pxApply();
+    let got = null, err = "price";
+    try{
+      const id = await pxIdFor(sym);
+      if(seq!==pxSeq) return;
+      if(!id) err = "coin";
+      else if(SYNC_STABLE.has(sym)) got = {sym, usd:1, at:Date.now()};   // a dollar coin costs one dollar: the price is your dollar rate
+      else {
+        const r = await mcp.callTool(CG,"get-coin-markets",{ids:[id]},{cache:{staleTime:30000,gcTime:600000}});
+        const c = r && r.payload && Array.isArray(r.payload.coins) ? r.payload.coins.find(x=>x && x.id===id) : null;
+        const p = c && cgNum(c.currentPrice);
+        if(p>0) got = {sym, usd:p, at:(r.cache && r.cache.storedAt) || Date.now()};
+      }
+    }catch(e){ err = "price"; }
+    if(seq!==pxSeq) return;
+    pxBusy = false;
+    if(got){ pxLive = got; pxErr = ""; }
+    else { pxErr = err; if(pxLive && pxLive.sym!==sym) pxLive = null; }   // a failed refresh keeps the last price it had for this coin
+    pxApply();
+  }
+  // draw the line under the price, and in live mode put the live number in the box (never while the box is being typed in)
+  function pxApply(){
+    const bar = $("f-px"), inp = $("f-price"), sym = pxSym();
+    if(curType()==="transfer"){ bar.hidden = true; return; }
+    bar.hidden = false;
+    const tc = okCur($("f-tcur").value) || "BDT";
+    const live = pxLive && pxLive.sym===sym ? pxLive : null, lv = live ? pxConv(live.usd, tc) : null;
+    const put = (s)=>{ if(document.activeElement!==inp && inp.value!==s){ inp.value = s; updateTotal(); } };
+    let note = "", dot = "", act = "", ph = PX_PH;
+    if(pxMode==="manual"){
+      note = "নিজের দাম"; act = "live";
+      const mine = parseNum(inp.value);
+      if(lv>0 && mine>0){
+        const pct = (mine/lv - 1)*100, ap = Math.abs(pct);
+        note += ap < 0.05 ? " · লাইভ দামের সমান" : " · লাইভের চেয়ে "+nf(ap>=10 ? 0 : 1).format(ap)+"% "+(pct>0 ? "বেশি" : "কম")+" (লাইভ\u00a0"+moneyCur(lv, tc)+")";
+      }
+    } else if(!sym){
+      note = "কয়েন দিলে লাইভ দাম নিজে থেকে বসবে";
+    } else if(!pxDateOk()){
+      put(""); note = "তারিখ আজকের নয়, তাই সেদিনের দাম নিজে লিখুন"; dot = "wait"; act = "live"; ph = "সেদিনের দাম";
+    } else if(lv>0){
+      put(pxStr(lv, tc));
+      // no-break spaces keep "ডলার ৳১২০" and "রাত ২:১৫" whole when the line wraps on a narrow phone
+      note = "লাইভ দাম" + ((tc==="USD" || tc==="USDT") ? "" : " "+pxUsd(live.usd)+" · ডলার\u00a0"+pxRate(tc)) + " · "+hhmm(live.at).replace(/ /g, "\u00a0");
+      dot = Date.now() - live.at > 180000 ? "wait" : "ok"; act = "edit";
+    } else if(pxBusy){
+      put(""); note = "লাইভ দাম আনা হচ্ছে…"; dot = "wait"; act = "edit"; ph = "আনা হচ্ছে…";
+    } else {
+      put(""); dot = "wait"; ph = "দাম লিখুন";
+      note = live ? "ডলারের রেট জানা নেই বলে লাইভ দাম বসানো যায়নি: সেটিংসে রেট দিন বা নিজে লিখুন"
+        : pxErr==="coin" ? "এই কয়েনের লাইভ দাম পাওয়া যায়নি, নিজে লিখুন"
+        : pxErr==="off" ? "এখানে লাইভ দাম পাওয়া যায় না, নিজে লিখুন"
+        : "লাইভ দাম এখন আনা যায়নি, নিজে লিখুন";
+    }
+    $("f-px-note").textContent = note; if(inp.placeholder!==ph) inp.placeholder = ph;
+    $("f-px-dot").className = "dot" + (dot ? " "+dot : "");
+    const b = $("f-px-btn"); b.hidden = !act; b.dataset.act = act;
+    $("f-px-btxt").textContent = act==="live" ? "লাইভ দাম বসান" : "দাম বদলান";
+    $("f-px-ic").setAttribute("href", act==="live" ? "#i-refresh" : "#i-pencil");
+  }
+  // redraw, and fetch when this coin's live price is missing or older than half a minute (an edit fetches nothing by itself)
+  function pxSync(){
+    pxApply();
+    const sym = pxSym();
+    if(!sym || curType()==="transfer" || (pxMode==="manual" && editingId)) return;
+    if(pxBusy && pxBusySym===sym) return;
+    if(!(pxLive && pxLive.sym===sym && Date.now() - pxLive.at < 30000)) pxRefresh();
+  }
+  function pxReset(){ pxMode = "live"; pxForce = false; pxSync(); }
+  function pxCoinPicked(){ clearTimeout(pxT); pxRefresh(); }
+  $("f-coin").addEventListener("input", ()=>{ clearTimeout(pxT); pxBusy = true; pxBusySym = ""; pxApply(); pxT = setTimeout(pxRefresh, 500); });
+  $("f-price").addEventListener("input", ()=>{ pxMode = "manual"; pxApply(); });   // typing a price makes it yours
+  $("f-price").addEventListener("blur", ()=>{ if(pxMode==="live") pxApply(); });   // a refresh that came while the box was touched shows now
+  $("f-tcur").addEventListener("change", pxApply);
+  ["input","change"].forEach(ev=>$("f-date").addEventListener(ev, ()=>{ pxForce = false; pxSync(); }));
+  $("f-px-btn").addEventListener("click", ()=>{
+    const inp = $("f-price");
+    if($("f-px-btn").dataset.act==="edit"){ pxMode = "manual"; pxApply(); inp.focus(); try{ inp.select(); }catch(_){} return; }
+    pxMode = "live"; pxForce = $("f-date").value !== today();
+    if(document.activeElement===inp) inp.blur();
+    pxSync();
+  });
+  setInterval(()=>{ if(pxMode==="live" && !document.hidden && pxSym() && curType()!=="transfer" && pxDateOk() && pxShown()) pxRefresh(); }, 60000);
+  document.addEventListener("visibilitychange", ()=>{ if(!document.hidden && pxMode==="live" && pxShown()) pxSync(); });
+  var pxReady = true;   // var, not let: render() may ask before this line has run
   attachVenuePicker($("f-to"), $("f-to-list"), (name, isNew)=>{ if(isNew) addVenue(name); });
   let quickMode = "coin";
   function setQuickMode(mode){
@@ -6422,7 +6552,7 @@ a.btn { text-decoration: none; }
   $("qm-asset").addEventListener("change",()=>setQuickMode("asset"));
   resetQaForm(); setQuickMode("coin");
 
-  function clearForm(){ rcField("f"); ["f-qty","f-price","f-fee","f-note"].forEach(id=>$(id).value=""); tcurTouched = false; $("f-tcur").value = defaultTxCur(); }
+  function clearForm(){ rcField("f"); ["f-qty","f-price","f-fee","f-note"].forEach(id=>$(id).value=""); tcurTouched = false; $("f-tcur").value = defaultTxCur(); pxReset(); }
   function startEdit(t){
     editingId = t.id;
     setQuickMode("coin");
@@ -6432,6 +6562,7 @@ a.btn { text-decoration: none; }
     $("f-venue").value = t.venue || ""; $("f-to").value = t.toVenue || ""; $("f-note").value = t.note || "";
     $("f-tcur").value = txCur(t, current()); tcurTouched = true;
     rcLoadOld("f", t.photos);
+    pxMode = "manual"; pxForce = false;   // an edit keeps the price it was saved with
     $("form-h").textContent = "লেনদেন সম্পাদনা"; $("f-cancel").hidden = false; $("f-err").textContent = "";
     syncTypeFields();
     if(isPhone()) setSheet(true); else { $("tx-form").scrollIntoView({behavior:smoothB(), block:"start"}); $("f-qty").focus({preventScroll:true}); }
@@ -6678,6 +6809,7 @@ a.btn { text-decoration: none; }
     $("dock-add").setAttribute("aria-expanded", String(open && isPhone()));
     if(isPhone()){ sh.inert = !open; if(open) setTimeout(()=>{ (editingId ? $("f-qty") : $("f-coin")).focus({preventScroll:true}); }, 60); }
     else sh.inert = false;
+    if(open) pxSync();   // the coin price is fresh the moment the form opens
   }
   // the + button: a new asset on the assets tab, a coin trade on the coin, trades and goals tabs,
   // and everywhere else (home included) a new daily income or expense
