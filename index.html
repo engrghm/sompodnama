@@ -552,6 +552,53 @@ form { display: grid; gap: var(--space-md); }
 .al-item .t b { font-weight: 400; font-family: var(--font-display); font-size: var(--text-md); }
 .al-item .t span { font-size: var(--text-sm); color: var(--color-muted); }
 .al-item.done .t b { color: var(--color-ink-2); }
+/* ---- লক্ষ্য: a target set on an investment — the box in the forms, the chip on rows and cards, the window when it is reached ---- */
+.al-ico.k-tg { color: var(--color-accent-hi); background: color-mix(in oklab, var(--color-accent) 16%, transparent); }
+.tg-box { border-radius: var(--radius-inner); background: var(--color-tint); box-shadow: inset 0 0 0 1px var(--color-row); }
+.tg-box[hidden] { display: none; }
+.tg-box > summary { display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-2xs) var(--space-xs); min-height: 44px; padding: var(--space-2xs) var(--space-sm); cursor: pointer; list-style: none; font-size: var(--text-sm); color: var(--color-ink-2); }
+.tg-box > summary::-webkit-details-marker { display: none; }
+.tg-box > summary > .ic { width: 18px; height: 18px; flex: none; color: var(--color-accent-hi); }
+.tg-box > summary::after { content: ""; flex: none; margin-inline-start: auto; width: 7px; height: 7px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: translateY(-2px) rotate(45deg); opacity: 0.55; transition: transform var(--dur-short) var(--ease-out); }
+.tg-box[open] > summary::after { transform: translateY(2px) rotate(-135deg); }
+.tg-sum { min-width: 0; padding: 1px var(--space-xs); border-radius: var(--radius-pill); font-size: var(--text-xs); color: var(--color-accent-hi); background: color-mix(in oklab, var(--color-accent) 13%, transparent); overflow-wrap: anywhere; }
+.tg-sum:empty { display: none; }
+.tg-in { display: grid; gap: var(--space-sm); padding: 0 var(--space-sm) var(--space-sm); }
+.tg-in .x-ta { min-height: 72px; resize: vertical; }
+/* the way of giving the target and the number sit side by side only where the longest choice ("এই কেনার মোট মূল্য",
+   about 10.5em with the arrow) fits whole; on phones and in the narrow side column they stack */
+.tg-in .row2 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 11em), 1fr)); }
+.tg-in .help { margin: 0; }
+.tg-calc { margin: calc(var(--space-2xs) * -1) 0 0; font-size: var(--text-xs); color: var(--color-muted); }
+.tg-calc:empty { display: none; }
+.tg-calc.warn { color: var(--color-accent-2-hi); }
+.tg-chip { display: flex; align-items: center; gap: 4px; width: fit-content; max-width: 100%; margin-top: 3px; padding: 1px var(--space-xs) 1px 6px; border-radius: var(--radius-pill); font-size: var(--text-xs); line-height: 1.5; color: var(--color-accent-hi); background: color-mix(in oklab, var(--color-accent) 11%, transparent); }
+.tg-chip > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tg-chip .ic { width: 13px; height: 13px; flex: none; }
+.tg-chip.hit { color: var(--color-accent-ink); background: var(--color-accent); }
+.tg-chip.off { color: var(--color-muted); background: var(--color-tint-2); }
+.asset-h .t .tg-chip { margin-top: var(--space-3xs); }
+.tg-scrim { z-index: calc(var(--z-modal) + 4); }
+.tg-modal { z-index: calc(var(--z-modal) + 5); width: min(460px, calc(100vw - 2 * var(--space-md))); gap: var(--space-sm); justify-items: center; text-align: center; }
+.tg-badge { position: relative; width: 60px; height: 60px; border-radius: 50%; display: grid; place-items: center; color: var(--color-accent-ink); background: var(--color-accent); }
+.tg-badge .ic { width: 28px; height: 28px; }
+.tg-badge::before, .tg-badge::after { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 2px solid var(--color-accent); opacity: 0; pointer-events: none; }
+.tg-modal:not([hidden]) .tg-badge::before { animation: tgRing 1.5s var(--ease-out) 150ms 2; }
+.tg-modal:not([hidden]) .tg-badge::after { animation: tgRing 1.5s var(--ease-out) 600ms 2; }
+@keyframes tgRing { 0% { transform: scale(1); opacity: 0.75; } 100% { transform: scale(2); opacity: 0; } }
+.tg-modal h2 { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: var(--text-xl); line-height: 1.2; }
+.tg-list { display: grid; gap: var(--space-sm); width: 100%; max-height: 56dvh; overflow-y: auto; text-align: start; }
+.tg-item { display: grid; gap: var(--space-2xs); padding: var(--space-sm) var(--space-md); border-radius: var(--radius-inner); background: var(--color-paper-2); box-shadow: inset 0 0 0 1px var(--color-row); }
+.tg-hd { font-family: var(--font-display); font-size: var(--text-lg); line-height: 1.3; color: var(--color-ink); overflow-wrap: anywhere; }
+.tg-sub { font-size: var(--text-sm); color: var(--color-muted); }
+.tg-sub .up { color: var(--color-gain); } .tg-sub .down { color: var(--color-loss); }
+.tg-note { margin: var(--space-3xs) 0 0; padding: var(--space-xs) var(--space-sm); border-inline-start: 3px solid var(--color-accent); border-radius: 0 var(--radius-inner) var(--radius-inner) 0; background: var(--surface); }
+.tg-note small { display: block; font-size: var(--text-xs); color: var(--color-muted); }
+.tg-note p { margin: 2px 0 0; font-size: var(--text-md); line-height: 1.55; color: var(--color-ink); white-space: pre-wrap; overflow-wrap: anywhere; }
+.tg-when { font-size: var(--text-xs); color: var(--color-muted); }
+.tg-item > .btn { justify-self: start; }
+.tg-foot .btn { min-width: 10rem; }
+@media (prefers-reduced-motion: reduce) { .tg-modal .tg-badge::before, .tg-modal .tg-badge::after { animation: none !important; } .tg-box > summary::after { transition: none; } }
 .toast { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(var(--space-lg) + var(--sab)); z-index: var(--z-toast); padding: var(--space-sm) var(--space-lg); border-radius: var(--radius-pill); background: var(--color-paper-3); color: var(--color-ink); box-shadow: var(--shadow-pop); font-size: var(--text-sm); }
 .foot { padding-block: 0 var(--space-2xl); font-size: var(--text-xs); color: var(--color-muted); }
 .foot p { max-width: 75ch; }
@@ -2651,6 +2698,18 @@ a.btn { text-decoration: none; }
               <p class="help" id="as-tx-calc"></p>
             </div>
             <div class="fld al-note"><label for="as-note">নোট (ঐচ্ছিক)</label><input id="as-note" placeholder="দলিল নম্বর, অংশীদার, যেকোনো তথ্য"></div>
+            <details class="tg-box al-note" id="as-tg-box">
+              <summary><svg class="ic" aria-hidden="true"><use href="#i-target"/></svg><span>লক্ষ্য ও রিমাইন্ডার (ঐচ্ছিক)</span><span class="tg-sum" id="as-tg-sum"></span></summary>
+              <div class="tg-in">
+                <div class="row2">
+                  <div class="fld"><label for="as-tg-mode">লক্ষ্য কীভাবে দেবেন</label><select id="as-tg-mode"><option value="value">সম্পদের মোট মূল্য</option><option value="pct">লাভ কত শতাংশ</option></select></div>
+                  <div class="fld"><label for="as-tg" id="l-as-tg">লক্ষ্য মূল্য</label><div class="affix"><input id="as-tg" inputmode="decimal" placeholder="৩০,০০,০০০" autocomplete="off" aria-describedby="as-tg-calc"><span class="unit" id="u-as-tg" aria-hidden="true">৳</span></div></div>
+                </div>
+                <p class="tg-calc" id="as-tg-calc" aria-live="polite"></p>
+                <div class="fld"><label for="as-tg-note">লক্ষ্যে পৌঁছালে কী করবেন (নোট)</label><textarea class="x-ta" id="as-tg-note" maxlength="300" rows="2" placeholder="যেমন: দাম ৩০ লাখ হলে বিক্রি করব"></textarea></div>
+                <p class="help tg-help"></p>
+              </div>
+            </details>
             <div class="fld al-note" id="as-photo-fld"><span class="lbl-like">সম্পদের ছবি, দলিল বা রসিদ (ঐচ্ছিক)</span><div id="as-photo-slot"></div><small class="muted" id="as-photo-note"></small></div>
           </div>
           <p class="err" id="as-err" role="alert"></p>
@@ -2797,7 +2856,7 @@ a.btn { text-decoration: none; }
       <section class="glass panel" id="view-alerts" hidden>
         <div class="panel-h"><h2>দামের অ্যালার্ম ও রিমাইন্ডার</h2><button class="btn ghost sm" type="button" id="sound-test"><svg class="ic" aria-hidden="true"><use href="#i-bell"/></svg>শব্দ শুনে দেখুন</button></div>
         <div class="al-stats" id="al-stats" hidden></div>
-        <p class="help">অ্যাপ খোলা থাকলে দাম লক্ষ্যে পৌঁছানো মাত্র শব্দসহ অ্যালার্ম বাজবে। অ্যাপ বন্ধ থাকলেও রিমাইন্ডার ও দামের অ্যালার্ম সংরক্ষিত থাকে এবং পরের বার অ্যাপ খুললেই তা বেজে উঠবে।</p>
+        <p class="help" id="al-help">অ্যাপ খোলা থাকলে দাম লক্ষ্যে পৌঁছানো মাত্র শব্দসহ অ্যালার্ম বাজবে। অ্যাপ বন্ধ থাকলেও রিমাইন্ডার ও দামের অ্যালার্ম সংরক্ষিত থাকে এবং পরের বার অ্যাপ খুললেই তা বেজে উঠবে।</p>
         <p class="help warn" id="alerts-off" hidden></p>
         <form id="al-form" class="al-form" novalidate>
           <h3 class="al-form-h">নতুন অ্যালার্ম</h3>
@@ -2872,6 +2931,18 @@ a.btn { text-decoration: none; }
           </div>
           <div class="fld"><label for="f-note">নোট (ঐচ্ছিক)</label><input id="f-note" placeholder="কেন কিনলাম বা বিক্রি করলাম"></div>
           <div class="fld rc-fld"><span class="rc-lbl">রসিদ বা ছবি (ঐচ্ছিক)</span><div class="rc-slot" id="f-rc"></div></div>
+          <details class="tg-box" id="f-tg-box">
+            <summary><svg class="ic" aria-hidden="true"><use href="#i-target"/></svg><span>লক্ষ্য ও রিমাইন্ডার (ঐচ্ছিক)</span><span class="tg-sum" id="f-tg-sum"></span></summary>
+            <div class="tg-in">
+              <div class="row2">
+                <div class="fld"><label for="f-tg-mode">লক্ষ্য কীভাবে দেবেন</label><select id="f-tg-mode"><option value="price">প্রতি কয়েনের দাম</option><option value="value">এই কেনার মোট মূল্য</option><option value="pct">লাভ কত শতাংশ</option></select></div>
+                <div class="fld"><label for="f-tg" id="l-tg">লক্ষ্য দাম</label><div class="affix"><input id="f-tg" inputmode="decimal" placeholder="৭৫,০০০" autocomplete="off" aria-describedby="f-tg-calc"><span class="unit" id="u-tg" aria-hidden="true"></span></div></div>
+              </div>
+              <p class="tg-calc" id="f-tg-calc" aria-live="polite"></p>
+              <div class="fld"><label for="f-tg-note">লক্ষ্যে পৌঁছালে কী করবেন (নোট)</label><textarea class="x-ta" id="f-tg-note" maxlength="300" rows="2" placeholder="যেমন: অর্ধেক বিক্রি করে লাভ তুলে নেব"></textarea></div>
+              <p class="help tg-help"></p>
+            </div>
+          </details>
           <div class="calc" aria-live="polite"><span id="f-total-l">মোট খরচ</span><span class="calc-v"><span class="num" id="f-total">$০</span><small id="f-total-sub"></small></span></div>
           <p class="err" id="f-err" role="alert"></p>
           <button class="btn" id="f-submit" type="submit">লেনদেন যোগ করুন</button>
@@ -2908,6 +2979,18 @@ a.btn { text-decoration: none; }
               </div>
               <div class="fld"><label for="qa-note">নোট (ঐচ্ছিক)</label><input id="qa-note" placeholder="দলিল নম্বর, অংশীদার, যেকোনো তথ্য"></div>
               <div class="fld"><span class="lbl-like">সম্পদের ছবি, দলিল বা রসিদ</span><div id="qa-photo-slot"></div><small class="muted" id="qa-photo-note"></small></div>
+            </div>
+          </details>
+          <details class="tg-box" id="qa-tg-box">
+            <summary><svg class="ic" aria-hidden="true"><use href="#i-target"/></svg><span>লক্ষ্য ও রিমাইন্ডার (ঐচ্ছিক)</span><span class="tg-sum" id="qa-tg-sum"></span></summary>
+            <div class="tg-in">
+              <div class="row2">
+                <div class="fld"><label for="qa-tg-mode">লক্ষ্য কীভাবে দেবেন</label><select id="qa-tg-mode"><option value="value">সম্পদের মোট মূল্য</option><option value="pct">লাভ কত শতাংশ</option></select></div>
+                <div class="fld"><label for="qa-tg" id="l-qa-tg">লক্ষ্য মূল্য</label><div class="affix"><input id="qa-tg" inputmode="decimal" placeholder="৩০,০০,০০০" autocomplete="off" aria-describedby="qa-tg-calc"><span class="unit" id="u-qa-tg" aria-hidden="true">৳</span></div></div>
+              </div>
+              <p class="tg-calc" id="qa-tg-calc" aria-live="polite"></p>
+              <div class="fld"><label for="qa-tg-note">লক্ষ্যে পৌঁছালে কী করবেন (নোট)</label><textarea class="x-ta" id="qa-tg-note" maxlength="300" rows="2" placeholder="যেমন: দাম ৩০ লাখ হলে বিক্রি করব"></textarea></div>
+              <p class="help tg-help"></p>
             </div>
           </details>
           <div class="calc" aria-live="polite"><span id="qa-calc-l">মোট বিনিয়োগ</span><span class="calc-v"><span class="num" id="qa-calc">৳০</span><small id="qa-calc-sub"></small></span></div>
@@ -3147,6 +3230,13 @@ a.btn { text-decoration: none; }
 </section>
 <div class="auth-scrim plan-scrim" id="plan-scrim" hidden></div>
 <section class="auth-modal plan-modal" id="plan-modal" role="dialog" aria-modal="true" aria-labelledby="plan-title" hidden></section>
+<div class="auth-scrim tg-scrim" id="tg-scrim" hidden></div>
+<section class="auth-modal tg-modal" id="tg-modal" role="alertdialog" aria-modal="true" aria-labelledby="tg-h" aria-describedby="tg-list" hidden>
+  <div class="tg-badge" aria-hidden="true"><svg class="ic"><use href="#i-target"/></svg></div>
+  <h2 id="tg-h">লক্ষ্যে পৌঁছেছে</h2>
+  <div class="tg-list" id="tg-list"></div>
+  <div class="tg-foot"><button class="btn" type="button" id="tg-ok">ঠিক আছে</button></div>
+</section>
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 <div class="pin-lock" id="pin-lock" role="dialog" aria-modal="true" aria-labelledby="pin-h" hidden>
   <div class="pin-box">
@@ -3573,15 +3663,36 @@ a.btn { text-decoration: none; }
   function todayStr(){ const d=new Date(); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }
   function alertText(a){
     if(a.kind==="date") return "রিমাইন্ডার · "+bn(a.at);
-    return a.symbol+" "+(a.kind==="above"?"উপরে উঠলে":"নিচে নামলে")+" ₮"+nf(dp(a.price)).format(a.price);
+    if(a.kind==="value") return "লক্ষ্য · "+(a.title||"সম্পদ")+" "+moneyCur(a.price, okCur(a.cur)||"BDT");
+    return (a.txId ? "লক্ষ্য · " : "")+a.symbol+" "+(a.kind==="above"?"উপরে উঠলে":"নিচে নামলে")+" ₮"+nf(dp(a.price)).format(a.price);
   }
   function dp(v){ return v>0 && v<1 ? 6 : 2; }
-  async function fire(a, price){
-    if(!alertsRef || a.status!=="active") return;
+  // ---- লক্ষ্য: a target set on the day of an investment, with a note for the day it is reached ----
+  // A target is an alarm in the same list as the price alarms, with a few optional fields more:
+  //   a coin buy: kind "above"/"below", cgId, symbol, name, price (dollars per coin, like every price alarm), txId (the buy),
+  //     tg {mode:"price"|"value"|"pct", v (the number as typed), cur (its currency), buy (price per coin), qty, cost}
+  //   an asset:   kind "value", assetId, title, price (the asset's value to reach, in its own currency), cur, tg {mode:"value"|"pct", v, cost}
+  // It rings like any alarm; instead of the banner, a window opens with what was reached and the note.
+  function isTg(a){ return !!a && (a.kind==="value" || !!a.txId); }
+  function tgOfTx(id){ return id ? alerts.find(a=>a && a.txId===id) || null : null; }
+  function tgOfAsset(id){ return id ? alerts.find(a=>a && a.kind==="value" && a.assetId===id) || null : null; }
+  // the asset a target watches, as it stands now: its value (null when it is gone or sold)
+  function tgAssetOf(a){ return myAssets().find(x=>x && x.id===a.assetId) || null; }
+  function tgAssetNow(a){ const s = tgAssetOf(a); if(!s) return null; const st = assetStats(s); return st.sold ? null : st.value; }
+  // a sum in a currency, in dollars (prices of coins are watched in dollars); null when that currency has no rate yet
+  function tgDollar(v, cur){ if(cur==="USD" || cur==="USDT") return v; const d = conv(v, cur, "USD"); return d>0 ? d : null; }
+  function tgFromDollar(usd, cur){ if(cur==="USD" || cur==="USDT") return usd; const d = conv(usd, "USD", cur); return d>0 ? d : null; }
+  // alarms that rang in this visit: a late copy of the list that still says "active" must not ring them again
+  var tgFired = new Set();
+  async function fire(a, price, at, by){
+    if(!alertsRef || a.status!=="active" || tgFired.has(a.id)) return;
+    tgFired.add(a.id);
+    const when = at || Date.now();
     a.status = "triggered"; a.firedPrice = price || null;
-    firedNow.push(a);
-    showFired(); beep();
-    try{ await alertsRef.doc(a.id).update({status:"triggered", triggeredAt:Date.now(), triggeredPrice: price || null, by:"page"}); }catch(e){}
+    if(isTg(a)) tgShow(a, price, when);
+    else { firedNow.push(a); showFired(); }
+    if(by!=="phone") beep();   // the phone already rang it, while the app was closed
+    try{ await alertsRef.doc(a.id).update({status:"triggered", triggeredAt:when, triggeredPrice: price || null, by: by || "page"}); }catch(e){}
   }
   function showFired(){
     $("alarm-list").replaceChildren(...firedNow.map(x=>el("li",{text: x.text || (alertText(x) + (x.firedPrice ? ", এখন ₮"+nf(dp(x.firedPrice)).format(x.firedPrice) : "") + (x.note ? " · "+x.note : ""))})));
@@ -3593,12 +3704,120 @@ a.btn { text-decoration: none; }
     alerts.forEach(a=>{
       if(a.status!=="active") return;
       if(a.kind==="date"){ if(a.at && a.at<=today) fire(a,null); return; }
+      if(a.kind==="value"){ const v = tgAssetNow(a); if(v!=null && a.price>0 && v>=a.price) fire(a, v); return; }
       const c = byIdAll[a.cgId]; const p = c && cgNum(c.currentPrice);
       if(!(p>0)) return;
       if((a.kind==="above" && p>=a.price) || (a.kind==="below" && p<=a.price)) fire(a,p);
     });
   }
   $("alarm-ok").addEventListener("click",()=>{ firedNow = []; $("alarm-banner").hidden = true; });
+  // ---- the window that opens when a target is reached: what was reached, the investment, and the note written that day ----
+  var tgQueue = [];
+  function tgShow(a, price, at){
+    if(!a || !$("tg-modal")) return;
+    tgQueue = tgQueue.filter(x=>x.a.id!==a.id);
+    tgQueue.push({a, price: price || a.triggeredPrice || null, at: at || +new Date(a.triggeredAt) || Date.now()});
+    tgPaint();
+    const m = $("tg-modal"), was = !m.hidden;
+    m.hidden = false; $("tg-scrim").hidden = false;
+    if(!was) setTimeout(()=>{ const b = $("tg-ok"), lock = $("pin-lock"); if(b && !m.hidden && !(lock && !lock.hidden)) b.focus({preventScroll:true}); }, 40);
+  }
+  function tgClose(){ tgQueue = []; $("tg-modal").hidden = true; $("tg-scrim").hidden = true; }
+  $("tg-ok").addEventListener("click", tgClose);
+  $("tg-scrim").addEventListener("click", tgClose);
+  $("tg-modal").addEventListener("keydown", (e)=>{ if(e.key==="Escape"){ e.preventDefault(); tgClose(); } });
+  function tgSign(x){ return (x>0 ? "+" : "")+nf(1).format(x)+"%"; }
+  // the target as it was typed, in words: "প্রতি কয়েন ৳৮৫,০০,০০০", "এই কেনার মোট মূল্য ৳১,০০,০০০", "+৫০% লাভ"
+  function tgGoalText(a){
+    const g = a.tg || {}, cur = okCur(g.cur) || okCur(a.cur) || "USDT";
+    if(a.kind==="value") return g.mode==="pct" && isFinite(+g.v) ? tgSign(+g.v)+" লাভ (মূল্য "+moneyCur(a.price, okCur(a.cur)||"BDT")+")" : "মোট মূল্য "+moneyCur(a.price, okCur(a.cur)||"BDT");
+    if(g.mode==="value" && +g.v>0) return "এই কেনার মোট মূল্য "+moneyCur(+g.v, cur);
+    if(g.mode==="pct" && isFinite(+g.v)) return tgSign(+g.v)+" লাভ";
+    if(g.mode==="price" && +g.v>0) return "প্রতি কয়েন "+moneyCur(+g.v, cur);
+    return "₮"+nf(dp(a.price)).format(a.price);
+  }
+  function tgItem({a, price, at}){
+    const it = el("div",{class:"tg-item"}), g = a.tg || {}, sub = [];
+    let go = null;
+    if(a.kind==="value"){
+      const cur = okCur(a.cur) || "BDT", s = tgAssetOf(a), v = price!=null ? price : tgAssetNow(a);
+      it.append(el("div",{class:"tg-hd",text:(a.title || (s && s.name) || "সম্পদ")+(v!=null ? " এখন "+moneyCur(v, cur) : "")}));
+      sub.push("লক্ষ্য ছিল "+tgGoalText(a));
+      const cost = +g.cost || 0;
+      if(cost>0 && v!=null){ const pc = (v-cost)/cost*100; sub.push(el("span",{class: pc>=0 ? "up" : "down", text:"বিনিয়োগ "+moneyCur(cost, cur)+" থেকে "+tgSign(pc)})); }
+      if(s) go = el("button",{class:"btn ghost sm",type:"button",onclick:()=>{ tgClose(); asOpen = a.assetId; asSell = null; setView("assets"); renderAssets();
+        setTimeout(()=>{ const card = document.querySelector('article.asset[data-aid="'+CSS.escape(a.assetId)+'"]'); if(card) card.scrollIntoView({behavior:smoothB(), block:"center"}); }, 60); }}, "সম্পদটা দেখুন");
+    } else {
+      const sym = String(a.symbol||"").toUpperCase(), cur = okCur(g.cur) || "USDT";
+      const t = a.txId && ledger && Array.isArray(ledger.tx) ? ledger.tx.find(x=>x && x.id===a.txId) : null;
+      const pc = price>0 ? tgFromDollar(price, cur) : null;
+      it.append(el("div",{class:"tg-hd",text: sym+(price>0 ? " এখন ₮"+nf(dp(price)).format(price)+(pc!=null && cur!=="USD" && cur!=="USDT" ? " (≈ "+moneyCur(pc, cur)+")" : "") : "")}));
+      sub.push("লক্ষ্য ছিল "+tgGoalText(a));
+      const buy = +g.buy || (t ? +t.price : 0), qty = +g.qty || (t ? +t.qty : 0);
+      if(t || buy>0) sub.push("কিনেছিলেন "+[t ? fmtDate(t.date) : "", buy>0 ? "প্রতি কয়েন "+moneyCur(buy, cur)+"-এ" : ""].filter(Boolean).join(", "));
+      if(pc!=null && buy>0){ const cost = +g.cost || buy*qty, val = pc*qty, r = cost>0 && qty>0 ? (val-cost)/cost*100 : (pc-buy)/buy*100;
+        sub.push(el("span",{class: r>=0 ? "up" : "down", text:(qty>0 ? "এই কেনার মূল্য এখন "+moneyCur(val, cur)+", " : "")+(r>=0 ? "লাভ " : "ক্ষতি ")+tgSign(r)})); }
+      if(t) go = el("button",{class:"btn ghost sm",type:"button",onclick:()=>{ tgClose(); $("tx-type-f").value = ""; $("tx-coin-f").value = sym; setView("tx"); render(); }}, "লেনদেনটা দেখুন");
+    }
+    const subEl = el("div",{class:"tg-sub"}); sub.forEach((x,i)=>{ if(i) subEl.append(el("br")); subEl.append(x); }); it.append(subEl);
+    if(a.note) it.append(el("div",{class:"tg-note"}, el("small",{text:"আপনার নোট"}), el("p",{text:a.note})));
+    if(at && Date.now() - at > 120000) it.append(el("span",{class:"tg-when",text:"লক্ষ্যে পৌঁছেছে "+bnDateObj(new Date(at),{short:true})+", "+bnTime(new Date(at))}));
+    if(go) it.append(go);
+    return it;
+  }
+  function tgPaint(){
+    const box = $("tg-list"); if(!box) return;
+    $("tg-h").textContent = tgQueue.length>1 ? bn(tgQueue.length)+"টি লক্ষ্যে পৌঁছেছে" : "লক্ষ্যে পৌঁছেছে";
+    box.replaceChildren(...tgQueue.map(tgItem));
+  }
+  // ---- the phone app: its Android part (TkGoal) checks coin prices about every 15 minutes while the app is closed, and
+  //      shows a phone notification with the note when a price alarm or a coin target is reached. The page hands it the
+  //      list of waiting coin alarms; what rang while the app was closed comes back here and opens the window. ----
+  function nativeTg(){ const C = window.Capacitor; return C && typeof C.isNativePlatform==="function" && C.isNativePlatform() && C.Plugins && C.Plugins.TkGoal ? C.Plugins.TkGoal : null; }
+  var tgSyncSig = "", tgSyncTm = 0, tgNativeOff = false, tgTaking = false;
+  function tgNativeErr(err){ if(/not implemented/i.test(String(err && (err.code || err.message) || ""))) tgNativeOff = true; }
+  function tgSyncSoon(){ if(tgNativeOff || !nativeTg()) return; clearTimeout(tgSyncTm); tgSyncTm = setTimeout(tgSyncNow, 600); }
+  async function tgSyncNow(){
+    const P = nativeTg(); if(!P || tgNativeOff || !alertsOn || viewOnly) return;
+    await tgTakeFired();
+    // with the PIN lock on, the notification says only that a target was reached: no amount, no note on the lock screen
+    let hide = false; try{ hide = !!localStorage.getItem("tk-pin-v1"); }catch(_){}
+    const items = alerts.filter(a=>a && a.status==="active" && (a.kind==="above" || a.kind==="below") && typeof a.cgId==="string" && a.price>0 && !tgFired.has(a.id))
+      .sort((x,y)=>(y.createdAt||0)-(x.createdAt||0)).slice(0,60).map(a=>{
+        const sym = String(a.symbol||"").toUpperCase().replace(/[^A-Z0-9]/g,"").slice(0,12);
+        return {id:String(a.id).slice(0,80), cg:a.cgId.slice(0,80), bs: sym && idFor(sym)===a.cgId ? sym+"USDT" : "", dir:a.kind, px:a.price,
+          sym: sym || a.cgId.slice(0,12).toUpperCase(), lbl: isTg(a) ? tgGoalText(a) : "₮"+nf(dp(a.price)).format(a.price), n: String(a.note||"").slice(0,300), goal: !!a.txId};
+      });
+    const sig = JSON.stringify([items, hide]);
+    if(sig===tgSyncSig) return;
+    try{ await P.sync({items, hide}); tgSyncSig = sig; }catch(err){ tgNativeErr(err); }
+  }
+  // what the phone found while the app was closed: rung here too (marked in the list, the window opens), then forgotten there
+  async function tgTakeFired(){
+    const P = nativeTg(); if(!P || tgNativeOff || tgTaking || !alertsOn || viewOnly || !alertsRef) return;
+    tgTaking = true;
+    try{
+      const r = await P.fired(), list = r && Array.isArray(r.list) ? r.list.filter(f=>f && typeof f.id==="string") : [];
+      if(!list.length) return;
+      list.forEach(f=>{ const a = alerts.find(x=>x && x.id===f.id); if(a && a.status==="active") fire(a, +f.p || null, +f.at || Date.now(), "phone"); });
+      await P.ack({ids: list.map(f=>f.id)});
+    }catch(err){ tgNativeErr(err); }
+    finally{ tgTaking = false; }
+  }
+  document.addEventListener("visibilitychange", ()=>{ if(!document.hidden) setTimeout(tgTakeFired, 700); });
+  // signing out: this account's alarms leave the phone's watch list
+  function tgNativeClear(){ const P = nativeTg(); tgSyncSig = ""; if(P && !tgNativeOff) Promise.resolve().then(()=>P.clear()).catch(()=>{}); }
+  // the help lines say what the phone app can do that the website cannot
+  (function tgHelpText(){
+    const phone = (()=>{ const C = window.Capacitor; return !!(C && typeof C.isNativePlatform==="function" && C.isNativePlatform()); })();
+    document.querySelectorAll(".tg-help").forEach(p=>{
+      const coin = !!p.closest("#f-tg-box");
+      p.textContent = coin
+        ? (phone ? "লক্ষ্যে পৌঁছালে অ্যালার্ম বাজবে আর এই নোটটা দেখাবে। অ্যাপ বন্ধ থাকলেও ফোন প্রায় ১৫ মিনিট পরপর দাম দেখে নেয় আর নোটিফিকেশন দেয়।" : "লক্ষ্যে পৌঁছালে অ্যালার্ম বাজবে আর এই নোটটা দেখাবে: অ্যাপ খোলা থাকলে তখনই, নইলে পরের বার খুললে। ফোনের অ্যাপে অ্যাপ বন্ধ থাকলেও নোটিফিকেশন আসে।")
+        : "সম্পদের মূল্য লক্ষ্যে পৌঁছালে (নতুন মূল্য লিখলে, বা এফডিআর-সঞ্চয়পত্রের মুনাফা জমে) অ্যালার্ম বাজবে আর এই নোটটা দেখাবে।";
+    });
+    if(phone && $("al-help")) $("al-help").textContent = "অ্যাপ খোলা থাকলে দাম লক্ষ্যে পৌঁছানো মাত্র শব্দসহ অ্যালার্ম বাজবে। অ্যাপ বন্ধ থাকলেও ফোন প্রায় ১৫ মিনিট পরপর কয়েনের দাম দেখে নেয়, পৌঁছালে নোটিফিকেশন দেয় (ব্যাটারি সেভার চালু থাকলে দেরি হতে পারে)। তারিখের রিমাইন্ডার অ্যাপ খুললে বাজে।";
+  })();
   function updateAlNow(){
     const c = alPick && byIdAll[alPick.id]; const p = (c && cgNum(c.currentPrice)) || 0;
     $("al-now").textContent = p>0 ? "এখনকার দাম ₮"+nf(dp(p)).format(p) : (alPick ? "দাম অ্যালার্ম সেট করার পর আসবে" : "");
@@ -3635,6 +3854,7 @@ a.btn { text-decoration: none; }
   });
   let alConfirm = null;
   function renderAlerts(){
+    tgSyncSoon();   // the phone app's watcher gets the same list (it checks coin prices while the app is closed)
     const box = $("al-list"); box.replaceChildren();
     const active = alerts.filter(a=>a.status==="active").length;
     const cnt = $("alert-count"); cnt.hidden = !active; cnt.textContent = bn(String(active));
@@ -3645,13 +3865,17 @@ a.btn { text-decoration: none; }
     if(!alerts.length){ box.append(el("p",{class:"empty",text:"এখনও কোনো অ্যালার্ম নেই। উপরের ফর্মে দাম বা তারিখ দিয়ে প্রথম অ্যালার্ম সেট করুন।"})); return; }
     const act = alerts.filter(a=>a.status==="active"), rang = alerts.filter(a=>a.status!=="active");
     const stats = $("al-stats"); stats.hidden = false;
-    const near = act.filter(a=>{ if(a.kind==="date") return false; const c = byIdAll[a.cgId]; const pr = c && cgNum(c.currentPrice); return pr>0 && Math.abs(pr-a.price)/a.price <= 0.05; }).length;
+    const near = act.filter(a=>{ if(a.kind==="date") return false; const pr = a.kind==="value" ? tgAssetNow(a) : (byIdAll[a.cgId] && cgNum(byIdAll[a.cgId].currentPrice)); return pr>0 && a.price>0 && Math.abs(pr-a.price)/a.price <= 0.05; }).length;
     const stat = (n, l)=> el("div",{class:"al-stat"}, el("b",{text:bn(String(n))}), el("span",{text:l}));
     stats.replaceChildren(stat(act.length, "সক্রিয়"), stat(near, "লক্ষ্যের ৫%-এর মধ্যে"), stat(rang.length, "বেজেছে"));
     const card = (a)=>{
       const done = a.status!=="active";
       let sub, prog = null;
-      if(done) sub = "বেজেছে "+(a.triggeredAt? bnDateObj(new Date(a.triggeredAt),{short:true})+", "+bnTime(new Date(a.triggeredAt)):"")+(a.triggeredPrice? ", তখন দাম ₮"+nf(dp(a.triggeredPrice)).format(a.triggeredPrice) : "");
+      if(done) sub = "বেজেছে "+(a.triggeredAt? bnDateObj(new Date(a.triggeredAt),{short:true})+", "+bnTime(new Date(a.triggeredAt)):"")+(a.triggeredPrice? (a.kind==="value" ? ", তখন মূল্য "+moneyCur(a.triggeredPrice, okCur(a.cur)||"BDT") : ", তখন দাম ₮"+nf(dp(a.triggeredPrice)).format(a.triggeredPrice)) : "");
+      else if(a.kind==="value"){ const s = tgAssetOf(a), v = tgAssetNow(a), cur = okCur(a.cur) || "BDT";
+        if(v==null) sub = s ? "সম্পদটা বিক্রি বা তোলা হয়ে গেছে" : "সম্পদটা আর খাতায় নেই";
+        else { sub = "এখন "+moneyCur(v, cur)+" · লক্ষ্যের "+nf(0).format(Math.min(100, Math.max(0, v/a.price*100)))+"%";
+          prog = el("div",{class:"al-prog","aria-hidden":"true"}, el("i")); prog.firstChild.style.width = (Math.min(1, Math.max(0, v/a.price))*100).toFixed(1)+"%"; } }
       else if(a.kind==="date"){ const days = Math.round((new Date(a.at+"T00:00:00") - new Date(todayStr()+"T00:00:00"))/864e5); sub = days>0 ? bn(days)+" দিন বাকি" : days===0 ? "আজ" : "তারিখ পেরিয়ে গেছে"; }
       else { const c = byIdAll[a.cgId]; const pr = (c && cgNum(c.currentPrice)) || 0;
         if(pr>0){ const gap = (a.price - pr)/pr*100; sub = "এখন ₮"+nf(dp(pr)).format(pr)+" · লক্ষ্য থেকে "+nf(1).format(Math.abs(gap))+"% দূরে";
@@ -3662,10 +3886,11 @@ a.btn { text-decoration: none; }
         actions.append("মুছবেন? ", el("button",{class:"btn danger sm",type:"button",onclick:async()=>{ alConfirm=null; if(viewBlock()){ renderAlerts(); return; } try{ await alertsRef.doc(a.id).delete(); }catch(e){ toast("মোছা যায়নি"); } }},"হ্যাঁ"),
           el("button",{class:"btn ghost sm",type:"button",onclick:()=>{alConfirm=null;renderAlerts();}},"না"));
       } else {
-        if(done) actions.append(el("button",{class:"btn ghost sm",type:"button",onclick:async()=>{ if(viewBlock()) return; try{ await alertsRef.doc(a.id).update({status:"active",triggeredAt:null,triggeredPrice:null}); }catch(e){ toast("চালু করা যায়নি"); } }},"আবার চালু"));
-        actions.append(delMenu("অ্যালার্ম মুছুন",()=>{alConfirm=a.id;renderAlerts();}));
+        if(done) actions.append(el("button",{class:"btn ghost sm",type:"button",onclick:async()=>{ if(viewBlock()) return; tgFired.delete(a.id); try{ await alertsRef.doc(a.id).update({status:"active",triggeredAt:null,triggeredPrice:null}); }catch(e){ toast("চালু করা যায়নি"); } }},"আবার চালু"));
+        if(done && isTg(a) && a.note) actions.append(el("button",{class:"btn ghost sm",type:"button",onclick:()=>tgShow(a, a.triggeredPrice, +new Date(a.triggeredAt) || null)},"নোট দেখুন"));
+        actions.append(delMenu(isTg(a) ? "লক্ষ্য মুছুন" : "অ্যালার্ম মুছুন",()=>{alConfirm=a.id;renderAlerts();}));
       }
-      const ico = el("span",{class:"al-ico k-"+(a.kind||"date"),"aria-hidden":"true"}); ico.append(svgIcon(a.kind==="above" ? "sell" : a.kind==="below" ? "buy" : "cal"));
+      const ico = el("span",{class:"al-ico "+(isTg(a) ? "k-tg" : "k-"+(a.kind||"date")),"aria-hidden":"true"}); ico.append(svgIcon(isTg(a) ? "target" : a.kind==="above" ? "sell" : a.kind==="below" ? "buy" : "cal"));
       return el("div",{class:"al-item"+(done?" done":"")}, ico,
         el("div",{class:"t"}, el("b",{text:alertText(a)}), el("span",{text: sub + (a.note? " · "+a.note : "")}), prog),
         actions);
@@ -5138,10 +5363,14 @@ a.btn { text-decoration: none; }
     renderStatement(venueSel ? compute(L, null) : R); renderHome(L);
 
     renderHoldings(R, demo); renderTx(R, demo); renderPlan(R, L, demo); if(view==="pl") renderPL(); renderDonut(R); renderAlerts(); renderPerf(); renderAssets(); renderDrive();
-    syncLive(); maybeAutoDrive(); checkGoals();
+    syncLive(); maybeAutoDrive(); checkGoals(); tgCheckSoon();
     renderHomeExtras();
     if(pxReady) pxApply();   // a new dollar rate or form currency shows in the coin price at once
   }
+  // an asset's value changes with the ledger (a new value, a sale), not with the market: its targets are checked after
+  // each change, once the screen is drawn (never inside render itself, which a ringing alarm would start again)
+  var tgCheckTm = 0;
+  function tgCheckSoon(){ if(tgCheckTm || !alertsOn) return; tgCheckTm = setTimeout(()=>{ tgCheckTm = 0; if(!loading) checkAlerts(); }, 0); }
 
   function renderStatement(R){
     const venueSel = "";
@@ -5308,16 +5537,20 @@ a.btn { text-decoration: none; }
       const fee = t.fee||0; const xfer = t.type==="transfer";
       const total = t.type==="buy" ? t.qty*t.price + fee : t.type==="sell" ? t.qty*t.price - fee : t.qty*(t.price||0);
       let act;
+      const tgA = !demo && t.type==="buy" ? tgOfTx(t.id) : null;
       if(demo) act = el("td",null,"");
       else if(confirmId===t.id){
-        act = el("td",null, el("div",{class:"confirm"}, "মুছবেন?",
+        act = el("td",null, el("div",{class:"confirm"}, tgA && tgA.status==="active" ? "মুছবেন? এর লক্ষ্যটাও মুছে যাবে।" : "মুছবেন?",
           el("button",{class:"btn danger sm",type:"button",onclick:()=>deleteTx(t.id)},"হ্যাঁ"),
           el("button",{class:"btn ghost sm",type:"button",onclick:()=>{confirmId=null;render();}},"না")));
       } else act = el("td",null, el("div",{class:"tx-actions"},
-          rowMenuBtn("লেনদেন", [mi("pencil","এডিট করুন",()=>startEdit(t)), mi("trash","মুছুন",()=>{confirmId=t.id;render();})])));
+          rowMenuBtn("লেনদেন", [mi("pencil","এডিট করুন",()=>startEdit(t)),
+            ...(t.type==="buy" && !viewOnly ? [mi("target", tgA ? "লক্ষ্য বদলান" : "লক্ষ্য ও নোট রাখুন", ()=>{ startEdit(t); $("f-tg-box").open = true; setTimeout(()=>{ $("f-tg-box").scrollIntoView({behavior:smoothB(), block:"center"}); $("f-tg").focus({preventScroll:true}); }, isPhone() ? 320 : 60); })] : []),
+            mi("trash","মুছুন",()=>{confirmId=t.id;render();})])));
       const dateTd = el("td",{class:"date"}, fmtDate(t.date) || bn(t.date));
       const where = xfer ? vname(t.venue)+" থেকে "+vname(t.toVenue) : (t.venue||"");
       if(where || t.note) dateTd.append(el("span",{class:"note-line",text:[where,t.note].filter(Boolean).join(", ")}));
+      if(tgA) dateTd.append(tgChip(tgA));
       const txChip = rcChip(t.photos, t.coin+" "+(TYPE_LABEL[t.type]||""), isDemo() ? null : (ph)=>{ const n2 = base(); n2.tx = n2.tx.map(x=> x.id===t.id ? {...x, photos:(x.photos||[]).filter(q=>q && q.id!==ph.id)} : x); save(n2); });
       if(txChip) dateTd.append(txChip);
       tb.append(el("tr",null, dateTd,
@@ -5689,6 +5922,7 @@ a.btn { text-decoration: none; }
     resetAsPick();
     sv("inst-rate", ii.rate); sv("inst-months", ii.months); sv("inst-monthly", ii.monthly); sv("inst-mat", ii.matAmt); $("inst-tax").value = bn(String(ii.tax!=null ? ii.tax : 10)); $("inst-payout").value = PAYOUT[ii.payout] ? ii.payout : "maturity";
     syncAsKind();
+    tgAssetFill("as", a ? tgOfAsset(a.id) : null);
     $("as-form").scrollIntoView({behavior:smoothB(), block:"start"}); setTimeout(()=>$("as-name").focus({preventScroll:true}), 250);
   }
   function closeAssetForm(){ asEditId = null; $("as-form").hidden = true; $("dock-add").hidden = false; }
@@ -5726,12 +5960,120 @@ a.btn { text-decoration: none; }
     $("as-loc").placeholder = LOC_HINT[kind] || "যেকোনো বিবরণ";
     updateInstPreview();
   }
+  // ---- লক্ষ্য on an asset: the value to reach, or a profit in % over what went in; it rings when the asset's value gets
+  //      there — a value written in "হিসাব ও আপডেট", or the interest an FDR / সঞ্চয়পত্র / DPS gathers ----
+  function tgAsEditing(pfx){ return pfx==="as" && asEditId ? myAssets().find(x=>x.id===asEditId) || null : null; }
+  function tgAsCur(pfx){ const s = tgAsEditing(pfx); return (s && okCur(s.cur)) || "BDT"; }
+  // what went in: for an asset being edited, its money in so far (or, for a target it already has, what it was set against)
+  function tgAsCost(pfx){
+    const s = tgAsEditing(pfx);
+    if(s){ const old = tgOfAsset(s.id); if(old && old.tg && +old.tg.cost>0) return +old.tg.cost; const st = assetStats(s); return st.invested + st.expense; }
+    const kind = $(pfx+"-kind").value, ip = pfx==="as" ? "inst" : "qa";
+    if(kind==="dps") return (parseNum($(ip+"-monthly").value)||0) * Math.round(parseNum($(ip+"-months").value)||0);
+    if(INST[kind]) return parseNum($(pfx+"-cost").value) || 0;
+    const t = calcTaxFor(pfx); return t.base + t.total;
+  }
+  // the asset's value today as the form has it (null when it cannot be told yet)
+  function tgAsNow(pfx){
+    const s = tgAsEditing(pfx); if(s){ const st = assetStats(s); return st.sold ? null : st.value; }
+    const kind = $(pfx+"-kind").value; if(kind==="dps") return 0;
+    if(INST[kind]) return parseNum($(pfx+"-cost").value) || null;
+    const raw = $(pfx+"-value").value.trim(); const v = raw==="" ? parseNum($(pfx+"-cost").value) : parseNum(raw);
+    return v>=0 ? v : null;
+  }
+  // the most an FDR / সঞ্চয়পত্র / DPS will ever be worth on the books (a higher target would never ring)
+  function tgAsMax(pfx){
+    try{
+      const s = tgAsEditing(pfx), kind = s ? s.kind : $(pfx+"-kind").value; if(!INST[kind]) return null;
+      let ic = null;
+      if(s) ic = assetStats(s).ic;
+      else { const f = readInstPayload(kind, $(pfx+"-date").value, pfx, parseNum($(pfx+"-cost").value));
+        if(/^\d{4}-\d{2}-\d{2}$/.test(f.date) && f.inst.months>=1 && f.inst.rate>=0) ic = instCalc(f); }
+      if(!ic || !(ic.principal>0)) return null;
+      return ic.payout==="maturity" ? ic.maturityTotal : ic.principal;
+    }catch(_){ return null; }
+  }
+  function tgAssetPlan(pfx){
+    const raw = $(pfx+"-tg").value.trim(); if(raw==="") return null;
+    const mode = $(pfx+"-tg-mode").value, v = tgNum(raw), cost = tgAsCost(pfx);
+    if(mode==="pct"){
+      if(!(isFinite(v) && v>0)) return {err:"লাভ কত শতাংশ, শূন্যের বেশি একটা সংখ্যা লিখুন, যেমন ২০।"};
+      if(!(cost>0)) return {err:"লাভের শতাংশ হিসাব করতে আগে বিনিয়োগের টাকা লিখুন।", wait:true};
+      return {mode, v, cost, price: cost*(1+v/100)};
+    }
+    if(!(v>0)) return {err:"লক্ষ্য মূল্য শূন্যের বেশি একটা সংখ্যা হতে হবে।"};
+    return {mode, v, cost, price: v};
+  }
+  function tgAssetCalc(pfx){
+    if(!$(pfx+"-tg-box")) return;
+    const mode = $(pfx+"-tg-mode").value, cur = tgAsCur(pfx);
+    $("l-"+pfx+"-tg").textContent = mode==="pct" ? "লক্ষ্য লাভ" : "লক্ষ্য মূল্য";
+    $("u-"+pfx+"-tg").textContent = mode==="pct" ? "%" : ((CUR[cur]||{}).s || "৳").trim();
+    $(pfx+"-tg").placeholder = mode==="pct" ? bn("20") : bn("30,00,000");
+    const P = tgAssetPlan(pfx), calc = $(pfx+"-tg-calc"), sum = $(pfx+"-tg-sum");
+    calc.classList.remove("warn");
+    if(!P){ calc.textContent = ""; sum.textContent = ""; return; }
+    if(P.err){ calc.textContent = P.err; if(!P.wait) calc.classList.add("warn"); sum.textContent = ""; return; }
+    const s = tgAsEditing(pfx), kind = s ? s.kind : $(pfx+"-kind").value, now = tgAsNow(pfx), max = tgAsMax(pfx);
+    let t = "সম্পদের মূল্য "+moneyCur(P.price, cur)+" বা বেশি হলে বাজবে"+(P.cost>0 ? " ("+(P.price>=P.cost ? "লাভ " : "ক্ষতি ")+tgSign((P.price-P.cost)/P.cost*100)+")" : "")+"।";
+    if(max!=null && P.price > max + 0.5){ t += " মেয়াদ শেষে মোট মূল্য হবে "+moneyCur(max, cur)+", তাই এই লক্ষ্য কখনো ছোঁবে না।"; calc.classList.add("warn"); }
+    else if(!INST[kind]) t += " দাম বাড়লে সম্পদের \"হিসাব ও আপডেট\"-এ নতুন মূল্য লিখবেন, তখনই মিলিয়ে দেখা হবে।";
+    if(now!=null && now>0 && now >= P.price){ t += " এখনকার মূল্য "+moneyCur(now, cur)+", তাই রাখলেই বেজে উঠবে।"; calc.classList.add("warn"); }
+    calc.textContent = t;
+    sum.textContent = mode==="pct" ? tgSign(P.v)+" লাভ" : moneyCur(P.price, cur);
+  }
+  function tgAssetFill(pfx, a){
+    const g = a && a.tg;
+    $(pfx+"-tg-mode").value = g && g.mode==="pct" ? "pct" : "value";
+    $(pfx+"-tg").value = a ? (g && g.mode==="pct" && isFinite(+g.v) ? bn(String(+g.v)) : pxStr(+a.price, okCur(a.cur) || "BDT")) : "";
+    $(pfx+"-tg-note").value = a ? (a.note || "") : "";
+    $(pfx+"-tg-box").open = !!a;
+    tgAssetCalc(pfx);
+  }
+  ["as","qa"].forEach(pfx=>{
+    $(pfx+"-tg").addEventListener("input", ()=>tgAssetCalc(pfx));
+    $(pfx+"-tg-mode").addEventListener("change", ()=>{
+      // switching between a value and a % turns the number already typed into the other one
+      const sel = $(pfx+"-tg-mode"), now = sel.value; sel.value = now==="pct" ? "value" : "pct"; const P = tgAssetPlan(pfx); sel.value = now;
+      if(P && !P.err && P.cost>0){ const v = now==="pct" ? (P.price-P.cost)/P.cost*100 : P.price; if(v>0) $(pfx+"-tg").value = now==="pct" ? bn(nfmt("en-US",0,1).format(v)) : pxStr(v, tgAsCur(pfx)); }
+      tgAssetCalc(pfx);
+    });
+    // the money and the kind decide what a % means and what the asset is worth now
+    [pfx+"-kind", pfx+"-cost", pfx+"-value", pfx+"-date", pfx+"-tx-income", pfx+"-tx-vat", pfx+"-tx-other", pfx+"-tx-fixed", (pfx==="as" ? "inst" : "qa")+"-monthly", (pfx==="as" ? "inst" : "qa")+"-months", (pfx==="as" ? "inst" : "qa")+"-rate", (pfx==="as" ? "inst" : "qa")+"-payout"]
+      .forEach(id=>{ const n = $(id); if(n) n.addEventListener(n.tagName==="SELECT" ? "change" : "input", ()=>tgAssetCalc(pfx)); });
+  });
+  // checked before the asset is saved; null when no target is asked for, false when the form shows a problem
+  function tgAssetRead(pfx){
+    const P = tgAssetPlan(pfx), note = $(pfx+"-tg-note").value.trim().slice(0,300), err = $(pfx+"-err");
+    const open = ()=>{ $(pfx+"-tg-box").open = true; $(pfx+"-tg").focus(); };
+    if(P && P.err){ err.textContent = P.err; open(); return false; }
+    if(!P && note){ err.textContent = "নোটটা দেখানো হবে লক্ষ্যে পৌঁছালে, তাই লক্ষ্যটাও লিখুন (অথবা নোট মুছে দিন)।"; open(); return false; }
+    if(P && (!alertsRef || !alertsOn)){ err.textContent = "লক্ষ্য রাখা যাচ্ছে না: অ্যালার্ম চালু নেই। সাইন ইন করে নিজের খাতায় খুলুন, অথবা লক্ষ্যের ঘর খালি রাখুন।"; open(); return false; }
+    return P ? {P, note} : {P:null, note:""};
+  }
+  // after the asset is saved: its target is added, changed or taken away to match the form
+  async function tgAssetCommit(asset, read){
+    if(!alertsRef || !asset || !read) return;
+    const old = tgOfAsset(asset.id), P = read.P, note = read.note, cur = okCur(asset.cur) || "BDT";
+    try{
+      if(!P){ if(old) await alertsRef.doc(old.id).delete(); return; }
+      const doc = {kind:"value", assetId:asset.id, title:String(asset.name||"সম্পদ").slice(0,60), price:P.price, cur, note, tg:{mode:P.mode, v:P.v, cost:P.cost}};
+      if(old){
+        const og = old.tg || {};
+        if(+old.price===P.price && (old.note||"")===note && og.mode===P.mode && +og.v===P.v && old.title===doc.title && old.cur===cur) return;
+        tgFired.delete(old.id);
+        await alertsRef.doc(old.id).update({...doc, status:"active", triggeredAt:null, triggeredPrice:null});
+      } else await alertsRef.add({...doc, status:"active", createdAt:Date.now()});
+      toast("লক্ষ্য রাখা হলো: "+doc.title+"-এর মূল্য "+moneyCur(P.price, cur)+" হলে অ্যালার্ম বাজবে আর নোট দেখাবে");
+    }catch(e){ toast(e && e.code==="quota_exceeded" ? "অনেক অ্যালার্ম জমে গেছে, লক্ষ্য রাখা যায়নি। পুরনো অ্যালার্ম মুছে আবার চেষ্টা করুন" : "লক্ষ্য রাখা যায়নি, সম্পদটা এডিট করে আবার চেষ্টা করুন"); }
+  }
   async function submitNewAsset(pfx, pick, saveBtn, onDone){
     const err = $(pfx+"-err"); err.textContent = "";
     const ip = pfx==="as" ? "inst" : "qa";
     const name = $(pfx+"-name").value.trim().slice(0,60), date = $(pfx+"-date").value;
     if(!name){ err.textContent = "সম্পদের একটা নাম দিন, যেমন \"উত্তরার প্লট\"।"; $(pfx+"-name").focus(); return; }
     if(!/^\d{4}-\d{2}-\d{2}$/.test(date)){ err.textContent = "কেনা বা শুরুর তারিখ বেছে নিন।"; $(pfx+"-date").focus(); return; }
+    const tgR = tgAssetRead(pfx); if(tgR===false) return;
     const info = {kind:$(pfx+"-kind").value, name, loc:$(pfx+"-loc").value.trim().slice(0,80), date, note:$(pfx+"-note").value.trim().slice(0,160), cur:"BDT"};
     if(INST[info.kind]){
       const f = readInstPayload(info.kind, date, pfx, parseNum($(pfx+"-cost").value)).inst, dps = info.kind==="dps";
@@ -5745,7 +6087,7 @@ a.btn { text-decoration: none; }
       if(dps){
         const photos = await uploadPick(pick, "open", "", saveBtn);
         const a = {id:"a"+Date.now().toString(36)+Math.random().toString(36).slice(2,6), ...info, entries:[], ...(photos.length ? {photos} : {})};
-        saveAssets(list=>list.push(a)); onDone(a); return;
+        saveAssets(list=>list.push(a)); if(tgR.P) tgAssetCommit(a, tgR); onDone(a); return;
       }
     }
     const cost = parseNum($(pfx+"-cost").value), valRaw = $(pfx+"-value").value.trim(), val = valRaw==="" ? null : parseNum(valRaw);
@@ -5763,7 +6105,7 @@ a.btn { text-decoration: none; }
     }
     const photos = await uploadPick(pick, info.inst ? "open" : "buy", "", saveBtn);
     const a = {id:"a"+Date.now().toString(36)+Math.random().toString(36).slice(2,6), ...info, entries, ...(photos.length ? {photos} : {})};
-    saveAssets(list=>list.push(a)); onDone(a);
+    saveAssets(list=>list.push(a)); if(tgR.P) tgAssetCommit(a, tgR); onDone(a);
   }
   $("as-kind").addEventListener("change", syncAsKind);
   ["as-cost","as-date","inst-monthly","inst-rate","inst-months","inst-tax","inst-mat"].forEach(id=>$(id).addEventListener("input", updateInstPreview));
@@ -5789,15 +6131,17 @@ a.btn { text-decoration: none; }
       if(dps) info.inst.monthly = f.monthly;
       if(f.matAmt>0 && (dps || f.payout==="maturity")) info.inst.matAmt = f.matAmt;
     } else info.inst = null;
-    const id = asEditId, photos = await uploadPick(asPick, "later", "", $("as-save"));
+    const tgR = tgAssetRead("as"); if(tgR===false) return;
+    const id = asEditId, was = myAssets().find(x=>x.id===id), photos = await uploadPick(asPick, "later", "", $("as-save"));
     saveAssets(list=>{ const a = list.find(x=>x.id===id); if(a){ Object.assign(a, info); if(!info.inst) delete a.inst; if(photos.length) a.photos = (a.photos||[]).concat(photos); } });
+    if(tgR.P || tgOfAsset(id)) tgAssetCommit({id, name: info.name, cur: (was && was.cur) || "BDT"}, tgR);
     closeAssetForm();
   });
   function resetQaForm(){
     ["qa-name","qa-loc","qa-cost","qa-value","qa-monthly","qa-rate","qa-months","qa-mat","qa-tx-fixed","qa-note"].forEach(id=>$(id).value="");
     $("qa-date").value = today(); $("qa-tax").value = bn("10"); $("qa-payout").value = "maturity"; $("qa-err").textContent = "";
     ["income","vat","other"].forEach(k=>{ const v = taxRate("buy", k); $("qa-tx-"+k).value = v ? bn(String(v)) : ""; });
-    resetAsPick(); syncQaKind();
+    resetAsPick(); syncQaKind(); tgAssetFill("qa", null);
   }
   function updateQaCalc(){
     const kind = $("qa-kind").value, inst = !!INST[kind], lEl = $("qa-calc-l"), vEl = $("qa-calc"), sEl = $("qa-calc-sub");
@@ -6050,7 +6394,7 @@ a.btn { text-decoration: none; }
   function renderAssets(){
     renderRates();
     const list = assetList(); const demo = assetsDemo() && list.length>0;
-    const sig = JSON.stringify([list, demo, asOpen, asSell, asUnsell, asConfirm, entConfirm, asPhotoAdd, !!assetStore, alertsOn, alerts.filter(x=>x.assetId).map(x=>x.assetId+":"+x.status), todayStr(),
+    const sig = JSON.stringify([list, demo, asOpen, asSell, asUnsell, asConfirm, entConfirm, asPhotoAdd, !!assetStore, alertsOn, alerts.filter(x=>x.assetId).map(x=>[x.assetId, x.kind, x.status, x.price, x.note||"", x.tg||0]), todayStr(),
       list.map(a=>okCur(a.cur)||"BDT").filter(c=>c!=="BDT").map(c=>bdtPer(c)), [taxRate("sell","income"), taxRate("sell","vat"), taxRate("sell","other")]]);
     if(sig===asSig) return; asSig = sig;
     $("as-demo-tag").hidden = !demo;
@@ -6106,10 +6450,12 @@ a.btn { text-decoration: none; }
           el("b",{text:a.name}), el("small",{text:meta})),
         el("div",{class:"as-actions"}));
       const acts = head.lastChild;
+      const tgA = demo ? null : tgOfAsset(a.id); if(tgA) head.firstChild.append(tgChip(tgA));
       const undoWord = inst ? "তোলা বাতিল" : a.kind==="loan" ? "ফেরত বাতিল" : "বিক্রি বাতিল";
       if(!demo){
         if(asConfirm===a.id){
-          acts.append("পুরো সম্পদ মুছবেন? ", el("button",{class:"btn danger sm",type:"button",onclick:()=>{ asConfirm=null; const pids = (a.photos||[]).map(ph=>ph.id); saveAssets(l=>{ const i=l.findIndex(x=>x.id===a.id); if(i>=0) l.splice(i,1); }); if(assetStore) pids.forEach(id=>assetStore.delete(id).catch(()=>{})); }},"হ্যাঁ"),
+          acts.append("পুরো সম্পদ মুছবেন? ", el("button",{class:"btn danger sm",type:"button",onclick:()=>{ asConfirm=null; const pids = (a.photos||[]).map(ph=>ph.id); saveAssets(l=>{ const i=l.findIndex(x=>x.id===a.id); if(i>=0) l.splice(i,1); }); if(assetStore) pids.forEach(id=>assetStore.delete(id).catch(()=>{}));
+              const tg = tgOfAsset(a.id); if(tg && tg.status==="active" && alertsRef) Promise.resolve(alertsRef.doc(tg.id).delete()).catch(()=>{}); }},"হ্যাঁ"),
             el("button",{class:"btn ghost sm",type:"button",onclick:()=>{ asConfirm=null; renderAssets(); }},"না"));
         } else if(asUnsell===a.id){
           acts.append(undoWord+" করবেন? ", el("button",{class:"btn danger sm",type:"button",onclick:()=>{ asUnsell=null; saveAssets(l=>{ const x=l.find(y=>y.id===a.id); if(x){ x.entries = (x.entries||[]).filter(e=>!e.sale && e.type!=="sell"); delete x.sale; } }); }},"হ্যাঁ"),
@@ -6122,12 +6468,14 @@ a.btn { text-decoration: none; }
           acts.append(el("button",{class:"btn sm",type:"button","aria-expanded":String(asSell===a.id),onclick:()=>{ asSell = asSell===a.id ? null : a.id; asOpen = null; renderAssets(); if(asSell) setTimeout(()=>{ const i = $("as-sale-amt-"+a.id); if(i) i.focus(); }, 30); }},
             inst ? "টাকা তুলেছি" : (SELL_BTN[a.kind] || "বিক্রি করুন")));
           if(ic && !ic.matured && alertsOn && alertsRef){
-            const has = alerts.some(x=>x.assetId===a.id && x.status==="active");
+            const has = alerts.some(x=>x.assetId===a.id && x.kind==="date" && x.status==="active");
             acts.append(has ? el("small",{class:"muted",text:"মেয়াদপূর্তির রিমাইন্ডার দেওয়া আছে"})
               : el("button",{class:"btn ghost sm",type:"button",onclick:async ()=>{ if(!guardWrite()) return; try{ await alertsRef.add({kind:"date", at:ic.end, note:"মেয়াদপূর্তি: "+a.name+", পাবেন "+bdtM(ic.maturityTotal), status:"active", createdAt:Date.now(), assetId:a.id}); }catch(e){ toast("রিমাইন্ডার রাখা যায়নি, আবার চেষ্টা করুন"); } }},"মেয়াদপূর্তিতে মনে করান"));
           }
           acts.append(el("button",{class:"btn ghost sm",type:"button","aria-expanded":String(open),onclick:()=>{ asOpen = open ? null : a.id; asSell = null; renderAssets(); }}, open ? "বন্ধ করুন" : (inst ? "হিসাব" : "হিসাব ও আপডেট")),
-            rowMenuBtn(a.name||"সম্পদ", [mi("image","ছবি যোগ করুন",()=>{ asPhotoAdd = asPhotoAdd===a.id ? null : a.id; asSell = null; renderAssets(); }), mi("pencil","এডিট করুন",()=>openAssetForm(a)), mi("trash","মুছুন",()=>{ asConfirm=a.id; renderAssets(); })]));
+            rowMenuBtn(a.name||"সম্পদ", [mi("image","ছবি যোগ করুন",()=>{ asPhotoAdd = asPhotoAdd===a.id ? null : a.id; asSell = null; renderAssets(); }), mi("pencil","এডিট করুন",()=>openAssetForm(a)),
+              ...(alertsOn && alertsRef && !viewOnly ? [mi("target", tgOfAsset(a.id) ? "লক্ষ্য বদলান" : "লক্ষ্য ও নোট রাখুন", ()=>{ openAssetForm(a); $("as-tg-box").open = true; setTimeout(()=>{ $("as-tg-box").scrollIntoView({behavior:smoothB(), block:"center"}); $("as-tg").focus({preventScroll:true}); }, 300); })] : []),
+              mi("trash","মুছুন",()=>{ asConfirm=a.id; renderAssets(); })]));
         }
       }
       let figs, extra = null;
@@ -6380,6 +6728,18 @@ a.btn { text-decoration: none; }
   }
   function deleteTx(id){
     const n = base(); n.tx = n.tx.filter(t=>t.id!==id); confirmId = null; save(n);
+    // a target still waiting on this buy goes with it (one that already rang stays in the alarm history)
+    const tg = tgOfTx(id); if(tg && tg.status==="active" && alertsRef) Promise.resolve(alertsRef.doc(tg.id).delete()).catch(()=>{});
+  }
+  // the small "লক্ষ্য …" label on a buy's row and on an asset's card
+  function tgChip(a){
+    if(!a) return null;
+    const done = a.status!=="active", g = a.tg || {};
+    const what = a.kind==="value" ? (g.mode==="pct" && isFinite(+g.v) ? tgSign(+g.v)+" লাভ" : moneyCur(a.price, okCur(a.cur)||"BDT"))
+      : (g.mode && isFinite(+g.v) ? tgShortOf(g.mode, +g.v, okCur(g.cur)||"USDT") : "₮"+nf(dp(a.price)).format(a.price));
+    const c = el("span",{class:"tg-chip"+(done ? " hit" : ""), title: a.note ? "নোট: "+a.note : ""});
+    c.append(svgIcon("target"), el("span",{text: done ? "লক্ষ্য পূরণ হয়েছে" : "লক্ষ্য "+what}));
+    return c;
   }
 
   // ---------- form ----------
@@ -6392,6 +6752,7 @@ a.btn { text-decoration: none; }
   function syncTypeFields(){
     const t = curType(); const xfer = t==="transfer";
     $("fw-price").hidden = xfer; $("fw-tcur").hidden = xfer; $("fw-to").hidden = !xfer; $("fw-fee").hidden = t==="income";
+    $("f-tg-box").hidden = t!=="buy";   // a target belongs to a buy: the day the money goes in
     $("l-venue").textContent = xfer ? "কোথা থেকে" : "প্ল্যাটফর্ম";
     $("l-fee").textContent = xfer ? "নেটওয়ার্ক ফি (কয়েনে)" : "ফি";
     $("l-price").textContent = t==="income" ? "পাওয়ার দিনের দাম (না জানলে ০)" : "প্রতি কয়েনের দাম";
@@ -6417,8 +6778,88 @@ a.btn { text-decoration: none; }
     $("tx-form").dataset.type = t;
     const S = {buy:"কেনা যোগ করুন", sell:"বিক্রি যোগ করুন", transfer:"ট্রান্সফার যোগ করুন", income:"আয় যোগ করুন"};
     $("f-submit").textContent = editingId ? "পরিবর্তন সংরক্ষণ করুন" : S[t];
+    tgCoinCalc();
   }
   ["f-qty","f-price","f-fee","f-coin"].forEach(id=>$(id).addEventListener("input",updateTotal));
+  // ---- লক্ষ্য on a coin buy: typed as a price per coin, as the buy's total value, or as a profit in %; kept as a price
+  //      alarm in dollars per coin (what the price watch understands), with the number as typed kept beside it ----
+  function tgNum(raw){ return parseNum(String(raw||"").trim().replace(/[−–]/g,"-")); }
+  function tgCoinPlan(){
+    if(curType()!=="buy") return null;
+    const raw = $("f-tg").value.trim(); if(raw==="") return null;
+    const mode = $("f-tg-mode").value, v = tgNum(raw), tc = okCur($("f-tcur").value) || "BDT";
+    const q = parseNum($("f-qty").value), p = parseNum($("f-price").value), fee = parseNum($("f-fee").value) || 0;
+    if(mode==="pct" ? !(isFinite(v) && v>-100 && v!==0) : !(v>0)) return {err: mode==="pct" ? "লাভ কত শতাংশ, একটা সংখ্যা লিখুন, যেমন ৫০ (দাম পড়লে জানাতে চাইলে -২০)।" : "লক্ষ্য শূন্যের বেশি একটা সংখ্যা হতে হবে।"};
+    if(!(q>0) || !(p>0)) return {err:"লক্ষ্য হিসাব করতে আগে পরিমাণ আর দাম লিখুন।", wait:true};
+    const cost = q*p + (fee>0 ? fee : 0);
+    const per = mode==="price" ? v : mode==="value" ? v/q : cost*(1+v/100)/q;
+    const usd = tgDollar(per, tc);
+    if(!(usd>0)) return {err: curLabel(tc)+"-এর রেট এখনও নেই, তাই লক্ষ্যটা ডলারে বোঝা যাচ্ছে না। মুদ্রা অংশে রেট দিন।"};
+    const up = mode==="pct" ? v>0 : mode==="value" ? v>=cost : v>=p;
+    return {mode, v, cur:tc, buy:p, qty:q, cost, per, usd, dir: up ? "above" : "below"};
+  }
+  function tgShortOf(mode, v, cur){ return mode==="pct" ? tgSign(v)+" লাভ" : mode==="value" ? "মোট "+moneyCur(v, cur) : moneyCur(v, cur); }
+  function tgCoinCalc(){
+    if(!$("f-tg-box")) return;
+    const mode = $("f-tg-mode").value, tc = okCur($("f-tcur").value) || "BDT";
+    $("l-tg").textContent = mode==="price" ? "লক্ষ্য দাম (প্রতি কয়েন)" : mode==="value" ? "লক্ষ্য মোট মূল্য" : "লক্ষ্য লাভ";
+    $("u-tg").textContent = mode==="pct" ? "%" : ((CUR[tc]||{}).s || "").trim();
+    $("f-tg").style.setProperty("--u", String($("u-tg").textContent.length));
+    $("f-tg").placeholder = mode==="pct" ? bn("50") : mode==="value" ? bn("1,50,000") : bn("75,000");
+    const P = tgCoinPlan(), calc = $("f-tg-calc"), sum = $("f-tg-sum");
+    calc.classList.remove("warn");
+    if(!P){ calc.textContent = ""; sum.textContent = ""; return; }
+    if(P.err){ calc.textContent = P.err; if(!P.wait) calc.classList.add("warn"); sum.textContent = ""; return; }
+    const coin = $("f-coin").value.trim().toUpperCase().replace(/[^A-Z0-9.\-]/g,"").slice(0,12) || "কয়েন";
+    const usdNote = P.cur!=="USD" && P.cur!=="USDT" ? " (₮"+nf(dp(P.usd)).format(P.usd)+")" : "";
+    const pc = (P.per*P.qty - P.cost)/P.cost*100;
+    let t = "এক "+coin+"-এর দাম "+moneyCur(P.per, P.cur)+usdNote+" "+(P.dir==="above" ? "বা বেশি" : "বা কম")+" হলে বাজবে";
+    if(P.mode!=="value") t += "; তখন এই কেনার মূল্য "+moneyCur(P.per*P.qty, P.cur);
+    if(P.mode!=="pct") t += "; "+(pc>=0 ? "লাভ " : "ক্ষতি ")+tgSign(pc);
+    t += "।";
+    const live = (typeof pxReady!=="undefined" && pxReady && pxLive && pxLive.sym===coin) ? pxLive.usd : 0;
+    if(live>0 && ((P.dir==="above" && live>=P.usd) || (P.dir==="below" && live<=P.usd))){ t += " এখনকার দাম ₮"+nf(dp(live)).format(live)+", তাই রাখলেই বেজে উঠবে।"; calc.classList.add("warn"); }
+    calc.textContent = t;
+    sum.textContent = tgShortOf(P.mode, P.v, P.cur);
+  }
+  // another way of giving the target turns the number already typed into the new way, so nothing has to be worked out by hand
+  $("f-tg-mode").addEventListener("focus", ()=>{ $("f-tg-mode").dataset.was = $("f-tg-mode").value; });
+  $("f-tg-mode").addEventListener("change", ()=>{
+    const sel = $("f-tg-mode"), now = sel.value, was = sel.dataset.was || "price"; sel.dataset.was = now;
+    sel.value = was; const P = tgCoinPlan(); sel.value = now;
+    if(P && !P.err){ const v = now==="price" ? P.per : now==="value" ? P.per*P.qty : (P.per*P.qty - P.cost)/P.cost*100;
+      if(isFinite(v) && (now==="pct" ? v>-100 : v>0)) $("f-tg").value = now==="pct" ? bn(nfmt("en-US",0,1).format(v)) : pxStr(v, P.cur); }
+    tgCoinCalc();
+  });
+  $("f-tg").addEventListener("input", tgCoinCalc);
+  // the target of a buy that is being edited comes back into the form (a sell, a transfer or a reward has none)
+  function tgCoinFill(a){
+    const g = a && a.tg;
+    $("f-tg-mode").value = g && ["price","value","pct"].includes(g.mode) ? g.mode : "price"; $("f-tg-mode").dataset.was = $("f-tg-mode").value;
+    $("f-tg").value = g && isFinite(+g.v) ? (g.mode==="pct" ? bn(String(+g.v)) : pxStr(+g.v, okCur(g.cur) || "BDT")) : "";
+    $("f-tg-note").value = a ? (a.note || "") : "";
+    $("f-tg-box").open = !!a;
+    tgCoinCalc();
+  }
+  // after the buy is saved: its target is added, changed or taken away to match the form
+  async function tgCoinCommit(txId, coin, P, note, cgId, name){
+    if(!alertsRef || !txId) return;
+    const old = tgOfTx(txId);
+    try{
+      if(!P){ if(old) await alertsRef.doc(old.id).delete(); return; }
+      const doc = {kind:P.dir, cgId, symbol:coin, name: String(name||coin).slice(0,60), price:P.usd, note, txId, tg:{mode:P.mode, v:P.v, cur:P.cur, buy:P.buy, qty:P.qty, cost:P.cost}};
+      if(old){
+        const og = old.tg || {};
+        if(old.kind===doc.kind && old.cgId===cgId && (old.note||"")===note && og.mode===P.mode && +og.v===P.v && og.cur===P.cur && +og.buy===P.buy && +og.qty===P.qty && +og.cost===P.cost) return;
+        tgFired.delete(old.id);
+        await alertsRef.doc(old.id).update({...doc, status:"active", triggeredAt:null, triggeredPrice:null});
+      } else await alertsRef.add({...doc, status:"active", createdAt:Date.now()});
+      const phoneOk = await tgAskPhone();
+      toast("লক্ষ্য রাখা হলো: "+coin+" "+moneyCur(P.per, P.cur)+(P.dir==="above" ? " ছুঁলে" : "-এ নামলে")+" অ্যালার্ম বাজবে আর নোট দেখাবে"+(nativeTg() ? (phoneOk ? ", অ্যাপ বন্ধ থাকলেও ফোনে জানাবে" : " · ফোনের নোটিফিকেশন বন্ধ, অ্যাপ খুললে দেখাবে") : ""));
+    }catch(e){ toast(e && e.code==="quota_exceeded" ? "অনেক অ্যালার্ম জমে গেছে, লক্ষ্য রাখা যায়নি। পুরনো অ্যালার্ম মুছে আবার চেষ্টা করুন" : "লক্ষ্য রাখা যায়নি, লেনদেনটা এডিট করে আবার চেষ্টা করুন"); }
+  }
+  // the phone asks once whether the app may show notifications (Android 13 and later), when a target is first saved
+  async function tgAskPhone(){ return nativeTg() ? await remindAskPerm() : true; }
   document.querySelectorAll('input[name="type"]').forEach(r=>r.addEventListener("change",syncTypeFields));
   // ---- live price in the coin form ----
   // A new buy, sell or reward gets today's live price per coin by itself (CoinGecko, or Binance while CoinGecko is busy),
@@ -6552,7 +6993,7 @@ a.btn { text-decoration: none; }
   $("qm-asset").addEventListener("change",()=>setQuickMode("asset"));
   resetQaForm(); setQuickMode("coin");
 
-  function clearForm(){ rcField("f"); ["f-qty","f-price","f-fee","f-note"].forEach(id=>$(id).value=""); tcurTouched = false; $("f-tcur").value = defaultTxCur(); pxReset(); }
+  function clearForm(){ rcField("f"); ["f-qty","f-price","f-fee","f-note"].forEach(id=>$(id).value=""); tcurTouched = false; $("f-tcur").value = defaultTxCur(); tgCoinFill(null); pxReset(); }
   function startEdit(t){
     editingId = t.id;
     setQuickMode("coin");
@@ -6562,6 +7003,7 @@ a.btn { text-decoration: none; }
     $("f-venue").value = t.venue || ""; $("f-to").value = t.toVenue || ""; $("f-note").value = t.note || "";
     $("f-tcur").value = txCur(t, current()); tcurTouched = true;
     rcLoadOld("f", t.photos);
+    tgCoinFill(t.type==="buy" ? tgOfTx(t.id) : null);
     pxMode = "manual"; pxForce = false;   // an edit keeps the price it was saved with
     $("form-h").textContent = "লেনদেন সম্পাদনা"; $("f-cancel").hidden = false; $("f-err").textContent = "";
     syncTypeFields();
@@ -6593,6 +7035,18 @@ a.btn { text-decoration: none; }
       if(vkey(venue)===vkey(toVenue)){ err.textContent="যেখান থেকে আর যেখানে পাঠালেন, দুটো আলাদা হতে হবে।"; $("f-to").focus(); return; }
       if(fee >= qty){ err.textContent="নেটওয়ার্ক ফি পাঠানো পরিমাণের চেয়ে কম হতে হবে।"; $("f-fee").focus(); return; }
     }
+    // the target and its note (a buy only): checked before anything is saved
+    const tgP = type==="buy" ? tgCoinPlan() : null, tgNote = type==="buy" ? $("f-tg-note").value.trim().slice(0,300) : "";
+    const tgOpen = (focusId)=>{ $("f-tg-box").open = true; $(focusId).focus(); };
+    if(tgP && tgP.err){ err.textContent = tgP.err; tgOpen("f-tg"); return; }
+    if(!tgP && tgNote){ err.textContent = "নোটটা দেখানো হবে লক্ষ্যে পৌঁছালে, তাই লক্ষ্যটাও লিখুন (অথবা নোট মুছে দিন)।"; tgOpen("f-tg"); return; }
+    let tgCg = null, tgName = coin;
+    if(tgP){
+      tgCg = (txPick && txPick.symbol===coin && txPick.id) || idFor(coin) || null;
+      tgName = (txPick && txPick.symbol===coin && txPick.name) || (byIdAll[tgCg] && byIdAll[tgCg].name) || coin;
+      if(!tgCg){ err.textContent = "এই কয়েনটা দামের তালিকায় মেলেনি, তাই লক্ষ্য রাখা যাচ্ছে না। কয়েনের ঘরে লিখে তালিকা থেকে বেছে নিন।"; $("f-coin").focus(); return; }
+      if(!alertsRef || !alertsOn){ err.textContent = "লক্ষ্য রাখা যাচ্ছে না: অ্যালার্ম চালু নেই। সাইন ইন করে নিজের খাতায় খুলুন, অথবা লক্ষ্যের ঘর খালি রাখুন।"; tgOpen("f-tg"); return; }
+    }
     const rc = await rcCollect("f", $("f-submit") || e.submitter);
     const n = base();
     if(type==="sell" || type==="transfer"){
@@ -6608,12 +7062,14 @@ a.btn { text-decoration: none; }
     if(!okCur(n.legacyCur)) n.legacyCur = legacyCur(n);
     if(type==="transfer") tx.toVenue = toVenue;
     if(rc && rc.list.length) tx.photos = rc.list; rcCommit(rc);
+    const txId = editingId || ("t"+Date.now().toString(36)+Math.random().toString(36).slice(2,6));
     if(editingId){
       const old = n.tx.find(x=>x.id===editingId);
       n.tx = n.tx.map(x=> x.id===editingId ? {...tx, id:editingId, ts: old ? old.ts : Date.now()} : x);
-    } else n.tx.push({...tx, id:"t"+Date.now().toString(36)+Math.random().toString(36).slice(2,6), ts:Date.now()});
+    } else n.tx.push({...tx, id:txId, ts:Date.now()});
     if(!n.currency) n.currency = $("f-cur").value;
     save(n);
+    if(tgP || tgOfTx(txId)) tgCoinCommit(txId, coin, tgP, tgNote, tgCg, tgName);
     if(editingId) endEdit(); else { clearForm(); updateTotal(); }
     if(isPhone()) setSheet(false);
   });
@@ -10280,7 +10736,8 @@ a.btn { text-decoration: none; }
     {isOpen:()=>!$("pdf-modal").hidden, close:()=>$("pdf-close").click(), box:()=>$("pdf-modal")},
     {isOpen:()=>!$("plan-modal").hidden, close:()=>closePlans(), box:()=>$("plan-modal")},
     {isOpen:()=>!$("lightbox").hidden, close:()=>$("lb-close").click(), box:()=>$("lightbox")},
-    {isOpen:()=>!!rowMenu, close:()=>closeRowMenu()}
+    {isOpen:()=>!!rowMenu, close:()=>closeRowMenu()},
+    {isOpen:()=>!$("tg-modal").hidden, close:()=>tgClose(), box:()=>$("tg-modal")}
   );
   // ---- keyboard: Tab stays inside the sheet or window that is open on top (box above), and closing it
   //      hands the focus back to the button that opened it ----
@@ -10321,7 +10778,7 @@ a.btn { text-decoration: none; }
   try{
     const mo = new MutationObserver(()=>{ ovSync(); ovFocus(); });
     mo.observe(document.body, {attributes:true, attributeFilter:["class"], childList:true});
-    ["more-sheet","auth-modal","bell-pop","pdf-modal","plan-modal","lightbox"].forEach(id=>{ const n = $(id); if(n) mo.observe(n, {attributes:true, attributeFilter:["hidden"]}); });
+    ["more-sheet","auth-modal","bell-pop","pdf-modal","plan-modal","lightbox","tg-modal"].forEach(id=>{ const n = $(id); if(n) mo.observe(n, {attributes:true, attributeFilter:["hidden"]}); });
   }catch(_){}
 
   hmReady = true; renderHomeExtras(); syncScrollHints(); syncNet();
@@ -10373,6 +10830,7 @@ a.btn { text-decoration: none; }
     (X.savings||[]).forEach(p=>{ if(!p || !(+p.target>0)) return; const have = savTotal(p); if(have >= +p.target) out.push({id:"sv-"+p.id+"-"+p.target, ic:"🎉", tone:"up", t:"সঞ্চয়ের লক্ষ্য পূরণ হয়েছে: "+(p.name||""), s:moneyCur(have, CASH_CUR)+" জমেছে", when:now-360000, go:bellGo("cash","savings")}); });
     // price alarms that rang in the last 7 days
     (typeof alerts!=="undefined" ? alerts : []).forEach(a=>{ if(!a || a.status==="active" || !a.triggeredAt) return; const at = +new Date(a.triggeredAt); if(!(now - at < 7*864e5)) return;
+      if(isTg(a)){ out.push({id:"tg-"+a.id+"-"+at, ic:"🎯", tone:"up", t:"লক্ষ্যে পৌঁছেছে: "+(a.kind==="value" ? (a.title||"সম্পদ") : String(a.symbol||"").toUpperCase()), s:(a.note ? a.note+" · " : "")+bnDateObj(new Date(at),{short:true})+", "+bnTime(new Date(at)), when:at, go:()=>tgShow(a, a.triggeredPrice, at)}); return; }
       out.push({id:"al-"+a.id, ic:"🔔", t: a.kind==="date" ? "রিমাইন্ডার: "+(a.note||a.title||"") : "দামের অ্যালার্ম বেজেছে"+(a.symbol ? ": "+String(a.symbol).toUpperCase() : ""), s: bnDateObj(new Date(at),{short:true})+", "+bnTime(new Date(at)), when:at, go:bellGo("alerts")}); });
     return out.sort((a,b)=>b.when-a.when);
   }
@@ -11794,7 +12252,7 @@ a.btn { text-decoration: none; }
           setStatus("ok", "লোকাল খাতা · ব্রাউজারে সংরক্ষিত");
         }
         alertsUnsub = alertsRef.onSnapshot((snap)=>{
-          alerts = snap.docs.map(d=>({id:d.id, ...d.data()})).filter(a=>a && (a.kind==="date" || (typeof a.price==="number" && typeof a.cgId==="string")));
+          alerts = snap.docs.map(d=>({id:d.id, ...d.data()})).filter(a=>a && (a.kind==="date" || (typeof a.price==="number" && (typeof a.cgId==="string" || (a.kind==="value" && typeof a.assetId==="string")))));
           alertsOn = true; $("alerts-off").hidden = true; $("al-submit").disabled = false;
           checkAlerts(); render();
         });
@@ -12622,6 +13080,7 @@ a.btn { text-decoration: none; }
         dropView();         // back to the signed-in person's own scope first, so the next line wipes their own keys
         syncForgetKeys();   // exchange API keys do not stay on a device after its owner signs out
         widgetClear();      // and this account's figures leave the home screen widget
+        tgNativeClear();    // and its coin alarms leave the phone's price watch
         writeSession(null);
         applyActiveUser(null);
         setAuthOpen(false);
@@ -12674,7 +13133,7 @@ a.btn { text-decoration: none; }
             writeUsers(readUsers().filter(u=>u.uid !== uid));
           }
           sync.bind(null);   // nothing of this account may be sent, or written back to this device, after this
-          widgetClear();
+          widgetClear(); tgNativeClear();
           Object.keys(localStorage).filter(k=>k.includes(uid)).forEach(k=>{ try{ localStorage.removeItem(k); }catch(_){} });
           if(phIds.size){
             try{
@@ -12800,7 +13259,7 @@ a.btn { text-decoration: none; }
     if(me.isOwner){
       alertsRef = db.collection("alerts");
       alertsRef.onSnapshot((snap)=>{
-        alerts = snap.docs.map(d=>({id:d.id, ...d.data()})).filter(a=>a && (a.kind==="date" || (typeof a.price==="number" && typeof a.cgId==="string")));
+        alerts = snap.docs.map(d=>({id:d.id, ...d.data()})).filter(a=>a && (a.kind==="date" || (typeof a.price==="number" && (typeof a.cgId==="string" || (a.kind==="value" && typeof a.assetId==="string")))));
         alertsOn = true; $("alerts-off").hidden = true;
         checkAlerts(); render();
       }, ()=>{ alertsOff("অ্যালার্মের তথ্য লোড করা যায়নি। পেজটা আবার খুলুন।"); });

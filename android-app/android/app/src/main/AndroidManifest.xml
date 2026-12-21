@@ -39,6 +39,16 @@
                 android:resource="@xml/tk_widget_info" />
         </receiver>
 
+        <!-- লক্ষ্য ও দামের অ্যালার্ম: অ্যাপ বন্ধ থাকলেও প্রায় ১৫ মিনিট পরপর কয়েনের দাম দেখে, লক্ষ্যে পৌঁছালে নোটসহ নোটিফিকেশন দেয় (TkGoalReceiver); ফোন চালু হলে বা অ্যাপ আপডেট হলে আবার শুরু হয় -->
+        <receiver
+            android:name=".TkGoalReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+            </intent-filter>
+        </receiver>
+
         <provider
             android:name="androidx.core.content.FileProvider"
             android:authorities="${applicationId}.fileprovider"
@@ -58,6 +68,8 @@
     <uses-permission android:name="android.permission.CAMERA" />
     <!-- the fingerprint lock (Android 9 and later): the phone's own fingerprint check; granted at install, no question asked -->
     <uses-permission android:name="android.permission.USE_BIOMETRIC" />
+    <!-- ফোন আবার চালু হলে লক্ষ্যের দাম দেখা নিজে থেকে শুরু করতে; ইনস্টলের সময়ই পাওয়া যায়, কিছু জিজ্ঞেস করে না -->
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
     <!-- তাগাদার নোটিফিকেশন সাধারণ সময়ের অ্যালার্মে আসে (কয়েক মিনিট এদিক-ওদিক হতে পারে); নির্দিষ্ট-সময়ের অ্যালার্মের অনুমতি লাগে না -->
     <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" tools:node="remove" />
 </manifest>

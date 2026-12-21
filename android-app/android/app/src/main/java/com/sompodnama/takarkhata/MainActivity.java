@@ -13,6 +13,8 @@ public class MainActivity extends BridgeActivity {
         registerPlugin(TkWidgetPlugin.class);
         // the fingerprint lock: the phone's own fingerprint check, asked by the page's PIN screen
         registerPlugin(TkBioPlugin.class);
+        // targets and coin price alarms: the page hands over what to watch, the phone checks prices while the app is closed
+        registerPlugin(TkGoalPlugin.class);
         // a widget tap is acted on once: an activity rebuilt from saved state does not open the form again
         if (savedInstanceState != null && getIntent() != null) getIntent().removeExtra(TkWidgetProvider.EXTRA_ADD);
         super.onCreate(savedInstanceState);
