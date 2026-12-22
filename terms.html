@@ -9,16 +9,30 @@
 <style>
   /* Kalpurush by Tanbin Islam Siyam, Avro Font Development Project, SIL Open Font License 1.0 */
   @font-face { font-family:"Kalpurush"; src:url("kalpurush.ttf") format("truetype"); font-display:swap; }
-  :root { --ink:#1f2a24; --muted:#5d6b63; --bg:#f7f4ec; --card:#fffdf8; --rule:#e3ddd0; --accent:#1f6f54; }
+  :root { color-scheme:light dark; --ink:#121b28; --muted:#636d7a; --bg:#f5f9fc; --card:#ffffff; --rule:#dae0e7; --accent:#00734e; --glow-1:rgba(0,145,95,.13); --glow-2:rgba(110,89,226,.10); }
+  @media (prefers-color-scheme:dark) { :root { --ink:#f0f4f9; --muted:#98a3af; --bg:#060a13; --card:#101622; --rule:#252e3d; --accent:#40d8a0; --glow-1:rgba(64,216,160,.13); --glow-2:rgba(140,120,255,.12); } }
+  html { -webkit-text-size-adjust:100%; }
+  @media (prefers-reduced-motion:no-preference) { html { scroll-behavior:smooth; } }
   * { box-sizing: border-box; }
   body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.7 "Kalpurush","Noto Sans Bengali","Hind Siliguri",system-ui,sans-serif; }
+  body::before { content:""; position:fixed; inset:0; z-index:-1; pointer-events:none; background-image:radial-gradient(900px 520px at 0% -10%, var(--glow-1), transparent 70%), radial-gradient(800px 520px at 100% 0%, var(--glow-2), transparent 70%); }
   main { max-width:760px; margin:0 auto; padding:32px 20px 64px; }
-  .card { background:var(--card); border:1px solid var(--rule); border-radius:16px; padding:24px; margin-bottom:20px; }
+  .card { background:var(--card); border:1px solid var(--rule); border-radius:22px; padding:28px; margin-bottom:20px; box-shadow:0 1px 2px rgba(18,27,40,.05), 0 10px 30px -14px rgba(18,27,40,.14); }
   h1 { font-size:1.7rem; margin:0 0 4px; } h2 { font-size:1.15rem; margin:24px 0 6px; color:var(--accent); }
   p, li { margin:6px 0; } .muted { color:var(--muted); font-size:.9rem; }
   a { color:var(--accent); }
   .en h2 { color:var(--ink); }
   .links { font-size:.93rem; }
+  h2 { scroll-margin-top:16px; }
+  a:focus-visible { outline:2px solid var(--accent); outline-offset:3px; border-radius:4px; }
+  @media (max-width:520px) { main { padding:12px 10px 40px; } .card { padding:20px 16px; border-radius:18px; } }
+  /* big screens, as in the app: above 1920 x 1080 the page grows with the window, up to 32K. The four steps are for a browser
+     that cannot divide one length by another; the last line, exact at every size, takes their place in the others. */
+  @media screen and (min-width:2304px) and (min-height:1296px) { html { zoom:1.2; } }
+  @media screen and (min-width:3456px) and (min-height:1944px) { html { zoom:1.8; } }
+  @media screen and (min-width:4800px) and (min-height:2700px) { html { zoom:2.5; } }
+  @media screen and (min-width:6912px) and (min-height:3888px) { html { zoom:3.6; } }
+  @media screen and (min-width:1921px) and (min-height:1081px) { html { zoom:max(1, min(100vw / 1920px, 100vh / 1080px)); } }
 </style>
 </head>
 <body>
