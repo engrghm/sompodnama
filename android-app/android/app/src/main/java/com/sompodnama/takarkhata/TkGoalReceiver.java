@@ -16,24 +16,31 @@ import java.io.ByteArrayOutputStream;
 import java.io.InputStream;
 import java.net.HttpURLConnection;
 import java.net.URL;
+import java.net.URLEncoder;
 import java.text.DecimalFormat;
 import java.text.DecimalFormatSymbols;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Iterator;
+import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Locale;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.TimeUnit;
 import org.json.JSONArray;
 import org.json.JSONObject;
 
 /**
- * Keeps an eye on coin prices while the app is closed, for the page's waiting price alarms and coin targets (লক্ষ্য).
+ * Keeps an eye on coin and stock prices while the app is closed, for the page's waiting price alarms and targets (লক্ষ্য).
  * The page hands over the list (TkGoalPlugin.sync); about every 15 minutes Android wakes this receiver, which asks
- * CoinGecko for the prices (Binance for any it did not answer), shows a phone notification with the note for each
- * alarm that was reached, and keeps those for the page, which marks them as rung the next time the app opens.
- * Nothing is sent anywhere: only coin ids go out, to the two public price services the page already uses.
+ * CoinGecko for the coins (Binance for any it did not answer) and Binance futures for the stocks (Yahoo Finance for the
+ * rest), shows a phone notification with the note for each alarm that was reached, and keeps those for the page, which
+ * marks them as rung the next time the app opens.
+ * Nothing is sent anywhere: only coin ids and stock symbols go out, to the public price services the page already uses.
  * The checks are inexact (no exact-alarm permission); Android may delay them while the phone sleeps or saves battery.
  */
 public class TkGoalReceiver extends BroadcastReceiver {
@@ -43,6 +50,9 @@ public class TkGoalReceiver extends BroadcastReceiver {
     static final String CHANNEL = "tk_goal";
     static final long EVERY = 15 * 60 * 1000L;
     static final int MAX_ITEMS = 60;
+    /** a symbol on Binance's futures market, and one on Yahoo Finance: anything else is never asked for */
+    static final String FUTURES = "[A-Z0-9]{1,20}(USDT|USDC)";
+    static final String YAHOO = "[A-Z0-9.\\-=^&]{1,20}";
     /** items and fired are read and written by the page's calls and by a check: one at a time */
     static final Object LOCK = new Object();
     private static final int REQ_CHECK = 21;
@@ -154,6 +164,7 @@ public class TkGoalReceiver extends BroadcastReceiver {
         int n = list.length();
         if (n == 0) return 0;
         long started = System.currentTimeMillis();
+        Stocks stocks = new Stocks(list);   // asked at the same time as the coins below
         LinkedHashSet<String> ids = new LinkedHashSet<>();
         for (int k = 0; k < n; k++) {
             JSONObject it = list.optJSONObject(k);
@@ -198,6 +209,7 @@ public class TkGoalReceiver extends BroadcastReceiver {
             }
             byBs.put(bs, v);
         }
+        stocks.await(Math.max(1500L, started + 12000L - System.currentTimeMillis()));
         long now = System.currentTimeMillis();
         List<JSONObject> hits = new ArrayList<>();
         HashSet<String> hitIds = new HashSet<>();
@@ -206,6 +218,7 @@ public class TkGoalReceiver extends BroadcastReceiver {
             if (it == null) continue;
             Double got = byCg.get(it.optString("cg", ""));
             if (got == null) got = byBs.get(it.optString("bs", ""));
+            if (got == null) got = stocks.price(it);
             double price = got != null ? got : 0;
             double px = it.optDouble("px", 0);
             if (!(price > 0) || !(px > 0)) continue;
@@ -265,12 +278,91 @@ public class TkGoalReceiver extends BroadcastReceiver {
         return hits.size();
     }
 
+    /**
+     * The dollar prices of the stocks (TradFi) on the list, asked four at a time: Binance's futures price first, then
+     * Yahoo's, if its answer is in the money the page expected. fk and yk turn one unit of that money into dollars.
+     */
+    private static final class Stocks {
+
+        private static final int MAX = 24;
+        private final ConcurrentHashMap<String, Double> got = new ConcurrentHashMap<>();
+        private final ExecutorService pool;
+
+        Stocks(JSONArray list) {
+            LinkedHashMap<String, JSONObject> ask = new LinkedHashMap<>();
+            for (int k = 0; k < list.length(); k++) {
+                JSONObject it = list.optJSONObject(k);
+                String key = it != null ? key(it) : "";
+                if (!key.isEmpty() && !ask.containsKey(key)) ask.put(key, it);
+            }
+            if (ask.isEmpty()) {
+                pool = null;
+                return;
+            }
+            List<String> keys = new ArrayList<>(ask.keySet());
+            pool = Executors.newFixedThreadPool(Math.min(4, keys.size()));
+            // a longer list is looked at in turns, so that each one has its look within a few checks
+            int from = keys.size() > MAX ? (int) (System.currentTimeMillis() / EVERY * MAX % keys.size()) : 0;
+            for (int k = 0; k < Math.min(MAX, keys.size()); k++) {
+                final String key = keys.get((from + k) % keys.size());
+                final JSONObject it = ask.get(key);
+                pool.execute(() -> {
+                    double v = 0;
+                    try {
+                        v = futures(it.optString("fb", "")) * it.optDouble("fk", 0);
+                    } catch (Throwable ignored) {
+                        // Yahoo below
+                    }
+                    try {
+                        if (!(v > 0)) v = yahoo(it.optString("yh", ""), it.optString("yc", "")) * it.optDouble("yk", 0);
+                    } catch (Throwable ignored) {
+                        // no answer now: the next check asks again
+                    }
+                    if (v > 0 && !Double.isInfinite(v)) got.put(key, v);
+                });
+            }
+            pool.shutdown();
+        }
+
+        private static String key(JSONObject it) {
+            String fb = it.optString("fb", ""), yh = it.optString("yh", "");
+            return fb.isEmpty() && yh.isEmpty() ? "" : fb + "|" + yh;
+        }
+
+        /** until each one has answered, but no longer than this: a late one waits for the next check */
+        void await(long ms) {
+            if (pool == null) return;
+            try {
+                if (!pool.awaitTermination(ms, TimeUnit.MILLISECONDS)) pool.shutdownNow();
+            } catch (InterruptedException e) {
+                pool.shutdownNow();
+            }
+        }
+
+        Double price(JSONObject it) {
+            return got.get(key(it));
+        }
+
+        private static double futures(String fb) throws Exception {
+            if (!fb.matches(FUTURES)) return 0;
+            return Double.parseDouble(new JSONObject(get("https://fapi.binance.com/fapi/v1/ticker/price?symbol=" + fb, 4000)).optString("price", "0"));
+        }
+
+        private static double yahoo(String yh, String yc) throws Exception {
+            if (!yh.matches(YAHOO)) return 0;
+            JSONObject meta = new JSONObject(get("https://query1.finance.yahoo.com/v8/finance/chart/" + URLEncoder.encode(yh, "UTF-8") + "?range=1d&interval=1d", 4000))
+                .getJSONObject("chart").getJSONArray("result").getJSONObject(0).getJSONObject("meta");
+            return yc.equals(meta.optString("currency", "")) ? meta.optDouble("regularMarketPrice", 0) : 0;
+        }
+    }
+
     private static String get(String url, int timeoutMs) throws Exception {
         HttpURLConnection c = (HttpURLConnection) new URL(url).openConnection();
         try {
             c.setConnectTimeout(timeoutMs);
             c.setReadTimeout(timeoutMs);
             c.setRequestProperty("Accept", "application/json");
+            if (url.startsWith("https://query1.finance.yahoo.com/")) c.setRequestProperty("User-Agent", "Mozilla/5.0");   // the same name the page gives it
             c.setUseCaches(false);
             int code = c.getResponseCode();
             if (code != 200) throw new Exception("http " + code);
@@ -317,9 +409,9 @@ public class TkGoalReceiver extends BroadcastReceiver {
         if (Build.VERSION.SDK_INT >= 33 && ctx.checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) return;
         NotificationManager nm = (NotificationManager) ctx.getSystemService(Context.NOTIFICATION_SERVICE);
         if (nm == null) return;
-        if (Build.VERSION.SDK_INT >= 26 && nm.getNotificationChannel(CHANNEL) == null) {
+        if (Build.VERSION.SDK_INT >= 26) {   // made once; after that the call only refreshes the name and these words
             NotificationChannel ch = new NotificationChannel(CHANNEL, "লক্ষ্য ও দামের অ্যালার্ম", NotificationManager.IMPORTANCE_HIGH);
-            ch.setDescription("কয়েনের দাম লক্ষ্যে পৌঁছালে, অ্যাপ বন্ধ থাকলেও");
+            ch.setDescription("কয়েন বা স্টকের দাম লক্ষ্যে পৌঁছালে, অ্যাপ বন্ধ থাকলেও");
             ch.enableVibration(true);
             nm.createNotificationChannel(ch);
         }
@@ -329,7 +421,7 @@ public class TkGoalReceiver extends BroadcastReceiver {
         String body;
         String note = "";
         if (hide) {
-            // the PIN lock is on: no coin, amount or note where anyone could read it
+            // the PIN lock is on: no coin, stock, amount or note where anyone could read it
             title = goal ? "একটা লক্ষ্যে পৌঁছেছে" : "একটা দামের অ্যালার্ম বেজেছে";
             body = "টাকার বই খুলে দেখুন";
         } else {

@@ -17,7 +17,7 @@ import org.json.JSONObject;
 
 /**
  * The page's side of the price watch that runs while the app is closed (TkGoalReceiver): it hands over the waiting
- * coin price alarms and coin targets (sync), takes back what was reached while it was away (fired, then ack), and
+ * price alarms and targets of coins and stocks (sync), takes back what was reached while it was away (fired, then ack), and
  * wipes it all when the person signs out (clear). checkNow looks at the prices at once, for trying it out.
  */
 @CapacitorPlugin(name = "TkGoal")
@@ -28,6 +28,12 @@ public class TkGoalPlugin extends Plugin {
         if (s == null) return "";
         s = s.trim();
         return s.length() > max ? s.substring(0, max) : s;
+    }
+
+    /** how many dollars one unit of a price's money is (0: not known) */
+    private static double rate(JSONObject o, String key) {
+        double v = o.optDouble(key, 0);
+        return v > 0 && !Double.isInfinite(v) ? v : 0;
     }
 
     @PluginMethod
@@ -47,18 +53,33 @@ public class TkGoalPlugin extends Plugin {
                     JSONObject o = in.optJSONObject(k);
                     if (o == null) continue;
                     String id = text(o, "id", 80), cg = text(o, "cg", 80), bs = text(o, "bs", 24), dir = text(o, "dir", 8);
-                    double px = o.optDouble("px", 0);
+                    String fb = text(o, "fb", 24), yh = text(o, "yh", 20), yc = text(o, "yc", 3);
+                    double px = o.optDouble("px", 0), fk = rate(o, "fk"), yk = rate(o, "yk");
                     if (id.isEmpty() || fired.has(id) || !seen.add(id)) continue;
-                    if (!cg.matches("[a-z0-9][a-z0-9.\\-]{0,79}") || !(px > 0) || Double.isInfinite(px)) continue;
+                    if (!(px > 0) || Double.isInfinite(px)) continue;
+                    if (!cg.matches("[a-z0-9][a-z0-9.\\-]{0,79}")) cg = "";
+                    // a stock has no coin id, but a symbol on Binance's futures market, on Yahoo Finance, or on both
+                    if (!fb.matches(TkGoalReceiver.FUTURES) || !(fk > 0)) fb = "";
+                    if (!yh.matches(TkGoalReceiver.YAHOO) || !yc.matches("[A-Za-z]{3}") || !(yk > 0)) yh = "";
+                    if (cg.isEmpty() && fb.isEmpty() && yh.isEmpty()) continue;
                     if (!"above".equals(dir) && !"below".equals(dir)) continue;
                     try {
                         JSONObject it = new JSONObject();
                         it.put("id", id);
                         it.put("cg", cg);
                         it.put("bs", bs.matches("[A-Z0-9]{1,20}USDT") ? bs : "");
+                        if (!fb.isEmpty()) {
+                            it.put("fb", fb);
+                            it.put("fk", fk);
+                        }
+                        if (!yh.isEmpty()) {
+                            it.put("yh", yh);
+                            it.put("yc", yc);
+                            it.put("yk", yk);
+                        }
                         it.put("dir", dir);
                         it.put("px", px);
-                        it.put("sym", text(o, "sym", 12));
+                        it.put("sym", text(o, "sym", 20));
                         it.put("lbl", text(o, "lbl", 80));
                         it.put("n", text(o, "n", 300));
                         it.put("goal", o.optBoolean("goal", false));
