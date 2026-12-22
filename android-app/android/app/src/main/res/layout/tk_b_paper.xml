@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- নোটের উইজেট: কাগজের চেহারা; tk_b_card-এর মতোই ভাগ -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@android:id/background" android:layout_width="match_parent" android:layout_height="match_parent" android:background="@drawable/tk_b_paper" android:clipToOutline="true" android:orientation="vertical" android:paddingStart="14dp" android:paddingTop="10dp" android:paddingEnd="14dp" android:paddingBottom="12dp">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="32dp" android:orientation="horizontal" android:gravity="center_vertical" android:id="@+id/tkb_head">
+        <ImageView android:id="@+id/tkb_ic" android:layout_width="26dp" android:layout_height="26dp" android:padding="6dp" android:background="@drawable/tk_b_paper_dot" android:src="@drawable/tk_i_pencil" android:tint="@color/tk_b_paper_on" android:scaleType="fitCenter" android:layout_marginEnd="8dp" android:importantForAccessibility="no" />
+        <TextView android:id="@+id/tkb_title" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:textSize="13sp" android:fontFamily="sans-serif-medium" android:textColor="@color/tk_b_paper_ink" android:maxLines="1" android:ellipsize="end" />
+        <TextView android:id="@+id/tkb_side" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="6dp" android:textSize="11sp" android:textColor="@color/tk_b_paper_muted" android:maxLines="1" android:ellipsize="end" />
+        <ImageView android:id="@+id/tkb_plus" android:layout_width="32dp" android:layout_height="32dp" android:padding="9dp" android:background="@drawable/tk_b_btn_paper" android:src="@drawable/tk_i_plus" android:tint="@color/tk_b_paper_ink" android:scaleType="fitCenter" android:layout_marginStart="6dp" android:visibility="gone" android:contentDescription="@string/tk_w_add_in_desc" />
+    </LinearLayout>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="0dp" android:orientation="vertical" android:id="@+id/tkb_body" android:layout_weight="1" />
+</LinearLayout>

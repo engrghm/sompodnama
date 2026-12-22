@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- আমি দিবো, সরু উইজেটে একটার নিচে আরেকটা -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="0dp" android:layout_weight="1" android:layout_height="match_parent" android:layout_margin="2dp" android:orientation="vertical" android:gravity="center_vertical" android:background="@drawable/tk_b_soft_red" android:paddingStart="12dp" android:paddingTop="2dp" android:paddingEnd="12dp" android:paddingBottom="2dp">
+    <TextView android:id="@+id/tkh_l" android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="12sp" android:textColor="@color/tk_b_red" android:maxLines="1" android:ellipsize="end" />
+    <TextView android:id="@+id/tkh_v" android:layout_width="match_parent" android:layout_height="25sp" android:autoSizeTextType="uniform" android:autoSizeMinTextSize="6sp" android:autoSizeMaxTextSize="17sp" android:autoSizeStepGranularity="1sp" android:textSize="17sp" android:textStyle="bold" android:textColor="@color/tk_b_ink" android:maxLines="1" android:gravity="center_vertical" />
+    <TextView android:id="@+id/tkh_s" android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="11sp" android:textColor="@color/tk_w_muted" android:maxLines="1" android:ellipsize="end" />
+</LinearLayout>

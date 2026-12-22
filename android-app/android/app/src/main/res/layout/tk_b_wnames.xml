@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- সপ্তাহের দিনের নাম -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+    <TextView android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:gravity="center_horizontal" android:textSize="10sp" android:textColor="@color/tk_w_muted" android:maxLines="1" android:text="শ" />
+    <TextView android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:gravity="center_horizontal" android:textSize="10sp" android:textColor="@color/tk_w_muted" android:maxLines="1" android:text="র" />
+    <TextView android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:gravity="center_horizontal" android:textSize="10sp" android:textColor="@color/tk_w_muted" android:maxLines="1" android:text="সো" />
+    <TextView android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:gravity="center_horizontal" android:textSize="10sp" android:textColor="@color/tk_w_muted" android:maxLines="1" android:text="ম" />
+    <TextView android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:gravity="center_horizontal" android:textSize="10sp" android:textColor="@color/tk_w_muted" android:maxLines="1" android:text="বু" />
+    <TextView android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:gravity="center_horizontal" android:textSize="10sp" android:textColor="@color/tk_w_muted" android:maxLines="1" android:text="বৃ" />
+    <TextView android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:gravity="center_horizontal" android:textSize="10sp" android:textColor="@color/tk_w_muted" android:maxLines="1" android:text="শু" />
+</LinearLayout>

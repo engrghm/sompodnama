@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- লাভ-ক্ষতির ছোট ঘর: শতাংশ আর টাকা -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:layout_marginTop="2dp">
+    <TextView android:id="@+id/tkg_p" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="12sp" android:textStyle="bold" android:textColor="@color/tk_b_red" android:background="@drawable/tk_b_pill_red" android:paddingStart="8dp" android:paddingEnd="8dp" android:paddingTop="1dp" android:paddingBottom="1dp" android:maxLines="1" />
+    <TextView android:id="@+id/tkg_t" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginStart="7dp" android:textSize="12sp" android:textColor="@color/tk_w_muted" android:maxLines="1" android:ellipsize="end" />
+</LinearLayout>

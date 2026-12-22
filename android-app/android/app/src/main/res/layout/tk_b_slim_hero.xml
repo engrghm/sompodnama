@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- মোট সম্পদ এক সারির মাপে -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@android:id/background" android:layout_width="match_parent" android:layout_height="match_parent" android:background="@drawable/tk_b_hero" android:clipToOutline="true" android:orientation="horizontal" android:gravity="center_vertical" android:paddingStart="12dp" android:paddingTop="4dp" android:paddingEnd="8dp" android:paddingBottom="4dp">
+    <ImageView android:id="@+id/tkb_ic" android:layout_width="34dp" android:layout_height="34dp" android:padding="8dp" android:background="@drawable/tk_b_glass" android:src="@drawable/tk_i_list" android:tint="@color/tk_b_hero_soft" android:scaleType="fitCenter" android:layout_marginEnd="10dp" android:importantForAccessibility="no" />
+    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:orientation="vertical" android:layout_weight="1">
+        <TextView android:id="@+id/tkb_title" android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="11sp" android:textColor="@color/tk_b_hero_soft" android:maxLines="1" android:ellipsize="end" />
+        <TextView android:id="@+id/tkb_n" android:layout_width="match_parent" android:layout_height="25sp" android:autoSizeTextType="uniform" android:autoSizeMinTextSize="6sp" android:autoSizeMaxTextSize="17sp" android:autoSizeStepGranularity="1sp" android:textSize="17sp" android:textStyle="bold" android:textColor="@color/tk_b_hero_c1" android:maxLines="1" android:gravity="center_vertical" />
+    </LinearLayout>
+    <ImageView android:id="@+id/tkb_ref" android:layout_width="38dp" android:layout_height="38dp" android:padding="10dp" android:background="@drawable/tk_b_tap_hero" android:src="@drawable/tk_i_refresh" android:tint="@color/tk_b_hero_soft" android:scaleType="fitCenter" android:layout_marginStart="6dp" android:visibility="gone" android:contentDescription="@string/tk_b_refresh" />
+</LinearLayout>

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- দ্রুত লেখার উইজেট: tkb_body-তে বোতামের সারি বসে -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@android:id/background" android:layout_width="match_parent" android:layout_height="match_parent" android:background="@drawable/tk_w_bg" android:clipToOutline="true" android:orientation="vertical" android:paddingStart="6dp" android:paddingTop="6dp" android:paddingEnd="6dp" android:paddingBottom="6dp">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:id="@+id/tkb_body" />
+</LinearLayout>

@@ -39,6 +39,189 @@
                 android:resource="@xml/tk_widget_info" />
         </receiver>
 
+        <!-- হোম স্ক্রিনের বাকি ১৬টা উইজেট (TkWidgets); নাম আর মাপ res/xml/tk_wi_*.xml-এ. ফোনে বসানো উইজেট এই নামে বাঁধা, তাই নামগুলো বদলানো যাবে না -->
+        <receiver
+            android:name=".TkWidgets$Quick"
+            android:exported="false"
+            android:label="@string/tk_wl_quick">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/tk_wi_quick" />
+        </receiver>
+        <receiver
+            android:name=".TkWidgets$Today"
+            android:exported="false"
+            android:label="@string/tk_wl_today">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/tk_wi_today" />
+        </receiver>
+        <receiver
+            android:name=".TkWidgets$Recent"
+            android:exported="false"
+            android:label="@string/tk_wl_recent">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/tk_wi_recent" />
+        </receiver>
+        <receiver
+            android:name=".TkWidgets$Budget"
+            android:exported="false"
+            android:label="@string/tk_wl_budget">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/tk_wi_budget" />
+        </receiver>
+        <receiver
+            android:name=".TkWidgets$Cats"
+            android:exported="false"
+            android:label="@string/tk_wl_cats">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/tk_wi_cats" />
+        </receiver>
+        <receiver
+            android:name=".TkWidgets$Months"
+            android:exported="false"
+            android:label="@string/tk_wl_months">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/tk_wi_months" />
+        </receiver>
+        <receiver
+            android:name=".TkWidgets$Calendar"
+            android:exported="false"
+            android:label="@string/tk_wl_calendar">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/tk_wi_calendar" />
+        </receiver>
+        <receiver
+            android:name=".TkWidgets$Worth"
+            android:exported="false"
+            android:label="@string/tk_wl_worth">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/tk_wi_worth" />
+        </receiver>
+        <receiver
+            android:name=".TkWidgets$Coins"
+            android:exported="false"
+            android:label="@string/tk_wl_coins">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/tk_wi_coins" />
+        </receiver>
+        <receiver
+            android:name=".TkWidgets$Stocks"
+            android:exported="false"
+            android:label="@string/tk_wl_stocks">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/tk_wi_stocks" />
+        </receiver>
+        <receiver
+            android:name=".TkWidgets$Debts"
+            android:exported="false"
+            android:label="@string/tk_wl_debts">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/tk_wi_debts" />
+        </receiver>
+        <receiver
+            android:name=".TkWidgets$Loans"
+            android:exported="false"
+            android:label="@string/tk_wl_loans">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/tk_wi_loans" />
+        </receiver>
+        <receiver
+            android:name=".TkWidgets$Savings"
+            android:exported="false"
+            android:label="@string/tk_wl_savings">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/tk_wi_savings" />
+        </receiver>
+        <receiver
+            android:name=".TkWidgets$Wallets"
+            android:exported="false"
+            android:label="@string/tk_wl_wallets">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/tk_wi_wallets" />
+        </receiver>
+        <receiver
+            android:name=".TkWidgets$Targets"
+            android:exported="false"
+            android:label="@string/tk_wl_targets">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/tk_wi_targets" />
+        </receiver>
+        <receiver
+            android:name=".TkWidgets$Notes"
+            android:exported="false"
+            android:label="@string/tk_wl_notes">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/tk_wi_notes" />
+        </receiver>
+
+        <!-- উইজেটের কয়েন আর স্টকের দাম: অ্যাপ বন্ধ থাকলে প্রায় আধা ঘণ্টা পরপর, আর উইজেটের রিফ্রেশ বোতামে (TkWidgetPrices) -->
+        <receiver
+            android:name=".TkWidgetPrices"
+            android:exported="false" />
+
         <!-- লক্ষ্য ও দামের অ্যালার্ম: অ্যাপ বন্ধ থাকলেও প্রায় ১৫ মিনিট পরপর কয়েনের দাম দেখে, লক্ষ্যে পৌঁছালে নোটসহ নোটিফিকেশন দেয় (TkGoalReceiver); ফোন চালু হলে বা অ্যাপ আপডেট হলে আবার শুরু হয় -->
         <receiver
             android:name=".TkGoalReceiver"

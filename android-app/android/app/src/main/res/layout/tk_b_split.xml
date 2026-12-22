@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- মোট সম্পদের ভাগ: কয়েন, স্টক, অন্যান্য -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/tkb_chart" android:layout_width="match_parent" android:layout_height="7dp" android:layout_marginTop="8dp">
+    <ImageView android:layout_width="match_parent" android:layout_height="match_parent" android:background="@drawable/tk_b_hero_track" android:importantForAccessibility="no" />
+    <ImageView android:id="@+id/tkz_3" android:layout_width="match_parent" android:layout_height="match_parent" android:src="@drawable/tk_b_hseg_3" android:scaleType="fitXY" android:importantForAccessibility="no" />
+    <ImageView android:id="@+id/tkz_2" android:layout_width="match_parent" android:layout_height="match_parent" android:src="@drawable/tk_b_hseg_2" android:scaleType="fitXY" android:importantForAccessibility="no" />
+    <ImageView android:id="@+id/tkz_1" android:layout_width="match_parent" android:layout_height="match_parent" android:src="@drawable/tk_b_hseg_1" android:scaleType="fitXY" android:importantForAccessibility="no" />
+</FrameLayout>

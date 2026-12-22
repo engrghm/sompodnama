@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- বাজেটের এক খাত: নাম, কত বাকি, ভরাট দণ্ড -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:minHeight="38dp" android:gravity="center_vertical">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical">
+        <TextView android:id="@+id/tkp_t" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:textSize="12sp" android:textColor="@color/tk_b_ink" android:maxLines="1" android:ellipsize="end" />
+        <TextView android:id="@+id/tkp_v" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="6dp" android:textSize="12sp" android:textStyle="bold" android:textColor="@color/tk_b_amber" android:maxLines="1" />
+    </LinearLayout>
+    <FrameLayout android:layout_width="match_parent" android:layout_height="8dp" android:layout_marginTop="3dp">
+        <ImageView android:layout_width="match_parent" android:layout_height="match_parent" android:background="@drawable/tk_b_track" android:importantForAccessibility="no" />
+        <ImageView android:id="@+id/tkp_b" android:layout_width="match_parent" android:layout_height="match_parent" android:src="@drawable/tk_b_bar_amber" android:scaleType="fitXY" android:importantForAccessibility="no" />
+    </FrameLayout>
+</LinearLayout>

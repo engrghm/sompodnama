@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- লোন শোধের দণ্ড, নিচে দুই পাশে লেখা -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:layout_marginTop="6dp">
+    <FrameLayout android:layout_width="match_parent" android:layout_height="8dp">
+        <ImageView android:layout_width="match_parent" android:layout_height="match_parent" android:background="@drawable/tk_b_track" android:importantForAccessibility="no" />
+        <ImageView android:id="@+id/tkp_b" android:layout_width="match_parent" android:layout_height="match_parent" android:src="@drawable/tk_b_bar_green" android:scaleType="fitXY" android:importantForAccessibility="no" />
+    </FrameLayout>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:layout_marginTop="3dp">
+        <TextView android:id="@+id/tkp_t" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:textSize="11sp" android:textColor="@color/tk_w_muted" android:maxLines="1" android:ellipsize="end" />
+        <TextView android:id="@+id/tkp_v" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="6dp" android:textSize="11sp" android:textColor="@color/tk_b_ink" android:textStyle="bold" android:maxLines="1" />
+    </LinearLayout>
+</LinearLayout>

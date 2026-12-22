@@ -1,0 +1,3 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- level 0..10000 = how far round, from the top -->
+<rotate xmlns:android="http://schemas.android.com/apk/res/android" android:fromDegrees="270" android:toDegrees="270"><shape android:shape="ring" android:innerRadiusRatio="2.6" android:thicknessRatio="8.8" android:useLevel="true"><solid android:color="@color/tk_b_amber" /></shape></rotate>

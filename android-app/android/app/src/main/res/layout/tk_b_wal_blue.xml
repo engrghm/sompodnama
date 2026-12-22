@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- এক ওয়ালেট: ধরন, নাম, ব্যালান্স -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="0dp" android:layout_weight="1" android:layout_height="match_parent" android:layout_margin="3dp" android:orientation="vertical" android:gravity="center_vertical" android:background="@drawable/tk_b_soft_blue" android:paddingStart="10dp" android:paddingTop="4dp" android:paddingEnd="10dp" android:paddingBottom="4dp">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical">
+        <ImageView android:id="@+id/tkw_i" android:layout_width="15dp" android:layout_height="15dp" android:padding="0dp" android:src="@drawable/tk_i_wallet" android:tint="@color/tk_b_blue" android:scaleType="fitCenter" android:importantForAccessibility="no" />
+        <TextView android:id="@+id/tkw_t" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:layout_marginStart="5dp" android:textSize="11sp" android:textColor="@color/tk_b_ink" android:maxLines="1" android:ellipsize="end" />
+    </LinearLayout>
+    <TextView android:id="@+id/tkw_v" android:layout_width="match_parent" android:layout_height="24sp" android:autoSizeTextType="uniform" android:autoSizeMinTextSize="9sp" android:autoSizeMaxTextSize="16sp" android:autoSizeStepGranularity="1sp" android:textSize="16sp" android:textStyle="bold" android:textColor="@color/tk_b_ink" android:maxLines="1" android:gravity="center_vertical" />
+</LinearLayout>

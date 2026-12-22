@@ -21,9 +21,10 @@ import java.util.Locale;
 import java.util.Map;
 
 /**
- * The home screen widget: this month's income, expense and what is left, with one-tap buttons that open the
+ * The first home screen widget: this month's income, expense and what is left, with one-tap buttons that open the
  * app's income or expense form. The page works the figures out (the same ones its home screen shows) and hands
  * them over through TkWidgetPlugin; the widget only draws what it was given, and keeps no figures of its own.
+ * The other widgets are in TkWidgets; the redraw just after midnight, kept here, is for all of them.
  */
 public class TkWidgetProvider extends AppWidgetProvider {
 
@@ -43,12 +44,16 @@ public class TkWidgetProvider extends AppWidgetProvider {
         }
     }
 
-    /** Draws every widget of the app again, e.g. after the page sent new figures. */
+    /** Draws every one of these widgets again, e.g. after the page sent new figures. */
     static void refresh(Context ctx) {
-        int[] all = ids(ctx);
         AppWidgetManager m = AppWidgetManager.getInstance(ctx);
-        for (int id : all) draw(ctx, m, id);
-        if (all.length > 0) nextDay(ctx);
+        for (int id : ids(ctx)) draw(ctx, m, id);
+        midnight(ctx);
+    }
+
+    /** The redraw after midnight waits only while a widget, this one or any of TkWidgets, is on the home screen. */
+    static void midnight(Context ctx) {
+        if (ids(ctx).length > 0 || TkWidgets.placed(ctx, false)) nextDay(ctx);
         else stopNextDay(ctx);
     }
 
@@ -66,12 +71,14 @@ public class TkWidgetProvider extends AppWidgetProvider {
     @Override
     public void onReceive(Context ctx, Intent intent) {
         super.onReceive(ctx, intent);
-        if (intent != null && ACTION_TICK.equals(intent.getAction())) refresh(ctx);
+        if (intent == null || !ACTION_TICK.equals(intent.getAction())) return;
+        refresh(ctx);
+        TkWidgets.paint(ctx, null);
     }
 
     @Override
     public void onDisabled(Context ctx) {
-        stopNextDay(ctx);
+        midnight(ctx);
     }
 
     // three looks, by the room the home screen gives (in dp): one row with the balance and + / − (SMALL);

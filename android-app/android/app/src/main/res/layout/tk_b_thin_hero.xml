@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- মোট সম্পদ খুব নিচু মাপে -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@android:id/background" android:layout_width="match_parent" android:layout_height="match_parent" android:background="@drawable/tk_b_hero" android:clipToOutline="true" android:orientation="horizontal" android:gravity="center_vertical" android:paddingStart="10dp" android:paddingTop="2dp" android:paddingEnd="6dp" android:paddingBottom="2dp">
+    <ImageView android:id="@+id/tkb_ic" android:layout_width="24dp" android:layout_height="24dp" android:padding="5dp" android:background="@drawable/tk_b_glass" android:src="@drawable/tk_i_list" android:tint="@color/tk_b_hero_soft" android:scaleType="fitCenter" android:layout_marginEnd="8dp" android:importantForAccessibility="no" />
+    <TextView android:id="@+id/tkb_title" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:textSize="12sp" android:textColor="@color/tk_b_hero_soft" android:maxLines="1" android:ellipsize="end" />
+    <TextView android:id="@+id/tkb_n" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="8dp" android:layout_marginEnd="6dp" android:textSize="15sp" android:textStyle="bold" android:textColor="@color/tk_b_hero_c1" android:maxLines="1" />
+    <ImageView android:id="@+id/tkb_ref" android:layout_width="34dp" android:layout_height="34dp" android:padding="9dp" android:background="@drawable/tk_b_tap_hero" android:src="@drawable/tk_i_refresh" android:tint="@color/tk_b_hero_soft" android:scaleType="fitCenter" android:visibility="gone" android:contentDescription="@string/tk_b_refresh" />
+</LinearLayout>

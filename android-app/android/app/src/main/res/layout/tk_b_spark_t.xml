@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- রেখাচিত্র, নিচে লেখা কত দিনের -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="0dp" android:orientation="vertical" android:layout_weight="1" android:layout_marginTop="6dp">
+    <ImageView android:id="@+id/tkb_spark" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:scaleType="fitXY" android:tint="@color/tk_b_hero_c1" android:importantForAccessibility="no" />
+    <TextView android:id="@+id/tkb_cap" android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="10sp" android:textColor="@color/tk_b_hero_soft" android:maxLines="1" android:ellipsize="end" />
+</LinearLayout>

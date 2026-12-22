@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- এক লেখা: খাতের ছবি, নাম, তারিখ, টাকা -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:minHeight="42dp">
+    <ImageView android:id="@+id/tkr_ic" android:layout_width="30dp" android:layout_height="30dp" android:padding="7dp" android:background="@drawable/tk_b_sdot_green" android:src="@drawable/tk_i_tag" android:tint="@color/tk_b_green" android:scaleType="fitCenter" android:importantForAccessibility="no" />
+    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:orientation="vertical" android:layout_weight="1" android:layout_marginStart="10dp">
+        <TextView android:id="@+id/tkr_t" android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="13sp" android:textColor="@color/tk_b_ink" android:maxLines="1" android:ellipsize="end" />
+        <TextView android:id="@+id/tkr_m" android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="11sp" android:textColor="@color/tk_w_muted" android:maxLines="1" android:ellipsize="end" />
+    </LinearLayout>
+    <TextView android:id="@+id/tkr_v" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="8dp" android:textSize="13sp" android:textColor="@color/tk_b_green" android:textStyle="bold" android:maxLines="1" />
+</LinearLayout>

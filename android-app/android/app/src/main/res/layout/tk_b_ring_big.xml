@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- সঞ্চয়ের এক খাত, পাশে সব কথা -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="0dp" android:layout_weight="1" android:layout_height="match_parent" android:orientation="horizontal" android:gravity="center_vertical" android:paddingEnd="6dp">
+    <FrameLayout android:layout_width="84dp" android:layout_height="84dp">
+        <ImageView android:layout_width="match_parent" android:layout_height="match_parent" android:background="@drawable/tk_b_ring_track" android:importantForAccessibility="no" />
+        <ImageView android:id="@+id/tkn_r" android:layout_width="match_parent" android:layout_height="match_parent" android:src="@drawable/tk_b_ring_green" android:scaleType="fitXY" android:importantForAccessibility="no" />
+        <TextView android:id="@+id/tkn_p" android:layout_width="match_parent" android:layout_height="match_parent" android:paddingStart="12dp" android:paddingEnd="12dp" android:gravity="center" android:autoSizeTextType="uniform" android:autoSizeMinTextSize="8sp" android:autoSizeMaxTextSize="17sp" android:autoSizeStepGranularity="1sp" android:textSize="17sp" android:textStyle="bold" android:textColor="@color/tk_b_ink" android:maxLines="1" />
+    </FrameLayout>
+    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:orientation="vertical" android:layout_weight="1" android:layout_marginStart="14dp">
+        <TextView android:id="@+id/tkn_t" android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="14sp" android:fontFamily="sans-serif-medium" android:textColor="@color/tk_b_ink" android:maxLines="1" android:ellipsize="end" />
+        <TextView android:id="@+id/tkn_m" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="1dp" android:textSize="12sp" android:textColor="@color/tk_w_muted" android:maxLines="1" android:ellipsize="end" />
+        <TextView android:id="@+id/tkn_x" android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="12sp" android:textColor="@color/tk_w_muted" android:maxLines="1" android:ellipsize="end" />
+    </LinearLayout>
+</LinearLayout>

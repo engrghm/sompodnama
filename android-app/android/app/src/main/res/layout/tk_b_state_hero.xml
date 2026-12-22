@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- মোট সম্পদ: দেখানোর কিছু না থাকলে -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="0dp" android:orientation="vertical" android:layout_weight="1" android:gravity="center">
+    <ImageView android:id="@+id/tke_i" android:layout_width="34dp" android:layout_height="34dp" android:padding="8dp" android:background="@drawable/tk_b_glass" android:src="@drawable/tk_i_lock" android:tint="@color/tk_b_hero_soft" android:scaleType="fitCenter" android:importantForAccessibility="no" />
+    <TextView android:id="@+id/tke_t" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:gravity="center_horizontal" android:textSize="12sp" android:textColor="@color/tk_b_hero_soft" android:maxLines="3" android:ellipsize="end" />
+</LinearLayout>

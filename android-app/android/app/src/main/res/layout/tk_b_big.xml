@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- বড় অঙ্ক আর তার নিচে এক লাইন -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
+    <TextView android:id="@+id/tkb_n" android:layout_width="match_parent" android:layout_height="37sp" android:autoSizeTextType="uniform" android:autoSizeMinTextSize="6sp" android:autoSizeMaxTextSize="25sp" android:autoSizeStepGranularity="1sp" android:textSize="25sp" android:textStyle="bold" android:textColor="@color/tk_b_ink" android:maxLines="1" android:gravity="center_vertical" />
+    <TextView android:id="@+id/tkb_s" android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="12sp" android:textColor="@color/tk_w_muted" android:maxLines="1" android:ellipsize="end" />
+</LinearLayout>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- এক টাস্ক -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:minHeight="28dp">
+    <ImageView android:id="@+id/tko_i" android:layout_width="16dp" android:layout_height="16dp" android:padding="0dp" android:src="@drawable/tk_i_ring" android:tint="@color/tk_b_paper_muted" android:scaleType="fitCenter" android:importantForAccessibility="no" />
+    <TextView android:id="@+id/tko_t" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:layout_marginStart="7dp" android:textSize="13sp" android:textColor="@color/tk_b_paper_ink" android:maxLines="1" android:ellipsize="end" />
+    <TextView android:id="@+id/tko_d" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="6dp" android:textSize="11sp" android:textColor="@color/tk_b_paper_muted" android:maxLines="1" />
+    <TextView android:id="@+id/tko_l" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="6dp" android:textSize="11sp" android:textStyle="bold" android:textColor="@color/tk_b_red" android:maxLines="1" android:visibility="gone" />
+</LinearLayout>

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- দ্রুত লেখার বোতাম: শুধু আইকন (খুব নিচু উইজেটে) -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/tkx_b" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:orientation="vertical" android:gravity="center">
+    <ImageView android:id="@+id/tkx_i" android:layout_width="34dp" android:layout_height="34dp" android:padding="8dp" android:background="@drawable/tk_b_tile_blue" android:src="@drawable/tk_i_plus" android:tint="@color/tk_b_blue" android:scaleType="fitCenter" android:importantForAccessibility="no" />
+</LinearLayout>

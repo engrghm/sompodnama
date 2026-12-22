@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- আয় আর ব্যয়ের রঙের চিহ্ন, পাশে অঙ্ক -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical">
+    <ImageView android:layout_width="9dp" android:layout_height="9dp" android:background="@drawable/tk_b_key_in" android:importantForAccessibility="no" />
+    <TextView android:id="@+id/tkk_i" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="5dp" android:textSize="11sp" android:textColor="@color/tk_b_ink" android:maxLines="1" />
+    <ImageView android:layout_width="9dp" android:layout_height="9dp" android:layout_marginStart="12dp" android:background="@drawable/tk_b_key_out" android:importantForAccessibility="no" />
+    <TextView android:id="@+id/tkk_o" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:layout_marginStart="5dp" android:textSize="11sp" android:textColor="@color/tk_b_ink" android:maxLines="1" android:ellipsize="end" />
+</LinearLayout>

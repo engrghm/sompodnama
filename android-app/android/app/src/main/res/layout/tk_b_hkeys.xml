@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ভাগের রঙের চিহ্ন, গাঢ় সবুজের উপরে -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:layout_marginTop="5dp">
+    <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:id="@+id/tkz_k1" android:layout_marginEnd="12dp">
+        <ImageView android:layout_width="8dp" android:layout_height="8dp" android:background="@drawable/tk_b_hkey_1" android:importantForAccessibility="no" />
+        <TextView android:id="@+id/tkz_t1" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="5dp" android:textSize="11sp" android:textColor="@color/tk_b_hero_soft" android:maxLines="1" />
+    </LinearLayout>
+    <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:id="@+id/tkz_k2" android:layout_marginEnd="12dp">
+        <ImageView android:layout_width="8dp" android:layout_height="8dp" android:background="@drawable/tk_b_hkey_2" android:importantForAccessibility="no" />
+        <TextView android:id="@+id/tkz_t2" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="5dp" android:textSize="11sp" android:textColor="@color/tk_b_hero_soft" android:maxLines="1" />
+    </LinearLayout>
+    <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:id="@+id/tkz_k3" android:layout_marginEnd="12dp">
+        <ImageView android:layout_width="8dp" android:layout_height="8dp" android:background="@drawable/tk_b_hkey_3" android:importantForAccessibility="no" />
+        <TextView android:id="@+id/tkz_t3" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="5dp" android:textSize="11sp" android:textColor="@color/tk_b_hero_soft" android:maxLines="1" />
+    </LinearLayout>
+</LinearLayout>

@@ -20,6 +20,7 @@ import java.net.URLEncoder;
 import java.text.DecimalFormat;
 import java.text.DecimalFormatSymbols;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Iterator;
@@ -39,7 +40,7 @@ import org.json.JSONObject;
  * The page hands over the list (TkGoalPlugin.sync); about every 15 minutes Android wakes this receiver, which asks
  * CoinGecko for the coins (Binance for any it did not answer) and Binance futures for the stocks (Yahoo Finance for the
  * rest), shows a phone notification with the note for each alarm that was reached, and keeps those for the page, which
- * marks them as rung the next time the app opens.
+ * marks them as rung the next time the app opens. The targets on the home screen (TkWidgets) follow the same prices.
  * Nothing is sent anywhere: only coin ids and stock symbols go out, to the public price services the page already uses.
  * The checks are inexact (no exact-alarm permission); Android may delay them while the phone sleeps or saves battery.
  */
@@ -213,6 +214,7 @@ public class TkGoalReceiver extends BroadcastReceiver {
         long now = System.currentTimeMillis();
         List<JSONObject> hits = new ArrayList<>();
         HashSet<String> hitIds = new HashSet<>();
+        HashMap<String, Double> saw = new HashMap<>();
         for (int k = 0; k < n; k++) {
             JSONObject it = list.optJSONObject(k);
             if (it == null) continue;
@@ -222,6 +224,7 @@ public class TkGoalReceiver extends BroadcastReceiver {
             double price = got != null ? got : 0;
             double px = it.optDouble("px", 0);
             if (!(price > 0) || !(px > 0)) continue;
+            saw.put(it.optString("id", ""), price);
             boolean below = "below".equals(it.optString("dir", "above"));
             if (below ? price > px : price < px) continue;
             String id = it.optString("id", "");
@@ -236,6 +239,11 @@ public class TkGoalReceiver extends BroadcastReceiver {
                 continue;
             }
             notifyHit(ctx, it, price, hide);
+        }
+        try {
+            if (TkBoard.saveGoals(ctx, saw)) TkWidgets.paint(ctx, new HashSet<>(Collections.singleton("goal")));
+        } catch (Throwable ignored) {
+            // the widget keeps what it showed
         }
         if (hits.isEmpty()) return 0;
         synchronized (LOCK) {
@@ -356,7 +364,8 @@ public class TkGoalReceiver extends BroadcastReceiver {
         }
     }
 
-    private static String get(String url, int timeoutMs) throws Exception {
+    /** one answer from a price service, as text (the widgets ask through this too) */
+    static String get(String url, int timeoutMs) throws Exception {
         HttpURLConnection c = (HttpURLConnection) new URL(url).openConnection();
         try {
             c.setConnectTimeout(timeoutMs);

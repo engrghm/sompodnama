@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ৬ মাসের জোড়া দণ্ড: বাঁয়ে আয়, ডানে ব্যয় -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/tkb_chart" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:orientation="horizontal" android:layout_marginTop="6dp" android:baselineAligned="false">
+    <LinearLayout android:layout_width="0dp" android:layout_height="match_parent" android:orientation="vertical" android:layout_weight="1" android:gravity="center_horizontal">
+        <LinearLayout android:layout_width="wrap_content" android:layout_height="0dp" android:layout_weight="1" android:orientation="horizontal" android:baselineAligned="false">
+            <FrameLayout android:layout_width="9dp" android:layout_height="match_parent">
+                <ImageView android:id="@+id/tkm_i0" android:layout_width="match_parent" android:layout_height="match_parent" android:src="@drawable/tk_b_col_in" android:scaleType="fitXY" android:importantForAccessibility="no" />
+            </FrameLayout>
+            <FrameLayout android:layout_width="9dp" android:layout_height="match_parent" android:layout_marginStart="2dp">
+                <ImageView android:id="@+id/tkm_o0" android:layout_width="match_parent" android:layout_height="match_parent" android:src="@drawable/tk_b_col_out" android:scaleType="fitXY" android:importantForAccessibility="no" />
+            </FrameLayout>
+        </LinearLayout>
+        <FrameLayout android:layout_width="match_parent" android:layout_height="1dp" android:background="@drawable/tk_b_rule" />
+        <TextView android:id="@+id/tkm_l0" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:gravity="center_horizontal" android:textSize="10sp" android:textColor="@color/tk_w_muted" android:maxLines="1" />
+    </LinearLayout>
+    <LinearLayout android:layout_width="0dp" android:layout_height="match_parent" android:orientation="vertical" android:layout_weight="1" android:gravity="center_horizontal">
+        <LinearLayout android:layout_width="wrap_content" android:layout_height="0dp" android:layout_weight="1" android:orientation="horizontal" android:baselineAligned="false">
+            <FrameLayout android:layout_width="9dp" android:layout_height="match_parent">
+                <ImageView android:id="@+id/tkm_i1" android:layout_width="match_parent" android:layout_height="match_parent" android:src="@drawable/tk_b_col_in" android:scaleType="fitXY" android:importantForAccessibility="no" />
+            </FrameLayout>
+            <FrameLayout android:layout_width="9dp" android:layout_height="match_parent" android:layout_marginStart="2dp">
+                <ImageView android:id="@+id/tkm_o1" android:layout_width="match_parent" android:layout_height="match_parent" android:src="@drawable/tk_b_col_out" android:scaleType="fitXY" android:importantForAccessibility="no" />
+            </FrameLayout>
+        </LinearLayout>
+        <FrameLayout android:layout_width="match_parent" android:layout_height="1dp" android:background="@drawable/tk_b_rule" />
+        <TextView android:id="@+id/tkm_l1" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:gravity="center_horizontal" android:textSize="10sp" android:textColor="@color/tk_w_muted" android:maxLines="1" />
+    </LinearLayout>
+    <LinearLayout android:layout_width="0dp" android:layout_height="match_parent" android:orientation="vertical" android:layout_weight="1" android:gravity="center_horizontal">
+        <LinearLayout android:layout_width="wrap_content" android:layout_height="0dp" android:layout_weight="1" android:orientation="horizontal" android:baselineAligned="false">
+            <FrameLayout android:layout_width="9dp" android:layout_height="match_parent">
+                <ImageView android:id="@+id/tkm_i2" android:layout_width="match_parent" android:layout_height="match_parent" android:src="@drawable/tk_b_col_in" android:scaleType="fitXY" android:importantForAccessibility="no" />
+            </FrameLayout>
+            <FrameLayout android:layout_width="9dp" android:layout_height="match_parent" android:layout_marginStart="2dp">
+                <ImageView android:id="@+id/tkm_o2" android:layout_width="match_parent" android:layout_height="match_parent" android:src="@drawable/tk_b_col_out" android:scaleType="fitXY" android:importantForAccessibility="no" />
+            </FrameLayout>
+        </LinearLayout>
+        <FrameLayout android:layout_width="match_parent" android:layout_height="1dp" android:background="@drawable/tk_b_rule" />
+        <TextView android:id="@+id/tkm_l2" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:gravity="center_horizontal" android:textSize="10sp" android:textColor="@color/tk_w_muted" android:maxLines="1" />
+    </LinearLayout>
+    <LinearLayout android:layout_width="0dp" android:layout_height="match_parent" android:orientation="vertical" android:layout_weight="1" android:gravity="center_horizontal">
+        <LinearLayout android:layout_width="wrap_content" android:layout_height="0dp" android:layout_weight="1" android:orientation="horizontal" android:baselineAligned="false">
+            <FrameLayout android:layout_width="9dp" android:layout_height="match_parent">
+                <ImageView android:id="@+id/tkm_i3" android:layout_width="match_parent" android:layout_height="match_parent" android:src="@drawable/tk_b_col_in" android:scaleType="fitXY" android:importantForAccessibility="no" />
+            </FrameLayout>
+            <FrameLayout android:layout_width="9dp" android:layout_height="match_parent" android:layout_marginStart="2dp">
+                <ImageView android:id="@+id/tkm_o3" android:layout_width="match_parent" android:layout_height="match_parent" android:src="@drawable/tk_b_col_out" android:scaleType="fitXY" android:importantForAccessibility="no" />
+            </FrameLayout>
+        </LinearLayout>
+        <FrameLayout android:layout_width="match_parent" android:layout_height="1dp" android:background="@drawable/tk_b_rule" />
+        <TextView android:id="@+id/tkm_l3" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:gravity="center_horizontal" android:textSize="10sp" android:textColor="@color/tk_w_muted" android:maxLines="1" />
+    </LinearLayout>
+    <LinearLayout android:layout_width="0dp" android:layout_height="match_parent" android:orientation="vertical" android:layout_weight="1" android:gravity="center_horizontal">
+        <LinearLayout android:layout_width="wrap_content" android:layout_height="0dp" android:layout_weight="1" android:orientation="horizontal" android:baselineAligned="false">
+            <FrameLayout android:layout_width="9dp" android:layout_height="match_parent">
+                <ImageView android:id="@+id/tkm_i4" android:layout_width="match_parent" android:layout_height="match_parent" android:src="@drawable/tk_b_col_in" android:scaleType="fitXY" android:importantForAccessibility="no" />
+            </FrameLayout>
+            <FrameLayout android:layout_width="9dp" android:layout_height="match_parent" android:layout_marginStart="2dp">
+                <ImageView android:id="@+id/tkm_o4" android:layout_width="match_parent" android:layout_height="match_parent" android:src="@drawable/tk_b_col_out" android:scaleType="fitXY" android:importantForAccessibility="no" />
+            </FrameLayout>
+        </LinearLayout>
+        <FrameLayout android:layout_width="match_parent" android:layout_height="1dp" android:background="@drawable/tk_b_rule" />
+        <TextView android:id="@+id/tkm_l4" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:gravity="center_horizontal" android:textSize="10sp" android:textColor="@color/tk_w_muted" android:maxLines="1" />
+    </LinearLayout>
+    <LinearLayout android:layout_width="0dp" android:layout_height="match_parent" android:orientation="vertical" android:layout_weight="1" android:gravity="center_horizontal">
+        <LinearLayout android:layout_width="wrap_content" android:layout_height="0dp" android:layout_weight="1" android:orientation="horizontal" android:baselineAligned="false">
+            <FrameLayout android:layout_width="9dp" android:layout_height="match_parent">
+                <ImageView android:id="@+id/tkm_i5" android:layout_width="match_parent" android:layout_height="match_parent" android:src="@drawable/tk_b_col_in" android:scaleType="fitXY" android:importantForAccessibility="no" />
+            </FrameLayout>
+            <FrameLayout android:layout_width="9dp" android:layout_height="match_parent" android:layout_marginStart="2dp">
+                <ImageView android:id="@+id/tkm_o5" android:layout_width="match_parent" android:layout_height="match_parent" android:src="@drawable/tk_b_col_out" android:scaleType="fitXY" android:importantForAccessibility="no" />
+            </FrameLayout>
+        </LinearLayout>
+        <FrameLayout android:layout_width="match_parent" android:layout_height="1dp" android:background="@drawable/tk_b_rule" />
+        <TextView android:id="@+id/tkm_l5" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:gravity="center_horizontal" android:textSize="10sp" android:textColor="@color/tk_b_ink" android:textStyle="bold" android:maxLines="1" />
+    </LinearLayout>
+</LinearLayout>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- এক কয়েন বা স্টক, সরু উইজেটে -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:minHeight="26dp">
+    <TextView android:id="@+id/tkm_s" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:textSize="12sp" android:textStyle="bold" android:textColor="@color/tk_b_ink" android:maxLines="1" android:ellipsize="end" />
+    <TextView android:id="@+id/tkm_c" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="6dp" android:textSize="12sp" android:textColor="@color/tk_b_green" android:textStyle="bold" android:maxLines="1" />
+</LinearLayout>

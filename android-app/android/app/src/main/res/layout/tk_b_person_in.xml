@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- একজনের হিসাব: নামের প্রথম অক্ষর, নাম, কবে, কত -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:minHeight="40dp">
+    <TextView android:id="@+id/tkq_a" android:layout_width="28dp" android:layout_height="28dp" android:gravity="center" android:textSize="12sp" android:textStyle="bold" android:textColor="@color/tk_b_green" android:background="@drawable/tk_b_sdot_green" android:maxLines="1" />
+    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:orientation="vertical" android:layout_weight="1" android:layout_marginStart="9dp">
+        <TextView android:id="@+id/tkq_t" android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="13sp" android:textColor="@color/tk_b_ink" android:maxLines="1" android:ellipsize="end" />
+        <TextView android:id="@+id/tkq_m" android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="11sp" android:textColor="@color/tk_w_muted" android:maxLines="1" android:ellipsize="end" />
+        <TextView android:id="@+id/tkq_l" android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="11sp" android:textColor="@color/tk_b_red" android:maxLines="1" android:ellipsize="end" android:visibility="gone" />
+    </LinearLayout>
+    <TextView android:id="@+id/tkq_v" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="8dp" android:textSize="13sp" android:textColor="@color/tk_b_green" android:textStyle="bold" android:maxLines="1" />
+</LinearLayout>

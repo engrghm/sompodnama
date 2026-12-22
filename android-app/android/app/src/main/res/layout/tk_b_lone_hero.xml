@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- সবচেয়ে ছোট মাপে: শুধু অঙ্ক, জায়গা বুঝে ছোট হয় -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@android:id/background" android:layout_width="match_parent" android:layout_height="match_parent" android:background="@drawable/tk_b_hero" android:clipToOutline="true" android:orientation="horizontal" android:gravity="center_vertical" android:paddingStart="10dp" android:paddingTop="2dp" android:paddingEnd="8dp" android:paddingBottom="2dp">
+    <TextView android:id="@+id/tkb_n" android:layout_width="match_parent" android:layout_height="match_parent" android:autoSizeTextType="uniform" android:autoSizeMinTextSize="6sp" android:autoSizeMaxTextSize="15sp" android:autoSizeStepGranularity="1sp" android:textSize="15sp" android:textStyle="bold" android:textColor="@color/tk_b_hero_c1" android:maxLines="1" android:gravity="center_vertical" />
+</LinearLayout>

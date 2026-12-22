@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- এক লেখা, সরু উইজেটে -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:minHeight="27dp">
+    <TextView android:id="@+id/tkr_t" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:textSize="12sp" android:textColor="@color/tk_b_ink" android:maxLines="1" android:ellipsize="end" />
+    <TextView android:id="@+id/tkr_v" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="6dp" android:textSize="12sp" android:textStyle="bold" android:textColor="@color/tk_b_red" android:maxLines="1" />
+</LinearLayout>
