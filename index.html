@@ -382,6 +382,7 @@ button, input, select { font: inherit; color: inherit; }
 .backup-row { display: flex; flex-wrap: wrap; gap: var(--space-xs); }
 .file-btn:has(+ input:focus-visible) { outline: 2px solid var(--color-focus); outline-offset: 2px; }
 .restore-confirm { display: grid; gap: var(--space-xs); padding: var(--space-sm); border-radius: var(--radius-inner); background: color-mix(in oklab, var(--color-accent-2) 10%, var(--color-paper)); font-size: var(--text-sm); }
+.restore-text { display: grid; gap: var(--space-xs); }
 .pl-add { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-xs); align-items: end; }
 .pl-items { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-xs); }
 .pl-items li { display: inline-flex; align-items: center; gap: var(--space-xs); min-height: 36px; padding: 0 var(--space-2xs) 0 var(--space-sm); border-radius: var(--radius-pill); background: var(--color-tint); font-size: var(--text-sm); }
@@ -3078,14 +3079,16 @@ body, .tbl-wrap { position: relative; }
           <h3><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg>ব্যাকআপ</h3>
         <div class="drive-bk" id="drive-bk">
           <h4>Google Drive-এ প্রতিদিনের ব্যাকআপ</h4>
-          <p class="help" id="drive-status">চালু করলে প্রতিদিন প্রথমবার অ্যাপ খোলার সময় পুরো খাতার একটা কপি আপনার গুগল ড্রাইভের "টাকার খাতা ব্যাকআপ" ফোল্ডারে জমা হবে।</p>
+          <p class="help" id="drive-status">চালু করলে প্রতিদিন প্রথমবার অ্যাপ খোলার সময় ছবি বাদে পুরো খাতার একটা কপি আপনার গুগল ড্রাইভের "টাকার খাতা ব্যাকআপ" ফোল্ডারে জমা হবে।</p>
           <div class="backup-row"><button class="btn sm" type="button" id="drive-toggle">চালু করুন</button><button class="btn ghost sm" type="button" id="drive-now" hidden>এখনই ব্যাকআপ নিন</button><a class="btn ghost sm" id="drive-open" target="_blank" rel="noopener" hidden>ফোল্ডার খুলুন</a></div>
         </div>
         <div class="backup">
           <h4>ব্যাকআপ ফাইল</h4>
-          <p class="help">পুরো খাতার একটা ব্যাকআপ ফাইল রাখুন। পরে সেটা থেকে সব লেনদেন, প্ল্যাটফর্ম আর লক্ষ্য ফেরত আনা যায়।</p>
+          <p class="help">পুরো খাতার একটা ব্যাকআপ ফাইল রাখুন। এতে থাকে কয়েন, স্টক, অন্যান্য সম্পদ, আয়-ব্যয় (সব মাস, সব খাতা), পাওনা-দেনা, লোন ও কিস্তি, বাজেট, সঞ্চয়, ওয়ালেট, নোট<span id="bk-al">, টাস্ক আর অ্যালার্ম</span><span id="bk-noal" hidden> আর টাস্ক</span>। নতুন ফোনে বা নতুন অ্যাকাউন্টে এই ফাইল থেকে সব ফেরত আনা যায়।</p>
+          <p class="help">ফাইলে থাকে না রসিদ আর সম্পদের ছবি, পিন আর এক্সচেঞ্জের গোপন চাবি। ফাইলটা পাসওয়ার্ড দিয়ে বন্ধ করা নয়, যার হাতে যাবে সে আপনার হিসাব পড়তে পারবে। তাই নিরাপদ জায়গায় রাখুন।</p>
           <div class="backup-row"><button class="btn ghost sm" type="button" id="backup-btn"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg>ব্যাকআপ ফাইল নামান</button><label class="btn ghost sm file-btn" for="restore-file"><svg class="ic" aria-hidden="true"><use href="#i-upload"/></svg>ব্যাকআপ থেকে ফেরত আনুন</label><input type="file" id="restore-file" accept=".json,application/json" class="visually-hidden"></div>
-          <div class="restore-confirm" id="restore-confirm" hidden><p id="restore-text"></p><div class="backup-row"><button class="btn sm" type="button" id="restore-yes">হ্যাঁ, বদলে দিন</button><button class="btn ghost sm" type="button" id="restore-no">না</button></div></div>
+          <p class="help" id="backup-note" role="status" hidden></p>
+          <div class="restore-confirm" id="restore-confirm" hidden><div class="restore-text" id="restore-text"></div><div class="backup-row"><button class="btn sm" type="button" id="restore-yes">হ্যাঁ, বদলে দিন</button><button class="btn ghost sm" type="button" id="restore-no">না</button></div></div>
           <p class="err" id="restore-err" role="alert"></p>
           <div id="local-reset-wrap" hidden style="margin-top:8px;padding-top:8px;border-top:1px solid var(--color-row)">
             <div class="backup-row"><button class="btn danger sm" type="button" id="local-reset-btn">লোকাল ডেটা মুছে নমুনা খাতায় ফিরুন</button></div>
@@ -3341,7 +3344,7 @@ body, .tbl-wrap { position: relative; }
     <p class="more-sec">কাজের জিনিস</p>
     <button type="button" class="more-it" data-go="pdf"><svg class="ic" aria-hidden="true"><use href="#i-file"/></svg><span><b>PDF রিপোর্ট</b><small>যেকোনো হিসাবের ছাপার মতো রিপোর্ট</small></span></button>
     <button type="button" class="more-it" data-go="ai"><svg class="ic" aria-hidden="true"><use href="#i-spark"/></svg><span><b>এআই সহকারী</b><small>নিজের হিসাব নিয়ে প্রশ্ন করুন</small></span></button>
-    <button type="button" class="more-it" data-go="backup"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg><span><b>ব্যাকআপ</b><small>ফাইল নামান বা গুগল ড্রাইভে রাখুন</small></span></button>
+    <button type="button" class="more-it" data-go="backup"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg><span><b>ব্যাকআপ</b><small>পুরো খাতার ফাইল নামান বা ফেরত আনুন</small></span></button>
     <p class="more-sec">সেটিংস ও অ্যাকাউন্ট</p>
     <button type="button" class="more-it" data-go="settings"><svg class="ic" aria-hidden="true"><use href="#i-gear"/></svg><span><b>সেটিংস ও অ্যালার্ম</b><small>মুদ্রা, থিম, পিন লক, দামের অ্যালার্ম</small></span></button>
     <button type="button" class="more-it" data-go="plans" id="more-plans"><svg class="ic" aria-hidden="true"><use href="#i-gift"/></svg><span><b>প্যাকেজ ও পেমেন্ট</b><small>আপনার প্যাকেজ আর মেয়াদ</small></span></button>
@@ -4564,13 +4567,14 @@ body, .tbl-wrap { position: relative; }
   const viewLacks = (k)=> document.body.classList.contains("vw-no-" + k);   // a shared ledger is open and this part of it was not shown to the viewer
   var viewGate = null;           // while a shared ledger is open: may this page be shown to the viewer?
   var shareHooks = null;         // filled by the website/app mode: refresh() loads who may view this ledger and whose ledgers this person may view
+  var restoring = null;          // while a backup file is being put back: nothing else is written into a half-replaced book
   function planLocked(){ return plan.kind==="expired" || plan.kind==="needGoogle"; }
   function canWrite(){ return !viewOnly && !planLocked(); }
   // blocks writes while locked; opens the plans window only when the person just tapped something, never for background saves
   function guardWrite(){
-    if(canWrite()) return true;
+    if(canWrite() && !restoring) return true;
     const ua = navigator.userActivation;
-    if(!ua || ua.isActive){ if(viewOnly) toast(VIEW_MSG); else openPlans(); }
+    if(!ua || ua.isActive){ if(viewOnly) toast(VIEW_MSG); else if(planLocked()) openPlans(); else toast("ফাইল থেকে ফেরত আনা চলছে, শেষ হলে লিখুন"); }
     return false;
   }
   if(/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__tkPlan = (p)=>setPlan(p.ent ? planFromEnt(p.ent) : p);
@@ -7772,15 +7776,105 @@ body, .tbl-wrap { position: relative; }
   syncTypeFields();
 
   // ---------- backup ----------
+  // The file keeps its first shape {app, v, exportedAt, ledger}. Two optional parts sit beside the ledger:
+  //   cash   = {v:1, docs:{<record id>: <record>}}   every আয়-ব্যয় record: cash-<book>-<YYYY-MM>, debts-<book> (with its loans), cashx-v1
+  //   alerts = [...]                                  the alarms, with the targets set at a buy and their notes
+  // A part that was read whole is always there, an empty one as well, so that a file brings the book back as it was. One that could
+  // not be read whole is left out (never written half) and named to the person; on restore a file without a part, like every
+  // file from before these parts were kept, leaves that data as it is. Photos are not in the file, only their ids.
+  const CASH_ID_RE = /^(?:cashx-v1|debts-[A-Za-z0-9_]{1,40}|cash-[A-Za-z0-9_]{1,40}-\d{4}-(?:0[1-9]|1[0-2]))$/, DAY_RE = /^\d{4}-\d{2}-\d{2}$/;
+  const COIN_PARTS_BN = ["কয়েন", "স্টক", "অন্যান্য সম্পদ"], CASH_PARTS_BN = ["আয়-ব্যয়", "পাওনা-দেনা", "লোন ও কিস্তি", "বাজেট", "সঞ্চয়", "ওয়ালেট", "নোট ও টাস্ক"], AL_BN = "অ্যালার্ম";
+  const bnList = (a)=> a.length < 2 ? a.join("") : a.slice(0,-1).join(", ")+" আর "+a[a.length-1];
+  const isObj = (o)=> !!o && typeof o==="object" && !Array.isArray(o);
+  const clone = (v)=> JSON.parse(JSON.stringify(v));
+  const pause = (ms)=> new Promise(r=>setTimeout(r, ms));
+  // a promise that gives up after `ms`: without a connection a cloud read or write may never answer
+  const within = (p, ms)=> new Promise((res, rej)=>{ const t = setTimeout(()=>rej({code:"timeout"}), ms); Promise.resolve(p).then(v=>{ clearTimeout(t); res(v); }, e=>{ clearTimeout(t); rej(e); }); });
+  // every আয়-ব্যয় record of this account as {id: record}; throws when the list cannot be read whole
+  async function cashListAll(col){
+    if(!col) throw {code:"no_store"};
+    let rows;
+    if(typeof col.listAll==="function") rows = Object.entries(await col.listAll());   // website and phone app
+    else {                                                                             // claude.ai: the page's own database, read as one collection
+      if(typeof col.get!=="function") throw {code:"no_list"};
+      const read = ()=> within((typeof col.limit==="function" ? col.limit(1000) : col).get(), 25000);
+      let snap = await read();
+      if(snap && snap.metadata && snap.metadata.fromCache){ await pause(1200); snap = await read(); }   // a write of our own may still be on its way
+      if(!snap || !Array.isArray(snap.docs) || (snap.metadata && snap.metadata.fromCache) || snap.docs.length >= 1000) throw {code:"partial"};
+      rows = snap.docs.filter(d=>d && d.exists!==false).map(d=>[d.id, d.data()]);
+    }
+    const docs = {};
+    rows.sort((a,b)=> a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0).forEach(([id, data])=>{ if(CASH_ID_RE.test(String(id)) && isObj(data)) docs[id] = clone(data); });
+    return docs;
+  }
+  // the account's alarms, whole: a cloud account asks the cloud; on claude.ai the page already holds the list
+  async function alarmListAll(){
+    if(typeof alertsRef.listAll==="function") return await alertsRef.listAll();
+    if(!alertsOn) throw {code:"partial"};
+    return alerts;
+  }
+  // the ledger: a cloud account asks the cloud too, so an old copy on this device never passes for the newest. `old` says it could not be asked
+  async function ledgerNow(){
+    if(docRef && typeof docRef.now==="function"){
+      try{ const d = await docRef.now(); return {L: d ? {...emptyLedger(), ...clone(d)} : base()}; }
+      catch(e){ if(!ledger) throw {code:"not_ready"}; return {L: base(), old:true}; }
+    }
+    if(loading || (!ledger && !canSave)) throw {code:"not_ready"};   // nothing has come from the store yet: an empty file would wipe the coins on restore
+    return {L: base()};
+  }
+  // an alarm as it goes into the file: without its id, and without what only this open page knows about it
+  const alarmRow = (a)=>{ const c = clone(a); delete c.id; delete c.firedPrice; return c; };
+  // what goes into a backup: `out` is the file's content, `missed` names (in Bangla) the parts that could not be read
+  async function backupBody(){
+    const col = cashCol, missed = [];
+    await within(cashQ, 20000).catch(()=>{});   // an entry written a moment ago is in the file
+    const [led, docs, al] = await Promise.all([ledgerNow(), cashListAll(col).catch(()=>null), alertsRef ? alarmListAll().catch(()=>null) : undefined]);
+    if(col!==cashCol) throw {code:"gone"};      // another account was opened meanwhile
+    const out = {app:"coin-khata", v:1, exportedAt:new Date().toISOString(), ledger: led.L};
+    if(docs){ if(docs[CASHX_ID]) delete docs[CASHX_ID].restoredAt; out.cash = {v:1, docs}; } else missed.push(...CASH_PARTS_BN);
+    if(al) out.alerts = al.map(alarmRow); else if(al===null) missed.push(AL_BN);
+    return {out, missed, old: !!led.old};
+  }
+  // the same thing in words, for the line under the buttons and for the question before a restore ("" when there is nothing in it)
+  function backupWords(L, docs, al){
+    const w = [], len = (o, k)=> o && Array.isArray(o[k]) ? o[k].filter(x=>x && !x.del).length : 0, add = (v, after, before)=>{ if(v > 0) w.push((before || "")+bn(v)+after); };
+    add(len(L, "tx"), "টি লেনদেন", "কয়েনের "); add(len(L && L.tf, "tx"), "টি লেনদেন", "স্টকের "); add(len(L, "assets"), "টি অন্যান্য সম্পদ");
+    if(docs){
+      let ent = 0, people = 0, loans = 0; const months = new Set(), X = docs[CASHX_ID] || {};
+      Object.keys(docs).forEach(id=>{ const d = docs[id];
+        if(id.startsWith("cash-")){ const c = validCashEntries(d).length; if(c){ ent += c; months.add(id.slice(-7)); } }
+        else if(id.startsWith("debts-")){ people += len(d, "people"); loans += Array.isArray(d.loans) ? d.loans.filter(loanOk).length : 0; } });
+      add(ent, "টি লেখা"+(months.size > 1 ? " ("+bn(months.size)+" মাসের)" : ""), "আয়-ব্যয়ের "); add(people, " জন", "পাওনা-দেনায় "); add(loans, "টি লোন");
+      add(len(X, "budgets"), "টি বাজেট"); add(len(X, "savings"), "টি সঞ্চয়ের খাত"); add(len(X, "wallets"), "টি ওয়ালেট"); add(len(X, "transfers"), "টি ওয়ালেট ট্রান্সফার");
+      add(len(X, "repeats"), "টি রিপিট হিসাব"); add(len(X, "quick"), "টি কুইক এন্ট্রি"); add(len(X, "notes"), "টি নোট"); add(len(X, "tasks"), "টি টাস্ক");
+      add(len(X.cats, "in") + len(X.cats, "out"), "টি নিজের বানানো খাত"); if(len(X, "books") > 1) add(len(X, "books"), "টি খাতা");
+    }
+    add(al ? al.length : 0, "টি "+AL_BN);
+    return bnList(w);
+  }
+  function backupNote(text, warn){ const p = $("backup-note"); p.textContent = text || ""; p.hidden = !text; p.classList.toggle("warn", !!text && !!warn); }
   $("backup-btn").addEventListener("click", async ()=>{
-    if(!downloads){ toast("এই অ্যাপে ফাইল নামানো চালু নেই, ব্রাউজারে খুলে চেষ্টা করুন"); return; }
-    const data = JSON.stringify({app:"coin-khata", v:1, exportedAt:new Date().toISOString(), ledger: base()}, null, 2);
-    try{ await downloads.save({filename:"takar-boi-backup-"+today()+".json", data}); }
-    catch(e){ if(e && e.code==="host_unavailable") toast("এই অ্যাপ থেকে ফাইল সেভ হয় না, ব্রাউজারে খুলুন"); else if(e && e.code!=="cancelled" && e.code!=="declined") toast("ফাইল নামানো যায়নি"); }
+    const btn = $("backup-btn"), phone = !!nativeCap(); if(btn.disabled || viewBlock()) return;   // someone else's book is not copied from here
+    if(!phone && !downloads){ toast("এই অ্যাপে ফাইল নামানো চালু নেই, ব্রাউজারে খুলে চেষ্টা করুন"); return; }
+    if(restoring){ toast("ফেরত আনা শেষ হলে ব্যাকআপ নামান"); return; }
+    btn.disabled = true; if(!pendingRestore) $("restore-err").textContent = ""; backupNote("পুরো খাতা পড়া হচ্ছে…");
+    try{
+      const {out, missed, old} = await backupBody(), name = "takar-boi-backup-"+today()+".json", data = JSON.stringify(out, null, 2);
+      if(phone) await nativeSave(name, data, "application/json"); else await downloads.save({filename:name, data});   // (a download link does nothing inside the phone app)
+      const has = backupWords(out.ledger, out.cash && out.cash.docs, out.alerts);
+      backupNote((has ? "এই ফাইলে আছে: "+has+"।" : "খাতা এখন খালি, তাই ফাইলটাও খালি।")
+        +(missed.length ? " "+bnList(missed)+" এখন পড়া যায়নি, তাই এই ফাইলে নেই। ইন্টারনেট সংযোগ দেখে আবার নামান।"
+          : old ? " "+bnList(COIN_PARTS_BN)+" ক্লাউড থেকে পড়া যায়নি, এই যন্ত্রে যেমন আছে তেমন রাখা হয়েছে।" : "")
+        +(phone ? " শেয়ারের জানালায় যেখানে রাখলেন (যেমন ড্রাইভ, ফাইল বা হোয়াটসঅ্যাপ), ফাইলটা সেখানেই থাকবে।" : ""), missed.length || old);
+    }
+    catch(e){ const c = e && e.code;
+      backupNote(c==="not_ready" ? "খাতা এখনও এসে পৌঁছায়নি, তাই ব্যাকআপ বানানো যায়নি। ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন।" : "", true);
+      if(c==="host_unavailable") toast("এই অ্যাপ থেকে ফাইল সেভ হয় না, ব্রাউজারে খুলুন"); else if(!["cancelled","declined","not_ready","gone"].includes(c)) toast("ফাইল নামানো যায়নি"); }
+    finally{ btn.disabled = false; }
   });
   // ---- daily copy of the ledger in the owner's Google Drive (through their Drive connector) ----
   const GD = "Google Drive", GD_FOLDER = "টাকার খাতা ব্যাকআপ";
-  let driveBusy = false, driveTried = "", driveErr = "";
+  let driveBusy = false, driveTried = "", driveErr = "", driveNote = "";   // driveNote: today's copy went, but not the whole of it
   const driveCfg = ()=> (canSave && ledger && ledger.drive) || {on:false, folderId:"", last:"", at:0};
   function payloadOf(r){ if(r && r.payload && typeof r.payload==="object") return r.payload;
     const t = r && Array.isArray(r.content) && r.content.find(c=>c && c.type==="text"); if(t){ try{ return JSON.parse(t.text); }catch(e){} } return r || {}; }
@@ -7799,16 +7893,28 @@ body, .tbl-wrap { position: relative; }
   }
   async function runDrive(manual){
     if(driveBusy || !canSave || !ledger) return; if(!mcp){ driveErr = "এখানে Google Drive চলে না। claude.ai-তে নিজের অ্যাকাউন্টে অ্যাপটা খুলুন।"; renderDrive(); return; }
-    driveBusy = true; driveErr = ""; renderDrive();
+    if(restoring){ if(manual) toast("ফেরত আনা শেষ হলে ব্যাকআপ নিন"); else driveTried = ""; return; }   // no copy of a half-replaced book; the daily one is tried again later
+    driveBusy = true; driveErr = driveNote = ""; renderDrive();
     const day = today(); const cfg = driveCfg();
-    const body = {title:"টাকার খাতা ব্যাকআপ "+day+".json", textContent: JSON.stringify({app:"coin-khata", v:1, exportedAt:new Date().toISOString(), ledger: base()}, null, 1), contentMimeType:"application/json", disableConversionToGoogleType:true};
     try{
-      let folderId = await driveFolder(cfg); let made;
-      try{ made = payloadOf(await mcp.callTool(GD, "create_file", {...body, parentId:folderId})); }
-      catch(e){ if(!cfg.folderId || !(e && e.code==="tool_error")) throw e; folderId = await driveFolder({}); made = payloadOf(await mcp.callTool(GD, "create_file", {...body, parentId:folderId})); }
-      if(!made || !made.id) throw {code:"tool_error"};
+      const {out, missed} = await backupBody();   // the same content as the downloaded file
+      let folderId = await driveFolder(cfg), whole = true;
+      const put = async (o)=>{
+        const body = {title:"টাকার খাতা ব্যাকআপ "+day+".json", textContent: JSON.stringify(o, null, 1), contentMimeType:"application/json", disableConversionToGoogleType:true}; let made;
+        try{ made = payloadOf(await mcp.callTool(GD, "create_file", {...body, parentId:folderId})); }
+        catch(e){ if(!cfg.folderId || !(e && e.code==="tool_error")) throw e; folderId = await driveFolder({}); made = payloadOf(await mcp.callTool(GD, "create_file", {...body, parentId:folderId})); }
+        if(!made || !made.id) throw {code:"tool_error"};
+      };
+      try{ await put(out); }
+      catch(e){
+        // the whole book may be more than Drive takes in one go: then the coin ledger alone goes, as this copy always did, and the person is told
+        if(!(out.cash || out.alerts) || ["server_not_connected","not_granted","denied","rate_limited"].includes(e && e.code)) throw e;
+        const {cash, alerts:al, ...small} = out; await put(small); whole = false;
+      }
+      driveNote = !whole ? "আজকের কপিতে শুধু "+bnList(COIN_PARTS_BN)+" গেছে, আয়-ব্যয়সহ পুরো কপি Drive-এ রাখা যায়নি। পুরো কপির জন্য নিচের \"ব্যাকআপ ফাইল নামান\" বোতাম ব্যবহার করুন।"
+        : missed.length ? "আজকের কপিতে "+bnList(missed)+" নেই, কারণ তখন এগুলো পড়া যায়নি।" : "";
       setDrive({on:true, folderId, last:day, at:Date.now()});
-      if(manual) toast("Google Drive-এ ব্যাকআপ রাখা হয়েছে");
+      if(manual) toast(driveNote ? "Google Drive-এ ব্যাকআপ রাখা হয়েছে, তবে পুরোটা নয়" : "Google Drive-এ ব্যাকআপ রাখা হয়েছে");
     }catch(e){ driveErr = driveErrText(e); if(manual) toast(driveErr); }
     finally{ driveBusy = false; renderDrive(); }
   }
@@ -7816,25 +7922,41 @@ body, .tbl-wrap { position: relative; }
     const cfg = driveCfg(), st = $("drive-status"), tg = $("drive-toggle");
     $("drive-bk").hidden = !canSave || isLocalMode;
     if($("local-reset-wrap")) $("local-reset-wrap").hidden = !isLocalMode;
+    $("bk-al").hidden = !alertsRef; $("bk-noal").hidden = !!alertsRef;   // on claude.ai the alarms are the owner's only
     tg.textContent = cfg.on ? "বন্ধ করুন" : "চালু করুন"; tg.className = cfg.on ? "btn ghost sm" : "btn sm"; tg.disabled = driveBusy;
     $("drive-now").hidden = !cfg.on; $("drive-now").disabled = driveBusy;
     const op = $("drive-open"); op.hidden = !cfg.folderId; if(cfg.folderId) op.href = "https://drive.google.com/drive/folders/"+encodeURIComponent(cfg.folderId);
-    st.classList.toggle("warn", !!driveErr);
+    const note = !driveBusy && !driveErr && cfg.on && driveNote;
+    st.classList.toggle("warn", !!(driveErr || note));
     st.textContent = driveBusy ? "Google Drive-এ ব্যাকআপ রাখা হচ্ছে…" : driveErr ? driveErr
-      : cfg.on ? (cfg.last ? "চালু আছে। শেষ ব্যাকআপ "+bnDateObj(new Date(cfg.at || Date.now()),{long:true,noYear:true})+", "+bnTime(new Date(cfg.at || Date.now()))+"। প্রতিদিন প্রথমবার অ্যাপ খুললে নতুন কপি জমা হয়।" : "চালু আছে, প্রথম ব্যাকআপ শিগগিরই হবে।")
-      : "চালু করলে প্রতিদিন প্রথমবার অ্যাপ খোলার সময় পুরো খাতার একটা কপি আপনার Google Drive-এর \""+GD_FOLDER+"\" ফোল্ডারে জমা হবে।";
+      : cfg.on ? (cfg.last ? "চালু আছে। শেষ ব্যাকআপ "+bnDateObj(new Date(cfg.at || Date.now()),{long:true,noYear:true})+", "+bnTime(new Date(cfg.at || Date.now()))+"। প্রতিদিন প্রথমবার অ্যাপ খুললে নতুন কপি জমা হয়।" : "চালু আছে, প্রথম ব্যাকআপ শিগগিরই হবে।")+(note ? " "+note : "")
+      : "চালু করলে প্রতিদিন প্রথমবার অ্যাপ খোলার সময় ছবি বাদে পুরো খাতার একটা কপি আপনার Google Drive-এর \""+GD_FOLDER+"\" ফোল্ডারে জমা হবে।";
   }
   function maybeAutoDrive(){ const cfg = driveCfg(); const day = today();
     if(!cfg.on || cfg.last===day || driveTried===day || driveBusy || !mcp || loading) return; driveTried = day; setTimeout(()=>runDrive(false), 2500); }
-  $("drive-toggle").addEventListener("click",()=>{ if(driveCfg().on){ driveErr = ""; setDrive({on:false}); toast("Google Drive ব্যাকআপ বন্ধ হলো। আগের ফাইলগুলো Drive-এ থেকে যাবে।"); } else runDrive(true); });
+  $("drive-toggle").addEventListener("click",()=>{ if(driveCfg().on){ driveErr = driveNote = ""; setDrive({on:false}); toast("Google Drive ব্যাকআপ বন্ধ হলো। আগের ফাইলগুলো Drive-এ থেকে যাবে।"); } else runDrive(true); });
   $("drive-now").addEventListener("click",()=>runDrive(true));
+  // ---- putting a file back ----
+  // pendingRestore = {L, docs, alerts, when, ...}: the tidied ledger and the optional parts (null when the file does not have them)
   let pendingRestore = null;
   const TYPES = new Set(["buy","sell","transfer","income"]);
+  // a plain copy of what the file holds, with nothing in it that could harm the page or that a store would refuse. Fields this page
+  // does not know stay as they are, so a file from a newer version of the app loses nothing here.
+  function scrub(v, depth){
+    if(v===null || typeof v==="boolean" || typeof v==="string") return v;
+    if(typeof v==="number") return Number.isFinite(v) ? v : undefined;
+    if(typeof v!=="object" || depth > 12) return undefined;
+    if(Array.isArray(v)) return v.map(x=> Array.isArray(x) ? undefined : scrub(x, depth+1)).filter(x=>x!==undefined);   // (a list straight inside a list is never written)
+    const o = {};
+    Object.keys(v).forEach(k=>{ if(!k || /^__.*__$/.test(k) || k==="constructor" || k==="prototype") return; const c = scrub(v[k], depth+1); if(c!==undefined) o[k] = c; });
+    return o;
+  }
+  // (the numbers after slice() only stop a file made to choke the page: no real book comes near them)
   function cleanDrive(d){ if(!d || typeof d!=="object") return null; return {on: d.on===true, folderId: typeof d.folderId==="string" && /^[A-Za-z0-9_-]{10,100}$/.test(d.folderId) ? d.folderId : "", last: /^\d{4}-\d{2}-\d{2}$/.test(String(d.last)) ? String(d.last) : "", at: Number(d.at)||0}; }
   // the trades of one book, checked one by one (tf: TradFi, where a symbol may be longer and a dividend may be cash)
   function cleanTxs(list, tf){
     const txs = [];
-    for(const t of list.slice(0,5000)){
+    for(const t of list.slice(0,100000)){
       if(!t || !TYPES.has(t.type) || typeof t.coin!=="string" || !(Number(t.qty)>0) || !/^\d{4}-\d{2}-\d{2}$/.test(String(t.date))) continue;
       const c = {id: typeof t.id==="string" ? t.id.slice(0,40) : "t"+Math.random().toString(36).slice(2,10), type:t.type, coin: tf ? tfClean(t.coin) : t.coin.toUpperCase().replace(/[^A-Z0-9.\-]/g,"").slice(0,12),
         qty:Number(t.qty), price: Number(t.price)>=0 ? Number(t.price) : 0, fee: Number(t.fee)>=0 ? Number(t.fee) : 0, date:String(t.date),
@@ -7849,17 +7971,17 @@ body, .tbl-wrap { position: relative; }
   }
   function cleanTf(T){
     if(!T || typeof T!=="object" || !Array.isArray(T.tx)) return null;
-    const obj = (o)=> o && typeof o==="object" && !Array.isArray(o) ? o : {}, names = {};
-    Object.entries(obj(T.names)).slice(0,500).forEach(([k,v])=>{ const s = tfClean(k); if(s && typeof v==="string" && v.trim()) names[s] = v.trim().slice(0,60); });
+    const obj = (o)=> isObj(o) ? scrub(o, 0) : {}, names = {};
+    Object.entries(obj(T.names)).slice(0,20000).forEach(([k,v])=>{ const s = tfClean(k); if(s && typeof v==="string" && v.trim()) names[s] = v.trim().slice(0,60); });
     return {tx: cleanTxs(T.tx, true), prices: obj(T.prices), targets: obj(T.targets), profitTargets: obj(T.profitTargets), goalFired: obj(T.goalFired), names, txCur: okCur(T.txCur) || "BDT", legacyCur: okCur(T.legacyCur) || "USD",
-      venues: Array.isArray(T.venues) ? T.venues.filter(v=>typeof v==="string").map(v=>v.slice(0,40)).slice(0,200) : []};
+      venues: Array.isArray(T.venues) ? T.venues.filter(v=>typeof v==="string").map(v=>v.slice(0,40)).slice(0,5000) : []};
   }
   function cleanLedger(raw){
     const L = raw && raw.app==="coin-khata" && raw.ledger ? raw.ledger : raw;
     if(!L || !Array.isArray(L.tx)) return null;
     const txs = cleanTxs(L.tx), tfb = cleanTf(L.tf);
-    const obj = (o)=> o && typeof o==="object" && !Array.isArray(o) ? o : {};
-    const plMv = (L.pl && Array.isArray(L.pl.moves)) ? L.pl.moves.filter(m=>m && ["reinvest","cash","offset"].includes(m.kind) && Number(m.amount)>0).slice(0,2000).map(m=>({id:String(m.id||"").slice(0,40), kind:m.kind, amount:Number(m.amount), cur: okCur(m.cur) || "BDT", date:String(m.date||"").slice(0,10), from:String(m.from||"").slice(0,120), to: m.to && typeof m.to==="object" ? {type:String(m.to.type||"").slice(0,20), id:String(m.to.id||"").slice(0,60), name:String(m.to.name||"").slice(0,80)} : null, note:String(m.note||"").slice(0,120), ts:Number(m.ts)||0})) : [];
+    const obj = (o)=> isObj(o) ? scrub(o, 0) : {};
+    const plMv = (L.pl && Array.isArray(L.pl.moves)) ? L.pl.moves.filter(m=>m && ["reinvest","cash","offset"].includes(m.kind) && Number(m.amount)>0).slice(0,50000).map(m=>({id:String(m.id||"").slice(0,40), kind:m.kind, amount:Number(m.amount), cur: okCur(m.cur) || "BDT", date:String(m.date||"").slice(0,10), from:String(m.from||"").slice(0,120), to: m.to && typeof m.to==="object" ? {type:String(m.to.type||"").slice(0,20), id:String(m.to.id||"").slice(0,60), name:String(m.to.name||"").slice(0,80), ...(m.to.eid ? {eid:String(m.to.eid).slice(0,60)} : {})} : null, note:String(m.note||"").slice(0,120), ts:Number(m.ts)||0})) : [];
     const rates = {}; if(L.rates && typeof L.rates==="object") CUR_CODES.forEach(c=>{ const v = Number(L.rates[c]); if(v>0) rates[c] = v; });
     const taxRates = {}; ["buy","sell"].forEach(ph=>{ const t = L.taxRates && L.taxRates[ph]; if(t && typeof t==="object"){ taxRates[ph] = {}; ["income","vat","other"].forEach(k=>{ const v = Number(t[k]); if(v>=0 && v<=100) taxRates[ph][k] = v; }); } });
     // auto-sync connections (they hold no secret): the list comes back with a restored ledger, but each one starts over,
@@ -7867,34 +7989,277 @@ body, .tbl-wrap { position: relative; }
     const conns = Array.isArray(L.conns) ? L.conns.filter(c=>c && typeof c.id==="string" && typeof c.venue==="string" && c.venue.trim() && (c.kind==="ex" || c.kind==="wallet")).slice(0,30).map(c=>({id:c.id.slice(0,40), kind:c.kind,
       ...(c.kind==="ex" ? {ex:String(c.ex||"").slice(0,20)} : {chain:String(c.chain||"").slice(0,20), addr:String(c.addr||"").slice(0,120)}), venue:c.venue.slice(0,40), at:Number(c.at)||0})) : [];
     return {v:1, currency: okCur(L.currency) || (L.currency==="USD" ? "USD" : "BDT"), legacyCur: okCur(L.legacyCur) || legacyCur(L), txCur: okCur(L.txCur) || "USDT", rates, taxRates, ...(plMv.length ? {pl:{moves:plMv}} : {}), ...(cleanDrive(L.drive) ? {drive: cleanDrive(L.drive)} : {}), tx: txs, prices: obj(L.prices), targets: obj(L.targets), profitTargets: obj(L.profitTargets), goalFired: obj(L.goalFired), ids: obj(L.ids), ...(tfb ? {tf: tfb} : {}), ...(conns.length ? {conns} : {}),
-      venues: Array.isArray(L.venues) ? L.venues.filter(v=>typeof v==="string").map(v=>v.slice(0,40)).slice(0,200) : [],
+      venues: Array.isArray(L.venues) ? L.venues.filter(v=>typeof v==="string").map(v=>v.slice(0,40)).slice(0,5000) : [],
+      ...(L.assetsTouched ? {assetsTouched:true} : {}),
       fx: Number(L.fx)>0 ? Number(L.fx) : 0,
-      assets: Array.isArray(L.assets) ? L.assets.slice(0,500).filter(a=>a && typeof a.name==="string").map(a=>({
+      assets: Array.isArray(L.assets) ? L.assets.slice(0,20000).filter(a=>a && typeof a.name==="string").map(a=>({
         id: typeof a.id==="string" ? a.id.slice(0,40) : "a"+Math.random().toString(36).slice(2,10), kind: KIND[a.kind] ? a.kind : "other", name: a.name.slice(0,60),
         loc: String(a.loc||"").slice(0,80), cur: okCur(a.cur) || "BDT", date: /^\d{4}-\d{2}-\d{2}$/.test(String(a.date)) ? String(a.date) : "", note: String(a.note||"").slice(0,160),
-        entries: Array.isArray(a.entries) ? a.entries.slice(0,2000).filter(e=>e && ENTRY[e.type] && Number(e.amount)>=0 && /^\d{4}-\d{2}-\d{2}$/.test(String(e.date))).map(e=>({
+        entries: Array.isArray(a.entries) ? a.entries.slice(0,50000).filter(e=>e && ENTRY[e.type] && Number(e.amount)>=0 && /^\d{4}-\d{2}-\d{2}$/.test(String(e.date))).map(e=>({
           id: typeof e.id==="string" ? e.id.slice(0,40) : "e"+Math.random().toString(36).slice(2,10), type:e.type, amount:Number(e.amount), date:String(e.date), note:String(e.note||"").slice(0,120), ...(e.sale===true ? {sale:true} : {}), ...(e.mature===true ? {mature:true} : {}),
           ...(["income","vat","other","fixed"].includes(e.tax) ? {tax:e.tax, rate:Number(e.rate)||0, phase: e.phase==="sell" ? "sell" : "buy", ...(e.base==="profit" ? {base:"profit"} : {})} : {})})) : [],
-        ...(Array.isArray(a.photos) ? {photos: a.photos.filter(ph=>ph && typeof ph.id==="string" && /^[A-Za-z0-9_-]{8,64}$/.test(ph.id)).slice(0,300).map(ph=>({id:ph.id, at:Number(ph.at)||0, stage: STAGE[ph.stage] ? ph.stage : "later", caption:String(ph.caption||"").slice(0,120)}))} : {}),
+        ...(Array.isArray(a.photos) ? {photos: a.photos.filter(ph=>ph && typeof ph.id==="string" && /^[A-Za-z0-9_-]{8,64}$/.test(ph.id)).slice(0,5000).map(ph=>({id:ph.id, at:Number(ph.at)||0, stage: STAGE[ph.stage] ? ph.stage : "later", caption:String(ph.caption||"").slice(0,120)}))} : {}),
         ...(a.inst && typeof a.inst==="object" && INST[a.kind] ? {inst:{rate:Number(a.inst.rate)||0, months:Math.max(1,Math.round(Number(a.inst.months)||1)), payout: PAYOUT[a.inst.payout] ? a.inst.payout : "maturity", tax:Math.min(100,Math.max(0,Number(a.inst.tax)||0)), ...(Number(a.inst.monthly)>0 ? {monthly:Number(a.inst.monthly)} : {}), ...(Number(a.inst.matAmt)>0 ? {matAmt:Number(a.inst.matAmt)} : {})}} : {}),
-        ...(a.sale && typeof a.sale==="object" && Number(a.sale.amount)>0 ? {sale:{amount:Number(a.sale.amount), cost:Number(a.sale.cost)||0, date:String(a.sale.date||""), note:String(a.sale.note||"").slice(0,120), profit:Number(a.sale.profit)||0, profitBdt:Number(a.sale.profitBdt)||0, at:Number(a.sale.at)||0}} : {})})) : []};
+        ...(a.sale && typeof a.sale==="object" && Number(a.sale.amount)>0 ? {sale:{amount:Number(a.sale.amount), cost:Number(a.sale.cost)||0, date:String(a.sale.date||""), note:String(a.sale.note||"").slice(0,120), profit:Number(a.sale.profit)||0, profitBdt:Number(a.sale.profitBdt)||0, at:Number(a.sale.at)||0,
+          ...(a.sale.mature===true ? {mature:true} : {}), ...(Number.isFinite(a.sale.invested) ? {invested:a.sale.invested} : {}), ...(Number.isFinite(a.sale.expense) ? {expense:a.sale.expense} : {}), ...(isObj(a.sale.taxes) ? {taxes:scrub(a.sale.taxes, 0)} : {})}} : {})})) : []};
   }
+  // the rows of one list: plain objects only, each with a text id (one is made when missing). `ok` drops rows the page itself
+  // would never read, and the fields named in `texts` become text when they hold something else.
+  function rowsOf(list, pfx, ok, texts){
+    const out = [];
+    (Array.isArray(list) ? list : []).forEach(o=>{
+      if(!isObj(o) || (ok && !ok(o))) return;
+      if(typeof o.id!=="string" || !o.id) o.id = typeof o.id==="number" ? String(o.id) : xid(pfx);
+      (texts || []).forEach(k=>{ const v = o[k]; if(v===undefined || typeof v==="string") return; if(typeof v==="number" || typeof v==="boolean") o[k] = String(v); else delete o[k]; });
+      if("photos" in o) o.photos = Array.isArray(o.photos) ? o.photos.filter(p=>isObj(p) && typeof p.id==="string") : [];
+      out.push(o);
+    });
+    return out;
+  }
+  // one আয়-ব্যয় record from a file, made safe to store under `id`. A record the page wrote itself comes through unchanged.
+  function cleanCashDoc(id, raw){
+    const d = isObj(raw) ? scrub(raw, 0) : null; if(!d) return null;
+    const dated = (x)=>{ if(typeof x.date!=="string") x.date = ""; return x; };   // these lists are put in order by this field
+    const words = (a)=> Array.isArray(a) ? a.filter(x=>typeof x==="string") : [];
+    if(typeof d.v!=="number") d.v = 1;
+    if(id===CASHX_ID){
+      const rows = (k, pfx, texts)=>{ if(k in d) d[k] = rowsOf(d[k], pfx, null, texts); };
+      if("books" in d){ d.books = rowsOf(d.books, "bk", b=> typeof b.id==="string" && /^[A-Za-z0-9_]{1,40}$/.test(b.id), ["name"]); if(!d.books.some(b=>b.id==="b1")) d.books.unshift({id:"b1", name:"ব্যক্তিগত"}); }
+      if("cats" in d){ const c = isObj(d.cats) ? d.cats : {}; d.cats = {...c, in: rowsOf(c.in, "kin", null, ["name"]), out: rowsOf(c.out, "kout", null, ["name"])}; }
+      if("catOrder" in d){ const c = isObj(d.catOrder) ? d.catOrder : {}; ["in","out"].forEach(t=>{ if(t in c) c[t] = words(c[t]); }); d.catOrder = c; }
+      ["hidden","noteLabels"].forEach(k=>{ if(k in d) d[k] = words(d[k]); });
+      rows("budgets","b"); rows("wallets","w",["name"]); rows("transfers","t",["note","date"]); rows("repeats","r",["note","next"]); rows("quick","q",["note"]); rows("notes","n",["title","body"]); rows("tasks","k",["text"]);
+      if(d.transfers) d.transfers.forEach(dated);
+      if(d.repeats) d.repeats.forEach(r=>{ if(r.next && !DAY_RE.test(r.next)) r.next = ""; });   // (a day that is no day would stop the page at every start)
+      if(d.notes) d.notes.forEach(n=>{ if("items" in n){ if(Array.isArray(n.items)) n.items = n.items.filter(isObj); else delete n.items; } if("labels" in n) n.labels = words(n.labels); });
+      if("savings" in d) d.savings = rowsOf(d.savings, "s", null, ["name"]).map(s=>{ if("moves" in s) s.moves = rowsOf(s.moves, "m", null, ["note","date"]).map(dated); return s; });
+      if("report" in d && !isObj(d.report)) d.report = {};
+      if("walDefault" in d && typeof d.walDefault!=="string") delete d.walDefault;
+      delete d.restoredAt;   // (see markPut)
+      return d;
+    }
+    if(typeof d.cur!=="string" || !d.cur) d.cur = CASH_CUR;
+    if(id.startsWith("debts-")){
+      d.book = id.slice(6);
+      d.people = rowsOf(d.people, "p", null, ["name","phone"]).map(p=>{
+        if("lines" in p) p.lines = rowsOf(p.lines, "l", l=> (l.dir==="gave" || l.dir==="got") && +l.amount > 0, ["note","date"]).map(l=>{ l.amount = +l.amount; return dated(l); });
+        return p; });
+      if("loans" in d) d.loans = rowsOf(d.loans, "ln", loanOk, ["phone","note"]).map(L=>{
+        if("paid" in L) L.paid = Array.isArray(L.paid) ? L.paid.filter(isObj) : [];   // (an installment is known by its number, it never gets an id)
+        if(L.settle!=null && !isObj(L.settle)) delete L.settle;
+        return L; });
+      return d;
+    }
+    const m = /^cash-(.+)-(\d{4}-\d{2})$/.exec(id);
+    d.book = m[1]; d.month = m[2];
+    d.entries = rowsOf(d.entries, "c", e=> (e.type==="in" || e.type==="out") && +e.amount > 0 && DAY_RE.test(String(e.date)), ["note","cat","time"]).map(e=>{ e.amount = +e.amount; return e; });
+    d.totals = cashTotals(d.entries.filter(e=>!e.del));
+    return d;
+  }
+  // more than one record may hold where this account keeps it: a cloud account by the cloud's own way of counting, claude.ai by its length as text
+  function tooBig(d){
+    if(isLocalMode && !isCloudAccount()) return false;
+    const enc = new TextEncoder(), len = (s)=> enc.encode(s).length;
+    if(!isLocalMode) return len(JSON.stringify(d)) > 256000;
+    const size = (v)=> typeof v==="string" ? len(v) + 1 : typeof v==="number" ? 8 : v===null || typeof v!=="object" ? 1
+      : Array.isArray(v) ? v.reduce((s, x)=> s + size(x), 0) : Object.keys(v).reduce((s, k)=> s + len(k) + 1 + size(v[k]), 0);
+    return size(d) > 1040000;
+  }
+  // the আয়-ব্যয় part of a file: null when the file has none, {bad} when it is there but cannot be used here, otherwise {docs}
+  function cleanCash(part){
+    if(part===undefined || part===null) return null;
+    if(!isObj(part) || !isObj(part.docs) || (part.v!==undefined && part.v!==1)) return {bad:"form"};
+    const ids = Object.keys(part.docs), docs = {};
+    if(ids.length > (isLocalMode ? 5000 : 990)) return {bad:"big"};   // claude.ai reads at most 1000 records in one go
+    for(const id of ids){
+      if(!CASH_ID_RE.test(id)) continue;
+      const d = cleanCashDoc(id, part.docs[id]);
+      if(!d) return {bad:"form"};
+      if(tooBig(d)) return {bad:"big"};
+      docs[id] = d;
+    }
+    return ids.length && !Object.keys(docs).length ? {bad:"form"} : {docs};
+  }
+  // the alarms of a file: null when the file does not have that part. One the page wrote itself comes through unchanged.
+  function cleanAlerts(list){
+    if(!Array.isArray(list)) return null;
+    const out = [];
+    list.slice(0, 5000).forEach(raw=>{
+      const a = isObj(raw) ? scrub(raw, 0) : null; if(!a) return;
+      delete a.id; delete a.firedPrice;
+      const text = (k)=> typeof a[k]==="string" && !!a[k];
+      if(a.kind==="date"){ if(!DAY_RE.test(String(a.at))) return; }
+      else if(!(typeof a.price==="number" && a.price > 0)) return;
+      else if(a.kind==="value"){ if(!text("assetId")) return; }
+      else if((a.kind==="above" || a.kind==="below") && (text("cgId") || text("tf"))){ if(!text("symbol")) a.symbol = String(a.tf || a.cgId).toUpperCase().slice(0,20); if(!text("name")) a.name = a.symbol; }
+      else return;
+      a.status = a.status==="active" ? "active" : "triggered";
+      if("note" in a && typeof a.note!=="string") a.note = a.note===null ? "" : String(a.note).slice(0,300);
+      if(typeof a.createdAt!=="number") a.createdAt = Date.now();
+      out.push(a);
+    });
+    return out;
+  }
+  // the same record whatever order its fields were written in
+  const canon = (v)=> JSON.stringify(v, (k, x)=> isObj(x) ? Object.keys(x).sort().reduce((o, kk)=>{ o[kk] = x[kk]; return o; }, {}) : x);
+  // a record of the same kind with nothing in it. A record the file does not have is replaced with this, never deleted:
+  // a deleted one would be brought back by the copy on another phone
+  function emptyCashDoc(id){
+    if(id===CASHX_ID) return xBlank();
+    if(id.startsWith("debts-")) return {v:1, book:id.slice(6), cur:CASH_CUR, people:[]};
+    const m = /^cash-(.+)-(\d{4}-\d{2})$/.exec(id);
+    return {v:1, book:m[1], month:m[2], cur:CASH_CUR, entries:[], totals:{in:0, out:0}};
+  }
+  // The extra record as a restore writes it, with the time it was done. Another phone that has this book open at that moment keeps the older
+  // months in memory: it sees by the mark that all of them were replaced, and reads them again (see xAfterLoad). So this record goes last.
+  // The mark is not part of the book: a backup file never holds it
+  const markPut = (d)=> ({...(d || emptyCashDoc(CASHX_ID)), restoredAt: Date.now()});
+  // the file's alarms in place of the account's own: one that is there already stays, the missing ones are added, the others go.
+  // So the same file once more never doubles an alarm. `now` carries ids; `newId` makes one
+  function alarmPlan(now, want, newId){
+    const key = (a)=> canon(alarmRow(a)), have = new Map(), list = [], add = [];
+    now.filter(alOk).forEach(a=>{ const k = key(a); if(!have.has(k)) have.set(k, []); have.get(k).push(a); });
+    want.forEach(a=>{ const same = have.get(key(a)); if(same && same.length){ list.push(same.shift()); return; } const id = newId(); add.push([id, a]); list.push({...a, id}); });
+    return {list, add, del: [].concat(...have.values()).map(a=>a.id)};
+  }
+  // claude.ai: its store takes one record at a time, so they go one after another, the coin ledger last. When one fails, those written
+  // before it are put back as they were; the error says whether that worked ("undone") or not ("half")
+  async function restoreSteps(P, tick){
+    const col = cashCol, led = docRef, was = ledger ? clone(ledger) : emptyLedger(), jobs = [], done = [];
+    let now = {}; if(P.docs){ try{ now = await cashListAll(col); }catch(e){ throw {code:"list"}; } }
+    const old = (id)=> id in now ? now[id] : emptyCashDoc(id);
+    const job = (id, d)=>{ if(!(id in now) || canon(now[id])!==canon(d)) jobs.push([col.doc(id), d, old(id)]); };   // one that is the same already is not written again
+    if(P.docs){
+      Object.keys(P.docs).forEach(id=>{ if(id!==CASHX_ID) job(id, P.docs[id]); }); Object.keys(now).forEach(id=>{ if(!(id in P.docs) && id!==CASHX_ID) job(id, emptyCashDoc(id)); });
+      job(CASHX_ID, markPut(P.docs[CASHX_ID]));
+    }
+    jobs.push([led, P.L, was]);
+    // a store that is busy, or cannot be reached for a moment, gets another try after a pause; any other answer is final
+    const put = async (ref, d)=>{
+      for(let n = 0; ; n++){
+        try{ await within(ref.set(d), 25000); return; }
+        catch(e){ const c = e && e.code, waits = c==="resource_exhausted" ? [2000, 5000, 10000] : c==="unavailable" ? [1200] : []; if(n >= waits.length) throw e; await pause(waits[n] + Math.random()*800); }
+      }
+    };
+    try{ for(const j of jobs){ if(tick && jobs.length > 1) tick(done.length+1, jobs.length); done.push(j); await put(j[0], j[1]); } }
+    catch(e){
+      const why = e && e.code;
+      if(why==="timeout") throw {code:"half", why};   // no answer at all: more writes would only wait as well
+      const back = why==="invalid_argument" || why==="quota_exceeded" ? done.slice(0, -1) : done;   // where the store itself said no, that record was not written
+      try{ for(const j of back.reverse()) await put(j[0], j[2]); }catch(_){ throw {code:"half", why}; }
+      throw {code:"undone", why};
+    }
+  }
+  // Puts a file in place of the account's book: the whole of it, or nothing of it. On the website, in the phone app and in a browser-only
+  // account that is one step on this device (cashCol.restore), and the cloud follows through the queue every other change uses.
+  // A file with the coin ledger alone takes the ledger's own way, without internet too. → false when only the alarms did not come back
+  async function restoreBook(P, tick){
+    try{ await within(cashQ, 25000); const end = Date.now() + 25000; while(writing){ if(Date.now() > end) throw 0; await pause(60); } }   // what was written a moment ago goes first, never on top of the file
+    catch(e){ throw {code:"list"}; }
+    if(ledger && cleanDrive(ledger.drive)) P.L.drive = cleanDrive(ledger.drive);   // whether this account keeps a daily copy in Drive is not up to the file
+    keepSync(P.L);
+    if(typeof cashCol.restore==="function"){
+      if(P.docs || P.alerts) return cashCol.restore(P);
+      try{ await docRef.set(P.L); }catch(e){ throw {code:"undone", why:e && e.code}; }
+      return;
+    }
+    await restoreSteps(P, tick);
+    if(P.alerts){
+      try{ const ref = alertsRef, plan = alarmPlan(alerts, P.alerts, ()=>""); if(!alertsOn) throw 0;
+        for(const [, a] of plan.add) await within(ref.add(a), 20000); for(const id of plan.del) await within(ref.doc(id).delete(), 20000); }
+      catch(e){ return false; }
+    }
+  }
+  // The auto sync goes on by itself only for a platform whose rows the file leaves as they are. Anywhere else its connection starts anew
+  // (cleanLedger never takes the time of the last sync from a file): the devices that sync it know a later time than the file does, and
+  // a first sync shows the person what it would write before it writes
+  function keepSync(L){
+    const rows = (l, v)=> canon(cleanTxs(l.tx.filter(t=> t && (vkey(t.venue)===v || (t.type==="transfer" && vkey(t.toVenue)===v)))));
+    (L.conns || []).forEach(c=>{
+      const was = syncConnsOf(ledger).find(x=>x.id===c.id), v = vkey(c.venue);
+      if(was && was.cur > 0 && vkey(was.venue)===v && rows(ledger, v)===rows(L, v)){ c.cur = was.cur; if(Array.isArray(was.parts)) c.parts = was.parts.slice(); }
+    });
+  }
+  // the screens read the আয়-ব্যয় records again from the store, and the next write starts from what is stored
+  function rereadCash(){
+    endCashEdit(); closeLoanForm(true); debtEdit = cashConfirm = debtConfirm = null; xState.sav = xState.wal = xState.note = null; loanUi = {open:null, pay:null, settle:null, del:null, all:null};
+    cashMonths = monthsRead = quickPrev = null; cashDoc = null; cashx = null; cashxLoaded = false;
+    watchCash(); watchDebts(); watchCashX();
+  }
+  function afterRestore(P){
+    if(editingId) endEdit(); if(asEditId) closeAssetForm();
+    syncReset();   // what an exchange just answered was measured against the former ledger
+    ledger = clone(P.L); pendingWrite = null; confirmId = null; vSel.coin = vSel.tf = "";
+    if(P.docs){ if(Object.keys(P.docs).length) cashSeen(); rereadCash(); }   // (an account that got its records from a file is not a new one: no examples, no start guide)
+    if(P.alerts && typeof alertsRef.emit==="function") alertsRef.emit();   // only now: a target is measured against the ledger on screen
+    render();
+  }
+  // the question before a restore: what the file holds, what it replaces, and what it leaves alone
+  function restoreLines(P){
+    const d = new Date(P.when || NaN), has = backupWords(P.L, P.docs, P.alerts || P.alertsOff), keep = (P.docs ? [] : CASH_PARTS_BN).concat(!P.alerts && alertsRef ? [AL_BN] : []);
+    const repl = keep.length ? bnList(COIN_PARTS_BN.concat(P.docs ? CASH_PARTS_BN : [], P.alerts ? [AL_BN] : [])) : "পুরো খাতা";
+    return [(has ? "এই ফাইলে আছে: "+has+"।" : "এই ফাইলটা খালি, এতে কোনো হিসাব নেই।")+(isNaN(d) ? "" : " ফাইলটা "+bnDateObj(d,{long:true})+" তারিখে বানানো।"),
+      "ফেরত আনলে এখনকার "+repl+" এই ফাইলের হিসাব দিয়ে বদলে যাবে।"+(P.now ? " এখন যা আছে ("+P.now+") তা আর থাকবে না।" : P.now==="" ? " এখন এখানে কোনো হিসাব নেই, তাই কিছু হারাবে না।" : ""),
+      P.cashBad ? "ফাইলের আয়-ব্যয়ের অংশটা "+(P.cashBad==="big" ? "এখানে রাখার চেয়ে বড়" : "পড়া যাচ্ছে না")+", তাই সেটা ফেরত আসবে না।" : "",
+      P.alertsOff ? "এই অ্যাকাউন্টে অ্যালার্ম চলে না, তাই ফাইলের অ্যালার্ম ফেরত আসবে না।" : "",
+      keep.length ? (P.cashBad ? "এখনকার " : "ফাইলে নেই বলে এখনকার ")+bnList(keep)+" যেমন আছে তেমনই থাকবে।" : ""].filter(Boolean);
+  }
+  // what the account holds now in the parts the file would replace, in words; undefined when that cannot be read
+  async function nowWords(P){
+    try{ const [led, docs, al] = await Promise.all([ledgerNow(), P.docs ? cashListAll(cashCol) : null, P.alerts ? alarmListAll() : null]); return backupWords(led.L, docs, al); }
+    catch(e){ return undefined; }
+  }
+  function restoreErr(e){
+    const c = e && e.code, why = e && e.why, same = " আপনার আগের হিসাব যেমন ছিল তেমনই আছে।", net = " ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন।";
+    return c==="view_only" ? VIEW_MSG
+      : c==="list" ? "এখনকার খাতা পড়া যায়নি, তাই কিছুই বদলানো হয়নি।"+net
+      : c==="half" ? "ফেরত আনা মাঝপথে থেমে গেছে, তাই খাতা এখন আধাআধি বদলানো। "+(why==="quota_exceeded" ? "জায়গা খালি করে" : "ইন্টারনেট সংযোগ দেখে")+" এই ফাইলটাই আবার বেছে নিয়ে ফেরত আনুন।"
+      : why==="quota_exceeded" ? "জায়গা শেষ, তাই ফেরত আনা যায়নি।"+same
+      : why==="invalid_argument" ? "এখানে আপনার সংরক্ষণের অনুমতি নেই, তাই ফেরত আনা যায়নি।"+same : "ফেরত আনা যায়নি।"+same+net;
+  }
+  let restorePick = 0;   // which chosen file the page is about: a newer one, or another account, makes an answer still on its way out of date
+  function dropRestore(){ restorePick++; pendingRestore = null; $("restore-confirm").hidden = true; $("restore-text").replaceChildren(); $("restore-err").textContent = ""; backupNote(""); }
+  if(nativeCap()) $("restore-file").removeAttribute("accept");   // the phone's own file list greys out a .json file when a kind is asked for
   $("restore-file").addEventListener("change", async ()=>{
-    const f = $("restore-file").files[0]; $("restore-err").textContent = ""; $("restore-confirm").hidden = true; pendingRestore = null;
-    if(!f) return;
-    if(!canSave){ $("restore-err").textContent = "ফেরত আনতে claude.ai-তে সাইন ইন করে অ্যাপটা খুলুন।"; $("restore-file").value = ""; return; }
+    const inp = $("restore-file"), f = inp.files[0], err = $("restore-err"); inp.value = "";
+    if(restoring || !f) return;
+    dropRestore(); const my = restorePick;
+    if(!canSave){ err.textContent = "ফেরত আনতে claude.ai-তে সাইন ইন করে অ্যাপটা খুলুন।"; return; }
+    if(viewBlock()) return;   // nothing is put into someone else's book
+    if(planLocked()){ openPlans(); return; }
+    if(f.size > 60e6){ err.textContent = "এত বড় ফাইল টাকার বইয়ের ব্যাকআপ নয়। অ্যাপ থেকে নামানো .json ফাইলটা বেছে নিন।"; return; }
     try{
-      const L = cleanLedger(JSON.parse(await f.text()));
-      if(!L){ $("restore-err").textContent = "এটা টাকার বইয়ের ব্যাকআপ ফাইল মনে হচ্ছে না। অ্যাপ থেকে নামানো .json ফাইলটা বেছে নিন।"; return; }
-      pendingRestore = L;
-      $("restore-text").textContent = "এই ফাইলে "+bn(L.tx.length)+(L.tf && L.tf.tx.length ? "টি কয়েনের লেনদেন, "+bn(L.tf.tx.length)+"টি স্টকের লেনদেন আর " : "টি লেনদেন আর ")+bn(L.assets.length)+"টি অন্যান্য সম্পদ আছে। ফেরত আনলে বর্তমান খাতা পুরোপুরি এটা দিয়ে বদলে যাবে।";
-      $("restore-confirm").hidden = false;
-    }catch(e){ $("restore-err").textContent = "ফাইলটা পড়া যায়নি। ঠিক .json ফাইলটা বেছে নিন।"; }
-    finally{ $("restore-file").value = ""; }
+      const raw = JSON.parse(await f.text()), L = cleanLedger(raw); if(my!==restorePick) return;
+      if(!L){ err.textContent = "এটা টাকার বইয়ের ব্যাকআপ ফাইল মনে হচ্ছে না। অ্যাপ থেকে নামানো .json ফাইলটা বেছে নিন।"; return; }
+      if(tooBig(L)){ err.textContent = "ফাইলের "+bnList(COIN_PARTS_BN)+" মিলে এই অ্যাকাউন্টে রাখার চেয়ে বড়, তাই ফাইলটা এখানে ফেরত আনা যাবে না।"; return; }
+      const wrap = isObj(raw) && raw.app==="coin-khata" && raw.ledger ? raw : {}, cash = cleanCash(wrap.cash), al = cleanAlerts(wrap.alerts);   // (a bare ledger has no other parts)
+      const P = {L, docs: (cash && cash.docs) || null, cashBad: (cash && cash.bad) || "", alerts: al && alertsRef ? al : null, alertsOff: al && al.length && !alertsRef ? al : null, when: wrap.exportedAt};
+      backupNote("ফাইলটা পড়া হচ্ছে…");
+      P.now = await Promise.race([nowWords(P), pause(4000)]);   // a slow connection does not hold the question back
+      if(my!==restorePick) return;
+      backupNote(""); pendingRestore = P;
+      $("restore-text").replaceChildren(...restoreLines(P).map(t=>el("p",{text:t}))); $("restore-confirm").hidden = false;
+      $("restore-confirm").scrollIntoView({behavior:smoothB(), block:"nearest"});   // its buttons were under the bottom bar on a phone
+    }catch(e){ if(my===restorePick){ backupNote(""); err.textContent = "ফাইলটা পড়া যায়নি। ঠিক .json ফাইলটা বেছে নিন।"; } }
   });
-  $("restore-no").addEventListener("click",()=>{ pendingRestore = null; $("restore-confirm").hidden = true; });
-  $("restore-yes").addEventListener("click",()=>{ if(!pendingRestore) return; const L = pendingRestore; pendingRestore = null; $("restore-confirm").hidden = true; confirmId = null; vSel.coin = vSel.tf = ""; save(L); });
-
+  $("restore-no").addEventListener("click",()=>{ if(!restoring) dropRestore(); });
+  $("restore-yes").addEventListener("click", async ()=>{
+    const P = pendingRestore; if(!P || restoring || !guardWrite()) return;
+    const yes = $("restore-yes"), no = $("restore-no"), err = $("restore-err"), label = yes.textContent, my = restorePick, run = restoring = {};
+    yes.disabled = no.disabled = true; err.textContent = ""; yes.textContent = "ফেরত আনা হচ্ছে…";
+    let bad = null, alFail = false;
+    try{ alFail = (await restoreBook(P, (i, n)=>{ yes.textContent = "ফেরত আনা হচ্ছে… "+bn(i)+"/"+bn(n); }))===false; }catch(e){ bad = e || {}; }
+    yes.disabled = no.disabled = false; yes.textContent = label;
+    if(restoring===run) restoring = null;
+    if(my!==restorePick) return;   // another account was opened meanwhile: its own screens are already right
+    if(bad){ err.textContent = restoreErr(bad); if(P.docs && !isLocalMode && bad.code!=="list") rereadCash(); return; }
+    dropRestore(); afterRestore(P);
+    const got = P.docs && !alFail && (P.alerts || !alertsRef) ? "পুরো খাতা" : bnList(COIN_PARTS_BN.concat(P.docs ? CASH_PARTS_BN : [], P.alerts && !alFail ? [AL_BN] : [])), has = backupWords(P.L, P.docs, alFail ? null : P.alerts);
+    backupNote("ফাইল থেকে "+got+" ফেরত আনা হয়েছে"+(has ? ": "+has : "")+"।"+(isCloudAccount() ? " ইন্টারনেট থাকলে নিজে থেকেই ক্লাউডে চলে যাবে।" : "")
+      +(isLocalMode && syncConnsOf(P.L).some(c=>!(c.cur > 0)) ? " এক্সচেঞ্জ আর ওয়ালেটের অটো সিঙ্ক আবার চালাতে কয়েনের পাতায় \"এখনই মিলান\" চাপুন।" : ""));
+    if(alFail) err.textContent = AL_BN+" ফেরত আনা যায়নি, বাকিটা ফেরত এসেছে। ফাইলটা আবার বেছে নিয়ে চেষ্টা করুন।";
+    toast("ফাইল থেকে ফেরত আনা হয়েছে");
+  });
   $("f-cur").addEventListener("change",()=>{
     const v = okCur($("f-cur").value) || "BDT";
     if(!canSave){ DEMO.currency = v; if(ledger) ledger.currency = v; render(); return; }
@@ -9632,14 +9997,16 @@ body, .tbl-wrap { position: relative; }
     applyBg(p.bg || ""); syncChrome();
   }
   // ---- the extra document: watch it, and write through the same queue as the months ----
-  function watchCashX(){ cashMonthsCache = null; cashxRanRepeats = false;
+  function watchCashX(){ cashMonthsCache = null; cashxRanRepeats = false; bookPut = null;
     if(cashxUnsub){ cashxUnsub(); cashxUnsub = null; }
     if(!cashCol){ cashxLoaded = true; xAfterLoad(); return; }
     cashxUnsub = cashCol.doc(CASHX_ID).onSnapshot((snap)=>{ cashxLoaded = true; cashx = snap.exists ? snap.data() : null; if(snap.exists) cashSeen(); xAfterLoad(); }, ()=>{ cashxLoaded = true; xAfterLoad(); });
   }
-  var carrySeen = "";
+  var carrySeen = "", bookPut = null;   // bookPut: the mark of the last restore this page knows of (null: the record was not read yet)
   function xAfterLoad(){
-    const X = xData();
+    const X = xData(), put = +X.restoredAt || 0;
+    if(bookPut!==null && put && put!==bookPut) cashMonths = monthsRead = cashMonthsCache = null;   // a backup file was put in place of this book on another phone: the kept months are from before it
+    bookPut = put;
     const cm = X.carry==="both" || X.carry==="off" ? X.carry : "";
     if(cashCol && !cashDemo()){
       // the rule for আগের অবশিষ্ট sits in this document: worked out again from the kept months, without reading them again
@@ -12531,6 +12898,21 @@ body, .tbl-wrap { position: relative; }
       const ledgerKey = ()=> userPrefix() + "ledger-v1";
       const alertsKey = ()=> userPrefix() + "alerts-v1";
       const docKey = (id)=> userPrefix() + "doc-" + id;
+      // several keys at once, or none of them: [[key, its text, or null to remove it]]. Those that get smaller go first; when the
+      // rest does not fit, the ones already written go back in the opposite order, so each step back fits as it did before
+      const storeAll = (rows)=>{
+        const size = (v)=> v===null ? 0 : v.length, put = ([k, v])=>{ if(v===null) localStorage.removeItem(k); else localStorage.setItem(k, v); }, done = [];
+        const todo = rows.map(r=>[r, size(r[1]) - size(localStorage.getItem(r[0]))]).sort((a,b)=> a[1]-b[1]).map(x=>x[0]);
+        try{ todo.forEach(r=>{ const old = localStorage.getItem(r[0]); put(r); done.push([r[0], old]); }); }
+        catch(_){ done.reverse().forEach(put); throw {code:"quota_exceeded"}; }
+      };
+      // every আয়-ব্যয় record this device holds for the account, as {id: record}
+      const readLocalDocs = ()=>{
+        const out = {}, pfx = docKey("");
+        Object.keys(localStorage).forEach(k=>{ const id = k.slice(pfx.length); if(!k.startsWith(pfx) || !CASH_ID_RE.test(id)) return;
+          try{ const d = JSON.parse(localStorage.getItem(k)); if(isObj(d)) out[id] = d; }catch(_){} });
+        return out;
+      };
       cashTouchedKey = ()=> userPrefix() + "cash-touched";
       accountScope = ()=> viewAs ? ("view-" + viewAs.uid + "-") : authUser ? ("u-" + authUser.uid + "-") : "";
       isSignedIn = ()=> !!authUser;
@@ -12634,6 +13016,7 @@ body, .tbl-wrap { position: relative; }
       const photoDrop = (id)=>{ openPhotoDb().then(db=>{ db.transaction("photos", "readwrite").objectStore("photos").delete(id); }).catch(()=>{}); };
       const sync = (()=>{
         let ctx = null, q = {}, timer = 0, busy = 0, again = false, runN = 0, wait = 0, netDown = false, failAt = 0, owed = false, offToast = 0, onUi = ()=>{};
+        let held = null;   // {c: the account, n: how many are at it}: the whole account is being read or replaced, no document is sent meanwhile (see quiet)
         const subs = new Map(), flying = new Map();
         const mergeDoc = (k)=> k==="L" || k.startsWith("c:");
         const qKey = ()=> ctx.pfx + "sync-q", baseKey = (k)=> ctx.pfx + "sync-base-" + k, atKey = ()=> ctx.pfx + "sync-at";
@@ -12649,6 +13032,9 @@ body, .tbl-wrap { position: relative; }
         // the coin ledger is always used with its empty fields filled in; compare it the same way on both sides
         const norm = (k, d)=> (k==="L" && d && typeof d==="object") ? {...emptyLedger(), ...d} : d;
         const fixDoc = (k, d)=>{ if(d && /^c:cash-/.test(k) && Array.isArray(d.entries)) d.totals = cashTotals(d.entries.filter(x=>x && !x.del)); return d; };
+        const baseOf = (k)=> norm(k, readJson(baseKey(k)));
+        // the two sides put together: `base` is the version both last shared, `mine` this device's, `theirs` the cloud's (null when it has none)
+        const joined = (k, base, mine, theirs)=> (!theirs || syncSame(theirs, base)) ? mine : fixDoc(k, syncMerge(base, mine, theirs));
         function wentOff(){
           if(ctx && pending()) owed = true;
           if(ctx && Date.now() - offToast > 600000 && document.visibilityState!=="hidden"){ offToast = Date.now(); toast("ইন্টারনেট নেই। যা লিখবেন " + hereOn() + " থাকবে, ইন্টারনেট এলে ক্লাউডে যাবে"); }
@@ -12707,16 +13093,29 @@ body, .tbl-wrap { position: relative; }
             else { netDown = true; ui(); setTimeout(()=>{ if(ctx===c) send(k); }, 30000); }
           });
         }
+        // Reading a whole account, or putting a backup file in its place, takes a moment. No document is sent while `fn` is at it, so what
+        // waits here and what the cloud answers belong together: a change on its way could otherwise be missing from both.
+        const isHeld = ()=> !!held && held.c===ctx;
+        async function quiet(fn){
+          const c = ctx; if(!c) throw {code:"gone"};
+          if(!held || held.c!==c) held = {c, n:0};
+          const h = held, end = Date.now() + 25000; h.n++;
+          try{
+            while(busy && ctx===c){ if(Date.now() > end) throw {code:"timeout"}; await new Promise(r=>setTimeout(r, 50)); }   // a round that had begun already ends first
+            if(ctx!==c) throw {code:"gone"};
+            return await fn();
+          }finally{ if(--h.n===0){ if(held===h) held = null; if(ctx===c) kick(0); } }
+        }
         function kick(ms){ if(!ctx) return; clearTimeout(timer); timer = setTimeout(run, ms || 0); }
         // a document: read the cloud's copy, put the two together, write the result, all in one step (a transaction)
         async function pushOne(c, k){
           const n = q[k].n, mine = norm(k, readJson(localKey(k)));
           if(!mine){ drop(k); return false; }
-          let base = null; try{ base = norm(k, JSON.parse(localStorage.getItem(baseKey(k)) || "null")); }catch(_){}
+          const base = baseOf(k);
           let out = mine;
           await c.fs.runTransaction(c.db, async (tx)=>{
             const snap = await tx.get(refOf(c, k)), theirs = snap.exists() ? norm(k, snap.data()) : null;
-            out = (!theirs || syncSame(theirs, base)) ? mine : fixDoc(k, syncMerge(base, mine, theirs));
+            out = joined(k, base, mine, theirs);
             tx.set(refOf(c, k), out);
           }, {maxAttempts: 3});
           if(ctx!==c) return false;
@@ -12734,7 +13133,7 @@ body, .tbl-wrap { position: relative; }
         }
         async function run(){
           timer = 0;
-          if(!ctx) return;
+          if(!ctx || isHeld()) return;   // (free() starts it again)
           if(busy){ again = true; return; }   // asked again while a round is on its way: one more round right after it
           const keys = Object.keys(q).filter(mergeDoc);
           if(!keys.length) return;
@@ -12744,6 +13143,7 @@ body, .tbl-wrap { position: relative; }
           try{
             for(const k of keys){
               if(ctx!==c) return;
+              if(isHeld()) break;
               if(!q[k]) continue;
               try{ if(await pushOne(c, k)) brought = true; }
               catch(e){ if(ctx!==c) return; if(hard(e)){ drop(k); save(); toast("একটা বদল ক্লাউডে রাখা গেল না (অনুমতি নেই, বা লেখা খুব বড়)"); } else { failed = e; break; } }
@@ -12773,6 +13173,34 @@ body, .tbl-wrap { position: relative; }
           sub: (k, fn)=>{ if(!subs.has(k)) subs.set(k, new Set()); subs.get(k).add(fn); return ()=>{ const x = subs.get(k); if(x) x.delete(fn); }; },
           // any answer straight from the cloud means the internet is there
           alive: (fromCache)=>{ if(!ctx || fromCache) return; if(netDown){ netDown = false; ui(); } if(!busy && Object.keys(q).some(mergeDoc) && Date.now() - failAt > 15000) kick(0); },
+          quiet,
+          // what has not gone up yet, by key
+          waiting: ()=> new Set(Object.keys(q)),
+          // a document as it stands for the person: the cloud's copy with this device's waiting changes put in; null when there is none
+          view: (k, theirs)=>{ const t = norm(k, theirs) || null, mine = ctx && q[k] ? norm(k, readJson(localKey(k))) : null; return mine ? joined(k, baseOf(k), mine, t) : t; },
+          // A backup file in place of everything the account holds (inside quiet() only). This device's copies and the list of what has to
+          // go up change together, in one step: all of it or nothing. `next`: {key: the new document}; `theirs`: the cloud's copies read
+          // just now, kept as the shared version, so what goes up takes their place instead of being put together with them;
+          // `al`: {list, add:[[id, alarm]], del:[id]} or null
+          replace: (next, theirs, al)=>{
+            if(!isHeld()) throw {code:"gone"};
+            const c = ctx, nq = {...q}, rows = [], t = Date.now(), n = (k)=> ((q[k] && q[k].n) || 0) + 1;
+            Object.keys(next).forEach(k=>{
+              const up = theirs[k] || null, d = next[k];
+              rows.push([localKey(k), JSON.stringify(d)]); delete nq[k];   // (taken out first, so the queue keeps the order of `next`)
+              if(up ? syncSame(norm(k, up), norm(k, d)) : k!=="L" && syncSame(d, emptyCashDoc(k.slice(2)))) rows.push([baseKey(k), null]);   // the cloud needs nothing
+              else { nq[k] = {n: n(k), t}; rows.push([baseKey(k), JSON.stringify(up)]); }
+            });
+            if(al){
+              rows.push([ctx.pfx + "alerts-v1", JSON.stringify(al.list)]);
+              al.add.forEach(([id, d])=>{ nq["a:"+id] = {n:1, t, op:"set", d}; });
+              al.del.forEach(id=>{ nq["a:"+id] = {n: n("a:"+id), t, op:"del"}; });
+            }
+            rows.push([qKey(), Object.keys(nq).length ? JSON.stringify(nq) : null]);
+            storeAll(rows);
+            q = nq; if(navigator.onLine===false || netDown) owed = true;
+            ui(); setTimeout(()=>{ if(ctx===c) Object.keys(q).forEach(k=>{ if(!mergeDoc(k)) send(k); }); }, 0);   // the alarms, once the page shows the new ledger
+          },
           // the alarm list as this device has it: the cloud's list with the changes still on their way
           alerts: (list)=>{
             if(!ctx) return list;
@@ -13062,15 +13490,18 @@ body, .tbl-wrap { position: relative; }
       });
       const readAlerts = ()=>{ try{ return JSON.parse(localStorage.getItem(alertsKey()) || "[]"); }catch(_){ return []; } };
       let alertSubCb = null;
+      const newAlarmId = ()=> "al_" + Date.now().toString(36) + Math.random().toString(36).slice(2,6);
       const emitAlerts = ()=>{
         const list = readAlerts();
         if(alertSubCb) alertSubCb({ docs: list.map(a=>({ id: a.id, data: ()=>a })) });
       };
       const localAlertsRef = ()=>({
         onSnapshot: (cb)=>{ alertSubCb = cb; emitAlerts(); return ()=>{ alertSubCb = null; }; },
+        listAll: async ()=> readAlerts(),
+        emit: emitAlerts,
         add: async (doc)=>{
           const list = readAlerts();
-          list.push({ ...doc, id: "al_" + Date.now().toString(36) + Math.random().toString(36).slice(2,6) });
+          list.push({ ...doc, id: newAlarmId() });
           localStorage.setItem(alertsKey(), JSON.stringify(list));
           emitAlerts();
         },
@@ -13102,6 +13533,25 @@ body, .tbl-wrap { position: relative; }
         sync.bind(useCloud ? {fs, db: fdb, uid: authUser.uid, pfx: "tk-u-" + authUser.uid + "-"} : null);
         const mine = useCloud && !ro;   // the person's own documents: written on this device first, then sent (see sync)
 
+        // After a break the library lets up to a minute pass before it tries the connection again, and answers from memory until then.
+        // Someone who asks for a backup is not kept waiting for that: the connection is started afresh, once for all who ask together
+        let woke = null, wokeAt = 0;
+        const wakeCloud = ()=>{
+          if(!woke || Date.now() - wokeAt > 10000){ wokeAt = Date.now(); woke = Promise.resolve().then(()=>fs.disableNetwork(fdb)).catch(()=>{}).then(()=>fs.enableNetwork(fdb)).catch(()=>{}); }
+          return woke;
+        };
+        // straight from the cloud, or not at all: what its library holds in memory may be old, or only part of the list
+        const fromCloud = async (ask)=>{
+          if(navigator.onLine===false) throw { code: "offline" };
+          let snap = await syncWait(ask(), 25000);
+          if(snap.metadata.fromCache){ await syncWait(wakeCloud(), 5000); snap = await syncWait(ask(), 20000); }
+          if(snap.metadata.fromCache) throw { code: "partial" };
+          return snap;
+        };
+        const cloudAll = async (col)=>{ const out = {}; (await fromCloud(()=>fs.getDocs(fs.collection(fdb, "users", uid, col)))).docs.forEach(d=>{ out[d.id] = d.data(); }); return out; };
+        const cloudLedger = async ()=>{ const x = await fromCloud(()=>fs.getDoc(fs.doc(fdb, "users", uid, "app", "ledger"))); return x.exists() ? x.data() : null; };
+        const alarmRows = (m)=> Object.keys(m).map(id=>({...m[id], id}));
+
         docRef = {
           set: async (body)=>{
             if(ro) throw { code: "view_only" };
@@ -13109,7 +13559,9 @@ body, .tbl-wrap { position: relative; }
             try{ localStorage.setItem(ledgerKey(), JSON.stringify(body)); }
             catch(_){ throw { code: "quota_exceeded" }; }
             if(mine) sync.mark("L", before);   // goes to the cloud when there is internet (see sync)
-          }
+          },
+          // for the backup file: the cloud's ledger with this device's waiting changes
+          ...(mine ? {now: ()=> sync.quiet(async ()=> sync.view("L", await cloudLedger()))} : {})
         };
 
         const readLocalCashMonths = (book)=>{
@@ -13185,15 +13637,40 @@ body, .tbl-wrap { position: relative; }
                 await Promise.all(jobs); return out;
               }
               try{
+                const was = sync.waiting();   // (one that goes up while the answer is on its way may still be the old one in that answer)
                 const snap = await syncWait(fs.getDocs(fs.collection(fdb, "users", uid, "cashDocs")));
                 const pfx = "cash-" + book + "-";
                 snap.docs.forEach(d=>{
-                  if(!d.id.startsWith(pfx) || sync.dirty("c:" + d.id)) return;   // a month changed here and not sent yet: this device's copy stays
+                  if(!d.id.startsWith(pfx) || was.has("c:" + d.id) || sync.dirty("c:" + d.id)) return;   // a month changed here and not sent yet: this device's copy stays
                   const m = d.id.slice(pfx.length);
                   if(/^\d{4}-\d{2}$/.test(m)) out[m] = validCashEntries(d.data());
                 });
               }catch(_){}
               return out;
+            },
+            // every record of the account, for the backup file: the cloud's, with this device's waiting changes, and any only this device has
+            listAll: ()=>{
+              if(ro) throw { code: "view_only" };
+              return sync.quiet(async ()=>{ const up = await cloudAll("cashDocs"), out = readLocalDocs(); Object.keys(up).forEach(id=>{ out[id] = sync.view("c:" + id, up[id]); }); return out; });
+            },
+            // a backup file in place of the whole account (see restoreBook). First the cloud is read, so nothing written on another phone
+            // slips through; then everything changes on this device in one step, and goes up with the queue
+            restore: async (P)=>{
+              if(ro) throw { code: "view_only" };
+              const me = cashCol; let step = "list";
+              try{
+                await sync.quiet(async ()=>{
+                  const [up, led, al] = await Promise.all([P.docs ? cloudAll("cashDocs") : {}, cloudLedger(), P.alerts ? cloudAll("alerts") : {}]);
+                  if(cashCol!==me) throw { code: "gone" };
+                  const next = {L: P.L}, theirs = {L: led};
+                  if(P.docs){
+                    const ids = new Set([...Object.keys(P.docs), ...Object.keys(readLocalDocs()), ...Object.keys(up).filter(id=>CASH_ID_RE.test(id))]); ids.delete(CASHX_ID); ids.add(CASHX_ID);
+                    ids.forEach(id=>{ next["c:" + id] = id===CASHX_ID ? markPut(P.docs[id]) : P.docs[id] || emptyCashDoc(id); theirs["c:" + id] = up[id]; });
+                  }
+                  step = "undone";
+                  sync.replace(next, theirs, P.alerts ? alarmPlan(sync.alerts(alarmRows(al)), P.alerts, ()=>fs.doc(fs.collection(fdb, "users", uid, "alerts")).id) : null);
+                });
+              }catch(e){ throw { code: e && e.code==="gone" ? "gone" : step, why: e && e.code }; }
             },
             doc: (id)=> roDoc(id) || (()=>{
               const k = "c:" + id, ref = fs.doc(fdb, "users", uid, "cashDocs", id);
@@ -13240,7 +13717,10 @@ body, .tbl-wrap { position: relative; }
           };
           const alertsHere = ()=>{ try{ const v = JSON.parse(localStorage.getItem(alertsKey()) || "[]"); return Array.isArray(v) ? v : []; }catch(_){ return []; } };
           const alertsSet = (fn)=>{ try{ localStorage.setItem(alertsKey(), JSON.stringify(fn(alertsHere()))); }catch(_){} };
+          let alGive = null;
           alertsRef = {
+            listAll: ()=>{ if(ro) throw { code: "view_only" }; return sync.quiet(async ()=> sync.alerts(alarmRows(await cloudAll("alerts")))); },
+            emit: ()=>{ if(alGive) alGive(sync.alerts(alertsHere())); },
             onSnapshot: (cb)=>{
               let unsub = ()=>{};
               const give = (list)=> cb({ docs: list.map(a=>({id:a.id, data:()=>a})) });
@@ -13249,6 +13729,7 @@ body, .tbl-wrap { position: relative; }
                 viewAlOld = ()=>{ viewAlOld = null; try{ unsub = fs.onSnapshot(fs.collection(fdb, "users", uid, "alerts"), (snap)=>{ if(!viewAl && viewAlTo) give(snap.docs.map(d=>({id:d.id, ...d.data()}))); }, ()=>{}); }catch(_){} };
                 return ()=>{ viewAlTo = viewAlOld = null; unsub(); };
               }
+              alGive = give;
               if(mine) give(sync.alerts(alertsHere()));   // this device's list at once, the cloud's when there is internet
               try{
                 unsub = fs.onSnapshot(fs.collection(fdb, "users", uid, "alerts"), (snap)=>{
@@ -13292,6 +13773,14 @@ body, .tbl-wrap { position: relative; }
         } else {
           cashCol = {
             getAllMonths: async (book)=> readLocalCashMonths(book),
+            listAll: async ()=> readLocalDocs(),
+            // a backup file in place of the whole account, in one step (see restoreBook)
+            restore: async (P)=>{
+              const rows = [[ledgerKey(), JSON.stringify(P.L)]];
+              if(P.docs) new Set([...Object.keys(P.docs), ...Object.keys(readLocalDocs())]).forEach(id=> rows.push([docKey(id), JSON.stringify(P.docs[id] || emptyCashDoc(id))]));
+              if(P.alerts) rows.push([alertsKey(), JSON.stringify(alarmPlan(readAlerts(), P.alerts, newAlarmId).list)]);
+              try{ storeAll(rows); }catch(e){ throw { code: "undone", why: e && e.code }; }
+            },
             doc: (id)=> makeLocalDoc(docKey(id))
           };
           alertsRef = localAlertsRef();
@@ -13452,6 +13941,7 @@ body, .tbl-wrap { position: relative; }
       // puts one account's data on screen: the signed-in person's own, or (sw) a shared ledger they just opened or left
       function loadAccount(sw){
         if(editingId) endEdit();
+        dropRestore(); restoring = null;   // a chosen backup file, or the line about one, belongs to the account it was chosen in
         ledger = null; writing = false; pendingWrite = null; confirmId = null; bookMk = "";
         syncReset();
         cashDoc = null; cashConfirm = null;
