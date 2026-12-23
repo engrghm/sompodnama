@@ -12596,14 +12596,17 @@ body, .tbl-wrap { position: relative; }
   // ---------- export ----------
   let downloads = null;
   $("export-btn").addEventListener("click", async ()=>{
-    if(!downloads){ toast("এই অ্যাপে ডাউনলোড চালু নেই, ব্রাউজারে খুলে চেষ্টা করুন"); return; }
+    const btn = $("export-btn"), phone = !!nativeCap(); if(btn.disabled) return;
+    if(!phone && !downloads){ toast("এই অ্যাপে ডাউনলোড চালু নেই, ব্রাউজারে খুলে চেষ্টা করুন"); return; }
     const q = (s)=>'"'+String(s??"").replace(/"/g,'""')+'"', real = ["coin","tf"].filter(realOf);
     const lines = [["date","type","coin","quantity","price","fee","currency","venue","to_venue","note","book"].join(",")];
     // both books, coins first; a cash dividend is one line: quantity 1, the whole sum as its price
     (real.length ? real : ["coin"]).forEach(m=>{ const L = inMk(m, current);
       [...L.tx].sort((a,b)=>a.date<b.date?-1:1).forEach(t=>lines.push([t.date,t.cash ? "dividend" : t.type,t.coin,t.qty,t.price||0,t.fee||0,t.type==="transfer" ? t.coin : txCur(t, L),q(t.venue),q(t.toVenue||""),q(t.note),m==="tf" ? "tradfi" : "crypto"].join(","))); });
-    try{ await downloads.save({filename:"takar-boi-"+today()+".csv", data:"﻿"+lines.join("\n")}); }
-    catch(e){ if(e && e.code==="host_unavailable") toast("এই অ্যাপ থেকে ফাইল সেভ হয় না, ব্রাউজারে খুলুন"); else if(e && e.code!=="cancelled" && e.code!=="declined") toast("ডাউনলোড হয়নি"); }
+    const name = "takar-boi-"+today()+".csv", data = "\ufeff"+lines.join("\n"); btn.disabled = true;
+    try{ if(phone) await nativeSave(name, data, "text/csv"); else await downloads.save({filename:name, data}); }   // (a download link does nothing inside the phone app)
+    catch(e){ if(e && e.code==="host_unavailable") toast("এই অ্যাপ থেকে ফাইল সেভ হয় না, ব্রাউজারে খুলুন"); else if(e && e.code!=="cancelled" && e.code!=="declined") toast(phone ? "ফাইল সেভ করা গেল না" : "ডাউনলোড হয়নি"); }
+    finally{ btn.disabled = false; }
   });
 
   // ---------- connect ----------
